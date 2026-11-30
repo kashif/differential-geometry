@@ -59,11 +59,15 @@ noncomputable def cellBoundarySphereDiffeomorph :
   contMDiff_invFun := cellBoundarySphereHomeomorph_symm_contMDiff k
 
 @[simp] theorem cellBoundarySphereDiffeomorph_apply_val (x : CellBoundary k) :
-    (cellBoundarySphereDiffeomorph k x).val = x.val := rfl
+    (cellBoundarySphereDiffeomorph k x).val = x.val := by
+  obtain ⟨v, hv⟩ := x
+  rfl
 
 @[simp] theorem cellBoundarySphereDiffeomorph_symm_apply_val
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1) :
-    ((cellBoundarySphereDiffeomorph k).symm x).val = x.val := rfl
+    ((cellBoundarySphereDiffeomorph k).symm x).val = x.val := by
+  obtain ⟨v, hv⟩ := x
+  rfl
 
 private def closedCellBoundaryAmbientValue (m : ℕ) (i : Fin (m + 1))
     (x : EuclideanSpace ℝ (Fin (m + 1))) : EuclideanSpace ℝ (Fin (m + 1)) :=
@@ -266,8 +270,12 @@ theorem exists_closedCellChart_extension (l : ℕ) [NeZero l] (x : ClosedCell l)
 theorem isSmoothEmbedding_coe_cellBoundary (k : ℕ) [NeZero k] :
     Manifold.IsSmoothEmbedding (𝓡 (k - 1)) (𝓡 k) ∞
       (Subtype.val : CellBoundary k → EuclideanSpace ℝ (Fin k)) := by
-  exact (isSmoothEmbedding_coe_sphere (E := EuclideanSpace ℝ (Fin k))
+  have h := (isSmoothEmbedding_coe_sphere (E := EuclideanSpace ℝ (Fin k))
     (n := k - 1)).comp_diffeomorph (cellBoundarySphereDiffeomorph k)
+  refine ⟨h.isImmersion.congr ?_, .subtypeVal⟩
+  funext x
+  obtain ⟨v, hv⟩ := x
+  rfl
 
 theorem isSmoothEmbedding_coe_closedCell (l : ℕ) [NeZero l] :
     Manifold.IsSmoothEmbedding (modelWithCornersEuclideanHalfSpace ((l - 1) + 1))
