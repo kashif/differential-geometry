@@ -39,9 +39,7 @@ private theorem timeJets_restrict (J : ℕ → ℝ → ℝ) {a b c : ℝ}
     apply derivWithin_congr_set
     filter_upwards [Ioi_mem_nhds hbc] with t ht
     have hbt : b < t := ht
-    apply propext
-    change (a ≤ t ∧ t ≤ c) ↔ (b ≤ t ∧ t ≤ c)
-    simp only [(hab.trans hbt).le, hbt.le, true_and]
+    simp only [Set.mem_Icc, (hab.trans hbt).le, hbt.le, true_and]
   · have hsin : s ∈ Set.Ioo a c := ⟨hab.trans_le hs.1, hlt⟩
     have hd : DifferentiableAt ℝ (J k) s :=
       ((hsmooth k).contDiffAt (isOpen_Ioo.mem_nhds hsin)).differentiableAt (by simp)
