@@ -521,7 +521,8 @@ private theorem deriv_cylinderHeight (t : ℝ) :
     simpa only [Function.comp_def, id_eq, mul_one] using h
   have h2 : HasDerivAt (fun s : ℝ => satPrimitive (-s - 2))
       (-(satRate (-t - 2) - 1 / 2)) t := by
-    have h := (hasDerivAt_satPrimitive (-t - 2)).comp t ((hasDerivAt_id t).neg.sub_const 2)
+    have h := (hasDerivAt_satPrimitive (-t - 2)).comp (h := fun s : ℝ => -s - 2) t
+      ((hasDerivAt_id t).neg.sub_const 2)
     simpa only [Function.comp_def, id_eq, Pi.neg_apply, mul_neg, mul_one] using h
   have h3 : HasDerivAt (fun s : ℝ =>
       s / 4 + (satPrimitive (s - 2) - satPrimitive (-s - 2)) / 2)
