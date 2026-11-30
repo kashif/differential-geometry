@@ -164,7 +164,8 @@ theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
       (Eventually.of_forall fun _ => mem_univ _)
     intro z _ hz
     have hc : Continuous (fun z : B => Metric.coneDistance x (P z)) :=
-      Metric.continuous_coneDistance.comp (continuous_const.prodMk hP)
+      Metric.continuous_coneDistance.comp (f := fun z : B => (x, P z))
+        (continuous_const.prodMk hP)
     have hcluster := hz.continuousAt_comp hc.continuousAt
     have heq : Metric.coneDistance x (P z) = 0 :=
       eq_of_nhds_neBot (hcluster.clusterPt.mono hnear)
@@ -177,8 +178,8 @@ theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
     (1, (angles.classOf ray : UniformSpace.Completion angles.quotient))
   have hcone : Tendsto (fun i => Metric.coneDistance o (P (y i))) atTop
       (𝓝 (Metric.coneDistance o x)) :=
-    Metric.continuous_coneDistance.continuousAt.tendsto.comp
-      (tendsto_const_nhds.prodMk_nhds hyx)
+    (Metric.continuous_coneDistance.continuousAt (x := (o, x))).tendsto.comp
+      (f := fun i => (o, P (y i))) (tendsto_const_nhds.prodMk_nhds hyx)
   have hdist : Tendsto (fun i => dist (ray.point (d i)) (w i) / d i) atTop
       (𝓝 (Metric.coneDistance o x)) := by
     have hdiff : Tendsto (fun i => Metric.coneDistance o (P (y i)) -
