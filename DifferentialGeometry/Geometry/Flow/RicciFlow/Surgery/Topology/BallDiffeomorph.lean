@@ -42,6 +42,7 @@ noncomputable def closedCellBallDiffeomorph (X : SmoothCutCapTransition P Q D N)
     have h : (Subtype.val ∘ (e0 : DifferentialGeometry.Topology.ClosedCell 3 → ThreeBall)) =
         (Subtype.val : DifferentialGeometry.Topology.ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) := by
       funext y
+      obtain ⟨w, hw⟩ := y
       rfl
     rw [h]
     exact (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 2).contMDiff.contMDiffAt
@@ -54,6 +55,7 @@ noncomputable def closedCellBallDiffeomorph (X : SmoothCutCapTransition P Q D N)
     have h : (Subtype.val ∘ (e0.symm : ThreeBall → DifferentialGeometry.Topology.ClosedCell 3)) =
         (Subtype.val : ThreeBall → EuclideanSpace ℝ (Fin 3)) := by
       funext z
+      obtain ⟨w, hw⟩ := z
       rfl
     rw [h]
     exact X.ball_induced.contMDiff.contMDiffAt
