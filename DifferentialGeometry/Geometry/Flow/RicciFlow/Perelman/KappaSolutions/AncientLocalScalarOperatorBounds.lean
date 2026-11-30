@@ -64,7 +64,7 @@ private theorem chart_laplacian_continuous
   refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
   refine (inverse_coeff_continuous S hS hcarrier hregular p i j).mul ?_
   refine ((partialDeriv_smoothOn hW (hfirst j) i).continuousOn.comp
-    continuousOn_snd (fun q hq => hq.2)).sub ?_
+    continuousOn_snd (fun q hq => (Set.mem_prod.mp hq).2)).sub ?_
   refine continuousOn_finsetSum _ fun k _ => ?_
   exact (connection_coeff_continuous S hS hcarrier hregular p i j k).mul
     ((hfirst k).continuousOn.comp continuousOn_snd (fun q hq => hq.2))
