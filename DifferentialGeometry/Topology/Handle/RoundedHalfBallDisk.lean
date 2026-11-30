@@ -53,7 +53,8 @@ private theorem contDiffOn_halfBallRounding_zero_snd {E : Type*}
   have hnorm : ContDiffOn ℝ ∞ (fun x : E => ‖x‖) {x | x ≠ 0 ∧ 0 < diskRoundingRadiusSq r ε x} :=
     fun x hx => (contDiffAt_norm ℝ hx.1).contDiffWithinAt
   have h := ((((contDiff_diskRoundingRadiusSq (E := E) r ε).contDiffOn.sqrt
-    (fun x hx => hx.2.ne')).div hnorm (fun x hx => norm_ne_zero_iff.mpr hx.1)).smul
+    (fun x (hx : x ∈ {x | x ≠ 0 ∧ 0 < diskRoundingRadiusSq r ε x}) => hx.2.ne')).div hnorm
+      (fun x (hx : x ∈ {x | x ≠ 0 ∧ 0 < diskRoundingRadiusSq r ε x}) => norm_ne_zero_iff.mpr hx.1)).smul
       contDiffOn_id).prodMk (contDiff_diskRoundingHeight r ε).contDiffOn
   exact h.congr (fun x hx => halfBallRounding_zero_snd_eq r ε hx.1)
 
@@ -96,8 +97,10 @@ private theorem injective_fderiv_halfBallRounding_zero_snd_of_pos {E : Type*}
     Function.Injective (fderiv ℝ (fun y : E => halfBallRounding r ε (y, 0)) x) := by
   let f : E → E × ℝ := fun y => halfBallRounding r ε (y, 0)
   let U : Set E := {y | y ≠ 0 ∧ 0 < diskRoundingRadiusSq r ε y}
-  have hU : IsOpen U := isOpen_compl_singleton.inter
-    (isOpen_lt continuous_const (contDiff_diskRoundingRadiusSq r ε).continuous)
+  have hU : IsOpen U := by
+    simp only [U, Set.setOf_and]
+    exact isOpen_compl_singleton.inter
+      (isOpen_lt continuous_const (contDiff_diskRoundingRadiusSq r ε).continuous)
   have hfx : (f x).1 ≠ 0 := by
     apply norm_ne_zero_iff.mp
     rw [norm_halfBallRounding_zero_snd r ε hx]
@@ -180,8 +183,10 @@ private theorem exists_contDiffOn_halfBallRounding_zero_snd {E : Type*}
     intro y z h
     exact congrArg Prod.fst h
   · let U : Set E := {y | y ≠ 0 ∧ 0 < diskRoundingRadiusSq r ε y}
-    have hU : IsOpen U := isOpen_compl_singleton.inter
-      (isOpen_lt continuous_const (contDiff_diskRoundingRadiusSq r ε).continuous)
+    have hU : IsOpen U := by
+      simp only [U, Set.setOf_and]
+      exact isOpen_compl_singleton.inter
+        (isOpen_lt continuous_const (contDiff_diskRoundingRadiusSq r ε).continuous)
     have hpos := diskRoundingRadiusSq_pos hε hsmall hx hxr
     exact ⟨U, hU, ⟨hx, hpos⟩, contDiffOn_halfBallRounding_zero_snd r ε,
       injective_fderiv_halfBallRounding_zero_snd_of_pos r ε hx hpos⟩
@@ -264,8 +269,10 @@ theorem exists_open_halfBallRounding_disk {E : Type*}
   let U₁ : Set E := {x | x ≠ 0 ∧ 0 < diskRoundingRadiusSq r ε x}
   have hU₀ : IsOpen U₀ := isOpen_lt continuous_const
     (continuous_const.sub (continuous_norm.pow 2))
-  have hU₁ : IsOpen U₁ := isOpen_compl_singleton.inter
-    (isOpen_lt continuous_const (contDiff_diskRoundingRadiusSq r ε).continuous)
+  have hU₁ : IsOpen U₁ := by
+    simp only [U₁, Set.setOf_and]
+    exact isOpen_compl_singleton.inter
+      (isOpen_lt continuous_const (contDiff_diskRoundingRadiusSq r ε).continuous)
   have heq := halfBallRounding_zero_snd_eqOn (E := E) (r := r) hε
   have h₀ : ContDiffOn ℝ ∞ (fun x : E => halfBallRounding r ε (x, 0)) U₀ :=
     (contDiff_id.prodMk contDiff_const).contDiffOn.congr heq
