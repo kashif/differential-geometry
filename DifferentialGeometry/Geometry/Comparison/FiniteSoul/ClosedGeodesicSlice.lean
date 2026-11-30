@@ -324,7 +324,7 @@ theorem exists_closedGeodesic_of_slice_dim_one
     apply isClosed_of_closure_subset
     intro t₁ ht₁
     have hy₁ : γ t₁ ∈ S :=
-      closure_minimal (image_subset_iff.2 fun t ht => ht.1) hSclosed
+      closure_minimal (image_subset_iff.2 fun t ht => by exact ht.1) hSclosed
         (mem_closure_image hγc.continuousAt ht₁)
     set y := γ t₁ with hydef
     have hN : γ ⁻¹' U y ∩ ball t₁ (Δ y / 2) ∈ 𝓝 t₁ :=
