@@ -176,6 +176,7 @@ theorem eventually_nonempty_circleFamily (hdim : Module.finrank ℝ E = 3) :
     rintro j ⟨hj, hx⟩
     rw [mem_ofPred_eq, dite_eq_left hj] at hx
     refine ⟨hj, ball_subset_ball ?_ ((hc j hj).2.2.2.2 hx)⟩
+    show 200 * ρ j ≤ 2000000 * ρ j
     linarith [hρpos j]
   exact_mod_cast Set.ncard_le_ncard hsub (hfin.subset inter_subset_left)
 
