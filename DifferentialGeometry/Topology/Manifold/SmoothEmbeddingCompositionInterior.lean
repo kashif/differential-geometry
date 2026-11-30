@@ -81,6 +81,7 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [TopologicalSpace N] [ChartedSpace G N] [TopologicalSpace N'] [ChartedSpace G' N']
   {f : M → N} {g : N → N'} {x : M}
 
+set_option maxHeartbeats 400000 in
 theorem IsImmersionAtOfComplement.comp_of_isInteriorPoint
     (hf : IsImmersionAtOfComplement F I J n f x)
     (hg : IsImmersionAtOfComplement F' J J' n g (f x))
@@ -352,9 +353,10 @@ theorem IsImmersionAtOfComplement.comp_of_isInteriorPoint
           exact h
         have h2 : e.symm (J' g') = e_comp.symm u :=
           (e_comp.symm_apply_apply _).symm.trans (congrArg e_comp.symm h1)
-        simp only [Set.mem_preimage]
-        rw [← h2]
-        exact e.map_target (by rw [hYsource] at hg'src; exact hg'src)
+        have hm : e.symm (J' g') ∈ e.source :=
+          e.map_target (by rw [hYsource] at hg'src; exact hg'src)
+        rw [h2] at hm
+        exact Set.mem_preimage.mpr hm
       · simpa only [Function.comp_apply, hJ'right] using hYsymm_apply (J'.symm u) hu.1
   have hSigMem : Sig ∈ IsManifold.maximalAtlas J' n N' := by
     rw [IsManifold.mem_maximalAtlas_iff]
