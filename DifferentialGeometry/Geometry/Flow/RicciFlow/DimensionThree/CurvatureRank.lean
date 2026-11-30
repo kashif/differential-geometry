@@ -128,11 +128,11 @@ private theorem intrinsic_curvature_rank_spreading
   have hsT : s ∈ Set.Icc 0 T := ⟨hs, hst.le.trans ht⟩
   have htT : t ∈ Set.Icc 0 T := ⟨hs.trans hst.le, ht⟩
   have hx := traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-    hdim (S.family.metric s) x
+    (F := TangentSpace I x) hdim (S.family.metric s) x
       ⟨metricRm04At (S.family.metric s) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) x⟩ (ι s x) (hm s hsT x)
   have hy := traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-    hdim (S.family.metric t) y
+    (F := TangentSpace I y) hdim (S.family.metric t) y
       ⟨metricRm04At (S.family.metric t) y,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) y⟩ (ι t y) (hm t htT y)
   rw [← hx, ← hy]
@@ -177,7 +177,7 @@ private theorem intrinsic_curvature_rank_constancy_and_trichotomy
   obtain ⟨ι, hi, hm, hr, hsp, htri⟩ := h
   have hRank (t : ℝ) (ht : t ∈ Set.Ioc 0 T) (x : M) :=
     traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-      hdim (S.family.metric t) x
+      (F := TangentSpace I x) hdim (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ (ι t x) (hm t ⟨ht.1.le, ht.2⟩ x)
   constructor
