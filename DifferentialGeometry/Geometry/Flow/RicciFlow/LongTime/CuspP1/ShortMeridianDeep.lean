@@ -32,11 +32,12 @@ theorem changeBasepoint_map_CPA3 {A : Type*} {C : Type*} [TopologicalSpace A] [T
     fundamentalGroupChangeBasepoint (q.map f.continuous) (FundamentalGroup.map f a₁ g) =
       FundamentalGroup.map f a₀ (fundamentalGroupChangeBasepoint q g) := by
   rw [fundamentalGroupChangeBasepoint_apply, fundamentalGroupChangeBasepoint_apply]
+  refine CategoryTheory.End.ext ?_
   change (Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.mk (q.map f.continuous))
-      (Path.Homotopic.Quotient.map g f)).trans
+      (Path.Homotopic.Quotient.map g.asHom f)).trans
         (Path.Homotopic.Quotient.mk (q.map f.continuous)).symm =
     Path.Homotopic.Quotient.map
-      (((Path.Homotopic.Quotient.mk q).trans g).trans (Path.Homotopic.Quotient.mk q).symm) f
+      (((Path.Homotopic.Quotient.mk q).trans g.asHom).trans (Path.Homotopic.Quotient.mk q).symm) f
   rw [quotient_map_trans_CPA3, quotient_map_trans_CPA3, quotient_map_symm_CPA3,
     Path.Homotopic.Quotient.mk_map]
 
