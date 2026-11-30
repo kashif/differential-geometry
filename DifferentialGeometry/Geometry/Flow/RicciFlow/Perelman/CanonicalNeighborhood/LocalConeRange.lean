@@ -157,7 +157,8 @@ theorem AnnularConvergence.exists_capture_radius_subset_range
   have hP : Continuous P := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
   let rho : B → ℝ := fun z => lambda * Metric.coneDistance o (P z)
   have hrho : Continuous rho := continuous_const.mul
-    (Metric.continuous_coneDistance.comp (continuous_const.prodMk hP))
+    (Metric.continuous_coneDistance.comp (f := fun z : B => (o, P z))
+      (continuous_const.prodMk hP))
   obtain ⟨eta, heta, hetaD⟩ := hrho.exists_pos_sublevel_subset_of_unique_zero
     (fun _ => mul_nonneg hlambda.le (Real.sqrt_nonneg _)) (o := oB) (by
       intro z hz
