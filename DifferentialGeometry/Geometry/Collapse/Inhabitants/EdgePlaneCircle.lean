@@ -271,7 +271,7 @@ private theorem edgePlaneCircleJ_smooth {x : M}
   apply contMDiff_fst.contMDiffOn.congr
   intro y hy
   exact (edgePlaneCircleJ_eq (edgePlaneCircle_positive_buffer hx
-    (lt_trans hy (by norm_num))))
+    (lt_trans hy (by norm_num : (300 : ℝ) < 10000))))
 
 private theorem edgePlaneCircle_indicator_buffer {x y : M}
     (hx : x ∈ ball (0 : M) 10000000000) (hy : dist y x < 10000) :
@@ -449,7 +449,7 @@ private theorem edgePlaneCircle_collar (x : M)
           < 1 / 100 := by
   have hxpos : 0 < x.1 1 := edgePlaneCircle_positive_buffer hl (by simp)
   have hypos (y : M) (hy : y ∈ ball x 100) : 0 < y.1 1 :=
-    edgePlaneCircle_positive_buffer hl (lt_trans hy (by norm_num))
+    edgePlaneCircle_positive_buffer hl (lt_trans hy (by norm_num : (100 : ℝ) < 10000))
   refine ⟨edgePlaneCircleJ_smooth hl, ?_, ?_, ?_, ?_, ?_⟩
   · intro y hy
     change Function.Surjective (mfderiv IP (𝓡 2) edgePlaneCircleJ y)
@@ -486,7 +486,7 @@ private theorem edgePlaneCircle_collar (x : M)
       rw [edgePlaneCircleJ_derivative (hypos y hy)]
       rfl
     rw [hdJ, edgePlaneCircle_planeComparison hx hz,
-      edgePlaneCircle_planeComparison hx (lt_trans hy (by norm_num)),
+      edgePlaneCircle_planeComparison hx (lt_trans hy (by norm_num : (100 : ℝ) < 10000)),
       planeReferenceIsometry.apply_symm_apply, planeReferenceIsometry.apply_symm_apply]
     rw [sub_sub_sub_cancel_right]
     change ‖v.1 - (dist y z)⁻¹ • (z.1 - y.1)‖ < 1 / 100
