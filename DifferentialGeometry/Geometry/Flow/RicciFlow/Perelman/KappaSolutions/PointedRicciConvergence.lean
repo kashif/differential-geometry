@@ -89,10 +89,11 @@ private theorem canonicalRicci_pullback (k : ℕ)
         (mfderiv I I (Phi.map k) (x : L.M) v)
         (mfderiv I I (Phi.map k) (x : L.M) v) := by
   rw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback]
-  erw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen (X.obj (subseq k)).metric
+  refine (DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen
+    (X.obj (subseq k)).metric
     (metricTargetOpenSubset Phi k) (metricSourceTargetDiffeomorph Phi k x)
     (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x v)
-    (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x v)]
+    (mfderiv I I (metricSourceTargetDiffeomorph Phi k) x v)).trans ?_
   erw [mfderiv_subtype_val_apply, metric_source_target_diffeomorph_apply,
     metric_source_target_diffeomorph_mfderiv (I := I) Phi k x v]
 
