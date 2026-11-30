@@ -31,7 +31,7 @@ theorem ricci_trace_pinching_scaleMetric_iff
   have hRic (x : M) (v w : TangentSpace I x) :
       ricciTensor (scaleMetric s hs g) x v w = ricciTensor g x v w := by
     rw [ricciTensor_apply, ricciTensor_apply]
-    congr 1
+    refine congrArg (LinearMap.trace ℝ (TangentSpace I x)) ?_
     ext z
     simp only [ricciEndo_apply, LeviCivita, lcConn_scaleMetric]
   have hweight (x : M) (v : TangentSpace I x) :
