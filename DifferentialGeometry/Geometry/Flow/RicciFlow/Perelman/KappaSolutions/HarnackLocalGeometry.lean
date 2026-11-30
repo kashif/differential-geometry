@@ -304,7 +304,7 @@ theorem exists_terminalHalfScaleVolData_bound_tail (hK : KLim kappa F)
     ∃ N : ℕ, IsFlowNoncollapsingScaleBound (I := I)
       (terminalHalfScaleVolData F hK (fun i => x (N + i)) (fun i => hQ (N + i))) := by
   have hevent : ∀ᶠ i in atTop, 1 / 2 < r i * Real.sqrt (F.S.scalar 0 (x i)) :=
-    hexpand (eventually_gt_atTop (1 / 2))
+    hexpand.eventually (eventually_gt_atTop (1 / 2))
   obtain ⟨N, hN⟩ := eventually_atTop.mp hevent
   refine ⟨N, terminalHalfScaleVolData_bound F hK hdim (fun i => x (N + i))
     (fun i => r (N + i)) (fun i => hQ (N + i)) (fun i => hlocal (N + i)) ?_⟩
