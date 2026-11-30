@@ -148,6 +148,7 @@ private theorem flow_strip_injOn {S : Set ℝ} {A : ℝ → M} {τ : ℝ → ℝ
   · exact horder p q hp hq heq hle
   · exact (horder q p hq hp heq.symm hle).symm
 
+set_option maxHeartbeats 400000 in
 theorem exists_descending_arc_transport {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I I.tangent ∞ (fun x => (v x : TangentBundle I M)))
@@ -288,10 +289,10 @@ theorem exists_descending_arc_transport {f : M → ℝ}
     have hc : Continuous (fun z : J × Icc (0 : ℝ) 1 => F (z.1, z.2)) :=
       (hF.continuousOn.comp_continuous
         ((continuous_subtype_val.comp continuous_fst).prodMk
-          (continuous_subtype_val.comp continuous_snd)) (fun z => ⟨z.1.2, z.2.2⟩) :)
+          (continuous_subtype_val.comp continuous_snd)) (fun z => Set.mk_mem_prod z.1.2 z.2.2) :)
     apply hc.isClosedEmbedding
     intro z z' heq
-    have hh := hinj ⟨z.1.2, z.2.2⟩ ⟨z'.1.2, z'.2.2⟩ heq
+    have hh := hinj (Set.mk_mem_prod z.1.2 z.2.2) (Set.mk_mem_prod z'.1.2 z'.2.2) heq
     exact Prod.ext (Subtype.ext (congrArg Prod.fst hh)) (Subtype.ext (congrArg Prod.snd hh))
   have hF01 : ∀ s ∈ J, F (s, 0) = A s ∧ F (s, 1) ∈ N ∩ f ⁻¹' {f (γ b)} := fun s hs =>
     ⟨(congrArg (fun u => Φ u (A s)) (zero_mul (τ s))).trans (hz (A s)),
@@ -300,12 +301,12 @@ theorem exists_descending_arc_transport {f : M → ℝ}
   have hFs0 : ∀ t ∈ Icc (0 : ℝ) 1, F (s₀, t) = γ (t * (b - a) + a) := fun t ht =>
     (show F (s₀, t) = Φ (t * d) (γ a) from congrArg₂ (fun u x => Φ (t * u) x) hτ₀ hA₀).trans
       (hcentral (t * d) ⟨mul_nonneg ht.1 hd.le,
-        by simpa only [one_mul] using mul_le_mul_of_nonneg_right ht.2 hd.le⟩)
+        (mul_le_mul_of_nonneg_right ht.2 hd.le).trans_eq (one_mul d)⟩)
   have hFO : ∀ z ∈ J ×ˢ Icc (0 : ℝ) 1, F z ∈ O := fun z hz' =>
     hUO (hstay z.1 hz'.1 (z.2 * τ z.1)
       ⟨mul_nonneg hz'.2.1 (hJ z.1 hz'.1).2.2.2.1.1.le,
-        by simpa only [one_mul] using
-          mul_le_mul_of_nonneg_right hz'.2.2 (hJ z.1 hz'.1).2.2.2.1.1.le⟩)
+        (mul_le_mul_of_nonneg_right hz'.2.2 (hJ z.1 hz'.1).2.2.2.1.1.le).trans_eq
+          (one_mul _)⟩)
   refine ⟨w, hw, hwc, hwO, δ, hδ, (fun s hs => (hJ s hs).1), τ, hτ, hτ₀,
     (fun s hs => (hJ s hs).2.2.2.1.1), hF, hemb, hF01, hFs0, hFO, ?_⟩
   · intro s hs t ht
