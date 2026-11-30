@@ -77,7 +77,8 @@ theorem contDiffOn_intervalIntegral_param {V : Type*} [NormedAddCommGroup V] [No
     have he : (t - t₀) * u + t₀ = (1 - u) * t₀ + u * t := by ring
     change (t - t₀) * u + t₀ ∈ Ioo a b
     rw [he]
-    exact (convex_Ioo a b) h0 ht (by linarith [hu.2]) hu.1 (by ring)
+    have hu2 : u ≤ 1 := hu.2
+    exact (convex_Ioo a b) h0 ht (by linarith : (0 : ℝ) ≤ 1 - u) hu.1 (by ring : 1 - u + u = 1)
   have hf : ContDiffOn ℝ ∞ (G ∘ φ) (φ ⁻¹' (Ioo a b ×ˢ U)) :=
     hG.comp hφ.contDiffOn (fun _ hq => hq)
   have hint := contDiffOn_integral_subtype_of_isCompact (⊤ : ℕ∞) isCompact_Icc
