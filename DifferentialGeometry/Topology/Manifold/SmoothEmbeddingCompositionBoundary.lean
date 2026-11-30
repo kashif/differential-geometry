@@ -71,6 +71,7 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {n : ℕ∞ω} [IsManifold J n N]
   {f : M → N} {g : N → N'} {x : M}
 
+set_option maxHeartbeats 400000 in
 theorem IsImmersionAtOfComplement.comp_of_isInteriorPoint_map
     (hf : IsImmersionAtOfComplement F I J n f x)
     (hg : IsImmersionAtOfComplement F' J J' n g (f x))
@@ -322,7 +323,7 @@ theorem IsImmersionAtOfComplement.comp_of_isInteriorPoint_map
     · have hbase : ContDiffOn 𝕜 n (fun u : E'' => e (e_comp.symm u))
           (e_comp.symm ⁻¹' e.source) :=
         hecont.comp (e_comp.symm.toContinuousLinearMap.contDiff.contDiffOn)
-          (fun _ h => h)
+          (Set.mapsTo_preimage _ _)
       refine (hbase.mono ?_).congr (fun u hu => ?_)
       · intro u hu
         have hmem : J'.symm u ∈ Y.target := hu.1
@@ -334,12 +335,12 @@ theorem IsImmersionAtOfComplement.comp_of_isInteriorPoint_map
             simpa only [hJ'right] using h0
           rw [hYapply g' hg'src, hJ'right] at h
           exact h
-        have h2 : e.symm (J' g') = e_comp.symm u := by
-          have h := congrArg e_comp.symm h1
-          simpa only [ContinuousLinearEquiv.symm_apply_apply] using h
-        simp only [Set.mem_preimage]
-        rw [← h2]
-        exact e.map_target (by rw [hYsource] at hg'src; exact hg'src)
+        have h2 : e.symm (J' g') = e_comp.symm u :=
+          (e_comp.symm_apply_apply _).symm.trans (congrArg e_comp.symm h1)
+        have hm : e.symm (J' g') ∈ e.source :=
+          e.map_target (by rw [hYsource] at hg'src; exact hg'src)
+        rw [h2] at hm
+        exact Set.mem_preimage.mpr hm
       · simpa only [Function.comp_apply, hJ'right] using hYsymm_apply (J'.symm u) hu.1
   have hSigMem : Sig ∈ IsManifold.maximalAtlas J' n N' := by
     rw [IsManifold.mem_maximalAtlas_iff]
