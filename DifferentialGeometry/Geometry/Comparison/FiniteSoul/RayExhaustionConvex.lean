@@ -140,7 +140,7 @@ theorem isCompact_rayExhaustion_sublevel
           (g.geodesicFlow (⟨o, u n⟩ : TangentBundle I M) τ).proj := fun τ =>
         g.expMap_smul_eq_proj_geodesicFlow hr1 o (u n) τ (hmem _ _)
       rw [hflow]
-      refine hconv _ (dist o (x n)) dist_nonneg hoC ?_ s hs
+      refine hconv (⟨o, u n⟩ : TangentBundle I M) (dist o (x n)) dist_nonneg hoC ?_ s hs
       rw [← hflow, hend n]
       exact hx n
     -- a limit of the initial vectors
