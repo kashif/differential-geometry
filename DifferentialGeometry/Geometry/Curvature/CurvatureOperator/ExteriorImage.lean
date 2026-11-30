@@ -38,8 +38,10 @@ theorem curvatureOperatorImageAt_eq_musicalEquiv_exterior_orthogonal_of_finrank_
       (E := (TangentSpace I : M → Type _)) x
   let _ : InnerProductSpace ℝ (TangentSpace I x) :=
     Bundle.instInnerProductSpaceReal (E := (TangentSpace I : M → Type _)) x
-  exact ContinuousAlternatingMap.eq_musicalEquiv_map_orthogonal_contractionAnnihilator_of_finrank_eq_one
-    hE (curvatureOperatorImageAt (I := I) g x A) hrank
+  have key :=
+    ContinuousAlternatingMap.eq_musicalEquiv_map_orthogonal_contractionAnnihilator_of_finrank_eq_one
+      (E := TangentSpace I x) hE (curvatureOperatorImageAt (I := I) g x A) hrank
+  exact key
 
 theorem exists_smooth_parallel_curvatureOperatorImagePlane_with_exterior_image
     [I.Boundaryless] [T2Space M]
