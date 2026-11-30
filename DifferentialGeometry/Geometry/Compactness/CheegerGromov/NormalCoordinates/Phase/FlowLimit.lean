@@ -386,9 +386,18 @@ theorem exists_limit_diag
   have hendSmooth_f : ContDiffOn Real ∞ f
       (Metric.ball (0 : E × E) q) := by
     simpa only [f] using hendSmooth
-  have hinvSmooth : ContDiffOn Real ∞ eInf.symm eInf.target :=
-    PhaseFlow.inv_smooth_of_approx happOpen (Or.inr herr)
+  have happOpen' : ApproximatesLinearOn f
+      ((PhaseFlow.freeDiagCLE (E := E) : (E × E) ≃L[Real] (E × E)) :
+        (E × E) →L[Real] (E × E))
+      (Metric.ball (0 : E × E) q)
+      (PhaseFlow.phaseErr (normalPhaseK hb (2 * q))) := by
+    rw [PhaseFlow.freeDiagCLE_coe]; exact happOpen
+  have hinvSmooth : ContDiffOn Real ∞ eInf.symm eInf.target := by
+    have key := @PhaseFlow.inv_smooth_of_approx (E × E) _ _ _ _ f
+      PhaseFlow.freeDiagCLE (Metric.ball (0 : E × E) q)
+      (PhaseFlow.phaseErr (normalPhaseK hb (2 * q))) happOpen' (Or.inr herr)
       Metric.isOpen_ball hendSmooth_f eInf hsource hcoe_f
+    exact key
   have hdiagInv : ∀ z ∈ Metric.ball (0 : E) q,
       (z, z) ∈ eInf.target ∧ eInf.symm (z, z) = (z, 0) := by
     intro z hz
