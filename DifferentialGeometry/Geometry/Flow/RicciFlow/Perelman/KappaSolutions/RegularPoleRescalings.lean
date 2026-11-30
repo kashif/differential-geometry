@@ -300,6 +300,7 @@ theorem poleEndpointRescaledFlowSeq_metric_zero
   simp only [mul_zero, add_zero]
   rfl
 
+set_option maxHeartbeats 600000 in
 theorem poleEndpointRescaledFlowSeq_metric_eq_shift
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
     (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
