@@ -45,7 +45,7 @@ private theorem cylinderRepresentation_deck_eval_injective
     (fun a : Path.Homotopic.Quotient (default : X) x => a.trans q.symm) hpaths
   simp only [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
     Path.Homotopic.Quotient.trans_refl] at hcancel
-  have hinv : gamma⁻¹ = delta⁻¹ := hcancel
+  have hinv : gamma⁻¹ = delta⁻¹ := CategoryTheory.End.ext hcancel
   exact inv_injective hinv
 
 section FixedCylinder
