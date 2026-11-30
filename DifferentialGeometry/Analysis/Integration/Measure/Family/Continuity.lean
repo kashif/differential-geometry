@@ -45,9 +45,9 @@ private lemma density_cont
       simp [Units.smul_def]
       rfl
     rw [hexp]
-    refine continuousOn_finsetSum _ (fun σ _ ↦ ?_)
+    refine continuousOn_finsetSum (Finset.univ : Finset (Equiv.Perm n)) (fun σ _ ↦ ?_)
     refine ContinuousOn.mul continuousOn_const ?_
-    refine continuousOn_finsetProd _ (fun i _ ↦ ?_)
+    refine continuousOn_finsetProd (Finset.univ : Finset n) (fun i _ ↦ ?_)
     exact hg x₀ (σ i) i
   exact Real.continuous_sqrt.comp_continuousOn hdet
 
@@ -156,9 +156,8 @@ private theorem chart_int_cont
     simpa only [b, μ, smul_eq_mul] using this
   have hmeas : ∀ t ∈ K, AEStronglyMeasurable (F t) μ := by
     intro t ht
-    have hslice : ContinuousOn (F t) target := by
-      exact hF_cont.comp (continuousOn_const.prodMk continuousOn_id)
-        (fun y hy ↦ ⟨ht, hy⟩)
+    have hslice := hF_cont.comp (continuousOn_const.prodMk continuousOn_id)
+      (fun (y : E) (hy : y ∈ target) ↦ ⟨ht, hy⟩)
     exact hslice.aestronglyMeasurable htarget_meas
   have hbound : ∀ t ∈ K, ∀ᵐ y ∂μ, ‖F t y‖ ≤ b y := by
     intro t ht
@@ -175,9 +174,8 @@ private theorem chart_int_cont
       Tendsto (fun s ↦ F s y) (𝓝[K] t) (𝓝 (F t y)) := by
     refine (MeasureTheory.ae_restrict_iff' htarget_meas).mpr ?_
     refine Filter.Eventually.of_forall (fun y hy ↦ ?_)
-    have htime : ContinuousOn (fun s : Real ↦ F s y) K := by
-      exact hF_cont.comp (continuousOn_id.prodMk continuousOn_const)
-        (fun s hs ↦ ⟨hs, hy⟩)
+    have htime := hF_cont.comp (continuousOn_id.prodMk continuousOn_const)
+      (fun (s : Real) (hs : s ∈ K) ↦ ⟨hs, hy⟩)
     exact htime t ht
   have hdct := MeasureTheory.tendsto_integral_filter_of_dominated_convergence
     (l := 𝓝[K] t) (μ := μ) (F := F) (f := F t) (bound := b)

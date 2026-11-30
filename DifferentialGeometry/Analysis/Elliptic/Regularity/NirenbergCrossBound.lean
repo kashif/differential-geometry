@@ -59,7 +59,7 @@ theorem eLpNorm_diffQuot_restrict_le_of_cthickening
       eLpNorm w_ext 2 (volume : Measure EuclN) =
         eLpNorm w 2 ((volume : Measure EuclN).restrict K) := by
     rw [hw_ext_def]
-    rw [eLpNorm_indicator_eq_eLpNorm_restrict hK_meas]
+    rw [eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet]
   have h_dq_eq_on_Ω'' : ∀ x ∈ Ω'',
       DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h w_ext x =

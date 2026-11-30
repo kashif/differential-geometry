@@ -862,7 +862,8 @@ theorem scalarSpec_local
   have hf_smooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ × EuclN) (N : ℕ) f
       (Set.Icc a b ×ˢ (chartAt H α).source) := by
     refine ContMDiffOn.prodMk_space contMDiffOn_fst ?_
-    exact (hchart.comp contMDiffOn_snd (fun q hq => hq.2)).of_le
+    exact (hchart.comp contMDiffOn_snd
+      (fun q (hq : q ∈ Set.Icc a b ×ˢ (chartAt H α).source) => hq.2)).of_le
       (by exact_mod_cast le_top)
   have hmaps : Set.MapsTo f
       (Set.Icc a b ×ˢ (chartAt H α).source)

@@ -170,7 +170,7 @@ theorem memLp_cutoff_mul_diffQuot_local
     (hη : Continuous η) (hηc : HasCompactSupport η) (k : Fin d) (h : ℝ)
     (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
     MemLp (fun x => η x * diffQuot k h u x) 2 volume := by
-  have hu0 : MemLp (Ω.indicator u) 2 volume := (memLp_indicator_iff_restrict hΩ).mpr hu
+  have hu0 : MemLp (Ω.indicator u) 2 volume := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hu
   have h : MemLp (fun x => η x * diffQuot k h (Ω.indicator u) x) 2 volume := (hη.memLp_of_hasCompactSupport hηc (p := ∞)).fun_mul (memLp_diffQuot_two k h hu0)
   apply h.ae_eq
   filter_upwards with x

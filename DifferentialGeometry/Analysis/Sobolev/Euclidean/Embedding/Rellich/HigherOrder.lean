@@ -400,7 +400,7 @@ lemma eLpNorm_grad_eq_restrict
   conv_lhs => rw [hgrad_eq_indicator]
   exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
     (μ := volume) (s := Ω) (p := p)
-    (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) hΩ_meas
+    (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i (1 : ℝ))) hΩ_meas.nullMeasurableSet
 
 omit [NeZero d] in
 lemma eLpNorm_phi_sub_indicator_eq
@@ -421,7 +421,7 @@ lemma eLpNorm_phi_sub_indicator_eq
       simp [hx, hφx]
   conv_lhs => rw [hEq]
   exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-    (μ := volume) (s := Ω) (p := p) (f := fun x => φ x - u x) hΩ_meas
+    (μ := volume) (s := Ω) (p := p) (f := fun x => φ x - u x) hΩ_meas.nullMeasurableSet
 
 theorem rellich_kondrachov_W01p_seq_smooth
     {Ω : Set E} (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
@@ -456,13 +456,13 @@ theorem rellich_kondrachov_W01p_seq_smooth
     have hm : MemLp (u n) 2 (volume.restrict Ω) := by
       have hinner : ContDiff ℝ (⊤ : ℕ∞) (u n) := hu_smooth n
       exact (hinner.continuous.memLp_of_hasCompactSupport (hu_support n)).restrict Ω
-    exact (memLp_indicator_iff_restrict (μ := volume) (s := Ω) (f := u n) (p := 2) hΩ_meas).mpr hm
+    exact (memLp_indicator_iff_restrict (μ := volume) (s := Ω) (f := u n) (p := 2) hΩ_meas.nullMeasurableSet).mpr hm
   have hu_ext_eLp : ∀ n,
       eLpNorm (u_ext n) 2 volume = eLpNorm (u n) 2 (volume.restrict Ω) := by
     intro n
     rw [hu_ext_def]
     exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := volume) (s := Ω)
-      (f := u n) (p := 2) hΩ_meas
+      (f := u n) (p := 2) hΩ_meas.nullMeasurableSet
   have hu_ext_bdd : ∀ n, eLpNorm (u_ext n) 2 volume ≤ ENNReal.ofReal R := by
     intro n
     rw [hu_ext_eLp n]

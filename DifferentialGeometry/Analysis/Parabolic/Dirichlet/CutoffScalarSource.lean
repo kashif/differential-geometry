@@ -139,7 +139,9 @@ private theorem exists_lp_scalar_source_of_cutoff_gradient
         (fun p hp => hUt hp.2)
     have hηd : ContDiff ℝ (⊤ : ℕ∞)
         (fun p : ℝ × EuStd => fderiv ℝ η p.2 (EuclideanSpace.single i 1)) :=
-      (hη.contDiff_fderiv_apply (by simp)).comp (contDiff_snd.prodMk contDiff_const)
+      (hη.contDiff_fderiv_apply (by simp)).comp
+        (f := fun p : ℝ × EuStd => (p.2, EuclideanSpace.single i (1 : ℝ)))
+        (contDiff_snd.prodMk contDiff_const)
     exact (hden.mul (MetricExtension.invGramOnEuclid_family_contDiffOn
       hG Subset.rfl α (show U ⊆ U from Subset.rfl) i j)).mul hηd.contDiffOn
   have hAmem (i j) : MemLp (A i j) ∞ (μ.prod (volume.restrict Ω)) := by

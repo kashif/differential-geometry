@@ -97,7 +97,7 @@ theorem abstractSpectralDuhamelHolderCorrection_intervalIntegrable
   have hGmeas : AEStronglyMeasurable G volume := by
     have hp : AEStronglyMeasurable
         ((Set.Iio t).piecewise Graw (0 : ℝ → X)) volume :=
-      AEStronglyMeasurable.piecewise (μ := volume) measurableSet_Iio
+      AEStronglyMeasurable.piecewise (μ := volume) measurableSet_Iio.nullMeasurableSet
       (hGraw.aestronglyMeasurable measurableSet_Iio)
       aestronglyMeasurable_zero
     refine hp.congr (ae_of_all _ fun s => ?_)
@@ -177,7 +177,7 @@ theorem abstractSpectralDuhamelHolderCorrection_continuousOn
       exact h.congr fun _ _ => rfl
     have hp : AEStronglyMeasurable
         ((Set.Ioi 0).piecewise Graw (0 : ℝ → X)) volume :=
-      AEStronglyMeasurable.piecewise measurableSet_Ioi
+      AEStronglyMeasurable.piecewise measurableSet_Ioi.nullMeasurableSet
         (hGraw.aestronglyMeasurable measurableSet_Ioi)
         aestronglyMeasurable_zero
     have hglobal : AEStronglyMeasurable (G q) volume := by
@@ -250,7 +250,8 @@ theorem abstractSpectralDuhamelHolderCorrection_continuousOn
     (by constructor <;> linarith)
     (by simp)
   have hdiag : ContinuousAt (fun q : ℝ => ∫ τ in (0 : ℝ)..q, G q τ) t :=
-    hparam.comp_of_eq (continuousAt_id.prodMk continuousAt_id) rfl
+    ContinuousAt.comp_of_eq (f := fun q : ℝ => (q, q)) hparam
+      (continuousAt_id.prodMk continuousAt_id) rfl
   rw [show (fun q : ℝ => abstractSpectralDuhamelHolderCorrection b lam F q) =
       (fun q : ℝ => ∫ τ in (0 : ℝ)..q, G q τ) by
     funext q
@@ -356,11 +357,12 @@ theorem abstractSpectralDuhamelHolderDeriv_continuousOn
   have hsemigroup : ContinuousOn
       (fun t : ℝ => abstractSpectralSemigroup b hlam t (F t))
       (Set.Ioi 0) := by
-    exact ((abstractSpectralBoundedC0Semigroup b hlam).continuousOn_uncurry).comp
-      (continuousOn_id.prodMk hFcont.continuousOn)
+    have h2 := ((abstractSpectralBoundedC0Semigroup b hlam).continuousOn_uncurry).comp
+      ((continuousOn_id (s := Set.Ioi (0 : ℝ))).prodMk hFcont.continuousOn)
       (fun t ht => by
         change (t, F t) ∈ Set.Ici 0 ×ˢ Set.univ
         exact ⟨Set.mem_Ici.mpr (Set.mem_Ioi.mp ht).le, Set.mem_univ _⟩)
+    exact h2
   exact ((abstractSpectralSemigroupDeriv_continuousOn b hlam u₀).add
     hsemigroup).add
       (abstractSpectralDuhamelHolderCorrection_continuousOn b hlam hα hF)

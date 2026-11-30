@@ -19,9 +19,10 @@ private theorem integral_translate_congr_ae
     {w f : E → ℝ} (h : w =ᵐ[volume] f) (v : E) (a b : ℝ) :
     (fun x => ∫ r in a..b, w (x + r • v)) =ᵐ[volume]
       fun x => ∫ r in a..b, f (x + r • v) := by
-  have hq : Measure.QuasiMeasurePreserving (fun p : E × ℝ => p.1 + p.2 • v)
+  have hq : QuasiMeasurePreserving (fun p : E × ℝ => p.1 + p.2 • v)
       (volume.prod (volume.restrict (uIoc a b))) volume := by
-    apply MeasureTheory.QuasiMeasurePreserving.prod_of_left (measurable_fst.add (measurable_snd.smul_const v))
+    apply MeasureTheory.QuasiMeasurePreserving.prod_of_left
+      (measurable_fst.add (measurable_snd.smul_const v)).aemeasurable
     exact Eventually.of_forall fun r =>
       (measurePreserving_add_right volume (r • v)).quasiMeasurePreserving
   filter_upwards [Measure.ae_ae_of_ae_prod (hq.ae_eq_comp h)] with x hx

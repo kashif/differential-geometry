@@ -42,9 +42,9 @@ theorem exists_linearEquiv_image_closedBall_subset_of_disk_subset {n : ℕ}
   let ε := η / 2
   have hε : 0 < ε := by dsimp [ε]; positivity
   have ha : 0 < r + ε := add_pos_of_nonneg_of_pos hr hε
-  let T : F ≃L[ℝ] F := (LinearEquiv.smulOfNeZero ℝ F (r + ε) ha.ne').toContinuousLinearEquiv
-  let S : ℝ ≃L[ℝ] ℝ := (LinearEquiv.smulOfNeZero ℝ ℝ ε hε.ne').toContinuousLinearEquiv
-  let A : E ≃L[ℝ] E := (L.trans (T.prodCongr S)).trans L.symm
+  let T : F ≃ₗ[ℝ] F := LinearEquiv.smulOfNeZero ℝ F (r + ε) ha.ne'
+  let S : ℝ ≃ₗ[ℝ] ℝ := LinearEquiv.smulOfNeZero ℝ ℝ ε hε.ne'
+  let A : E ≃L[ℝ] E := (L.trans (T.prodCongr S).toContinuousLinearEquiv).trans L.symm
   have hA (z : E) : A z = f ε z := rfl
   have hAU : A '' closedBall 0 1 ⊆ U := by
     rintro z ⟨y, hy, rfl⟩

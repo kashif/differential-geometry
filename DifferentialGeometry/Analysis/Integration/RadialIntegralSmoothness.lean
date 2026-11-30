@@ -36,9 +36,9 @@ theorem continuousOn_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
   have hF : ContinuousOn
       (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k • f ((p.2 : ℝ) • p.1))
       (U ×ˢ univ) := by
-    apply (by fun_prop : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k)
-      (U ×ˢ univ)).smul
-    exact hf.comp (by fun_prop) (fun p hp => hstar.smul_mem hp.1 p.2.property.1 p.2.property.2)
+    refine ContinuousOn.smul (f := fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k)
+      (Continuous.continuousOn (by fun_prop)) ?_
+    exact hf.comp (Continuous.continuousOn (by fun_prop)) (fun p hp => hstar.smul_mem hp.1 p.2.property.1 p.2.property.2)
   simpa only [← radialIntegral_eq_integral_subtype] using
     (continuousOn_integral_of_compact_support (μ := (volume : Measure (Icc (0 : ℝ) 1)))
       (isCompact_univ : IsCompact (univ : Set (Icc (0 : ℝ) 1)))
@@ -53,14 +53,14 @@ theorem hasFDerivAt_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
   let A' := fun v : E => fun s : Icc (0 : ℝ) 1 =>
     (s : ℝ) ^ (k + 1) • fderiv ℝ f ((s : ℝ) • v)
   have hA : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => A p.1 p.2) (U ×ˢ univ) := by
-    apply (by fun_prop : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k)
-      (U ×ˢ univ)).smul
-    exact hf.continuousOn.comp (by fun_prop)
+    refine ContinuousOn.smul (f := fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k)
+      (Continuous.continuousOn (by fun_prop)) ?_
+    exact hf.continuousOn.comp (Continuous.continuousOn (by fun_prop))
       (fun p hp => hstar.smul_mem hp.1 p.2.property.1 p.2.property.2)
   have hA' : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => A' p.1 p.2) (U ×ˢ univ) := by
-    apply (by fun_prop : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ (k + 1))
-      (U ×ˢ univ)).smul
-    exact (hf.continuousOn_fderiv_of_isOpen hU le_rfl).comp (by fun_prop)
+    refine ContinuousOn.smul (f := fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ (k + 1))
+      (Continuous.continuousOn (by fun_prop)) ?_
+    exact (hf.continuousOn_fderiv_of_isOpen hU le_rfl).comp (Continuous.continuousOn (by fun_prop))
       (fun p hp => hstar.smul_mem hp.1 p.2.property.1 p.2.property.2)
   have hdiff (v : E) (hv : v ∈ U) (s : Icc (0 : ℝ) 1) :
       HasFDerivAt (fun z => A z s) (A' v s) v := by

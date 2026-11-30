@@ -32,7 +32,7 @@ theorem exists_near_avoiding_affineSpans (s : Finset ι)
     (AffineSubspace.closed_of_finiteDimensional _).isOpen_compl
   have hdense (t : T) : Dense (F t) := by
     apply dense_compl_affineSubspace
-    apply affineSpan_image_ne_top_of_encard_le_finrank ℝ t.1.finite_toSet
+    apply affineSpan_image_ne_top_of_encard_le_finrank ℝ
     have ht : t.1.card ≤ n := (Finset.mem_filter.mp t.2).2
     simpa using (show (t.1.card : ℕ∞) ≤ n by exact_mod_cast ht)
   obtain ⟨y, hball, hy⟩ := (dense_iInter_of_isOpen hopen hdense).inter_open_nonempty

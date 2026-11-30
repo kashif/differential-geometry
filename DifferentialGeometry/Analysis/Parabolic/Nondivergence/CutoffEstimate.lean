@@ -52,7 +52,7 @@ theorem eLpNorm_cutoff_residual_le
           (fun h => hx (hηs (tsupport_fderiv_apply_subset ℝ ex h)))
       simp [r, hηzero, hdηzero, hd2ηzero]
   have hrnorm : eLpNorm r p μ = eLpNorm r p (μ.restrict Ω) := by
-    rw [← hr, eLpNorm_indicator_eq_eLpNorm_restrict hΩ, hr]
+    rw [← hr, eLpNorm_indicator_eq_eLpNorm_restrict hΩ.nullMeasurableSet, hr]
   let F : E → ℝ := fun x => ‖f x‖
   let U : E → ℝ := fun x => ‖u x‖
   let D : E → ℝ := fun x => ‖du x‖

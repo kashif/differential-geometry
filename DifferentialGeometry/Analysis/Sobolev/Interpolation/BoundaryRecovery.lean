@@ -254,7 +254,8 @@ private theorem lipschitzWith_unit_circle_parameter :
       ((2 * Real.pi) • (circleMap 0 1 (2 * Real.pi * t - Real.pi) * Complex.I)) t := by
     have hθ : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
       simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
-    exact (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)).scomp t hθ
+    exact HasDerivAt.scomp (g₁ := circleMap 0 1) (h := fun t : ℝ => 2 * Real.pi * t - Real.pi) t
+      (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)) hθ
   apply lipschitzWith_of_nnnorm_deriv_le (fun t => (hd t).differentiableAt)
   intro t
   change ‖deriv (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) t‖ ≤ _

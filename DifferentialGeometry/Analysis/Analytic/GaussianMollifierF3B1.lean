@@ -92,10 +92,11 @@ theorem gaussMollifyF3B1_eq_integral_kernel {δ : ℝ} (hδ : δ ≠ 0) (f : E �
     funext w
     simp only [hH, inv_smul_smul₀ hδ]
   rw [h1, Measure.integral_comp_smul volume H δ]
-  congr 1
-  rw [← integral_sub_left_eq_self H volume x]
-  refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-  simp [hH]
+  refine congrArg₂ (· • ·) ?_ ?_
+  · simp [abs_inv, inv_pow]
+  · rw [← integral_sub_left_eq_self H volume x]
+    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+    simp [hH]
 
 end Mollifier
 

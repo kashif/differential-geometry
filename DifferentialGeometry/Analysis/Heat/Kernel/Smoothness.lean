@@ -180,9 +180,9 @@ private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
   let c := fun (i : TensorEigenIdx g 0 0) (t : Real) => Real.exp (-TensorEigenIdx.lambda i * t)
   have hψ (i : TensorEigenIdx g 0 0) : ContDiffOn Real ∞ (ψ i) (Oα ×ˢ Oβ) :=
     ((Sobolev.rawPullR_contDiffOn g 0 0 (eigenvectorSmooth g 0 0 i)
-      α Fin.elim0 Fin.elim0).comp contDiffOn_fst (fun z hz => hz.1)).mul
+      α Fin.elim0 Fin.elim0).comp contDiffOn_fst (fun z (hz : z ∈ Oα ×ˢ Oβ) => hz.1)).mul
       ((Sobolev.rawPullR_contDiffOn g 0 0 (eigenvectorSmooth g 0 0 i)
-        β Fin.elim0 Fin.elim0).comp contDiffOn_snd (fun z hz => hz.2))
+        β Fin.elim0 Fin.elim0).comp contDiffOn_snd (fun z (hz : z ∈ Oα ×ˢ Oβ) => hz.2))
   have hc (i : TensorEigenIdx g 0 0) : ContDiff Real ∞ (c i) :=
     Real.contDiff_exp.comp (contDiff_const.mul contDiff_id)
   obtain ⟨Csp, pSp, hCsp, hsp⟩ := heatKernel_pair_jet_uniform g α β N hK hL hKsub hLsub
@@ -207,7 +207,8 @@ private theorem heatKernel_chart_contDiffOn (g : SmoothRiemannianMetric I M)
       ContDiffOn Real (N : Nat) (fun z : Real × (EuclN × EuclN) => c i z.1 * ψ i z.2)
         (Icc a b ×ˢ (K ×ˢ L)) := by
     exact ((hc i).contDiffOn.comp contDiffOn_fst (mapsTo_univ _ _)).mul
-      ((hψ i).comp contDiffOn_snd (fun z hz => ⟨hKsub hz.2.1, hLsub hz.2.2⟩)) |>.of_le
+      ((hψ i).comp contDiffOn_snd
+        (fun z (hz : z ∈ Icc a b ×ˢ (K ×ˢ L)) => ⟨hKsub hz.2.1, hLsub hz.2.2⟩)) |>.of_le
         (by exact_mod_cast le_top)
   obtain ⟨x, hx⟩ := hKne
   obtain ⟨y, hy⟩ := hLne

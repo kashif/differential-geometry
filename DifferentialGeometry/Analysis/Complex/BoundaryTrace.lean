@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Analysis
 private theorem upper_unique_diff : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
   apply uniqueDiffOn_convex (convex_halfSpace_im_ge 0)
   refine ⟨Complex.I, mem_interior_iff_mem_nhds.mpr ?_⟩
-  exact mem_of_superset ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds
+  exact mem_of_superset ((isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds
     (by simp : (0 : ℝ) < Complex.I.im)) (fun z hz => (show 0 < z.im from hz).le)
 
 theorem iteratedDeriv_real_trace_eq_iteratedFDerivWithin
@@ -66,7 +66,7 @@ private theorem upper_half_plane_geometry {U : Set ℂ} (hU : IsOpen U) :
       U ∩ {z : ℂ | 0 ≤ z.im} ⊆ closure (interior (U ∩ {z : ℂ | 0 ≤ z.im})) := by
   have hne : (interior {z : ℂ | 0 ≤ z.im}).Nonempty := by
     refine ⟨Complex.I, mem_interior_iff_mem_nhds.mpr ?_⟩
-    exact mem_of_superset ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds
+    exact mem_of_superset ((isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds
       (by simp : (0 : ℝ) < Complex.I.im)) (fun z hz => (show 0 < z.im from hz).le)
   constructor
   · simpa only [inter_comm] using upper_unique_diff.inter hU

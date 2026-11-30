@@ -67,7 +67,7 @@ theorem exists_isLocalFlow_contDiffOn_top
   have hMglob_bound : ∀ x ∈ closedBall x₀ (rN : ℝ),
       ∀ τ ∈ Icc (t₀ - εN) (t₀ + εN), ‖fderiv ℝ (f τ) (Φ ⟨x, τ⟩)‖ ≤ Mglob := by
     intro x hx τ hτ
-    exact hq₀_max (show (x, τ) ∈ _ from ⟨hx, hτ⟩)
+    exact isMaxOn_iff.mp hq₀_max (x, τ) ⟨hx, hτ⟩
   set Tcap : ℝ := min εN (1 / (2 * (Mglob + 1)))
   have hTcap_pos : 0 < Tcap := lt_min hεN (by positivity)
   set T_out : ℝ := Tcap / 2
@@ -257,7 +257,7 @@ theorem ChartLocalPicardData.contDiffOn_top
         change ‖fderiv ℝ (fChart t) x‖ ≤ Kval
         have : (t, x) ∈ Icc (0 : ℝ) T₀ ×ˢ closedBall (0 : E) R :=
           ⟨Ico_subset_Icc_self ht, hx⟩
-        exact hp₀_max this
+        exact isMaxOn_iff.mp hp₀_max (t, x) this
       · exact convex_closedBall 0 R
     have hΦy_deriv : ∀ t ∈ Ico (0 : ℝ) T₀,
         HasDerivWithinAt (fun s => Φ_pl ⟨y, s⟩)

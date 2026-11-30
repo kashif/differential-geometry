@@ -217,9 +217,9 @@ private lemma eLpNorm_chartPulledWeighted_le_eLpNorm_volume_of_support_in_kPou
           exact hy (hf_support hy_ne)
         simp [Set.indicator_of_notMem hy, hy_zero]
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict
-          (chartTargetEuclid_measurableSet (I := I) (M := M) α), h_target_indicator]
+          (chartTargetEuclid_measurableSet (I := I) (M := M) α).nullMeasurableSet, h_target_indicator]
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict
-          (kPouCompact_isCompact (I := I) (M := M) α).measurableSet, h_kPou_indicator]
+          (kPouCompact_isCompact (I := I) (M := M) α).measurableSet.nullMeasurableSet, h_kPou_indicator]
   have h_RHS_eq : eLpNorm f 2
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) =
@@ -243,9 +243,9 @@ private lemma eLpNorm_chartPulledWeighted_le_eLpNorm_volume_of_support_in_kPou
           exact hy (hf_support hy_ne)
         simp [Set.indicator_of_notMem hy, hy_zero]
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict
-          (chartTargetEuclid_measurableSet (I := I) (M := M) α), h_target_indicator]
+          (chartTargetEuclid_measurableSet (I := I) (M := M) α).nullMeasurableSet, h_target_indicator]
     rw [← eLpNorm_indicator_eq_eLpNorm_restrict
-          (kPouCompact_isCompact (I := I) (M := M) α).measurableSet, h_kPou_indicator]
+          (kPouCompact_isCompact (I := I) (M := M) α).measurableSet.nullMeasurableSet, h_kPou_indicator]
   rw [h_LHS_eq, h_RHS_eq]
   have h_mono : eLpNorm f 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict

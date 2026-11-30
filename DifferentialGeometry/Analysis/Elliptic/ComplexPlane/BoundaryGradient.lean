@@ -153,7 +153,7 @@ theorem exists_lipschitzOnWith_near_zero_of_norm_laplacian_le
   let K : ℝ≥0 := ⟨C, hC.le⟩
   have hLip : LipschitzOnWith K f S := by
     apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le
-      (fun z hz => (hd z (hz.1.trans hrR) hz.2).differentiableAt (by norm_num)) _ hconv
+      (fun z (hz : z ∈ S) => (hd z (hz.1.trans hrR) hz.2).differentiableAt (by norm_num)) _ hconv
     intro z hz
     exact_mod_cast hbound z hz.1 hz.2
   have hcl : closure S ⊆ {z : ℂ | ‖z‖ ≤ r ∧ 0 ≤ z.im} := by

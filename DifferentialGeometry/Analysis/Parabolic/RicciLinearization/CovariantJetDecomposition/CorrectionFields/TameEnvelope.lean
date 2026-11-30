@@ -1416,7 +1416,7 @@ theorem linearizedRicciConnectionDifferenceOrder0RiemannHalfCombination_perOrder
                     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
                       ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)))
         (riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-      refine MeasureTheory.Integrable.add ?_ ?_
+      refine MeasureTheory.Integrable.fun_add ?_ ?_
       · exact (hWint.const_mul (CS i)).const_mul 2
       · exact ((MeasureTheory.integrable_finsetSum _
           (fun k hk => (hKt P hPball k).1)).const_mul (CG i)).const_mul 2

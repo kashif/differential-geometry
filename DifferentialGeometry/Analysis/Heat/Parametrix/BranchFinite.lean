@@ -111,7 +111,8 @@ theorem contMDiffOn_heatParametrix
     apply Real.contDiff_exp.contMDiff.comp_contMDiffOn
     exact ((contMDiffOn_branchEnergy B).mono inter_subset_left).neg.div_const (2 * t)
   · intro q hq
-    exact ContMDiffWithinAt.sum fun k _ => contMDiffWithinAt_const.mul
+    exact ContMDiffWithinAt.sum (t := Finset.range (N + 1))
+      fun k _ => (contMDiffWithinAt_const (c := t ^ k)).mul
       (B.contMDiffOn_heatParametrixCoefficientInCoordinates hU hstar hsub k q hq)
 
 private theorem laplacian_gaussian_mul

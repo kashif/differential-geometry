@@ -38,8 +38,8 @@ theorem exists_inward_localFlow_of_one_sided
     fun z hz hr ↦ hext z.2 hr z.1 (hWW₀ hz.1.1)
   let Ω := D ∩ {z | 0 < (g z).2} ∩ {z : E × ℝ | z.2 < ρ}
   have hΩ : IsOpen Ω := by
-    exact (hg.continuousOn.snd.isOpen_inter_preimage hD isOpen_Ioi).inter
-      (isOpen_lt continuous_snd continuous_const)
+    exact (hg.continuousOn.snd.isOpen_inter_preimage hD (isOpen_Ioi (a := 0))).inter
+      (isOpen_lt continuous_snd (continuous_const (y := ρ)))
   have hpD : (p, (0 : ℝ)) ∈ D := ⟨⟨hpW, hp⟩, mem_univ _⟩
   have hpΩ : (p, (0 : ℝ)) ∈ Ω := by
     refine ⟨⟨hpD, ?_⟩, hρ⟩

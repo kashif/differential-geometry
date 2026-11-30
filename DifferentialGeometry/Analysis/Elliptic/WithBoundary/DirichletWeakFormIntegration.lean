@@ -419,7 +419,7 @@ theorem eq_dirichletWeakFormCompl_of_heat_adjoint
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I_half n) (M := M) q
   have hi (w : M → ℝ) (hw : Continuous w) :
       Integrable (fun x => H1ComplDirichletToLp q u x * w x) μ :=
-    (Lp.memLp _).integrable_mul
+    (Lp.memLp (H1ComplDirichletToLp q u)).integrable_mul
       (hw.memLp_of_hasCompactSupport (p := 2) (HasCompactSupport.of_compactSpace _))
   have hvdiv : ContMDiff (I_half n) 𝓘(ℝ) ∞
       (fun y => v.toFun y / riemannianVolumeDensity q h y) :=

@@ -573,7 +573,7 @@ theorem closedTube_compact
       (fun q : P × X => (q.1, PhiInf q.1 + q.2))
       (closure T.parameterDomain ×ˢ Metric.closedBall 0 r) := by
     exact continuousOn_fst.prodMk
-      ((hPhi.comp continuousOn_fst (fun q hq => hq.1)).add continuousOn_snd)
+      ((hPhi.comp continuousOn_fst Set.mapsTo_fst_prod).add continuousOn_snd)
   exact (T.isCompact_closure_parameterDomain.prod (isCompact_closedBall 0 r)).image_of_continuousOn hmap
 
 
@@ -692,7 +692,7 @@ theorem annulus_compact
       (fun q : P × X => (q.1, PhiInf q.1 + q.2))
       (closure T.parameterDomain ×ˢ (Metric.closedBall 0 outer \ Metric.ball 0 inner)) := by
     exact continuousOn_fst.prodMk
-      ((hPhi.comp continuousOn_fst (fun q hq => hq.1)).add continuousOn_snd)
+      ((hPhi.comp continuousOn_fst Set.mapsTo_fst_prod).add continuousOn_snd)
   exact (T.isCompact_closure_parameterDomain.prod
     ((isCompact_closedBall 0 outer).diff Metric.isOpen_ball)).image_of_continuousOn hmap
 
@@ -931,7 +931,7 @@ theorem exists_root_buffer
         pinnedFDeriv_inv hFdiff (T.limit_root_deriv_inv p hp)
     obtain ⟨A, hA⟩ := hpinv
     have hstrict₀ : HasStrictFDerivAt HInf (fderiv Real HInf z₀) z₀ :=
-      (hHInf_cd.contDiffAt (T.isOpen_domain.mem_nhds hz₀D)).hasStrictFDerivAt
+      (hHInf_cd.contDiffAt (T.isOpen_domain.mem_nhds hz₀D)).hasStrictFDerivAt_fderiv
         (by simp)
     have hstrict : HasStrictFDerivAt HInf (A : (P × X) →L[Real] (Y × P)) z₀ := by
       rw [hA]
@@ -1698,7 +1698,7 @@ theorem exists_compactRootTube
     have hpD : graph p ∈ D := hgraph hpW₀
     have hcd : ContDiffAt Real ∞ FInf (graph p) :=
       hFInf.contDiffAt (hD.mem_nhds hpD)
-    have hstrict := hcd.hasStrictFDerivAt (by simp)
+    have hstrict := hcd.hasStrictFDerivAt_fderiv (by simp)
     have hinv' : ((fderiv Real FInf (graph p)).comp
         (ContinuousLinearMap.inr Real P X)).IsInvertible := by
       simpa only [partialFDeriv₂, graph] using! hinv p hp
@@ -1724,9 +1724,7 @@ theorem exists_compactRootTube
     have hcomp := restrictPartial.continuous.comp_continuousOn hdf.continuousOn
     simpa only [partialFDeriv₂, restrictPartial,
       ContinuousLinearMap.compL_apply] using! hcomp
-  have hpartial_cont : ContinuousOn
-      (fun p ↦ partialFDeriv₂ FInf p (PhiInf p)) W₀ := by
-    exact hpartial_cont_D.comp hgraph_cont hgraph
+  have hpartial_cont := hpartial_cont_D.comp hgraph_cont hgraph
   let invSet : Set (X →L[Real] Y) :=
     Set.range ((↑) : (X ≃L[Real] Y) → X →L[Real] Y)
   have hinvOpen : IsOpen invSet := ContinuousLinearEquiv.isOpen

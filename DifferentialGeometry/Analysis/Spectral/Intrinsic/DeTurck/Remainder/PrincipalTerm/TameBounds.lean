@@ -7530,7 +7530,8 @@ theorem deTurckSmoothRemainderDiff_ballUniform_spectralSplit_of_symm
           Cδ₀ * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) + 1) T₀‖ +
             Crem k * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ)) T₀‖ := by
   classical
-  set n : ℕ := Module.finrank ℝ E with hn_def
+  let n : ℕ := Module.finrank ℝ E
+  have hn_def : n = Module.finrank ℝ E := rfl
   have hn1 : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr (NeZero.ne n)
   have hδ_le_thr : δ ≤ deTurckContractionThreshold n :=
     le_trans hδ_le (de_turck_remainder_contraction_threshold_le_contraction_threshold hn1)

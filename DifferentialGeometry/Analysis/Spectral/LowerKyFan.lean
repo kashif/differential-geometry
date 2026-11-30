@@ -434,7 +434,7 @@ private theorem frame_energy_add_smul_id {T : E →ₗ[ℝ] E} {k : ℕ}
     {e : Fin k → E} (he : Orthonormal ℝ e) (c : ℝ) :
     ∑ i, ⟪(T + c • (LinearMap.id : E →ₗ[ℝ] E)) (e i), e i⟫_ℝ =
       ∑ i, ⟪T (e i), e i⟫_ℝ + k * c := by
-  simp_rw [add_apply, smul_apply, LinearMap.id_apply, inner_add_left, inner_smul_left]
+  simp_rw [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.id_apply, inner_add_left, inner_smul_left]
   rw [Finset.sum_add_distrib]
   simp [he.norm_eq_one, mul_comm]
 

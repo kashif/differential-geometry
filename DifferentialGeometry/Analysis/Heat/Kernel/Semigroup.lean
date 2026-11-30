@@ -121,7 +121,7 @@ theorem heatKernel_convolution (g : SmoothRiemannianMetric I M)
     (∫ z, heatKernel g t x z * heatKernel g s z y
       ∂riemannianVolumeMeasure (I := I) (M := M) g) = heatKernel g (t + s) x y := by
   have hcont : Continuous (fun z : M => heatKernel g s z y) := by
-    exact (continuousOn_heatKernel g).comp_continuous
+    exact (continuousOn_heatKernel g).comp_continuous (f := fun z : M => (s, (z, y)))
       (continuous_const.prodMk (continuous_id.prodMk continuous_const))
       (fun z => ⟨hs, Set.mem_univ _⟩)
   have hi := DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g

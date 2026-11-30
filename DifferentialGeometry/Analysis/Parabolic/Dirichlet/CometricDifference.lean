@@ -380,9 +380,7 @@ theorem abs_dirichletCometricDifferenceForm_le_norm
       (eLpNorm fv 2
         (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal := by
     have hbound := DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
-    rw [abs_of_nonneg (integral_nonneg fun x =>
-      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))] at hbound
-    exact hbound
+    exact (le_abs_self _).trans hbound
   have htie : ∀ (x : M) (a b : TangentSpace (I_half n) x),
       h.inner x a b = q.inner x a b + (h.inner x - q.inner x) a b := by
     intro x a b

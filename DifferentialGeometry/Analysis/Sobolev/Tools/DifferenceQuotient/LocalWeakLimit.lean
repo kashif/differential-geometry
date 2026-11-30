@@ -644,7 +644,7 @@ private lemma tendsto_integral_w_diffQuot_phi_local
       have h₁ : ((volume : Measure E).restrict Ω) K_thick ≤
           (volume : Measure E) K_thick := Measure.restrict_le_self _
       exact ne_top_of_le_ne_top hK_thick_compact.measure_lt_top.ne h₁
-    refine memLp_indicator_const _ hK_thick_meas (1 : ℝ) (Or.inr h_finite)
+    refine memLp_indicator_const _ hK_thick_meas.nullMeasurableSet (1 : ℝ) (Or.inr h_finite)
   have h_abs_eq_norm : (fun x => |w x|) = fun x => ‖w x‖ := by
     funext x; rw [Real.norm_eq_abs]
   have h_abs_w_memLp : MemLp (fun x => |w x|) 2
@@ -843,7 +843,7 @@ private lemma abs_smoothTestFunctional_local_le
     intro x hx
     simp only [w_ext, Set.indicator_of_notMem hx]
   have hw_ext_memLp : MemLp w_ext 2 (volume : Measure E) := by
-    exact (memLp_indicator_iff_restrict hΩ_open.measurableSet).mpr hw_l2
+    exact (memLp_indicator_iff_restrict hΩ_open.measurableSet.nullMeasurableSet).mpr hw_l2
   have h_dq_eq_on_tsupport : ∀ n : ℕ, ∀ x ∈ tsupport φ.1,
       diffQuot k (hₙ n) w_ext x = diffQuot k (hₙ n) w x := by
     intro n x hx

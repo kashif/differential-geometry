@@ -403,7 +403,7 @@ theorem eigenvectorChartIteratedStep_memLp_two_weighted
       g r s i α P₀ m dirs fChartEffectivePrev l) 2
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
-    rw [eigenvectorChartIteratedStep, memLp_indicator_iff_restrict hK_meas]
+    rw [eigenvectorChartIteratedStep, memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
     have h_double : ((volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)).restrict K =
         (volume : Measure EuclN).restrict K := by

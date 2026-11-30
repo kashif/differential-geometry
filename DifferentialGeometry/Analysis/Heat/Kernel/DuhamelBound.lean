@@ -22,7 +22,7 @@ private theorem heatKernel_integrable (g : SmoothRiemannianMetric I M)
     {t : Real} (ht : 0 < t) (x : M) :
     Integrable (fun y => heatKernel g t x y) (riemannianVolumeMeasure (I := I) (M := M) g) := by
   exact DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
-    g ((continuousOn_heatKernel g).comp_continuous
+    g ((continuousOn_heatKernel g).comp_continuous (f := fun y => (t, (x, y)))
       (continuous_const.prodMk (continuous_const.prodMk continuous_id))
       (fun _ => ⟨ht, mem_univ _⟩)) (HasCompactSupport.of_compactSpace _)
 

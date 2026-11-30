@@ -191,7 +191,7 @@ theorem tensorHeatMildSolutionHs_hasDerivAt_of_strong_data
         (J T₀) (fun y => J (F y)) x) :
           TensorEigenIdx (I := I) (M := M) g r s → ℝ) i) =ᶠ[nhds q]
       (fun x : ℝ => ⟪b i, J (U x)⟫_ℝ) := by
-    filter_upwards [Ioi_mem_nhds hq] with x hx
+    filter_upwards [Ioi_mem_nhds (Set.mem_Ioi.mp hq)] with x hx
     rw [b.repr_apply_apply, hstate x hx.le]
   have hder := hmodal.congr_of_eventuallyEq heq.symm
   apply hder.congr_deriv

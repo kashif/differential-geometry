@@ -107,7 +107,7 @@ theorem heatKernel_fourier {t : ℝ} (ht : 0 < t) (ξ : V) :
             ∫ x : V, phase x ξ * f (r⁻¹ • x) := integral_const_mul _ _
     _ = (((r ^ n)⁻¹ : ℝ) : ℂ) *
           ∫ x : V, phase (r⁻¹ • x) (r • ξ) * f (r⁻¹ • x) := by
-      congr 1
+      refine congrArg ((((r ^ n)⁻¹ : ℝ) : ℂ) * ·) ?_
       apply integral_congr_ae
       filter_upwards with x
       rw [hphase]
@@ -152,7 +152,7 @@ theorem dampHeat_int {δ : ℝ} (hδ : 0 < δ) :
       if 0 < z.fst then
         Complex.exp (((-δ * z.fst : ℝ) : ℂ)) * (heatKernel z.fst z.snd : ℂ)
       else 0)
-    refine Measurable.ite (measurableSet_Ioi.preimage measurable_fst) ?_ measurable_const
+    refine Measurable.ite (measurableSet_lt measurable_const measurable_fst) ?_ measurable_const
     unfold heatKernel heatScale baseHeat
     measurability
   rw [integrable_prod_iff hmeas]

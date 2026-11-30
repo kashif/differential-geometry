@@ -47,9 +47,7 @@ private lemma density_cont_param
       rfl
     rw [hexp]
     refine continuousOn_finsetSum _ (fun σ _ ↦ ?_)
-    refine ContinuousOn.mul continuousOn_const ?_
-    refine continuousOn_finsetProd _ (fun i _ ↦ ?_)
-    exact hg x₀ (σ i) i
+    fun_prop (disch := intros; apply hg)
   exact Real.continuous_sqrt.comp_continuousOn hdet
 
 private lemma density_extChart_cont_param
@@ -197,8 +195,8 @@ private theorem chart_int_cont_param
   have hmeas : ∀ t ∈ K, AEStronglyMeasurable (F t) μ := by
     intro t ht
     have hslice : ContinuousOn (F t) target := by
-      exact hF_cont.comp (continuousOn_const.prodMk continuousOn_id)
-        (fun y hy ↦ ⟨ht, hy⟩)
+      exact (hF_cont.comp ((continuousOn_const (c := t)).prodMk continuousOn_id)
+        (fun y (hy : y ∈ target) ↦ (⟨ht, hy⟩ : (t, y) ∈ K ×ˢ target)) :)
     exact hslice.aestronglyMeasurable htarget_meas
   have hbound : ∀ t ∈ K, ∀ᵐ y ∂μ, ‖F t y‖ ≤ b y := by
     intro t ht
@@ -216,8 +214,8 @@ private theorem chart_int_cont_param
     refine (MeasureTheory.ae_restrict_iff' htarget_meas).mpr ?_
     refine Filter.Eventually.of_forall (fun y hy ↦ ?_)
     have hparam : ContinuousOn (fun s : P ↦ F s y) K := by
-      exact hF_cont.comp (continuousOn_id.prodMk continuousOn_const)
-        (fun s hs ↦ ⟨hs, hy⟩)
+      exact (hF_cont.comp (continuousOn_id.prodMk (continuousOn_const (c := y)))
+        (fun s (hs : s ∈ K) ↦ (⟨hs, hy⟩ : (s, y) ∈ K ×ˢ target)) :)
     exact hparam t ht
   have hdct := MeasureTheory.tendsto_integral_filter_of_dominated_convergence
     (l := 𝓝[K] t) (μ := μ) (F := F) (f := F t) (bound := b)

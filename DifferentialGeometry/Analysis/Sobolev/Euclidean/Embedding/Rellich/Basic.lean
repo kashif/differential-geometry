@@ -219,7 +219,7 @@ private lemma eLpNorm_grad_eq_restrict
   conv_lhs => rw [hgrad_eq_indicator]
   exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
     (μ := volume) (s := Ω) (p := p)
-    (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) hΩ_meas
+    (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) hΩ_meas.nullMeasurableSet
 
 omit [NeZero d] in
 private lemma eLpNorm_phi_sub_indicator_eq
@@ -240,7 +240,7 @@ private lemma eLpNorm_phi_sub_indicator_eq
       simp [hx, hφx]
   conv_lhs => rw [hEq]
   exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-    (μ := volume) (s := Ω) (p := p) (f := fun x => φ x - u x) hΩ_meas
+    (μ := volume) (s := Ω) (p := p) (f := fun x => φ x - u x) hΩ_meas.nullMeasurableSet
 
 theorem eLpNorm_translate_sub_le_of_memW01p
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
@@ -530,7 +530,7 @@ theorem rellich_kondrachov_W01p_seq
   have hu_ext_memLp : ∀ n, MemLp (u_ext n) p volume := by
     intro n
     have h_iff := MeasureTheory.memLp_indicator_iff_restrict (μ := volume) (s := Ω)
-      (f := u n) (p := p) hΩ_meas
+      (f := u n) (p := p) hΩ_meas.nullMeasurableSet
     rw [hu_ext_def]
     exact h_iff.mpr ((hu_mem n).1).1
   have hu_ext_eLp : ∀ n,
@@ -538,7 +538,7 @@ theorem rellich_kondrachov_W01p_seq
     intro n
     rw [hu_ext_def]
     exact MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := volume) (s := Ω)
-      (f := u n) (p := p) hΩ_meas
+      (f := u n) (p := p) hΩ_meas.nullMeasurableSet
   have hu_ext_bdd : ∀ n, eLpNorm (u_ext n) p volume ≤ ENNReal.ofReal R := by
     intro n
     rw [hu_ext_eLp n]

@@ -78,10 +78,10 @@ theorem diskRegularizerPotential_eq_kernel_integral {κ : ℂ → ℝ}
       locallyIntegrable_log_norm_complex z).integrable
   have hjoint := contDiffOn_weighted_diskImageLogKernel hκ hρ hρR hs
   have himage_cont : Continuous (fun w : ℂ => κ w * diskImageLogKernel w z) := by
-    rw [← continuousOn_univ]
-    exact hjoint.continuousOn.comp
-      (continuous_const.prodMk continuous_id).continuousOn
+    have h := hjoint.continuousOn.comp
+      (((continuous_const (y := z)).prodMk continuous_id).continuousOn (s := univ))
       (fun w _ => ⟨hz, mem_univ w⟩)
+    exact continuousOn_univ.mp h
   have himage_support : HasCompactSupport (fun w : ℂ => κ w * diskImageLogKernel w z) := by
     refine hc.mono ?_
     intro w

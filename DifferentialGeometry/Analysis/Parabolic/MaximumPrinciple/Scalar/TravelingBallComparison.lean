@@ -44,14 +44,12 @@ private theorem smooth_bump_contDiff (T : ℝ) (x₀ : E3) (r ε A : ℝ) :
 
 private theorem smooth_bump_space (T : ℝ) (x₀ : E3) (r ε A t : ℝ) :
     ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (smoothTravelingBump T x₀ r ε A t) := by
-  have h : ContDiff ℝ ∞ (fun x : E3 => smoothTravelingBump T x₀ r ε A t x) :=
-    (smooth_bump_contDiff T x₀ r ε A).comp (contDiff_const.prodMk contDiff_id)
+  have h := (smooth_bump_contDiff T x₀ r ε A).comp ((contDiff_const (c := t)).prodMk contDiff_id)
   exact h.contMDiff
 
 private theorem smooth_bump_time (T : ℝ) (x₀ : E3) (r ε A t : ℝ) (x : E3) :
     DifferentiableWithinAt ℝ (fun s => smoothTravelingBump T x₀ r ε A s x) (Icc 0 T) t := by
-  have h : ContDiff ℝ ∞ (fun s : ℝ => smoothTravelingBump T x₀ r ε A s x) :=
-    (smooth_bump_contDiff T x₀ r ε A).comp (contDiff_id.prodMk contDiff_const)
+  have h := (smooth_bump_contDiff T x₀ r ε A).comp (contDiff_id.prodMk (contDiff_const (c := x)))
   exact (h.differentiable (by simp) t).differentiableWithinAt
 
 private theorem smooth_bump_operator

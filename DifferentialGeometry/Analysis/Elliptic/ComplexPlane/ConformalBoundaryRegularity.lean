@@ -59,8 +59,10 @@ private theorem contDiffOn_one_and_holder_halfDisk_of_conformal_transverse
   let Y := fun z => X z - l (X z) • t
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < R ∧ 0 < z.im}
-  have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const Complex.continuous_im)
+  have hSO : IsOpen S := by
+    simp only [S, Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
+      (isOpen_lt continuous_const Complex.continuous_im)
   have hYi : ∀ z : ℂ, ‖z‖ < R → 0 < z.im → ContDiffAt ℝ 2 Y z := by
     intro z hz hi
     have hd : ContDiffAt ℝ 2 X z :=
@@ -76,8 +78,10 @@ private theorem contDiffOn_one_and_holder_halfDisk_of_conformal_transverse
   have hcl : closure Sρ = Kρ := (halfDisk_geometry hρ).2.2
   have hKsub : Kρ ⊆ K := fun z hz => ⟨hz.1.trans hρR.le, hz.2⟩
   have hSsub : Sρ ⊆ S := fun z hz => ⟨hz.1.trans hρR, hz.2⟩
-  have hSρO : IsOpen Sρ := (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const Complex.continuous_im)
+  have hSρO : IsOpen Sρ := by
+    simp only [Sρ, Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
+      (isOpen_lt continuous_const Complex.continuous_im)
   have hSρC : Convex ℝ Sρ := by
     have hs : Sρ = ball (0 : ℂ) ρ ∩ {z : ℂ | 0 < z.im} := by ext z; simp [Sρ]
     rw [hs]
@@ -146,8 +150,10 @@ theorem exists_contDiffOn_halfDisk_of_conformal_transverse
   have hhalf : 0 < ρ / 2 := half_pos hρ
   have hquarter : 0 < ρ / 4 := by positivity
   have hqr : ρ / 4 < ρ / 2 := by linarith
-  have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const Complex.continuous_im)
+  have hSO : IsOpen S := by
+    simp only [S, Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
+      (isOpen_lt continuous_const Complex.continuous_im)
   have hKD : UniqueDiffOn ℝ K := (halfDisk_geometry hρ).2.1
   have hTD : UniqueDiffOn ℝ T := (halfDisk_geometry hhalf).2.1
   have hcl : closure S = K := (halfDisk_geometry hρ).2.2

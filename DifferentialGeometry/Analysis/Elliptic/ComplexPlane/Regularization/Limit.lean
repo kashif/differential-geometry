@@ -40,7 +40,8 @@ theorem tendsto_regularizedConformalWeight (a f : ℂ → ℝ) (z : ℂ) :
   · have h : ContinuousAt (fun ε : ℝ => regularizedConformalWeight a f ε z) 0 := by
       unfold regularizedConformalWeight regularizedConformalCoefficient
       exact continuousAt_const.div
-        (continuousAt_const.add ((continuousAt_id.pow 2).mul continuousAt_const)) (by simpa)
+        (continuousAt_const.fun_add ((continuousAt_id.pow 2).fun_mul continuousAt_const))
+        (show a z + (0 : ℝ) ^ 2 * Real.exp (2 * f z) ≠ 0 by simpa using ha)
     change Tendsto _ _ (𝓝 (regularizedConformalWeight a f 0 z)) at h
     simpa only [regularizedConformalWeight_zero] using h
 

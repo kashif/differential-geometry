@@ -205,11 +205,13 @@ theorem recentred_repr_eq_field_sub (hT : 0 < T) (hT1 : T ≤ 1)
       have hint_hom : IntervalIntegrable
           (fun s => (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) s)
           volume 0 t :=
-        ((TimeSobolev.integrableOn _).mono_set (uIcc_subset_Icc h0 htmem)).intervalIntegrable
+        ((TimeSobolev.integrableOn (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i)).mono_set
+          (uIcc_subset_Icc h0 htmem)).intervalIntegrable
       have hint_duhamel : IntervalIntegrable
           (fun s => (derivModeCoeff (I := I) (M := M) (a := a) hT.le gforce i) s)
           volume 0 t :=
-        ((TimeSobolev.integrableOn _).mono_set (uIcc_subset_Icc h0 htmem)).intervalIntegrable
+        ((TimeSobolev.integrableOn (derivModeCoeff (I := I) (M := M) (a := a) hT.le gforce i)).mono_set
+          (uIcc_subset_Icc h0 htmem)).intervalIntegrable
       rw [← intervalIntegral.integral_add hint_hom hint_duhamel]
       refine intervalIntegral.integral_congr_ae ?_
       have hderiv_coe := maximalRegularityDuhamelMap_deriv_coeff_ae (I := I) (M := M)
@@ -404,7 +406,8 @@ theorem recentred_repr_normSq_le (hT : 0 < T)
     rw [intervalIntegral.integral_of_le ht.1]
     refine setIntegral_mono_set (u.integrableOn_energyBound)
       (ae_of_all _ (fun s => by positivity)) ?_
-    exact LE.le.eventuallyLE (fun x hx => ⟨le_of_lt hx.1, le_trans hx.2 ht.2⟩)
+    exact Filter.EventuallySubset.of_subset
+      (fun x (hx : x ∈ Set.Ioc 0 t) => ⟨le_of_lt hx.1, le_trans hx.2 ht.2⟩)
   refine le_trans hstep1 ?_
   have hyoung : ∀ s, 2 * (‖u.highRegularity s‖ * ‖u.lowRegularity.deriv s‖) ≤
       Real.sqrt T * ‖u.highRegularity s‖ ^ 2 + (Real.sqrt T)⁻¹ * ‖u.lowRegularity.deriv s‖ ^ 2 := by

@@ -149,7 +149,7 @@ theorem hasFDerivAt_ballCutoffLaplacian
       (deriv (deriv CutoffProfile.value) a •
         ballCutoffArgumentFDeriv center r R x) x := by
     simpa only [a, Function.comp_def] using
-      hprofile1.comp_hasFDerivAt x
+      HasDerivAt.comp_hasFDerivAt (f := ballCutoffArgument center r R) x hprofile1
         (hasFDerivAt_ballCutoffArgument center r R x)
   have ha2 : HasFDerivAt
       (fun y : V ↦ deriv (deriv CutoffProfile.value)
@@ -157,7 +157,7 @@ theorem hasFDerivAt_ballCutoffLaplacian
       (deriv (deriv (deriv CutoffProfile.value)) a •
         ballCutoffArgumentFDeriv center r R x) x := by
     simpa only [a, Function.comp_def] using
-      hprofile2.comp_hasFDerivAt x
+      HasDerivAt.comp_hasFDerivAt (f := ballCutoffArgument center r R) x hprofile2
         (hasFDerivAt_ballCutoffArgument center r R x)
   have hfirst := ha1.mul_const A
   have hsecond := ha2.mul

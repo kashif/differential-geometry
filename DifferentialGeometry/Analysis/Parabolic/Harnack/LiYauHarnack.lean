@@ -127,7 +127,9 @@ private theorem chartLaplacianValue_jointContDiffAt
     have hf' : ContDiffAt ℝ ∞ (Function.uncurry
         (fun (p : ℝ × E) => fun (z : E) => chartVossWeylIntegrand (I := I) g α (f p.1) i z))
         ((t₀, y), y) := by
-      exact (hintegrand i y hy).comp ((t₀, y), y) hproj
+      have h2 := ContDiffAt.comp (f := fun q : (ℝ × E) × E => (q.1.1, q.2)) ((t₀, y), y)
+        (hintegrand i y hy) hproj
+      exact h2
     have hg : ContDiffAt ℝ ∞ (fun p : ℝ × E => p.2) (t₀, y) := contDiffAt_snd
     have hfd := ContDiffAt.fderiv
       (f := fun (p : ℝ × E) => fun (z : E) => chartVossWeylIntegrand (I := I) g α (f p.1) i z)
@@ -206,7 +208,9 @@ private theorem laplacianAt_time_contDiffAt_on
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u t) i)
             ((extChartAt I α) x)) /
           chartDensityOnE (I := I) g α ((extChartAt I α) x)) t₀ := by
-    exact hcd.comp (x := t₀) (contDiffAt_id.prodMk contDiffAt_const)
+    have h2 := ContDiffAt.comp (f := fun t : ℝ => (t, (extChartAt I α) x)) t₀ hcd
+      (contDiffAt_id.prodMk contDiffAt_const)
+    exact h2
   have hbridge : ∀ᶠ t in 𝓝 t₀,
       laplacianAt (I := I) G t (u t) x =
         (∑ i : Fin (Module.finrank ℝ E),

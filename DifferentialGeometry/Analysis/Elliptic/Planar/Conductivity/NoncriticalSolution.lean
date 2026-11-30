@@ -194,7 +194,7 @@ theorem exists_noncritical_rescaled_c1_weak_conductivity_solution
   have hρδ : ρ < δ :=
     (half_lt_self (lt_min hδ hrstar)).trans_le (min_le_left _ _)
   let i : I := ⟨ρ, hρ, hρstar⟩
-  have herr : err ρ < ε := hδsmall (by
+  have herr : err ρ < ε := hδsmall (show ρ ∈ ball (0 : ℝ) δ by
     simpa only [mem_ball, dist_zero_right, Real.norm_eq_abs, abs_of_pos hρ] using hρδ)
   let : IsFiniteMeasure (volume.restrict (ball (0 : V) 1)) :=
     isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne

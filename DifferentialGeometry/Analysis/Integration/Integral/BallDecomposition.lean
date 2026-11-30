@@ -18,7 +18,6 @@ theorem integral_ball_add_collar
   have heq : Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) R \ Metric.closedBall 0 r =ᵐ[volume]
       Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) R \ Metric.ball 0 r := by
     filter_upwards [hnull] with x hx
-    apply propext
     have hn : dist x (0 : EuclideanSpace ℝ (Fin 2)) ≠ r := hx
     change (dist x (0 : EuclideanSpace ℝ (Fin 2)) < R ∧ ¬ dist x 0 ≤ r) ↔
       (dist x (0 : EuclideanSpace ℝ (Fin 2)) < R ∧ ¬ dist x 0 < r)

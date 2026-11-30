@@ -47,11 +47,12 @@ theorem continuousOn_mixed_derivatives_comp_graph
       (fun q : P × ℝ × ℝ => iteratedDerivWithin k
         (fun t => iteratedDeriv j (H q.1 t) (γ q.1 q.2.1 q.2.2)) J q.2.1)
       (S ×ˢ J ×ˢ V) := by
-  exact (hH k j).comp
+  have hcomp := (hH k j).comp
     (continuousOn_fst.prodMk
       (((by fun_prop) : ContinuousOn (fun q : P × ℝ × ℝ => q.2.1)
         (S ×ˢ J ×ˢ V)).prodMk hγ))
-    (fun q hq => ⟨hq.1, hq.2.1, mem_univ _⟩)
+    (fun (q : P × ℝ × ℝ) (hq : q ∈ S ×ˢ J ×ˢ V) => ⟨hq.1, hq.2.1, mem_univ _⟩)
+  exact hcomp
 
 theorem hasDerivWithinAt_iteratedDeriv_of_evolution
     {G R : ℝ → ℝ → F} {J V : Set ℝ}

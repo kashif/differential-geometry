@@ -376,7 +376,7 @@ theorem abstractSpectralSemigroupDeriv_continuousOn_uncurry
       |>.continuousAt
   have hcomp : ContinuousAt
       (fun p : ℝ × X => S (p.1 - a) (D p.2)) (t, v) :=
-    hS.comp_of_eq hinner rfl
+    (hS.comp_of_eq hinner rfl :)
   have heq :
       (Function.uncurry fun q : ℝ => abstractSpectralSemigroupDeriv b lam q) =ᶠ[
         𝓝 (t, v)] fun p => S (p.1 - a) (D p.2) := by

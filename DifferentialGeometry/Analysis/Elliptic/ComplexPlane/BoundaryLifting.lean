@@ -318,7 +318,8 @@ theorem contDiffOn_quadraticBoundaryLifting
     {b : ℝ → F} (hb : LocallyIntegrable b volume) :
     ContDiffOn ℝ n (quadraticBoundaryLifting ρ b) {z : ℂ | 0 < z.im} := by
   have h := ((Complex.imCLM.contDiff.div_const 2).contDiffOn).smul
-    ((contDiffOn_integral_scaled_kernel hρ hc hb).mono (fun z hz => ne_of_gt hz))
+    ((contDiffOn_integral_scaled_kernel hρ hc hb).mono
+      (fun z (hz : z ∈ {z : ℂ | 0 < z.im}) => ne_of_gt (show 0 < z.im from hz)))
   exact h.congr (fun z hz => quadraticBoundaryLifting_of_im_pos ρ b hz)
 
 theorem continuous_quadraticBoundaryLifting
@@ -344,8 +345,8 @@ private theorem hasDerivAt_quadraticBoundaryLifting_normal
     ring
   rw [he] at hd
   apply hd.congr_of_eventuallyEq
-  filter_upwards [isOpen_Ioi.mem_nhds ht] with p hp
-  rw [quadraticBoundaryLifting_of_im_pos ρ b (z := ⟨s, p⟩) hp, ← integral_smul]
+  filter_upwards [(isOpen_Ioi (a := (0 : ℝ))).mem_nhds ht] with p hp
+  rw [quadraticBoundaryLifting_of_im_pos ρ b (z := ⟨s, p⟩) (show (0 : ℝ) < p from hp), ← integral_smul]
   congr 1
   ext r
   exact (mul_smul (p / 2) (ρ ((s - r) / p)) (b r)).symm
@@ -379,7 +380,7 @@ private theorem fderiv_quadraticBoundaryLifting
     {b : ℝ → F} (hb : Continuous b) {z : ℂ} (hz : 0 < z.im) :
     fderiv ℝ (quadraticBoundaryLifting ρ b) z = quadraticBoundaryLiftingDerivative ρ b z := by
   have hdiff := ((contDiffOn_quadraticBoundaryLifting hρ hρc hb.locallyIntegrable z hz).contDiffAt
-    ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds hz)).differentiableAt one_ne_zero
+    ((isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds hz)).differentiableAt one_ne_zero
   have hlineS : HasDerivAt (fun r : ℝ => (⟨r, z.im⟩ : ℂ)) 1 z.re := by
     have he : (fun r : ℝ => (⟨r, z.im⟩ : ℂ)) = (fun r : ℝ => (r : ℂ) + (z.im : ℂ) * Complex.I) := by
       funext r
@@ -447,7 +448,7 @@ private theorem hasFDerivWithinAt_quadraticBoundaryLifting
     {b : ℝ → F} (hb : Continuous b) (z : ℂ) :
     HasFDerivWithinAt (quadraticBoundaryLifting ρ b) (quadraticBoundaryLiftingDerivative ρ b z)
       {w : ℂ | 0 ≤ w.im} z := by
-  have hs : IsOpen {w : ℂ | 0 < w.im} := isOpen_lt continuous_const Complex.continuous_im
+  have hs : IsOpen {w : ℂ | 0 < w.im} := isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im
   rw [← Complex.closure_setOfPred_lt_im]
   apply hasFDerivWithinAt_closure_of_tendsto_fderiv
     ((contDiffOn_quadraticBoundaryLifting hρ hρc hb.locallyIntegrable).differentiableOn one_ne_zero)
@@ -492,7 +493,7 @@ private theorem hasFDerivAt_linear_boundary_average
   have hQ : HasFDerivAt (quadraticBoundaryLifting ρ b) (quadraticBoundaryLiftingDerivative ρ b z) z := by
     rw [← fderiv_quadraticBoundaryLifting hρ hρc hb hz]
     exact (((contDiffOn_quadraticBoundaryLifting hρ hρc hb.locallyIntegrable) z hz).contDiffAt
-      ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds hz)).differentiableAt one_ne_zero |>.hasFDerivAt
+      ((isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds hz)).differentiableAt one_ne_zero |>.hasFDerivAt
   have hi := (hasDerivAt_inv hz.ne').comp_hasFDerivAt z Complex.imCLM.hasFDerivAt
   have hd := hi.smul hQ
   have hB : Continuous (fun q : ℝ => b (z.re - z.im * q)) := by fun_prop
@@ -524,7 +525,7 @@ private theorem hasFDerivAt_linear_boundary_average
       ((-(z.im ^ 2)⁻¹) • Complex.imCLM).smulRight (quadraticBoundaryLifting ρ b z)) z at hd
   rw [he] at hd
   apply hd.congr_of_eventuallyEq
-  filter_upwards [(isOpen_lt continuous_const Complex.continuous_im).mem_nhds hz] with w hw
+  filter_upwards [(isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds hz] with w hw
   unfold quadraticBoundaryLifting
   rw [smul_smul]
   congr 1
@@ -604,7 +605,7 @@ private theorem hasFDerivWithinAt_quadraticBoundaryLiftingDerivative
     {b : ℝ → F} (hb : Continuous b) (z : ℂ) :
     HasFDerivWithinAt (quadraticBoundaryLiftingDerivative ρ b) (quadraticBoundaryLiftingHessian ρ b z)
       {w : ℂ | 0 ≤ w.im} z := by
-  have hs : IsOpen {w : ℂ | 0 < w.im} := isOpen_lt continuous_const Complex.continuous_im
+  have hs : IsOpen {w : ℂ | 0 < w.im} := isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im
   have hρ1 : ContDiff ℝ 1 ρ := hρ.of_le (by norm_num)
   rw [← Complex.closure_setOfPred_lt_im]
   apply hasFDerivWithinAt_closure_of_tendsto_fderiv
@@ -666,7 +667,7 @@ private theorem uniqueDiffOn_nonneg_im : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im}
   apply uniqueDiffOn_convex (convex_halfSpace_im_ge 0)
   refine ⟨Complex.I, mem_interior_iff_mem_nhds.mpr ?_⟩
   have hH : {z : ℂ | 0 < z.im} ∈ 𝓝 Complex.I :=
-    (isOpen_lt continuous_const Complex.continuous_im).mem_nhds (by simp)
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds (by simp)
   exact mem_of_superset hH (fun z hz => (show 0 ≤ z.im from hz.le))
 
 private theorem fderivWithin_fderivWithin_quadraticBoundaryLifting
@@ -1000,7 +1001,7 @@ private theorem laplacian_smul_quadraticBoundaryLifting
       boundaryLiftingLaplacian ρ ζ b z := by
   have hQ : ContDiffAt ℝ 2 (quadraticBoundaryLifting ρ b) z :=
     (contDiffOn_quadraticBoundaryLifting hρ hρc hb.locallyIntegrable z hz).contDiffAt
-      ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds hz)
+      ((isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds hz)
   have he : InnerProductSpace.laplacianWithin (quadraticBoundaryLifting ρ b)
       {w : ℂ | 0 ≤ w.im} z = Laplacian.laplacian (quadraticBoundaryLifting ρ b) z := by
     rw [InnerProductSpace.laplacianWithin_eq_iteratedFDerivWithin_complexPlane _ uniqueDiffOn_nonneg_im hz.le,
@@ -1058,7 +1059,7 @@ theorem exists_holderOnWith_laplacianWithin_lifting
         η.integral_normed, one_smul]
     · have hLc : ContDiffAt ℝ 2 L z :=
         hC2.contDiffAt (mem_of_superset
-          ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds hzpos)
+          ((isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds hzpos)
           (fun w hw => (show 0 < w.im from hw).le))
       rw [InnerProductSpace.laplacianWithin_eq_iteratedFDerivWithin_complexPlane _ uniqueDiffOn_nonneg_im hz]
       simp only [iteratedFDerivWithin_eq_iteratedFDeriv uniqueDiffOn_nonneg_im hLc hz]

@@ -25,7 +25,8 @@ private theorem lipschitz_circle_parameter :
       ((2 * Real.pi) • (circleMap 0 1 (2 * Real.pi * t - Real.pi) * Complex.I)) t := by
     have hθ : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
       simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
-    exact (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)).scomp t hθ
+    exact HasDerivAt.scomp (g₁ := circleMap 0 1) (h := fun t : ℝ => 2 * Real.pi * t - Real.pi) t
+      (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)) hθ
   apply lipschitzWith_of_nnnorm_deriv_le (fun t => (hd t).differentiableAt)
   intro t
   change ‖deriv (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) t‖ ≤ _
@@ -719,7 +720,7 @@ theorem integral_target_energy_le_of_exterior_eq_of_filling_bound
   have houter : (∫ z in Metric.closedBall (0 : ℂ) Q \ Metric.closedBall 0 ρ, eu z) ≤
       ∫ z in Metric.closedBall (0 : ℂ) Q \ Metric.closedBall 0 r, eu z :=
     setIntegral_mono_set (hiu.mono_set sdiff_subset)
-      (ae_restrict_of_ae_restrict_of_subset sdiff_subset hnonneg) hsub.eventuallyLE
+      (ae_restrict_of_ae_restrict_of_subset sdiff_subset hnonneg) (Filter.EventuallySubset.of_subset hsub)
   have hsplit := setIntegral_sdiff measurableSet_closedBall hif
     (Metric.closedBall_subset_closedBall hρQ)
   rw [hext] at hsplit

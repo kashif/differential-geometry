@@ -893,7 +893,6 @@ private theorem contDiffOn_intervalCutoff_smul (T : ℝ) (hT : 0 < T) (h : ℝ �
     have hset : Set.Icc (0:ℝ) T ×ˢ V =ᶠ[𝓝 p] Set.Ici (0:ℝ) ×ˢ V := by
       filter_upwards [prod_mem_nhds (Iio_mem_nhds hp1') (hV.mem_nhds hp.2)] with q hq
       have hqT : q.1 < T := hq.1
-      simp only [eq_iff_iff]
       exact ⟨fun hr => ⟨hr.1.1, hr.2⟩, fun hr => ⟨⟨hr.1, le_of_lt hqT⟩, hr.2⟩⟩
     have hhp : ContDiffWithinAt ℝ ∞ h (Set.Ici (0:ℝ) ×ˢ V) p :=
       (contDiffWithinAt_congr_set hset).mp (hh p hmemIcc)
@@ -928,7 +927,6 @@ private theorem prodMatch_intervalCutoff (T : ℝ) (hT : 0 < T) (Φ : ℝ × E �
   have hsetEq : Set.Icc (0:ℝ) T ×ˢ V =ᶠ[𝓝 ((0:ℝ), z)] Set.Ici (0:ℝ) ×ˢ V := by
     filter_upwards [prod_mem_nhds (Iio_mem_nhds hT) (hV.mem_nhds hz)] with q hq
     have hqT : q.1 < T := hq.1
-    simp only [eq_iff_iff]
     exact ⟨fun hr => ⟨hr.1.1, hr.2⟩, fun hr => ⟨⟨hr.1, le_of_lt hqT⟩, hr.2⟩⟩
   rw [hLHS, iteratedFDerivWithin_congr_set hsetEq n]
   have hĥsmooth : ContDiffOn ℝ ∞ (fun p : ℝ × E => intervalCutoff T p.1 • h p)
@@ -936,7 +934,7 @@ private theorem prodMatch_intervalCutoff (T : ℝ) (hT : 0 < T) (Φ : ℝ × E �
   have hĥeq : (fun p : ℝ × E => intervalCutoff T p.1 • h p)
       =ᶠ[𝓝[Set.Ici (0:ℝ) ×ˢ V] ((0:ℝ), z)] h := by
     have hu : {q : ℝ × E | q.1 < T / 2} ∈ 𝓝 ((0:ℝ), z) :=
-      continuous_fst.continuousAt.preimage_mem_nhds (Iio_mem_nhds (by positivity))
+      continuous_fst.continuousAt.preimage_mem_nhds (Iio_mem_nhds (show (0 : ℝ) < T / 2 by positivity))
     filter_upwards [mem_nhdsWithin_of_mem_nhds hu] with q hqlt
     show intervalCutoff T q.1 • h q = h q
     rw [intervalCutoff_eq_one T hT (le_of_lt hqlt), one_smul]

@@ -524,7 +524,7 @@ theorem continuousOn_iterated_spatial_fderiv_of_eq_sub_smul
       (J ×ˢ W) := by
   have hLj := (spaceJet_contOn (hS.prod hW) hL N hN).mono (Set.prod_mono hJS Subset.rfl)
   have hPj := (spaceJet_contOn (hS.prod hW) hP N hN).mono (Set.prod_mono hJS Subset.rfl)
-  exact (hLj.sub ((ha.comp continuousOn_fst (fun _ hp => hp.1)).smul hPj)).congr
+  exact (hLj.sub ((ha.comp continuousOn_fst (fun _ (hp : _ ∈ J ×ˢ W) => hp.1)).smul hPj)).congr
     (fun p hp => iterated_spatial_fderiv_eq_sub_smul hW hJS hL hP heq N hN hp.1 hp.2)
 
 section MemLpIteratedSpatialFDeriv

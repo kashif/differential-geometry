@@ -56,9 +56,9 @@ private theorem exists_negative_root_rectangle
   have hslice (t : ℝ) : ContinuousOn (fun r => F (r, t)) (Ico 0 ε) :=
     hF.comp (continuousOn_id.prodMk continuousOn_const) (fun r hr => ⟨hr, mem_univ _⟩)
   have hl : {r : ℝ | 0 < F (r, t₀ - δ)} ∈ 𝓝[Ico 0 ε] 0 :=
-    hslice _ 0 ⟨le_rfl, hε⟩ (isOpen_Ioi.mem_nhds hleft)
+    hslice _ 0 ⟨le_rfl, hε⟩ (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hleft))
   have hr : {r : ℝ | F (r, t₀ + δ) < 0} ∈ 𝓝[Ico 0 ε] 0 :=
-    hslice _ 0 ⟨le_rfl, hε⟩ (isOpen_Iio.mem_nhds hright)
+    hslice _ 0 ⟨le_rfl, hε⟩ (isOpen_Iio.mem_nhds (Set.mem_Iio.mpr hright))
   obtain ⟨κ, hκ, hκspec⟩ := Metric.mem_nhdsWithin_iff.mp (inter_mem hl hr)
   let ρ := min ρ₀ (κ / 2)
   have hρ : 0 < ρ := lt_min hρ₀ (half_pos hκ)

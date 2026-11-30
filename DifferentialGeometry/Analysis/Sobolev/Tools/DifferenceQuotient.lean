@@ -291,7 +291,7 @@ theorem memLp_diffQuot_restrict
   · subst s
     rw [diffQuot_zero_h]
     exact MemLp.zero
-  have hu0 := (memLp_indicator_iff_restrict hΩ).mpr hu
+  have hu0 := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hu
   have hdq : MemLp (diffQuot k s (Ω.indicator u)) p volume := by
     rw [diffQuot_eq_translate_sub_div k hs]
     convert ((memLp_translate k s hu0).sub hu0).const_mul s⁻¹ using 1

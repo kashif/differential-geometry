@@ -20,7 +20,9 @@ private theorem tendsto_integral_one_sub_sq_div_sq_mul_zero_left
     (fun r => (1 - a ^ 2 / r ^ 2) * H r)
   have hHi : Integrable H μ := (intervalIntegrable_iff_integrableOn_Ioc_of_le hv.le).mp hH
   have hmeas (a : ℝ) : AEStronglyMeasurable (F a) μ := by
-    exact ((measurable_const.sub (measurable_const.div (measurable_id.pow_const 2))).aestronglyMeasurable.mul hHi.aestronglyMeasurable).indicator measurableSet_Ioi
+    have h1 : Measurable (fun r : ℝ => 1 - a ^ 2 / r ^ 2) :=
+      measurable_const.sub (measurable_const.div (measurable_id.pow_const 2))
+    exact (h1.aestronglyMeasurable.mul hHi.aestronglyMeasurable).indicator measurableSet_Ioi
   have hbound : ∀ᶠ a in 𝓝[>] (0 : ℝ), ∀ᵐ r ∂μ, ‖F a r‖ ≤ ‖H r‖ := by
     filter_upwards [self_mem_nhdsWithin] with a ha
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr

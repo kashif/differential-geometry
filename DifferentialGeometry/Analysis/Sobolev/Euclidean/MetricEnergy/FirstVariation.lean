@@ -53,6 +53,7 @@ local instance metricDerivNormedAdd : NormedAddCommGroup (F →L[ℝ] (F →L[�
 local instance metricDerivNormedSpace : NormedSpace ℝ (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) :=
   ContinuousLinearMap.toNormedSpace
 
+set_option maxHeartbeats 400000 in
 private theorem hasDerivAt_integral_metric_energy
     {α ι : Type*} [MeasurableSpace α] [Fintype ι] {μ : Measure α}
     {u φ : α → F} (hu : AEStronglyMeasurable u μ) (hφm : AEStronglyMeasurable φ μ)

@@ -23,7 +23,8 @@ private theorem continuousWithinAt_lowerKyFanSum
   have hsub : ContinuousWithinAt (fun y =>
       (⟨A y, hsymm y⟩ : {T : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) //
         T.IsSymmetric})) s z := tendsto_subtype_rng.mpr hA
-  exact (LinearMap.IsSymmetric.continuous_lowerKyFanSum k hk).continuousAt.comp_continuousWithinAt hsub
+  exact ((LinearMap.IsSymmetric.continuous_lowerKyFanSum k hk).continuousAt.comp_continuousWithinAt
+    hsub :)
 
 private theorem toEuclideanLin_toMatrix_repr
     {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]

@@ -283,7 +283,7 @@ theorem integral_sq_nirenbergTestFunction_le
       funext x
       ring]
     exact h_eta_dq_g_l2.integrable_sq.const_mul 2
-  refine (integral_mono hG_l2.integrable_sq (h_t1_int.add h_t2_int) hpoint).trans ?_
+  refine (integral_mono hG_l2.integrable_sq (h_t1_int.fun_add h_t2_int) hpoint).trans ?_
   change (∫ x : E,
       8 * N^2 * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
           (diffQuot k h u x)^2 +

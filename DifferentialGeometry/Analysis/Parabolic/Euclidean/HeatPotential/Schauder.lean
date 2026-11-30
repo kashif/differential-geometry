@@ -878,10 +878,7 @@ theorem heatD2Duhamel_time_add_sub_eq {alpha K : NNReal}
           heatD2Convolution (tau - s) v w (f s) x) +
         ∫ s : Real in tau..tau + d,
           heatD2Convolution (tau + d - s) v w (f s) x := by
-      congr 2
-      funext s
-      congr 3
-      ring
+      simp only [show ∀ s : ℝ, tau - s + d = tau + d - s from fun s => by ring]
 
 private theorem heatD2Duhamel_time_add_sub_norm_le_large
     {alpha K : NNReal} (halpha0 : 0 < alpha) (halpha1 : alpha ≤ 1)

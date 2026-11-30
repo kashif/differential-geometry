@@ -245,7 +245,7 @@ theorem planar_boundary_cauchy_zero_germ_in_same_isothermal_coordinates
     (ball_subset_closedBall.trans (closedBall_subset_closedBall hRr)).trans hrV
   let T := e.source ∩ e ⁻¹' ball (e a) (R / 2)
   have hT : IsOpen T := e.isOpen_inter_preimage isOpen_ball
-  have haT : a ∈ T := ⟨ha, mem_ball_self (half_pos hR)⟩
+  have haT : a ∈ T := ⟨ha, (mem_ball_self (half_pos hR) : e a ∈ ball (e a) (R / 2))⟩
   have halower : a ∈ closure {x : ℂ | x.im < 0} := by
     rw [Complex.closure_setOfPred_im_lt]
     exact haim.le
@@ -387,7 +387,7 @@ theorem planar_boundary_cauchy_zero_germ_on_regular_side_in_same_isothermal_coor
     (ball_subset_closedBall.trans (closedBall_subset_closedBall hRr)).trans hrV
   let T := e.source ∩ e ⁻¹' ball (e a) (R / 2)
   have hT : IsOpen T := e.isOpen_inter_preimage isOpen_ball
-  have haT : a ∈ T := ⟨ha, mem_ball_self (half_pos hR)⟩
+  have haT : a ∈ T := ⟨ha, (mem_ball_self (half_pos hR) : e a ∈ ball (e a) (R / 2))⟩
   obtain ⟨b, hbT, hbOther⟩ := mem_closure_iff.mp haOther T hT haT
   let N := e.target ∩ e.symm ⁻¹' interior Sᶜ
   have hN : IsOpen N := e.isOpen_inter_preimage_symm isOpen_interior

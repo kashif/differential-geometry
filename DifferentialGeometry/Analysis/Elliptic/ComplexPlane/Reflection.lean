@@ -377,7 +377,8 @@ private theorem ae_im_ne_zero : ∀ᵐ z : ℂ ∂volume, z.im ≠ 0 := by
     apply (Measure.ae_prod_iff_ae_ae (measurable_snd (measurableSet_singleton 0).compl)).mpr
     filter_upwards with x
     simp [ae_iff, measure_singleton]
-  exact Complex.volume_preserving_equiv_real_prod.quasiMeasurePreserving.ae h
+  have h' := Complex.volume_preserving_equiv_real_prod.quasiMeasurePreserving.ae h
+  exact h'
 
 theorem evenReflection_congr_ae {F : Type*} {f g : ℂ → F}
     (hfg : EqOn f g {z : ℂ | 0 < z.im}) : evenReflection f =ᵐ[volume] evenReflection g := by

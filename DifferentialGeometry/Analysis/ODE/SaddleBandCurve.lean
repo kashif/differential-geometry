@@ -94,6 +94,7 @@ theorem isOpen_saddleBandCurve_time_change_domain {A : Type*} [TopologicalSpace 
     IsOpen {p : A × (ℝ × ℝ) | (p.1, p.2.1) ∉ tsupport ψ ∨
       (1 - p.2.1 ^ 2 ≠ 0 ∧ p.2.2 ≠ 0 ∧
         0 < 1 + 2 * (1 - p.2.1 ^ 2)⁻¹ * ψ (p.1, p.2.1) / p.2.2 ^ 2)} := by
+  rw [Set.ofPred_or]
   apply IsOpen.union
   · exact (isClosed_tsupport ψ).isOpen_compl.preimage
       (continuous_fst.prodMk continuous_snd.fst)
@@ -111,7 +112,7 @@ theorem isOpen_saddleBandCurve_time_change_domain {A : Type*} [TopologicalSpace 
         ((continuousAt_const.sub (continuousAt_snd.fst.pow 2)).inv₀ hp.1)).mul
         (hψ.continuousAt.comp (continuousAt_fst.prodMk continuousAt_snd.fst))).div
         (continuousAt_snd.snd.pow 2) (pow_ne_zero 2 hp.2.1))
-    have hr := hc.eventually (isOpen_Ioi.mem_nhds hp.2.2)
+    have hr := hc.eventually (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hp.2.2))
     filter_upwards [hu, hv, hr] with q hqu hqv hqr
     exact ⟨hqu, hqv, hqr⟩
 

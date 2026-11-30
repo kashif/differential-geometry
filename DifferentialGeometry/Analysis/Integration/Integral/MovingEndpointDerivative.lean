@@ -31,7 +31,7 @@ private theorem hasDerivAt_integral_from_base
             abs_sub_left_of_mem_uIcc (uIoc_subset_uIcc ht)
         exact hle.trans_lt hgx
       have hpair : dist (x, t) (x₀, g x₀) < δ := by
-        simpa only [Prod.dist_eq] using max_lt hx htclose
+        simpa only [Prod.dist_eq] using max_lt (Metric.mem_ball.mp hx) htclose
       simpa only [dist_eq_norm] using (hclose hpair).le
     simpa only [Real.norm_eq_abs] using
       intervalIntegral.norm_integral_le_of_norm_le_const hnorm

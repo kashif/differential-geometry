@@ -423,7 +423,7 @@ theorem eigenvectorChartRHSDiff_memLp_weighted
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)) := by
         rw [eigenvectorChartRHSDiff_succ]
-        rw [memLp_indicator_iff_restrict hK_meas]
+        rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
         have h_double : ((volume : Measure EuclN).restrict
               (chartTargetEuclid (I := I) (M := M) α)).restrict K =
             (volume : Measure EuclN).restrict K := by

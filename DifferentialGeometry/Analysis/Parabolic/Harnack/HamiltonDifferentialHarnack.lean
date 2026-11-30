@@ -437,7 +437,8 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
     have hqat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => q p.1 p.2) (τ, x) := hqOn.contMDiffAt hnh
     have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun τ' : ℝ => q τ' x) τ :=
-      hqat.comp (x := τ) (contMDiffAt_id.prodMk contMDiffAt_const)
+      ContMDiffAt.comp (f := fun τ' : ℝ => (τ', x)) τ hqat
+        (contMDiffAt_id.prodMk contMDiffAt_const)
     exact MDifferentiableAt.differentiableAt
       (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
   have hNTimeDiff : ∀ τ : ℝ, τ ∈ D.regular →
@@ -448,7 +449,8 @@ theorem hamiltonF_evolution_inequality_of_ricci_lower_bound
     have hNat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => N p.1 p.2) (τ, x) := hNOn.contMDiffAt hnh
     have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun τ' : ℝ => N τ' x) τ :=
-      hNat.comp (x := τ) (contMDiffAt_id.prodMk contMDiffAt_const)
+      ContMDiffAt.comp (f := fun τ' : ℝ => (τ', x)) τ hNat
+        (contMDiffAt_id.prodMk contMDiffAt_const)
     exact MDifferentiableAt.differentiableAt
       (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
   have hqid_raw := liYauQuantity_evolution_identity (I := I) (M := M)
@@ -838,7 +840,8 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     have hqat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => q p.1 p.2) (s, x₀) := hqOn.contMDiffAt hnh
     have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun τ' : ℝ => q τ' x₀) s :=
-      hqat.comp (x := s) (contMDiffAt_id.prodMk contMDiffAt_const)
+      ContMDiffAt.comp (f := fun τ' : ℝ => (τ', x₀)) s hqat
+        (contMDiffAt_id.prodMk contMDiffAt_const)
     exact MDifferentiableAt.differentiableAt
       (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
   have hNTimeDiff : ∀ (s : ℝ) (hs : s ∈ D.regular) (x₀ : M),
@@ -849,7 +852,8 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     have hNat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => N p.1 p.2) (s, x₀) := hNOn.contMDiffAt hnh
     have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun τ' : ℝ => N τ' x₀) s :=
-      hNat.comp (x := s) (contMDiffAt_id.prodMk contMDiffAt_const)
+      ContMDiffAt.comp (f := fun τ' : ℝ => (τ', x₀)) s hNat
+        (contMDiffAt_id.prodMk contMDiffAt_const)
     exact MDifferentiableAt.differentiableAt
       (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
   have hFTimeDiff : ∀ (s : ℝ) (hs : s ∈ D.regular) (x₀ : M),
@@ -860,7 +864,8 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
     have hFat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M => F p.1 p.2) (s, x₀) := hFOn.contMDiffAt hnh
     have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun τ' : ℝ => F τ' x₀) s :=
-      hFat.comp (x := s) (contMDiffAt_id.prodMk contMDiffAt_const)
+      ContMDiffAt.comp (f := fun τ' : ℝ => (τ', x₀)) s hFat
+        (contMDiffAt_id.prodMk contMDiffAt_const)
     exact MDifferentiableAt.differentiableAt
       (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
   have hG_nonpos : ∀ eps : ℝ, 0 < eps → G eps τ y ≤ 0 := by
@@ -1590,7 +1595,7 @@ theorem heat_solution_hamilton_differential_harnack_of_ricci_lower_bound
     simpa [D] using hF.contMDiffOn
   have hFslice : ∀ τ : ℝ, τ ∈ D.regular → ContMDiff I 𝓘(ℝ, ℝ) ∞ (F τ) := by
     intro τ hτ
-    exact hF.comp (contMDiff_const.prodMk contMDiff_id)
+    exact ContMDiff.comp (f := fun y : M => (τ, y)) hF (contMDiff_const.prodMk contMDiff_id)
   simpa [D, Gfam] using
     heat_solution_hamilton_differential_harnack_of_ricci_lower_bound_on
     (I := I) (M := M) (D := D) g (K := K) hK hRic u huOn

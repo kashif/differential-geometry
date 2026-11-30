@@ -356,8 +356,8 @@ theorem pathIntegralCoeffField_operatorFieldApplication_eq (g₀ : SmoothRiemann
   rw [ContinuousLinearMap.intervalIntegral_apply hIIm (Tensor0SSpace.toModel u)]
   have hcontApp : ContinuousOn (fun t : ℝ =>
       (TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u)) S :=
-    (ContinuousLinearMap.apply ℝ (Tensor0SModel s' ℝ E)
-        (Tensor0SSpace.toModel u)).continuous.comp_continuousOn (hcont x)
+    ((ContinuousLinearMap.apply ℝ (Tensor0SModel s' ℝ E)
+        (Tensor0SSpace.toModel u)).continuous.comp_continuousOn (hcont x) :)
   have hIIapp : IntervalIntegrable (fun t : ℝ =>
       (TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u)) volume 0 1 :=
     (hcontApp.mono hSI).intervalIntegrable
@@ -397,10 +397,10 @@ theorem coeffApp_integrable
         (Tensor0SSpace.toModel u)) v) S := by
     have hstep : ContinuousOn (fun t : ℝ =>
         (TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u)) S :=
-      (ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E)
-        (Tensor0SSpace.toModel u)).continuous.comp_continuousOn (hcont x)
-    exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ v).continuous.comp_continuousOn
-      hstep
+      ((ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E)
+        (Tensor0SSpace.toModel u)).continuous.comp_continuousOn (hcont x) :)
+    exact ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ v).continuous.comp_continuousOn
+      hstep :)
   have hcontFinal : ContinuousOn (fun t : ℝ =>
       unitModel (I := I) (M := M) g₀ s
         (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v) S := by

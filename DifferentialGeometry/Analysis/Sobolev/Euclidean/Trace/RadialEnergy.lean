@@ -191,7 +191,9 @@ theorem integral_norm_radial_boundary_sub_sq_le
     simp only [c, mem_closedBall, dist_zero_right, norm_circleMap_zero,
       abs_of_nonneg hρ.1, hρ.2]
   have hcc (ρ : ℝ) : Continuous (c ρ) := by
-    exact continuous_circle_radius_angle.comp (continuous_const.prodMk continuous_id)
+    exact Continuous.comp (g := fun p : ℝ × ℝ => circleMap 0 p.1 (2 * Real.pi * p.2 - Real.pi))
+      (f := fun t : ℝ => (ρ, t)) continuous_circle_radius_angle
+      ((continuous_const (y := ρ)).prodMk continuous_id)
   have hfc (ρ : ℝ) (hρ : ρ ∈ Icc (0 : ℝ) 1) : Continuous (fun t => f (c ρ t)) := by
     exact hf.comp_continuous (hcc ρ) (fun t => hcmem ρ t hρ)
   let Q (n : ℕ) (t : ℝ) := ‖f (c a t) - f (c (b n) t)‖ ^ 2
@@ -216,7 +218,9 @@ theorem integral_norm_radial_boundary_sub_sq_le
     apply Eventually.of_forall
     intro t
     have hradius : Continuous (fun ρ : ℝ => c ρ t) :=
-      continuous_circle_radius_angle.comp (continuous_id.prodMk continuous_const)
+      Continuous.comp (g := fun p : ℝ × ℝ => circleMap 0 p.1 (2 * Real.pi * p.2 - Real.pi))
+        (f := fun ρ : ℝ => (ρ, t)) continuous_circle_radius_angle
+        (continuous_id.prodMk (continuous_const (y := t)))
     have hcir : Tendsto (fun n => c (b n) t) atTop (𝓝 (c 1 t)) :=
       (hradius.tendsto 1).comp hblim
     have hwithin : Tendsto (fun n => c (b n) t) atTop
@@ -251,7 +255,7 @@ theorem integral_norm_radial_boundary_sub_sq_le
     exact ⟨hz.1, hz.2.trans (hb1 n).le⟩
   have hmono : (∫ z in {z : ℂ | ‖z‖ ∈ Icc a (b n)}, ‖fderiv ℝ f z‖ ^ 2) ≤
       ∫ z in {z : ℂ | ‖z‖ ∈ Icc a 1}, ‖fderiv ℝ f z‖ ^ 2 :=
-    setIntegral_mono_set hEi (Eventually.of_forall fun _ => sq_nonneg _) hsub.eventuallyLE
+    setIntegral_mono_set hEi (Eventually.of_forall fun _ => sq_nonneg _) (Filter.EventuallySubset.of_subset hsub)
   exact he.trans ((mul_le_mul_of_nonneg_left hmono (by nlinarith [hab n])).trans
     (mul_le_mul_of_nonneg_right (by nlinarith [hb1 n]) hE0))
 
@@ -448,7 +452,7 @@ theorem exists_inner_radii_tendsto_scaled_boundary_rates
       apply setIntegral_mono_set (t := {z : ℂ | ‖z‖ ∈ Icc (1 - h n) 1})
         (hEc.mono_set (fun z hz => by
         simpa only [mem_closedBall, dist_zero_right] using hz.2))
-        (Eventually.of_forall fun z => sq_nonneg _) (Eventually.of_forall fun z hz => ⟨
+        (Eventually.of_forall fun z => sq_nonneg _) (Eventually.of_forall fun z (hz : z ∈ {z : ℂ | ‖z‖ ∈ Icc (a n) 1}) => ⟨
           (ha n).1.trans hz.1, hz.2⟩)
     have hmul := mul_le_mul_of_nonneg_left hbound (inv_nonneg.mpr (hw0 n).le)
     have hwne : width n ≠ 0 := (hw0 n).ne'

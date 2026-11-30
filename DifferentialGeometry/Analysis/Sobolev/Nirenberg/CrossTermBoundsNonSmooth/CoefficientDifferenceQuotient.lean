@@ -474,8 +474,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
   have hC_nn : 0 ≤ C := by
     rw [hC_def]
     refine mul_nonneg ?_ (sq_nonneg _)
-    refine mul_nonneg (sq_nonneg _) ?_
-    refine inv_nonneg.mpr (by linarith [hε'_pos])
+    exact div_nonneg (sq_nonneg _) (by positivity)
   intro h hh hh_le
   have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
   have h_each_pointwise := fun (i j : Fin d) (x : E) =>
@@ -957,8 +956,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth
       exact_mod_cast Fintype.card_pos
     have hε'_pos : 0 < ε / (Fintype.card (Fin d) : ℝ) := div_pos hε hd_pos
     refine mul_nonneg ?_ (sq_nonneg _)
-    refine mul_nonneg (sq_nonneg _) ?_
-    refine inv_nonneg.mpr (by linarith [hε'_pos])
+    exact div_nonneg (sq_nonneg _) (by positivity)
   · intro h hh hh_le
     exact coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative (d := d) B hg_l2
       hη hη_support hη_range hΩ' hΩ'_compact

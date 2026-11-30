@@ -49,7 +49,7 @@ theorem tendsto_integral_heatKernel_mul_cutoffHeatParametrix
   have hif (s : ℝ) {r : ℝ} (hr : 0 < r) : Integrable (fun y => K s y * heatKernel g r x y) μ := by
     apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       g _ ((hcK s).mul_right)
-    exact (hKs s).mul ((continuousOn_heatKernel g).comp_continuous
+    exact (hKs s).mul ((continuousOn_heatKernel g).comp_continuous (f := fun y => (r, (x, y)))
       (continuous_const.prodMk (continuous_const.prodMk continuous_id)) (fun _ => ⟨hr, mem_univ _⟩))
   have hK : ∀ᶠ s in 𝓝[>] (0 : ℝ), Integrable (K s) μ :=
     Filter.Eventually.of_forall (fun s =>
@@ -68,7 +68,7 @@ theorem tendsto_integral_heatKernel_mul_cutoffHeatParametrix
       (𝓝[>] 0) (𝓝 (heatKernel g t x p)) :=
     B.tendsto_integral_cutoffHeatParametrix_mul N χ (heatKernel g t x) hχ.continuous
       (HasCompactSupport.of_compactSpace χ) hχp hs
-      ((continuousOn_heatKernel g).comp_continuous
+      ((continuousOn_heatKernel g).comp_continuous (f := fun y => (t, (x, y)))
         (continuous_const.prodMk (continuous_const.prodMk continuous_id)) (fun _ => ⟨ht, mem_univ _⟩))
   have hmain := MeasureTheory.tendsto_integral_mul_of_tendstoUniformly_of_integral_norm_bounded
     hK hifs hi₀ hbound hf hlim

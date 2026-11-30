@@ -147,6 +147,7 @@ private theorem parameterDerivativeParabolicForcing_eq_low_operators
     g a₂ b f₀ v)
   simpa only [J, K, ContinuousLinearMap.comp_apply, map_add] using hp
 
+set_option maxRecDepth 8000 in
 private theorem parameterDerivativeDuhamelForcing_affineHeatEquation
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
@@ -392,6 +393,7 @@ private abbrev affineHeatLiftOfCoefficients
       parameterDriftOperator_normalized_compatibility g (a₂ t) v)
     (by unfold timeH1ToH0; rfl)
 
+set_option maxRecDepth 8000 in
 private theorem exists_unique_affineHeatLift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
     (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)

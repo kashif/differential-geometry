@@ -1083,8 +1083,8 @@ theorem IsJacobiFieldOn.exists_contDiff_indexForm_neg
       (hYd (t + a) (hmap ht)).scomp t ((hasDerivAt_id t).add_const a)
   have hsol₀ : IsJacobiFieldOn R₀ 0 (b - a) y₀ v₀ := by
     refine ⟨fun t ht => (hy₀d t ht).hasDerivWithinAt, fun t ht => ?_⟩
-    have hvd := (hsol.deriv_snd (t + a) (hmap ht)).scomp t
-      ((hasDerivAt_id t).add_const a).hasDerivWithinAt hmap
+    have hvd := HasDerivWithinAt.scomp (h := fun s : ℝ => s + a) t
+      (hsol.deriv_snd (t + a) (hmap ht)) ((hasDerivAt_id t).add_const a).hasDerivWithinAt hmap
     have hy₀eq : y₀ t = y (t + a) := hYeq (hmap ht)
     simpa only [v₀, Function.comp_def, id_eq, one_smul, hR₀eq t ht, hy₀eq] using hvd
   have hc₀ : c - a ∈ Ioo (0 : ℝ) (b - a) := by

@@ -144,8 +144,10 @@ private theorem fderivWithin_tangent_eq_zero_on_halfDisk
   obtain ⟨_, hKD, hcl⟩ := halfDisk_geometry hR
   change closure S = K at hcl
   have hcl' : K ⊆ closure (interior K) := by
-    have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
-      (isOpen_lt continuous_const Complex.continuous_im)
+    have hSO : IsOpen S := by
+      simp only [S, Set.setOf_and]
+      exact (isOpen_lt continuous_norm continuous_const).inter
+        (isOpen_lt continuous_const Complex.continuous_im)
     have hSI : S ⊆ interior K := interior_maximal (fun _ hz => ⟨hz.1.le, hz.2.le⟩) hSO
     have hh := closure_mono hSI
     rw [hcl] at hh
@@ -220,8 +222,10 @@ private theorem halfDisk_tangential_data
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < R ∧ 0 < z.im}
   have hK : UniqueDiffOn ℝ K := (halfDisk_geometry hR).2.1
-  have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const Complex.continuous_im)
+  have hSO : IsOpen S := by
+    simp only [S, Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
+      (isOpen_lt continuous_const Complex.continuous_im)
   have hSK : S ⊆ K := fun _ hz => ⟨hz.1.le, hz.2.le⟩
   obtain ⟨hv2, hvΔ⟩ := laplacian_iteratedFDerivWithin_apply_on_open hSO hK hSK hfi hfg
     (fun _ => (1 : ℂ))
@@ -308,8 +312,10 @@ private theorem contDiffOn_succ_halfDisk_of_tangent_extension
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < r ∧ 0 < z.im}
   let T : Set ℂ := {z | ‖z‖ ≤ r ∧ 0 ≤ z.im}
-  have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const Complex.continuous_im)
+  have hSO : IsOpen S := by
+    simp only [S, Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
+      (isOpen_lt continuous_const Complex.continuous_im)
   have hSi : S ⊆ {z : ℂ | ‖z‖ < R ∧ 0 < z.im} := fun z hz => ⟨hz.1.trans hrR, hz.2⟩
   have hSK : S ⊆ K := fun z hz => ⟨(hz.1.trans hrR).le, hz.2.le⟩
   have hST : S ⊆ T := fun z hz => ⟨hz.1.le, hz.2.le⟩
@@ -443,8 +449,10 @@ theorem contDiffOn_succ_halfDisk_of_mixed_linear_boundary
   let T : Set ℂ := {z | ‖z‖ ≤ r ∧ 0 ≤ z.im}
   have hKD : UniqueDiffOn ℝ K := (halfDisk_geometry (hr.trans hrR)).2.1
   have hTD : UniqueDiffOn ℝ T := (halfDisk_geometry hr).2.1
-  have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const Complex.continuous_im)
+  have hSO : IsOpen S := by
+    simp only [S, Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
+      (isOpen_lt continuous_const Complex.continuous_im)
   have hPDE (L : E →L[ℝ] E) : EqOn (Laplacian.laplacian (L ∘ f)) (L ∘ g) S := by
     intro z hz
     rw [((hfi z hz).contDiffAt (hSO.mem_nhds hz) |>.of_le
@@ -566,8 +574,9 @@ theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
       let g := fun z => A (z, f z, fderivWithin ℝ f S z)
       obtain ⟨hg, D, hD⟩ := firstJet_forcing_data hSK hSC hSD hsub hfσ hf
         hα hα1.le hC hΩ hfΩ (hA.of_le (by norm_cast; exact le_top))
-      have hSO : IsOpen {z : ℂ | ‖z‖ < σ ∧ 0 < z.im} :=
-        (isOpen_lt continuous_norm continuous_const).inter
+      have hSO : IsOpen {z : ℂ | ‖z‖ < σ ∧ 0 < z.im} := by
+        rw [Set.setOf_and]
+        exact (isOpen_lt continuous_norm continuous_const).inter
           (isOpen_lt continuous_const Complex.continuous_im)
       have hSi : {z : ℂ | ‖z‖ < σ ∧ 0 < z.im} ⊆
           {z : ℂ | ‖z‖ < R ∧ 0 < z.im} := fun z hz => ⟨hz.1.trans hσR, hz.2⟩

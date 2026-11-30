@@ -29,7 +29,6 @@ private theorem integral_complex_annulus_eq_euclidean_annulus
   have hRzero := measure_eq_zero_iff_ae_notMem.mp
     (Measure.addHaar_sphere volume (0 : EuclideanSpace ℝ (Fin 2)) R)
   filter_upwards [hrzero, hRzero] with x hxr hxR
-  apply propext
   have hne_r : ‖x‖ ≠ r := by simpa only [Metric.mem_sphere, dist_zero_right] using hxr
   have hne_R : ‖x‖ ≠ R := by simpa only [Metric.mem_sphere, dist_zero_right] using hxR
   change (r ≤ ‖x‖ ∧ ‖x‖ ≤ R) ↔ (x ∈ Metric.ball 0 R ∧ x ∉ Metric.closedBall 0 r)

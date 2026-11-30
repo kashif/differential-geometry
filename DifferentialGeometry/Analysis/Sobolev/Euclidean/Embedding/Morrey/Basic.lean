@@ -1528,8 +1528,8 @@ private lemma eLpNorm_diff_real_bound
         eLpNorm (fun x => F n x - g x) (ENNReal.ofReal p) μ +
           eLpNorm (fun x => F m x - g x) (ENNReal.ofReal p) μ := by
     have h_sub_eq : (fun x => (F n x - g x) - (F m x - g x)) =
-        (fun x => (F n x - g x) + (-(F m x - g x))) := by
-      funext x; ring
+        (fun x => F n x - g x) + (fun x => -(F m x - g x)) := by
+      funext x; simp [sub_eq_add_neg]
     rw [h_sub_eq]
     have h_neg_diff_m : MemLp (fun x => -(F m x - g x)) (ENNReal.ofReal p) μ :=
       h_diff_m.neg

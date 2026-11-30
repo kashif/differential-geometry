@@ -242,7 +242,7 @@ theorem contDiff_and_continuousOn_iteratedDeriv_scalarH1PiToContinuous
     exact contDiff_scalarH1PiToContinuous g n (w t)
   · have hW : ContinuousOn (fun p : X × ℝ => (w p.1, p.2))
         (s ×ˢ Set.univ) :=
-      (hw.comp continuousOn_fst (fun _ h => h.1)).prodMk continuousOn_snd
+      (hw.comp continuousOn_fst (fun _ (h : _ ∈ s ×ˢ Set.univ) => h.1)).prodMk continuousOn_snd
     have h := (continuous_iteratedDeriv_scalarH1PiToContinuous g n).comp_continuousOn hW
     apply h.congr
     intro p hp

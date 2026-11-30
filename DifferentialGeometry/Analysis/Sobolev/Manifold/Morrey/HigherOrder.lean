@@ -113,11 +113,11 @@ private lemma eLpNorm_norm_iteratedFDeriv_chartSmoothExt_pou_mul_restrict_ball_e
       rw [h_iter_zero, norm_zero]
   calc eLpNorm fnNorm q (volume.restrict BR)
       = eLpNorm (BR.indicator fnNorm) q volume :=
-        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas).symm
+        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas.nullMeasurableSet).symm
     _ = eLpNorm fnNorm q volume := by rw [← h_eq_BR]
     _ = eLpNorm (Ω.indicator fnNorm) q volume := by rw [← h_eq_Ω]
     _ = eLpNorm fnNorm q (volume.restrict Ω) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas
+        eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet
 
 private lemma sum_eLpNorm_norm_iteratedFDeriv_chartSmoothExt_le_wkpNorm
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)

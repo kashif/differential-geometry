@@ -16,7 +16,7 @@ theorem isBounded_of_uniform_ball_measure_lower_bound
     Bornology.IsBounded S := by
   let δ : ℝ≥0 := ⟨2 * r, by positivity⟩
   obtain ⟨N, hN⟩ : ∃ N, Maximal (fun N : Set X => N ⊆ S ∧ Metric.IsSeparated δ N) N := by
-    apply zorn_subset
+    apply zorn_subset {N : Set X | N ⊆ S ∧ Metric.IsSeparated δ N}
     intro c hc hchain
     refine ⟨⋃₀ c, ⟨?_, ?_⟩, ?_⟩
     · exact Set.sUnion_subset fun s hs => (hc hs).1

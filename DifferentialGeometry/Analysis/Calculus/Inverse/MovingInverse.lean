@@ -137,10 +137,10 @@ theorem exists_symm_convergenceOn_ball
   have hF_cd : ∀ n, ContDiffOn Real ∞ (F n) D := by
     intro n
     exact ((hstage_S_cd n).comp contDiff_snd.contDiffOn
-      (fun z hz ↦ hz.2)).sub contDiff_fst.contDiffOn
+      (fun z (hz : z ∈ D) ↦ hz.2)).sub contDiff_fst.contDiffOn
   have hFInf_cd : ContDiffOn Real ∞ FInf D :=
     (hInf_S_cd.comp contDiff_snd.contDiffOn
-      (fun z hz ↦ hz.2)).sub contDiff_fst.contDiffOn
+      (fun z (hz : z ∈ D) ↦ hz.2)).sub contDiff_fst.contDiffOn
   have hPhiInf_cd : ContDiffOn Real ∞ PhiInf W₀ := by
     apply hInf_symm_cd.mono
     intro w hw
@@ -190,7 +190,7 @@ theorem exists_symm_convergenceOn_ball
     MapCInfConvergenceOnCompacts.comp hD_open hS_open hsnd_convergence hforward_S
       (fun _ ↦ contDiff_snd.contDiffOn) contDiff_snd.contDiffOn
       hstage_S_cd hInf_S_cd
-      (fun z hz ↦ hz.2) (fun _ z hz ↦ hz.2)
+      (fun z (hz : z ∈ D) ↦ hz.2) (fun _ z hz ↦ hz.2)
   have hfst_convergence : MapCInfConvergenceOnCompacts D
       (fun _ : Nat ↦ (fun z : X × X ↦ z.1)) (fun z : X × X ↦ z.1) :=
     mapCInfConvergence_const (U := D) (fun z : X × X ↦ z.1)
@@ -198,8 +198,8 @@ theorem exists_symm_convergenceOn_ball
       (fun n z ↦ (e n z.2, z.1)) (fun z ↦ (eInf z.2, z.1)) :=
     mapCInfConvergence_prodMk hD_open he_snd_convergence hfst_convergence
       (fun n ↦ (hstage_S_cd n).comp contDiff_snd.contDiffOn
-        (fun z hz ↦ hz.2))
-      (hInf_S_cd.comp contDiff_snd.contDiffOn (fun z hz ↦ hz.2))
+        (fun z (hz : z ∈ D) ↦ hz.2))
+      (hInf_S_cd.comp contDiff_snd.contDiffOn (fun z (hz : z ∈ D) ↦ hz.2))
       (fun _ ↦ contDiff_fst.contDiffOn) contDiff_fst.contDiffOn
   let subMap : X × X → X := fun z ↦ z.1 - z.2
   have hsub_cd : ContDiffOn Real ∞ subMap Set.univ :=
@@ -208,9 +208,9 @@ theorem exists_symm_convergenceOn_ball
     have hcomp := MapCInfConvergenceOnCompacts.comp hD_open isOpen_univ hpair_convergence
       (mapCInfConvergence_const (U := Set.univ) subMap)
       (fun n ↦ (hstage_S_cd n).comp contDiff_snd.contDiffOn
-          (fun z hz ↦ hz.2) |>.prodMk contDiff_fst.contDiffOn)
+          (fun z (hz : z ∈ D) ↦ hz.2) |>.prodMk contDiff_fst.contDiffOn)
       ((hInf_S_cd.comp contDiff_snd.contDiffOn
-          (fun z hz ↦ hz.2)).prodMk contDiff_fst.contDiffOn)
+          (fun z (hz : z ∈ D) ↦ hz.2)).prodMk contDiff_fst.contDiffOn)
       (fun _ ↦ hsub_cd) hsub_cd
       (fun _ _ ↦ Set.mem_univ _) (fun _ _ _ ↦ Set.mem_univ _)
     simpa only [F, FInf, subMap] using hcomp
@@ -341,10 +341,10 @@ theorem exists_symm_cInf
   have hF_cd : ∀ n, ContDiffOn Real ∞ (F n) D := by
     intro n
     exact ((hstage_cd n).comp contDiff_snd.contDiffOn
-      (fun z hz ↦ hz.2)).sub contDiff_fst.contDiffOn
+      (fun z (hz : z ∈ D) ↦ hz.2)).sub contDiff_fst.contDiffOn
   have hFInf_cd : ContDiffOn Real ∞ FInf D :=
     (hInf_cd.comp contDiff_snd.contDiffOn
-      (fun z hz ↦ hz.2)).sub contDiff_fst.contDiffOn
+      (fun z (hz : z ∈ D) ↦ hz.2)).sub contDiff_fst.contDiffOn
   have hPhiInf_cd : ContDiffOn Real ∞ PhiInf W₀ :=
     hInf_symm_cd.mono hW₀target
   have hgraph : Set.MapsTo (fun w ↦ (w, PhiInf w)) W₀ D := by
@@ -386,7 +386,7 @@ theorem exists_symm_cInf
     MapCInfConvergenceOnCompacts.comp hDopen hQ hsnd_convergence hforward
       (fun _ ↦ contDiff_snd.contDiffOn) contDiff_snd.contDiffOn
       hstage_cd hInf_cd
-      (fun z hz ↦ hz.2) (fun _ z hz ↦ hz.2)
+      (fun z (hz : z ∈ D) ↦ hz.2) (fun _ z hz ↦ hz.2)
   have hfst_convergence : MapCInfConvergenceOnCompacts D
       (fun _ : Nat ↦ (fun z : X × X ↦ z.1))
       (fun z : X × X ↦ z.1) :=
@@ -395,8 +395,8 @@ theorem exists_symm_cInf
       (fun n z ↦ (e n z.2, z.1)) (fun z ↦ (eInf z.2, z.1)) :=
     mapCInfConvergence_prodMk hDopen he_snd_convergence hfst_convergence
       (fun n ↦ (hstage_cd n).comp contDiff_snd.contDiffOn
-        (fun z hz ↦ hz.2))
-      (hInf_cd.comp contDiff_snd.contDiffOn (fun z hz ↦ hz.2))
+        (fun z (hz : z ∈ D) ↦ hz.2))
+      (hInf_cd.comp contDiff_snd.contDiffOn (fun z (hz : z ∈ D) ↦ hz.2))
       (fun _ ↦ contDiff_fst.contDiffOn) contDiff_fst.contDiffOn
   let subMap : X × X → X := fun z ↦ z.1 - z.2
   have hsub_cd : ContDiffOn Real ∞ subMap Set.univ :=
@@ -405,9 +405,9 @@ theorem exists_symm_cInf
     have hcomp := MapCInfConvergenceOnCompacts.comp hDopen isOpen_univ hpair_convergence
       (mapCInfConvergence_const (U := Set.univ) subMap)
       (fun n ↦ (hstage_cd n).comp contDiff_snd.contDiffOn
-          (fun z hz ↦ hz.2) |>.prodMk contDiff_fst.contDiffOn)
+          (fun z (hz : z ∈ D) ↦ hz.2) |>.prodMk contDiff_fst.contDiffOn)
       ((hInf_cd.comp contDiff_snd.contDiffOn
-          (fun z hz ↦ hz.2)).prodMk contDiff_fst.contDiffOn)
+          (fun z (hz : z ∈ D) ↦ hz.2)).prodMk contDiff_fst.contDiffOn)
       (fun _ ↦ hsub_cd) hsub_cd
       (fun _ _ ↦ Set.mem_univ _) (fun _ _ _ ↦ Set.mem_univ _)
     simpa only [F, FInf, subMap] using hcomp

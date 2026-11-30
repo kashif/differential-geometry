@@ -138,7 +138,7 @@ lemma cutoff_uChart_memLp_two_univ
   have h_indicator_lp :
       MemLp ((tsupport χ).indicator (fun x => χ x * D.uChart x)) 2
         (volume : Measure EuclN) :=
-    (MeasureTheory.memLp_indicator_iff_restrict h_support_meas).mpr h_restrict_lp
+    (MeasureTheory.memLp_indicator_iff_restrict h_support_meas.nullMeasurableSet).mpr h_restrict_lp
   rw [h_indicator_eq] at h_indicator_lp
   exact h_indicator_lp
 
@@ -295,7 +295,7 @@ lemma cutoff_uChart_partial_memLp_two_univ
       MemLp ((tsupport χ).indicator (fun x =>
           (fderiv ℝ χ x) (EuclideanSpace.single i 1) * D.uChart x +
           χ x * D.weakPartial i x)) 2 (volume : Measure EuclN) :=
-    (MeasureTheory.memLp_indicator_iff_restrict h_support_meas).mpr h_sum_lp
+    (MeasureTheory.memLp_indicator_iff_restrict h_support_meas.nullMeasurableSet).mpr h_sum_lp
   rw [h_indicator_eq] at h_indicator_lp
   exact h_indicator_lp
 
@@ -806,7 +806,6 @@ theorem exists_smooth_uChart_approx
         rw [h_grad_pt x]
       conv_lhs => rw [h_lhs_eq]
       congr 1
-      exact h_two_eq.symm
     rw [h_eq_tendsto]
     exact hu_grad_tendsto i
 

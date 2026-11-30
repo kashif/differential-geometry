@@ -607,9 +607,9 @@ private theorem continuous_dirichletChartWeakForm
   let R := (chartRestrictionLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
   unfold dirichletChartWeakForm
-  apply Continuous.sub
-  · apply Continuous.add
-    · apply Continuous.neg
+  apply Continuous.fun_sub
+  · apply Continuous.fun_add
+    · apply Continuous.fun_neg
       apply continuous_finsetSum
       intro i _
       apply continuous_finsetSum

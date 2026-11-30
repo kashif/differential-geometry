@@ -29,7 +29,7 @@ private theorem tendsto_integral_heatKernel_mul_smoothScalar
   have hcont : ContinuousOn
       (fun r : ℝ => scalarHeatFlow g (smoothToLp g u₀) r x) (Icc 0 1) :=
     (scalarHeatFlow_smoothInitial_contMDiffOn_closed g u₀
-      (T := 1) zero_lt_one).continuousOn.comp
+      (T := 1) zero_lt_one).continuousOn.comp (f := fun r => (r, x))
       (continuous_id.prodMk continuous_const).continuousOn
       (fun r hr => ⟨hr, mem_univ x⟩)
   have hlim := (hcont 0 ⟨le_rfl, zero_le_one⟩).tendsto.mono_left

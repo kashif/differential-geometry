@@ -25,7 +25,7 @@ theorem heatKernel_nonneg (g : SmoothRiemannianMetric I M)
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   let : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure g
   have hK : Continuous (fun z => heatKernel g t x z) :=
-    (continuousOn_heatKernel g).comp_continuous
+    (continuousOn_heatKernel g).comp_continuous (f := fun z => (t, (x, z)))
       (continuous_const.prodMk (continuous_const.prodMk continuous_id))
       (fun z => ⟨ht, mem_univ _⟩)
   by_contra hn

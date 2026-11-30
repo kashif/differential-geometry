@@ -53,7 +53,7 @@ private theorem hasFDerivAt_of_continuous_weak_partials_global
       apply Subset.trans _ hball
       intro y hy
       exact mem_ball.mpr (by
-        linarith [mem_closedBall.mp hy, mem_ball.mp hq.2, dist_triangle y q.2 x])
+        linarith [mem_closedBall.mp hy, hq.2, dist_triangle y q.2 x])
     have hf := (mollifyEps_contDiff (hε q.1) hu.locallyIntegrable).differentiable
       (by simp) q.2
     have heq : fderiv ℝ (f q.1) q.2 = D q.1 q.2 := by

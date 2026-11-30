@@ -136,7 +136,9 @@ private theorem contDiffOn_integral_subtype_of_isCompact_nat
     rw [Nat.cast_zero, contDiffOn_zero]
     apply continuousOn_integral_of_compact_support (μ := μ)
       (isCompact_univ : IsCompact (univ : Set K))
-    · exact hf.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
+    · exact hf.continuousOn.comp
+        (continuousOn_fst.prodMk (continuous_subtype_val.comp continuous_snd).continuousOn)
+        (fun (p : V × K) (hp : p ∈ U ×ˢ univ) => hsub ⟨hp.1, p.2.property⟩)
     · intro _ s _ hs
       exact (hs (mem_univ s)).elim
   | succ n ih =>
@@ -151,8 +153,14 @@ private theorem contDiffOn_integral_subtype_of_isCompact_nat
       apply hasFDerivAt_integral_compactOn μ hU
         (fun v (s : K) => f (v, s))
         (fun v (s : K) => D (v, s))
-      · exact hf.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
-      · exact hD.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
+      · have hc := hf.continuousOn.comp
+          (continuousOn_fst.prodMk (continuous_subtype_val.comp continuous_snd).continuousOn)
+          (fun (p : V × K) (hp : p ∈ U ×ˢ univ) => hsub ⟨hp.1, p.2.property⟩)
+        exact hc
+      · have hc := hD.continuousOn.comp
+          (continuousOn_fst.prodMk (continuous_subtype_val.comp continuous_snd).continuousOn)
+          (fun (p : V × K) (hp : p ∈ U ×ˢ univ) => hsub ⟨hp.1, p.2.property⟩)
+        exact hc
       · intro w hw s
         have hdf := (hf.one_of_succ.differentiableOn one_ne_zero _
           (hsub (show (w, (s : X)) ∈ U ×ˢ K from ⟨hw, s.property⟩))).differentiableAt

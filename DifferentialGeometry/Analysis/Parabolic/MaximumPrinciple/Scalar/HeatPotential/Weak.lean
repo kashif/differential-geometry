@@ -527,10 +527,12 @@ theorem heat_pot_pos
           (𝓝[<] T) (𝓝[Set.Icc 0 T ×ˢ Set.univ] (T, x)) := by
         rw [tendsto_nhdsWithin_iff]
         exact ⟨h_pair, h_evt⟩
-      exact h_cont_at.tendsto.comp h_pair_within
+      have h := h_cont_at.tendsto.comp h_pair_within
+      exact h
     have h_tend_neg : Filter.Tendsto (fun s : Real => -z s x)
-        (𝓝[<] T) (𝓝 (-z T x)) :=
-      (continuous_neg.tendsto (z T x)).comp h_tend
+        (𝓝[<] T) (𝓝 (-z T x)) := by
+      have h := (continuous_neg.tendsto (z T x)).comp h_tend
+      exact h
     have h_evt_lower : ∀ᶠ s in 𝓝[<] T, -z s x <= -c := by
       have h0 : Set.Ioi (0 : Real) ∈ 𝓝 T := Ioi_mem_nhds hTpos
       have h0' : Set.Ioi (0 : Real) ∈ 𝓝[<] T := nhdsWithin_le_nhds h0

@@ -765,8 +765,11 @@ private theorem volume_image_nonzero_derivative_critical_eq_zero
       e.open_target.preimage (continuous_const.prodMk continuous_id)
     have hins : ContDiffOn ℝ ∞ (fun z : L.ker => (t,z)) {z | (t,z) ∈ e.target} :=
       (contDiff_const.prodMk contDiff_id).contDiffOn
-    exact ih L.ker (finrank_ker_lt_of_ne_zero hL) _ _ hV
-      (hG.snd.comp hins (fun _ hz => hz))
+    have hcomp : ContDiffOn ℝ ∞ (fun z : L.ker => (G (t,z)).2) {z | (t,z) ∈ e.target} :=
+      hG.snd.comp hins (fun _ hz => hz)
+    have hlt := finrank_ker_lt_of_ne_zero hL
+    have key := ih L.ker hlt (fun z : L.ker => (G (t,z)).2) {z | (t,z) ∈ e.target} hV hcomp
+    exact key
   refine ⟨{x | x ∈ U ∧ ¬ Function.Surjective (fderiv ℝ f x) ∧ fderiv ℝ f x ≠ 0} ∩ e.source,
     inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (e.open_source.mem_nhds hae)), ?_⟩
   apply measure_mono_null (t := T ⁻¹' S) ?_ (hT.preimage_null hnull)
@@ -791,7 +794,7 @@ private theorem sard_euclidean (m : ℕ) :
         IsOpen U → ContDiffOn ℝ ∞ f U →
           volume (f '' {x | x ∈ U ∧ ¬ Function.Surjective (fderiv ℝ f x)}) = 0 := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro E _ _ _ hm n f U hU hf
     cases n with
     | zero =>
@@ -884,10 +887,10 @@ theorem LocallyLipschitzOn.ae_forall_hasFDerivAt_equiv
     have h := hf.ae_differentiableAt (μ := μ) hΩ
     have hh := (ae_restrict_iff' hΩ.measurableSet).mp h
     apply measure_mono_null (t := {x | ¬ (x ∈ Ω → DifferentiableAt ℝ f x)})
-      (fun x hx h => hx.2 (h hx.1))
+      (fun x (hx : x ∈ N) h => hx.2 (h hx.1))
     exact ae_iff.mp hh
   have himN : ν (f '' N) = 0 :=
-    (hf.mono (fun _ hx => hx.1)).addHaar_image_eq_zero hdim hN
+    (hf.mono (fun _ (hx : _ ∈ N) => hx.1)).addHaar_image_eq_zero hdim hN
   let C : Set E := {x | x ∈ Ω ∧ DifferentiableAt ℝ f x ∧
     ¬ Function.Surjective (fderiv ℝ f x)}
   have himC : ν (f '' C) = 0 :=

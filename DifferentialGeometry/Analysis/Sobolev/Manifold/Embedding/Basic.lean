@@ -329,10 +329,10 @@ theorem eLpNorm_chartPushed_q_le_chartPushed_p_subexp
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α).measurableSet
   have heq_q' : eLpNorm fclean q μ = eLpNorm f q (μ.restrict Sα) := by
     rw [show fclean = Set.indicator Sα f from rfl]
-    exact eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas
+    exact eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas.nullMeasurableSet
   have heq_p' : eLpNorm fclean p μ = eLpNorm f p (μ.restrict Sα) := by
     rw [show fclean = Set.indicator Sα f from rfl]
-    exact eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas
+    exact eLpNorm_indicator_eq_eLpNorm_restrict hSα_meas.nullMeasurableSet
   rw [heq_q', heq_p']
   have h_memLp_f_p_μ : MeasureTheory.MemLp f p μ := (hu α).memLp
   have h_aesm_f : MeasureTheory.AEStronglyMeasurable f μ :=

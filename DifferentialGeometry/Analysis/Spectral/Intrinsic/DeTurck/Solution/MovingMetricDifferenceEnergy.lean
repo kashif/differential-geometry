@@ -156,7 +156,7 @@ theorem deTurckRHSField_continuousOn
     have hraw := jointChartDeTurckRicciRHS_alongChart_contMDiffOn
       (I := I) g_bg T g hJ α (idx 0) (idx 1)
     have hcomp := hraw.continuousOn.comp hincl.continuousOn
-      (fun q hq => ⟨q.1.2, hq⟩)
+      (fun q (hq : q ∈ {q : {t : Real // t ∈ Set.Icc 0 T} × M | q.2 ∈ chartLeviCivitaGoodSet (I := I) α}) => ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
   refine hchart.congr ?_
   intro q hq
@@ -188,7 +188,7 @@ theorem exists_uniform_negativeHalfDeTurckRHS_bound
         (fun q : {t : Real // t ∈ Set.Icc 0 T} × M => ((q.1 : Real), q.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have hcomp := (hJ α i j).continuousOn.comp hincl.continuousOn
-      (fun q hq => ⟨q.1.2, hq⟩)
+      (fun q (hq : q ∈ {q : {t : Real // t ∈ Set.Icc 0 T} × M | q.2 ∈ (trivializationAt E (TangentSpace I) α).baseSet}) => ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
   have hmetric : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       (Set.Icc 0 T)
@@ -873,7 +873,7 @@ theorem movingMetricDifferenceEnergy_continuousOn
         (fun q : {t : Real // t ∈ K} × M => ((q.1 : Real), q.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have hcomp := (h₀ x₀ i j).comp hincl.continuousOn
-      (fun q hq ↦ ⟨q.1.2, hq⟩)
+      (fun q (hq : q ∈ {q : {t : Real // t ∈ K} × M | q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet}) => ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
   have h₁' : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContinuousOn
@@ -886,7 +886,7 @@ theorem movingMetricDifferenceEnergy_continuousOn
         (fun q : {t : Real // t ∈ K} × M => ((q.1 : Real), q.2)) :=
       (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
     have hcomp := (h₁ x₀ i j).comp hincl.continuousOn
-      (fun q hq ↦ ⟨q.1.2, hq⟩)
+      (fun q (hq : q ∈ {q : {t : Real // t ∈ K} × M | q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet}) => ⟨q.1.2, hq⟩)
     exact hcomp.congr fun _ _ => rfl
   have hmetric₀ := metricTensorCont_of_chartGram (I := I) (M := M) g₀ h₀'
   have hmetric₁ := metricTensorCont_of_chartGram (I := I) (M := M) g₁ h₁'

@@ -431,6 +431,8 @@ private theorem heatLapTriangleIntegrand_aestronglyMeasurable
     heatD2 (z.1.1 - z.1.2) ((stdOrthonormalBasis Real V) i)
       ((stdOrthonormalBasis Real V) i) z.2 • f z.1.2 (x - z.2)
   have hD : MeasurableSet D := by
+    change MeasurableSet ({z : (Real × Real) × V | z.1.2 ∈ Ioc (0 : Real) S} ∩
+      {z | z.1.2 < z.1.1})
     apply MeasurableSet.inter
     · exact measurableSet_Ioc.preimage (measurable_snd.comp measurable_fst)
     · exact measurableSet_lt (measurable_snd.comp measurable_fst)
@@ -1022,7 +1024,7 @@ private theorem heatSource_intervalIntegrable_of_holder
     continuousOn_iff_continuous_domRestrict.mpr hcomp
   have hmeas : AEStronglyMeasurable (fun r : Real => f r x)
       (volume.restrict (Ioc (0 : Real) t)) :=
-    (hOn.mono fun r hr => ⟨hr.1, hr.2.trans ht.2⟩).aestronglyMeasurable
+    (hOn.mono fun r (hr : r ∈ Ioc (0 : Real) t) => ⟨hr.1, hr.2.trans ht.2⟩).aestronglyMeasurable
       measurableSet_Ioc
   have hint : IntegrableOn (fun r : Real => f r x) (Ioc (0 : Real) t) volume := by
     apply IntegrableOn.of_bound measure_Ioc_lt_top hmeas

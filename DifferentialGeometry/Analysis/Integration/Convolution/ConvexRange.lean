@@ -56,7 +56,8 @@ theorem normed_convolution_mem_of_ae_mem_closed_convex
   apply hK.integral_smul_mem_of_nonneg_of_integral_eq_one hKclosed
     φ.continuous_normed.measurable.aemeasurable
     (Eventually.of_forall φ.nonneg_normed) φ.integral_normed
-  · exact (Measure.measurePreserving_sub_left (volume : Measure V) x).quasiMeasurePreserving.ae hfK
+  · have h := (Measure.measurePreserving_sub_left (volume : Measure V) x).quasiMeasurePreserving.ae hfK
+    exact h
   · exact φ.hasCompactSupport_normed.convolutionExists_left (lsmul ℝ ℝ)
       φ.continuous_normed hf x
 

@@ -90,7 +90,7 @@ theorem chartLocalMeasure_inducedMetric_eq_map_withDensity_boundaryGramMatrix
           (fun y => ENNReal.ofReal (Real.sqrt
             (boundaryGramMatrix g alpha ((extChartAt hI.boundaryI alpha).symm y)).det))) := by
   rw [chartLocalMeasure_def]
-  congr 1
+  apply congrArg (MeasureTheory.Measure.map (extChartAt hI.boundaryI alpha).symm)
   rw [← (Module.finBasis Real hI.boundaryE).det_smul_addHaar (chartModelBasis hI.boundaryE),
     MeasureTheory.Measure.restrict_smul, MeasureTheory.withDensity_smul_measure,
     ← MeasureTheory.withDensity_smul' _ _ ENNReal.ofReal_ne_top]

@@ -163,11 +163,11 @@ theorem norm_iteratedFDerivWithin_comp_le_risingF_aux_F3C.{u} {E : Type*}
     ‖iteratedFDerivWithin ℝ n (g ∘ f) s x‖ ≤
       A * (ℓ ! : ℝ) * S ^ ℓ * H ^ n * risingF_F3C (((ℓ : ℝ) + 1) / 2) n := by
   induction n using Nat.case_strong_induction_on generalizing Gu ℓ with
-  | hz =>
+  | zero =>
     have h := hC 0 le_rfl
     simp only [add_zero, norm_iteratedFDerivWithin_zero] at h
     simpa [norm_iteratedFDerivWithin_zero] using h
-  | hi n IH =>
+  | succ n IH =>
   have M : (n : ℕ∞ω) < n.succ := Nat.cast_lt.2 n.lt_succ_self
   have I : ∀ i ∈ Finset.range (n + 1),
       ‖iteratedFDerivWithin ℝ i (fderivWithin ℝ g t ∘ f) s x‖ ≤

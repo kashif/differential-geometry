@@ -89,7 +89,10 @@ theorem exists_compact_isotopy_realizing_exp_germ
         X (NormedSpace.exp (t • X) x) := by
       simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, smul_apply,
         ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul, smul_eq_mul]
-      rw [← mul_apply_eq_comp, ((Commute.refl X).smul_left t).exp_left.eq, mul_apply_eq_comp]
+      rw [smul_apply]
+      simp only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
+      change (NormedSpace.exp (t • X) * X) x = _
+      rw [((Commute.refl X).smul_left t).exp_left.eq, mul_apply_eq_comp]
     have hd := hc.hasDerivAt
     rw [hval] at hd
     simpa only [ContinuousLinearMap.apply_apply] using hd

@@ -389,10 +389,10 @@ theorem prod_fst_closedSupport_adjustment_example
   have hπι : ∀ q : ℝ, ContinuousLinearMap.fst ℝ ℝ ℝ (ContinuousLinearMap.inl ℝ ℝ ℝ q) = q :=
     fun q => rfl
   have hhQ : ContDiffOn ℝ ∞ (fun q : ℝ => (q + 1)⁻¹) (univ ∩ Ioi (-1)) := by
-    refine (contDiffOn_id.add contDiffOn_const).inv ?_
+    refine (contDiffOn_id.add (contDiffOn_const (c := (1 : ℝ)))).inv ?_
     intro q hq
     have : (-1 : ℝ) < q := hq.2
-    simp only [id]
+    change q + 1 ≠ 0
     linarith
   obtain ⟨VQ, hVQ, hKVQ, -, -, hsmooth⟩ :=
     exists_contDiffOn_closedSupport_adjustment_factor (K := ({0} ×ˢ univ : Set (ℝ × ℝ)))

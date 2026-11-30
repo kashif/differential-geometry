@@ -65,7 +65,7 @@ private theorem local_smooth_approx
   let U : Set M := (extChartAt I p).source ∩ φ ⁻¹' W
   have hUo : IsOpen U := hφsmooth.continuousOn.isOpen_inter_preimage
     (isOpen_extChartAt_source p) isOpen_ball
-  have hpU : p ∈ U := ⟨mem_extChartAt_source p, mem_ball_self hr⟩
+  have hpU : p ∈ U := ⟨mem_extChartAt_source p, show φ p ∈ W from mem_ball_self hr⟩
   have hWV : ∀ v ∈ W, ψ v ∈ V := fun v hv => (hrsub hv).2
   have hWt : ∀ v ∈ W, A v ∈ (extChartAt I p).target := fun v hv => (hrsub hv).1
   have hUV : U ⊆ V := by

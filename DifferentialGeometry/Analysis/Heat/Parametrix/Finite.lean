@@ -77,10 +77,11 @@ theorem contMDiffOn_heatParametrix
   apply ContMDiffOn.mul
   · apply contMDiffOn_const.mul
     apply Real.contDiff_exp.contMDiff.comp_contMDiffOn
-    exact ((contMDiffOn_branchEnergy B).mono (fun _ h => h.1)).neg.div_const (2 * t)
+    exact ((contMDiffOn_branchEnergy B).mono inter_subset_left).neg.div_const (2 * t)
   · intro q hq
-    exact ContMDiffWithinAt.sum fun k _ => contMDiffWithinAt_const.mul
-      ((contMDiffOn_heatParametrixCoefficient g p k).mono (fun _ h => h.2) q hq)
+    exact ContMDiffWithinAt.sum (t := Finset.range (N + 1))
+      fun k _ => (contMDiffWithinAt_const (c := t ^ k)).mul
+      ((contMDiffOn_heatParametrixCoefficient g p k).mono inter_subset_right q hq)
 
 theorem laplacian_heatParametrix
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}

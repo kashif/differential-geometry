@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
 noncomputable section
 

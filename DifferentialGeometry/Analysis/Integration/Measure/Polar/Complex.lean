@@ -89,7 +89,7 @@ theorem ae_ae_comp_polarCoord_symm {P : ℂ → Prop} (hP : ∀ᵐ z ∂volume, 
   have heq : Icc r R ×ˢ Ioo (-Real.pi) Real.pi =ᵐ[volume]
       Icc r R ×ˢ Icc (-Real.pi) Real.pi := by
     rw [Measure.volume_eq_prod]
-    exact Measure.set_prod_ae_eq EventuallyEq.rfl Ioo_ae_eq_Icc
+    exact Measure.set_prod_ae_eq (by rfl) Ioo_ae_eq_Icc
   rw [Measure.restrict_congr_set heq, Measure.volume_eq_prod, ← Measure.prod_restrict] at h
   exact Measure.ae_ae_of_ae_prod h
 
@@ -108,7 +108,7 @@ theorem ae_ae_comp_circleMap_normalized {P : ℂ → Prop} (hP : ∀ᵐ z ∂vol
     {r R : ℝ} (hr : 0 < r) :
     ∀ᵐ ρ ∂volume.restrict (Icc r R), ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1),
       P (circleMap 0 ρ (2 * Real.pi * t - Real.pi)) := by
-  have hq : Measure.QuasiMeasurePreserving (fun t : ℝ => 2 * Real.pi * t - Real.pi)
+  have hq : QuasiMeasurePreserving (fun t : ℝ => 2 * Real.pi * t - Real.pi)
       volume volume := by
     simpa only [Function.comp_def, smul_eq_mul, sub_eq_add_neg] using
       ((measurePreserving_add_right volume (-Real.pi)).quasiMeasurePreserving.comp

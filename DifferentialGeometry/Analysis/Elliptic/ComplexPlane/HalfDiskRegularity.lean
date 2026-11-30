@@ -126,8 +126,9 @@ private theorem halfDisk_cutoff_of_holder_laplacian
   have hSconv : Convex ℝ S := by
     rw [hSeq]
     exact (convex_closedBall (0 : ℂ) R).inter (convex_halfSpace_im_ge 0)
-  have hSopen : IsOpen {z : ℂ | ‖z‖ < R ∧ 0 < z.im} :=
-    (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const Complex.continuous_im)
+  have hSopen : IsOpen {z : ℂ | ‖z‖ < R ∧ 0 < z.im} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const Complex.continuous_im)
   have hSn {z : ℂ} (hz : ‖z‖ < R) (hi : 0 < z.im) : S ∈ 𝓝 z :=
     mem_of_superset (hSopen.mem_nhds ⟨hz, hi⟩) (fun w hw => ⟨hw.1.le, hw.2.le⟩)
   have hSnw {z : ℂ} (hz : ‖z‖ < R) : S ∈ 𝓝[Q] z := by
@@ -223,7 +224,7 @@ theorem exists_contDiff_two_extension_halfDisk_of_dirichlet
 private theorem upper_unique_diff : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
   apply uniqueDiffOn_convex (convex_halfSpace_im_ge 0)
   refine ⟨Complex.I, mem_interior_iff_mem_nhds.mpr ?_⟩
-  exact mem_of_superset ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds
+  exact mem_of_superset ((isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds
     (by simp : (0 : ℝ) < Complex.I.im)) (fun z hz => (show 0 < z.im from hz).le)
 
 private theorem fderivWithin_normal_ballCutoff_smul_eq_zero

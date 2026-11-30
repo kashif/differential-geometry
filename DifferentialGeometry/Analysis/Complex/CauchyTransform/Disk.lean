@@ -19,9 +19,8 @@ private theorem closedBall_ae_ball (a : ℂ) (R : ℝ) :
     rw [ae_iff]
     simpa only [not_not, Set.ofPred_mem_eq] using Measure.addHaar_sphere volume a R
   filter_upwards [hs] with w hw
-  exact propext (by
-    change dist w a ≤ R ↔ dist w a < R
-    exact ⟨fun h => lt_of_le_of_ne h hw, le_of_lt⟩)
+  change dist w a ≤ R ↔ dist w a < R
+  exact ⟨fun h => lt_of_le_of_ne h hw, le_of_lt⟩
 
 private theorem integrableOn_norm_rpow {q : ℝ} (hq : q < 2) (R : ℝ) :
     IntegrableOn (fun w : ℂ => ‖w‖ ^ (-q)) (ball 0 R) := by

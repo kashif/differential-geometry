@@ -89,7 +89,11 @@ private theorem exists_pos_boundary_oscillation_lt_of_energy_bound_at
       F (circleMap (-1) ρ (Real.arccos (ρ / 2)))‖ < η at hcl
     rw [he1, he2] at hcl
     convert hcl using 2
-    congr 1 <;> dsimp only [a] <;> field_simp
+    have h1 : 2 * Real.pi * (1 - a / Real.pi) = 2 * Real.pi - 2 * Real.arccos (ρ / 2) := by
+      dsimp only [a]; field_simp
+    have h2 : 2 * Real.pi * (a / Real.pi) = 2 * Real.arccos (ρ / 2) := by
+      dsimp only [a]; field_simp
+    rw [h1, h2]
   have hsin : s ∈ Icc (d + a / Real.pi) (d + (1 - a / Real.pi)) := by
     have hs' : s - d ∈ Icc (1 / 2 - r / (2 * Real.pi)) (1 / 2 + r / (2 * Real.pi)) := by
       constructor <;> dsimp only [d] <;> linarith [hs.1, hs.2]

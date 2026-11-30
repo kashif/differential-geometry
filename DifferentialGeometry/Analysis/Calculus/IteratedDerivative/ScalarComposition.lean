@@ -38,10 +38,10 @@ theorem contDiff_scalarJetComposition (n : ℕ) {m : ℕ∞ω} :
   apply ContDiff.smul
   · apply contDiff_prod
     intro j _
-    exact (contDiff_apply 𝕜 𝕜
+    exact (contDiff_apply 𝕜 (fun _ : Fin (n + 1) => 𝕜)
       (⟨c.partSize j, Nat.lt_succ_of_le (c.partSize_le j)⟩ : Fin (n + 1))).comp
       contDiff_fst
-  · exact (contDiff_apply 𝕜 F
+  · exact (contDiff_apply 𝕜 (fun _ : Fin (n + 1) => F)
       (⟨c.length, Nat.lt_succ_of_le c.length_le⟩ : Fin (n + 1))).comp
       contDiff_snd
 

@@ -113,11 +113,12 @@ private theorem integral_log_directional_test {ψ : ℂ → ℝ}
     locallyIntegrable_log_norm_complex.integrable_smul_right_of_hasCompactSupport
       ((hψ.continuous_fderiv (by norm_num)).clm_apply continuous_const)
       (hcψ.fderiv_apply ℝ v)
-  have hi₂ : Integrable (fun z : ℂ => ψ z * logGradient z v) :=
-    (locallyIntegrable_logGradient_apply v).integrable_smul_left_of_hasCompactSupport
-      hψ.continuous hcψ
+  have hi₂ : Integrable (fun z : ℂ => ψ z * logGradient z v) := by
+    simpa only [smul_eq_mul] using
+      ((locallyIntegrable_logGradient_apply v).integrable_smul_left_of_hasCompactSupport
+        hψ.continuous hcψ :)
   let f (z : ℂ) := Real.log ‖z‖ * fderiv ℝ ψ z v + ψ z * logGradient z v
-  have hi : Integrable f := hi₁.add hi₂
+  have hi : Integrable f := hi₁.fun_add hi₂
   obtain ⟨R, hR, hs⟩ := hcψ.isBounded.subset_ball_lt 0 (0 : ℂ)
   have hout (z : ℂ) (hz : R ≤ ‖z‖) : z ∉ tsupport ψ := by
     intro hm
@@ -259,9 +260,10 @@ theorem integrable_and_integral_truncatedLogKernel_directional_test
     locallyIntegrable_log_norm_complex.integrable_smul_right_of_hasCompactSupport
       (hφ.continuous.mul ((hχ.continuous_fderiv (by norm_num)).clm_apply continuous_const))
       hcφ.mul_right
-  have hc : Integrable c :=
-    (locallyIntegrable_logGradient_apply v).integrable_smul_left_of_hasCompactSupport
-      (hχ.continuous.mul hφ.continuous) hcχ.mul_right
+  have hc : Integrable c := by
+    simpa only [smul_eq_mul] using
+      ((locallyIntegrable_logGradient_apply v).integrable_smul_left_of_hasCompactSupport
+        (hχ.continuous.fun_mul hφ.continuous) hcχ.mul_right :)
   have hweak := integral_log_directional_test (hχ.mul hφ) hcχ.mul_right v
   have hexp : (fun z : ℂ => Real.log ‖z‖ * fderiv ℝ (fun q => χ q * φ q) z v) =
       fun z => a z + b z := by
@@ -283,7 +285,7 @@ theorem integrable_and_integral_truncatedLogKernel_directional_test
       smul_eq_mul, b, c]
     ring
   rw [he₁, he₂]
-  refine ⟨ha.const_mul _, (hb.add hc).const_mul _, ?_⟩
+  refine ⟨ha.const_mul _, (hb.fun_add hc).const_mul _, ?_⟩
   rw [integral_const_mul, integral_const_mul, integral_add hb hc]
   change (∫ z, a z) + (∫ z, b z) = -(∫ z, c z) at hweak
   linear_combination (-(2 * Real.pi)⁻¹) * hweak

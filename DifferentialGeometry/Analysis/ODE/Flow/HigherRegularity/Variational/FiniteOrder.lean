@@ -255,7 +255,7 @@ theorem exists_norm_fderiv_le_along_flow_joint
   use ‖fderiv ℝ (f p.2) (Φ p)‖, norm_nonneg _
   intro x hx τ hτ
   have hmem : ((x, τ) : E × ℝ) ∈ (closedBall x₀ ρ) ×ˢ (Icc tmin tmax) := ⟨hx, hτ⟩
-  exact hp_max hmem
+  exact isMaxOn_iff.mp hp_max (x, τ) hmem
 
 omit [CompleteSpace E] in
 theorem exists_lipschitzOnWith_closedBall_of_C1
@@ -293,7 +293,7 @@ theorem exists_lipschitzOnWith_closedBall_of_C1
       intro x hx
       have hmem : ((t, x) : ℝ × E) ∈ (Icc a b) ×ˢ (closedBall x₀ ρ) :=
         Set.mem_prod.mpr ⟨ht, hx⟩
-      have : ‖fderiv ℝ (f t) x‖ ≤ C := hp_max hmem
+      have : ‖fderiv ℝ (f t) x‖ ≤ C := isMaxOn_iff.mp hp_max (t, x) hmem
       rw [← NNReal.coe_le_coe]
       change ‖fderiv ℝ (f t) x‖ ≤ C
       exact this

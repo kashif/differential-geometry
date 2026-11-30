@@ -86,6 +86,7 @@ theorem holderWith_restrict_of_norm_le_of_lipschitzOnWith
           _ ≤ (L : Real) *
               ((epsilon : Real) ^ ((1 : NNReal) - alpha : Real) *
                 dist x y ^ (alpha : Real)) := by
+            have h1a : 0 ≤ ((1 : NNReal) - alpha : Real) := by linarith
             gcongr
           _ = (L : Real) * (epsilon : Real) ^
               ((1 : NNReal) - alpha : Real) *

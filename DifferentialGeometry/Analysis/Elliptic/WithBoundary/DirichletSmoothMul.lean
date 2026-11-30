@@ -414,7 +414,7 @@ private lemma norm_smoothScalarDirichletMulFun_sq_le_of_bound
     have hlhs := integrable_inner_grad_self g (smoothScalarDirichletMulFun g φ v)
     have hgradv := integrable_inner_grad_self g v
     have hl2v := integrable_toFun_sq g v
-    have hrhs := (hgradv.const_mul (2 * C)).add (hl2v.const_mul (2 * C))
+    have hrhs := (hgradv.const_mul (2 * C)).fun_add (hl2v.const_mul (2 * C))
     have hmono := integral_mono_ae hlhs hrhs
       (Filter.Eventually.of_forall hgradmul)
     change _ ≤ ∫ x, 2 * C * g.inner x (gradFun (I := I_half n) g v.toFun x)

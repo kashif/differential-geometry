@@ -40,7 +40,7 @@ private theorem integral_mul_heatKernel_diagonal_sub_leading_eq
         Geometry.Curvature.metricScalarAt g x / (24 * Real.pi))
           ∂riemannianVolumeMeasure (I := I) (M := M) g := by
   have hkernel : Continuous (fun x => heatKernel g t x x) :=
-    (continuousOn_heatKernel g).comp_continuous
+    (continuousOn_heatKernel g).comp_continuous (f := fun x => (t, (x, x)))
       (continuous_const.prodMk (continuous_id.prodMk continuous_id))
       (fun _ => ⟨ht, mem_univ _⟩)
   have hcurv : Continuous (fun x => Geometry.Curvature.metricScalarAt g x) :=

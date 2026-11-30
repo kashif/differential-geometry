@@ -157,18 +157,18 @@ theorem curve_mdiff_local
     rw [mdifferentiableAt_iff_differentiableAt]
     exact hur'.differentiableAt
   have hshift : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s ↦ alpha (a + s)) r := by
+    have htar_nhds : u.toFun ⁻¹' (extChartAt I p).target ∈ 𝓝 r :=
+      Filter.mem_of_superset hIcc fun s hs ↦ by
+        change u.toFun s ∈ (extChartAt I p).target
+        rw [hrep hs]
+        exact (extChartAt I p).map_source (by
+          rw [extChartAt_source]
+          apply hsrc
+          constructor
+          · linarith [hs.1]
+          · linarith [hs.2])
     have hpre : u.toFun ⁻¹' range I ∈ 𝓝 r :=
-      Filter.mem_of_superset
-        (Filter.mem_of_superset hIcc fun s hs ↦ by
-          change u.toFun s ∈ (extChartAt I p).target
-          rw [hrep hs]
-          exact (extChartAt I p).map_source (by
-            rw [extChartAt_source]
-            apply hsrc
-            constructor
-            · linarith [hs.1]
-            · linarith [hs.2]))
-        fun _ hy ↦ extChartAt_target_subset_range p hy
+      Filter.mem_of_superset htar_nhds fun _ hy ↦ extChartAt_target_subset_range p hy
     have hcomp : MDifferentiableAt 𝓘(ℝ, ℝ) I ((extChartAt I p).symm ∘ u.toFun) r :=
       mdifferentiableWithinAt_univ.mp
         (MDifferentiableWithinAt.comp_of_preimage_mem_nhdsWithin (x := r)

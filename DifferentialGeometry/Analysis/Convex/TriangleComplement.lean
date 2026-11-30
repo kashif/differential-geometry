@@ -25,8 +25,9 @@ theorem triangle_complement_sides {E : Type*} [NormedAddCommGroup E] [NormedSpac
   have hN : IsOpen N :=
     (isOpen_interior.inter
       (isOpen_lt continuous_const (b.coord 2).continuous_of_finiteDimensional)).union
-      (hB.isOpen_compl.inter
-        ((isOpen_lt continuous_const (b.coord 0).continuous_of_finiteDimensional).inter
+      (hB.isOpen_compl.inter (by
+        rw [Set.ofPred_and]
+        exact (isOpen_lt continuous_const (b.coord 0).continuous_of_finiteDimensional).inter
           (isOpen_lt continuous_const (b.coord 1).continuous_of_finiteDimensional)))
   have hweak (p : E) (hpN : p ∈ N) : p ∈ B ↔ min (b.coord 0 p) (b.coord 1 p) ≤ 0 := by
     rcases hpN with hp | hp

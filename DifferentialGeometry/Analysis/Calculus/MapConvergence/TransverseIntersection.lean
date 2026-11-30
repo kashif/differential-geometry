@@ -151,11 +151,11 @@ theorem not_surjective_coprod_fderiv_of_injective_c1_limit
   have habV : (a, b) ∈ V := ⟨⟨ha, hb⟩, hab⟩
   have hH : ∀ᶠ n in atTop, DifferentiableOn ℝ (H n) V := by
     filter_upwards [hf] with n hn
-    exact ((hn.comp differentiableOn_fst (fun p hp => hp.1.1)).sub
-      (hn.comp differentiableOn_snd (fun p hp => hp.1.2)))
+    exact ((hn.comp differentiableOn_fst (fun (p : E × E) (hp : p ∈ V) => hp.1.1)).sub
+      (hn.comp differentiableOn_snd (fun (p : E × E) (hp : p ∈ V) => hp.1.2)))
   have hH₀ : ContDiffOn ℝ 1 H₀ V :=
-    (hf₀.comp contDiffOn_fst (fun p hp => hp.1.1)).sub
-      (hf₀.comp contDiffOn_snd (fun p hp => hp.1.2))
+    (hf₀.comp contDiffOn_fst (fun (p : E × E) (hp : p ∈ V) => hp.1.1)).sub
+      (hf₀.comp contDiffOn_snd (fun (p : E × E) (hp : p ∈ V) => hp.1.2))
   have hHv : ∀ p ∈ V, Tendsto (fun n => H n p) atTop (𝓝 (H₀ p)) :=
     fun p hp => (hval p.1 hp.1.1).sub (hval p.2 hp.1.2)
   have hHd : ∀ K : Set (E × E), IsCompact K → K ⊆ V →

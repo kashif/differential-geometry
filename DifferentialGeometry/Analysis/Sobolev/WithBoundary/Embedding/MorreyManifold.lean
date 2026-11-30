@@ -555,7 +555,7 @@ private lemma eLpNorm_chartSmoothExt_pou_mul_restrict_ball
       exact image_eq_zero_of_notMem_tsupport hy_off_tsupp
   calc eLpNorm h q (volume.restrict BR)
       = eLpNorm (BR.indicator h) q volume :=
-        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas).symm
+        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas.nullMeasurableSet).symm
     _ = eLpNorm h q volume := by rw [← h_eq_BR]
 
 private lemma eLpNorm_norm_fderiv_chartSmoothExt_pou_mul_restrict_ball
@@ -593,7 +593,7 @@ private lemma eLpNorm_norm_fderiv_chartSmoothExt_pou_mul_restrict_ball
       rw [h_fderiv_zero, norm_zero]
   calc eLpNorm fnNorm q (volume.restrict BR)
       = eLpNorm (BR.indicator fnNorm) q volume :=
-        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas).symm
+        (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas.nullMeasurableSet).symm
     _ = eLpNorm fnNorm q volume := by rw [← h_eq_BR]
 
 private lemma chartSmoothExt_ae_eq_chartPushed_interior
@@ -678,7 +678,7 @@ private lemma eLpNorm_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_interior
   calc eLpNorm h q volume
       = eLpNorm (IntΩ.indicator h) q volume := by rw [← h_eq_IntΩ]
     _ = eLpNorm h q (volume.restrict IntΩ) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict hIntΩ_meas
+        eLpNorm_indicator_eq_eLpNorm_restrict hIntΩ_meas.nullMeasurableSet
 
 private lemma eLpNorm_norm_fderiv_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_interior
     {u : M → ℝ} (h_int : AllChartsInteriorSupport (n := n) (M := M) u)
@@ -741,7 +741,7 @@ private lemma eLpNorm_norm_fderiv_chartSmoothExt_pou_mul_restrict_ball_eq_restri
   calc eLpNorm fnNorm q volume
       = eLpNorm (IntΩ.indicator fnNorm) q volume := by rw [← h_eq_IntΩ]
     _ = eLpNorm fnNorm q (volume.restrict IntΩ) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict hIntΩ_meas
+        eLpNorm_indicator_eq_eLpNorm_restrict hIntΩ_meas.nullMeasurableSet
 
 private lemma eLpNorm_fderiv_apply_chartSmoothExt_pou_mul_restrict_ball_eq_restrict_interior
     {u : M → ℝ} (h_int : AllChartsInteriorSupport (n := n) (M := M) u)
@@ -823,11 +823,11 @@ private lemma eLpNorm_fderiv_apply_chartSmoothExt_pou_mul_restrict_ball_eq_restr
   calc
     eLpNorm df q (volume.restrict BR) =
         eLpNorm (BR.indicator df) q volume :=
-      (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas).symm
+      (eLpNorm_indicator_eq_eLpNorm_restrict hBR_meas.nullMeasurableSet).symm
     _ = eLpNorm df q volume := by rw [← h_eq_BR]
     _ = eLpNorm (IntΩ.indicator df) q volume := by rw [← h_eq_IntΩ]
     _ = eLpNorm df q (volume.restrict IntΩ) :=
-      eLpNorm_indicator_eq_eLpNorm_restrict hIntΩ_meas
+      eLpNorm_indicator_eq_eLpNorm_restrict hIntΩ_meas.nullMeasurableSet
 
 private lemma eLpNorm_chartSmoothExt_ball_le_wkpNormChart
     (g : DifferentialGeometry.SmoothRiemannianMetric I_hs M)

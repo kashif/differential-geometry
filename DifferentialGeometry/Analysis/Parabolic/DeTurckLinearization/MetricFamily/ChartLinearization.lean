@@ -260,8 +260,7 @@ private lemma s_contDiffAt_chartInvGramOnE
             (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam s) α x).adjugate) k l = _
     rw [Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv]
   rw [hcongr]
-  refine ContDiffAt.mul ?_ (s_contDiffAt_adjugate (I := I) hfam k l hy)
-  exact (contDiffAt_inv _ hdet_ne).comp 0 hdet_smooth
+  exact (hdet_smooth.inv hdet_ne).mul (s_contDiffAt_adjugate (I := I) hfam k l hy)
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -353,7 +352,7 @@ private lemma joint_contDiffAt_chartInvGramOnE
             (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α ((extChartAt I α).symm p.2)).adjugate) k l = _
     rw [Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv]
   rw [hcongr]
-  exact ((contDiffAt_inv _ hdet_ne).comp (0, y₀) hdet).mul (hadj k l)
+  exact (hdet.inv hdet_ne).mul (hadj k l)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [I.Boundaryless] in
@@ -723,9 +722,8 @@ private lemma hasDerivAt_partial_chartInvGramOnE
     funext s
     rw [partialDeriv_chartInvGramOnE_eq (I := I) (gfam s) α y m j p hy]
   rw [heq]
-  refine HasDerivAt.neg ?_
-  refine HasDerivAt.fun_sum (fun a _ => ?_)
-  refine HasDerivAt.fun_sum (fun b _ => ?_)
+  refine (HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun a _ =>
+    HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun b _ => ?_).neg
   have hG1 := hasDerivAt_chartInvGramOnE (I := I) hfam j a hy
   have hG2 := hasDerivAt_chartInvGramOnE (I := I) hfam b p hy
   have hGd := hasDerivAt_partial_chartGramOnE (I := I) hfam a b m hy
@@ -773,19 +771,18 @@ private lemma christoffelFirstOrderCorrection_differentiableAt
   unfold christoffelFirstOrderCorrection
   refine DifferentiableAt.const_mul ?_ _
   refine DifferentiableAt.fun_sum (fun l _ => ?_)
-  refine DifferentiableAt.mul ?_ ?_
-  · refine DifferentiableAt.neg ?_
-    refine DifferentiableAt.fun_sum (fun q _ => ?_)
-    refine DifferentiableAt.fun_sum (fun p _ => ?_)
-    refine DifferentiableAt.mul (DifferentiableAt.mul ?_ ?_) ?_
-    · exact chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k p hy
-    · exact (h.differentiableAt p q y₀)
-    · exact chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy
-  · unfold chartChristoffelBracket
-    refine DifferentiableAt.sub (DifferentiableAt.add ?_ ?_) ?_
-    · exact partial_chartGramOnE_differentiableAt (I := I) g₀ α i l j hy
-    · exact partial_chartGramOnE_differentiableAt (I := I) g₀ α j l i hy
-    · exact partial_chartGramOnE_differentiableAt (I := I) g₀ α l i j hy
+  have hcb : DifferentiableAt ℝ (fun y => chartChristoffelBracket (I := I) g₀ α i j l y) y₀ := by
+    unfold chartChristoffelBracket
+    exact ((partial_chartGramOnE_differentiableAt (I := I) g₀ α i l j hy).add
+      (partial_chartGramOnE_differentiableAt (I := I) g₀ α j l i hy)).sub
+      (partial_chartGramOnE_differentiableAt (I := I) g₀ α l i j hy)
+  refine DifferentiableAt.mul ?_ hcb
+  refine (DifferentiableAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun q _ =>
+    DifferentiableAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun p _ => ?_).neg
+  refine DifferentiableAt.mul (DifferentiableAt.mul ?_ ?_) ?_
+  · exact chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k p hy
+  · exact (h.differentiableAt p q y₀)
+  · exact chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -867,11 +864,12 @@ private lemma chartChristoffel_differentiableAt
   rw [heq]
   refine DifferentiableAt.const_mul ?_ _
   refine DifferentiableAt.fun_sum (fun l _ => ?_)
-  refine DifferentiableAt.mul (chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy) ?_
-  unfold chartChristoffelBracket
-  exact ((partial_chartGramOnE_differentiableAt (I := I) g α i l j hy).add
-    (partial_chartGramOnE_differentiableAt (I := I) g α j l i hy)).sub
-    (partial_chartGramOnE_differentiableAt (I := I) g α l i j hy)
+  have hcb : DifferentiableAt ℝ (fun y => chartChristoffelBracket (I := I) g α i j l y) y₀ := by
+    unfold chartChristoffelBracket
+    exact ((partial_chartGramOnE_differentiableAt (I := I) g α i l j hy).add
+      (partial_chartGramOnE_differentiableAt (I := I) g α j l i hy)).sub
+      (partial_chartGramOnE_differentiableAt (I := I) g α l i j hy)
+  exact (chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy).mul hcb
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1114,9 +1112,8 @@ private lemma deTurckVFFirstOrderCorrection_differentiableAt
   refine DifferentiableAt.fun_sum (fun a _ => ?_)
   refine DifferentiableAt.fun_sum (fun b _ => ?_)
   refine DifferentiableAt.add (DifferentiableAt.mul ?_ ?_) ?_
-  · refine DifferentiableAt.neg ?_
-    refine DifferentiableAt.fun_sum (fun q _ => ?_)
-    refine DifferentiableAt.fun_sum (fun p _ => ?_)
+  · refine (DifferentiableAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun q _ =>
+      DifferentiableAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun p _ => ?_).neg
     exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a p hy).mul
       (h.differentiableAt p q y₀)).mul
       (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
@@ -1480,8 +1477,8 @@ private lemma partialDeriv_christoffelFirstOrderCorrection_vanish
   have hC_diff : ∀ l : Fin (Module.finrank ℝ E), DifferentiableAt ℝ (C l) y := by
     intro l
     rw [hC]
-    refine DifferentiableAt.neg ?_
-    refine DifferentiableAt.fun_sum (fun q _ => DifferentiableAt.fun_sum (fun r _ => ?_))
+    refine (DifferentiableAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun q _ =>
+      DifferentiableAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun r _ => ?_).neg
     exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k r hy).mul
       (h.differentiableAt r q y)).mul
       (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy)
@@ -1533,8 +1530,8 @@ private lemma partialDeriv_deTurckVFFirstOrderCorrection_vanish
         chartInvGramOnE (I := I) g₀ α q b y') with hC
   have hC_diff : ∀ a b : Fin (Module.finrank ℝ E), DifferentiableAt ℝ (C a b) y := by
     intro a b; rw [hC]
-    refine DifferentiableAt.neg ?_
-    refine DifferentiableAt.fun_sum (fun q _ => DifferentiableAt.fun_sum (fun r _ => ?_))
+    refine (DifferentiableAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun q _ =>
+      DifferentiableAt.fun_sum (u := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) fun r _ => ?_).neg
     exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a r hy).mul
       (h.differentiableAt r q y)).mul
       (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)

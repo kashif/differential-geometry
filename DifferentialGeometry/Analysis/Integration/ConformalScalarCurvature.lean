@@ -39,7 +39,7 @@ theorem integral_inner_gradientFun_metricScalarAt_eq_zero_of_conformal_of_local_
   have hzero {t : ℝ} (ht : 0 < t) :
       (∫ x, divergenceG g X x * (heatKernel g t x x - 1 / (4 * Real.pi * t)) ∂μ) = 0 := by
     have hkernel : Continuous (fun x => heatKernel g t x x) :=
-      (continuousOn_heatKernel g).comp_continuous
+      (continuousOn_heatKernel g).comp_continuous (f := fun x => (t, (x, x)))
         (continuous_const.prodMk (continuous_id.prodMk continuous_id))
         (fun _ => ⟨ht, mem_univ _⟩)
     have hprod : Integrable (fun x => divergenceG g X x * heatKernel g t x x) μ :=

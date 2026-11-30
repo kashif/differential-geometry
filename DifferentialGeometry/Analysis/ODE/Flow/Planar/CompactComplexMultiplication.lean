@@ -19,7 +19,9 @@ theorem exists_compact_isotopy_realizing_complex_mul
   let v : ℂ → ℂ := fun z ↦ Complex.log a * z
   let Γ : ℂ × ℝ → ℂ := fun q ↦ Complex.exp ((q.2 : ℂ) * Complex.log a) * q.1
   have hv : ContDiff ℝ ∞ v := contDiff_const.mul contDiff_id
-  have hΓ : Continuous Γ := by fun_prop
+  have hΓ : Continuous Γ :=
+    (Complex.continuous_exp.comp ((Complex.continuous_ofReal.comp continuous_snd).fun_mul
+      continuous_const)).fun_mul continuous_fst
   have hzero (z : ℂ) : Γ (z, 0) = z := by simp [Γ]
   have hfixed (t : ℝ) (_ : t ∈ Icc (0 : ℝ) 1) : Γ (0, t) = 0 := by simp [Γ]
   have hderiv (z : ℂ) (t : ℝ) (_ : t ∈ Icc (0 : ℝ) 1) :

@@ -26,7 +26,8 @@ private theorem norm_le_halfDiskBarrier_of_norm_laplacian_le
   have hc : 0 ≤ c := div_nonneg hβ (by linarith)
   have hA : 0 ≤ A := add_nonneg hδ (mul_nonneg hc (sq_nonneg δ))
   have hs : IsOpen s :=
-    (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const Complex.continuous_im)
+    (isOpen_lt continuous_norm (continuous_const (y := R))).inter
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im)
   have hK : IsClosed K :=
     (isClosed_le continuous_norm continuous_const).inter (isClosed_le continuous_const Complex.continuous_im)
   have hcl : closure s ⊆ K := closure_minimal (fun _ hz => ⟨hz.1.le, hz.2.le⟩) hK

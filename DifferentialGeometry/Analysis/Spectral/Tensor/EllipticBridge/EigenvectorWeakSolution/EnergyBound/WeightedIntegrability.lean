@@ -116,7 +116,7 @@ theorem memLp_chartPulledWeightedMeasure_of_memLp_volume_of_ae_zero_off_compact
     · rw [Set.indicator_of_mem hyK]
     · rw [Set.indicator_of_notMem hyK, hy hyK]
   refine MemLp.ae_eq h_ind.symm ?_
-  rw [memLp_indicator_iff_restrict hK_meas]
+  rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
   rw [Measure.restrict_restrict hK_meas, Set.inter_eq_self_of_subset_left hK_in]
   obtain ⟨c, _hc_pos, h_le⟩ :=
     chartPulledWeightedMeasure_restrict_le_volume_of_compact (I := I) (M := M)

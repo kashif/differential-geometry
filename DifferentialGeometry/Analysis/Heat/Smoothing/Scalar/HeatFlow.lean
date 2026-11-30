@@ -4230,7 +4230,7 @@ private lemma deriv_integral_timeDerivField
     have hcont : Continuous (fun x : M => F' t x) :=
       by
         rw [← continuousOn_univ]
-        exact hF'cont.comp
+        exact hF'cont.comp (f := fun x : M => (t, x))
           ((continuous_const : Continuous (fun _ : M => t)).continuousOn.prodMk continuousOn_id)
           (by intro x hx; exact ⟨ht, Set.mem_univ x⟩)
     have hint : Integrable (fun x : M => F' t x) (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -4252,7 +4252,7 @@ private lemma deriv_integral_timeDerivField
       rw [← hR]
       exact hconv
     simpa [hconv'] using hmain
-  simpa [Fv, F', ContinuousLinearMap.smulRightL] using hderiv
+  simpa [Fv, F', ContinuousLinearMap.smulRightL_apply_apply] using hderiv
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
@@ -4956,8 +4956,9 @@ private lemma iteratedDeriv_scalarForcedCoeff_rec
   set c : ℝ → ℝ := fun s => scalarForcedCoeff (I := I) (M := M) g u₀ f i s
   set cf : ℝ → ℝ := fun s => scalarForcingCoeff (I := I) (M := M) g f i s
   have hdc_eq : (fun s : ℝ => deriv c s) =ᶠ[𝓝 t] (fun s : ℝ => -lam_i * c s + cf s) := by
-    filter_upwards [isOpen_Ioi.mem_nhds ht] with s hs
-    have hder := scalarForcedCoeff_hasDerivAt (I := I) (M := M) g u₀ hf.continuous hs i
+    filter_upwards [isOpen_Ioi.mem_nhds (show t ∈ Set.Ioi 0 from ht)] with s hs
+    have hder := scalarForcedCoeff_hasDerivAt (I := I) (M := M) g u₀ hf.continuous
+      (show 0 < s from hs) i
     dsimp [c, cf, lam_i]
     rw [hder.deriv]
   have hcd : ContDiffAt ℝ (j : ℕ∞) c t := by
@@ -8612,9 +8613,9 @@ private lemma scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci_of_enorm
     rfl
   have : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := hcrb
   let RBENorm : ∀ x : M, ENorm (TangentSpace I x) := fun x =>
-    (@SeminormedAddGroup.toContinuousENorm (TangentSpace I x)
+    @NNNorm.toENorm (TangentSpace I x) (@SeminormedAddGroup.toNNNorm (TangentSpace I x)
       (@SeminormedAddCommGroup.toSeminormedAddGroup (TangentSpace I x)
-        (@NormedAddCommGroup.toSeminormedAddCommGroup (TangentSpace I x) (RBNAG x)))).toENorm
+        (@NormedAddCommGroup.toSeminormedAddCommGroup (TangentSpace I x) (RBNAG x))))
   have hEnormRB : ∀ (x : M) (v : TangentSpace I x),
       @enorm (TangentSpace I x) (RBENorm x) v =
         ENNReal.ofReal (Real.sqrt (g.inner x v v)) := by

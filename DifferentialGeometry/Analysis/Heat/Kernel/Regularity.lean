@@ -26,7 +26,7 @@ private theorem exists_heatKernel_eq_scalarHeatFlow (g : SmoothRiemannianMetric 
   let : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
   have hcont : Continuous (fun z : M => heatKernel g a z y) :=
-    (continuousOn_heatKernel g).comp_continuous
+    (continuousOn_heatKernel g).comp_continuous (f := fun z : M => (a, (z, y)))
       (continuous_const.prodMk (continuous_id.prodMk continuous_const))
       (fun z => ⟨ha, Set.mem_univ _⟩)
   have hmem : MemLp (fun z : M => heatKernel g a z y) 2
@@ -49,7 +49,7 @@ private theorem exists_heatKernel_eq_scalarHeatFlow (g : SmoothRiemannianMetric 
 theorem contMDiffOn_heatKernel_left (g : SmoothRiemannianMetric I M) (y : M) :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun q : Real × M => heatKernel g q.1 q.2 y) (Ioi 0 ×ˢ univ) := by
-  exact (contMDiffOn_heatKernel g).comp
+  exact (contMDiffOn_heatKernel g).comp (f := fun q : Real × M => (q.1, (q.2, y)))
     (contMDiff_fst.prodMk (contMDiff_snd.prodMk contMDiff_const)).contMDiffOn
     (fun q hq => ⟨hq.1, mem_univ _⟩)
 

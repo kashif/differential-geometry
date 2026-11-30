@@ -21,7 +21,7 @@ variable {μ : Measure G} [IsHaarMeasure μ] [InnerRegular μ]
 
 theorem quasiMeasurePreserving_right (g : G) :
     QuasiMeasurePreserving (fun x : G => x * g) μ μ where
-  measurable := (continuous_mul_const g).measurable
+  aemeasurable := (continuous_mul_const g).measurable.aemeasurable
   absolutelyContinuous := by
     rw [map_right_mul_eq_modularCharacterFun_smul μ g]
     intro A hA
@@ -44,7 +44,7 @@ theorem modularCharacterFun_eq_one {F : Set G}
   have hpos : μ F ≠ 0 := hF.measure_ne_zero (NeZero.ne μ)
   have hq := quasiMeasurePreserving_right (μ := μ) g
   have hmap : μ.map (fun x : G => x * g) F = μ F := by
-    rw [Measure.map_apply₀ hq.measurable.aemeasurable
+    rw [Measure.map_apply₀ hq.aemeasurable
       (hF.nullMeasurableSet.mono_ac hq.absolutelyContinuous)]
     exact (isFundamentalDomain_preimage_right hF g).measure_eq hF
   rw [map_right_mul_eq_modularCharacterFun_smul μ g, Measure.smul_apply] at hmap

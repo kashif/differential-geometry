@@ -218,16 +218,13 @@ theorem concave_minimumRayleighQuotient3 :
     have hSB_nonempty : SB.Nonempty := ⟨matrixQuadraticForm3 B (WithLp.toLp 2 (fun i : Fin 3 => if i = 0 then (1 : ℝ) else 0)), ⟨_, hSphere, rfl⟩⟩
     have hSC_nonempty : SC.Nonempty := ⟨matrixQuadraticForm3 (a • A + b • B) (WithLp.toLp 2 (fun i : Fin 3 => if i = 0 then (1 : ℝ) else 0)), ⟨_, hSphere, rfl⟩⟩
     have hcontA : ContinuousOn (matrixQuadraticForm3 A) (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) := by
-      have hcont : Continuous (fun x : EuclideanSpace Real (Fin 3) => matrixQuadraticForm3 A x) :=
-        continuous_matrixQuadraticForm3.comp (continuous_const.prodMk continuous_id)
+      have hcont := continuous_matrixQuadraticForm3.comp ((continuous_const (y := A)).prodMk continuous_id)
       exact hcont.continuousOn
     have hcontB : ContinuousOn (matrixQuadraticForm3 B) (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) := by
-      have hcont : Continuous (fun x : EuclideanSpace Real (Fin 3) => matrixQuadraticForm3 B x) :=
-        continuous_matrixQuadraticForm3.comp (continuous_const.prodMk continuous_id)
+      have hcont := continuous_matrixQuadraticForm3.comp ((continuous_const (y := B)).prodMk continuous_id)
       exact hcont.continuousOn
     have hcontC : ContinuousOn (matrixQuadraticForm3 (a • A + b • B)) (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) := by
-      have hcont : Continuous (fun x : EuclideanSpace Real (Fin 3) => matrixQuadraticForm3 (a • A + b • B) x) :=
-        continuous_matrixQuadraticForm3.comp (continuous_const.prodMk continuous_id)
+      have hcont := continuous_matrixQuadraticForm3.comp ((continuous_const (y := a • A + b • B)).prodMk continuous_id)
       exact hcont.continuousOn
     have hSA_bdd : BddBelow SA := by
       dsimp [SA]
@@ -913,7 +910,7 @@ theorem euclideanMatrixSymmetrization_diag_eigenvalues₀ (ν : Fin 3 → ℝ) (
     ext i j
     dsimp [euclideanMatrixSymmetrization, euclideanToMatrix]
     by_cases h : i = j
-    · simp [h, matrixToEuclidean, Matrix.diagonal]
+    · simp [h, matrixToEuclidean, Matrix.diagonal, Function.swap]
       ring
     · simp [h, matrixToEuclidean, Matrix.diagonal, Ne.symm h]
   have hchar : (euclideanMatrixSymmetrization

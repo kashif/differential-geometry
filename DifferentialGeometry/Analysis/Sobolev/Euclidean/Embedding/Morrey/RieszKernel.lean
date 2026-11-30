@@ -289,7 +289,7 @@ theorem integral_norm_sub_rpow_ball_at_other_center
       ≤ ∫ y in Metric.ball x R', ‖x - y‖ ^ α ∂volume := by
         apply setIntegral_mono_set hint_origin
         · exact ae_of_all _ hnonneg
-        · exact hsub.eventuallyLE
+        · exact Filter.Eventually.of_forall hsub
     _ = (d : ℝ) * (volume (Metric.ball (0 : E) 1)).toReal *
           R' ^ ((d : ℝ) + α) / ((d : ℝ) + α) :=
         integral_norm_sub_rpow_ball_of_gt_neg_dim (d := d) hα hR'_pos x

@@ -146,7 +146,7 @@ theorem cutoff_mul_fChart_memLp_two
   have h_indicator_lp :
       MemLp ((tsupport χ).indicator (fun x => χ x * D.fChart x)) 2
         (volume : Measure EuclN) :=
-    (MeasureTheory.memLp_indicator_iff_restrict h_support_meas).mpr h_restrict_lp
+    (MeasureTheory.memLp_indicator_iff_restrict h_support_meas.nullMeasurableSet).mpr h_restrict_lp
   rw [h_indicator_eq] at h_indicator_lp
   exact h_indicator_lp
 

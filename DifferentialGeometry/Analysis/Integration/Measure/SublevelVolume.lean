@@ -234,7 +234,6 @@ theorem map_riemannianVolumeMeasure_sublevelMetric [T2Space M] [SigmaCompactSpac
   apply Measure.restrict_congr_set
   have hae := measure_eq_zero_iff_ae_notMem.mp (riemannianVolumeMeasure_levelSet_eq_zero I g f a hf hreg)
   filter_upwards [hae] with x hx
-  apply propext
   exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hx⟩
 
 theorem integral_sublevelMetric_eq_setIntegral [T2Space M] [SigmaCompactSpace M]

@@ -118,7 +118,7 @@ theorem map_riemannianVolumeMeasure_euclideanHalfSpaceMetric :
   rw [Measure.map_congr he, Measure.map_id]
   congr 1
   change Set.range (Subtype.val : Hhs → Ehs) = {x : Ehs | 0 ≤ x 0}
-  exact Subtype.range_coe
+  exact Subtype.range_coe_subtype
 
 private theorem coordinate_volume_preserving :
     MeasurePreserving (fun v : EuclideanSpace ℝ (Fin 1) => v 0)

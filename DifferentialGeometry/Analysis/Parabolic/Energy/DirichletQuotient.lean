@@ -299,7 +299,7 @@ theorem terminal_positive_of_dirichlet_quotient_bounds
       dsimp [bound]
       nlinarith
     · have hncont : ContinuousOn (fun s => frequency s + 1) (Icc a t) :=
-        (hfrequency.mono fun s hs => ⟨hs.1,hs.2.trans_lt ht.2⟩).add continuousOn_const
+        (hfrequency.mono fun (s : ℝ) (hs : s ∈ Icc a t) => ⟨hs.1,hs.2.trans_lt ht.2⟩).add continuousOn_const
       have hfreq' := le_exp_mul_of_deriv_le_mul hat hncont
         (fun s hs => (hN s ⟨hs.1,hs.2.trans ht.2⟩).add_const 1)
         (C := K + B) (fun s hs => by
@@ -366,7 +366,7 @@ theorem eq_zero_of_terminal_zero_of_dirichlet_quotient_bounds
     have hsub : Icc t c ⊆ Icc a b := fun s hs => ⟨ht.1.le.trans hs.1,hs.2.trans hc.2⟩
     have hsubopen : Ioo t c ⊆ Ioo a b := fun s hs => ⟨ht.1.trans hs.1,hs.2.trans_le hc.2⟩
     have hNcont : ContinuousOn N (Ico t c) :=
-      (hdirichlet.mono (fun s hs => ⟨ht.1.trans_le hs.1,hs.2.trans_le hc.2⟩)).div
+      (hdirichlet.mono (fun (s : ℝ) (hs : s ∈ Ico t c) => ⟨ht.1.trans_le hs.1,hs.2.trans_le hc.2⟩)).div
         ((henergy.mono hsub).mono Ico_subset_Icc_self) (fun s hs => (hpos s hs).ne')
     have hnpos : ∀ s ∈ Ico t c, 0 ≤ N s := fun s hs =>
       div_nonneg (hdnonneg s (hsub (Ico_subset_Icc_self hs))) (hpos s hs).le

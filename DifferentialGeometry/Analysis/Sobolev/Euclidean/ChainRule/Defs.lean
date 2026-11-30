@@ -99,9 +99,9 @@ lemma toFun_preimage_null
     (volume) Φ.differentiable_invFun.differentiableOn hs
 
 lemma toFun_quasiMeasurePreserving :
-    MeasureTheory.Measure.QuasiMeasurePreserving Φ.toFun
+    MeasureTheory.QuasiMeasurePreserving Φ.toFun
       (volume.restrict Ω) (volume.restrict Ω') := by
-  refine ⟨Φ.continuous_toFun.measurable, ?_⟩
+  refine ⟨Φ.continuous_toFun.measurable.aemeasurable, ?_⟩
   refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_
   intro s hs_meas hs_zero
   rw [MeasureTheory.Measure.restrict_apply hs_meas] at hs_zero

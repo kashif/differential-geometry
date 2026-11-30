@@ -122,8 +122,8 @@ private theorem integral_Ioo_eq_interval {F : Type*} [NormedAddCommGroup F]
 private theorem integral_angularTest_eq_zero {φ : ℂ → ℝ}
     (hφ : ContDiff ℝ 1 φ) {r : ℝ} (hr : 0 < r) :
     (∫ θ in Ioo (-Real.pi) Real.pi, angularTest φ r θ) = 0 := by
-  have hcont : Continuous (fun θ : ℝ => angularTest φ r θ) :=
-    (continuous_angularTest hφ).comp (continuous_const.prodMk continuous_id)
+  have hcont :=
+    (continuous_angularTest hφ).comp ((continuous_const (y := r)).prodMk continuous_id)
   have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun θ _ => hasDerivAt_angularTest hφ r θ)
     ((continuous_const.mul hcont).intervalIntegrable (-Real.pi) Real.pi)

@@ -74,16 +74,9 @@ theorem fderiv_diffQuot_apply_eq_diffQuot_partial
       HasFDerivAt (fun z : E => g (z + h • EuclideanSpace.single k 1))
         (fderiv ℝ g (y + h • EuclideanSpace.single k 1)) y := by
     intro y
-    have hcomp :=
-      (hg_at (y + h • EuclideanSpace.single k 1)).comp y (h_translate_at y)
-    have heq :
-        ((fderiv ℝ g (y + h • EuclideanSpace.single k 1)).comp
-          (ContinuousLinearMap.id ℝ E)) =
-          fderiv ℝ g (y + h • EuclideanSpace.single k 1) := by
-      ext z
-      rfl
-    rw [heq] at hcomp
-    exact hcomp
+    have hcomp := HasFDerivAt.comp (g := g) (f := fun z : E => z + h • EuclideanSpace.single k 1)
+      y (hg_at (y + h • EuclideanSpace.single k 1)) (h_translate_at y)
+    simpa only [Function.comp_def, ContinuousLinearMap.comp_id] using hcomp
   have h_diff_at : ∀ y : E,
       HasFDerivAt
         (fun z : E => g (z + h • EuclideanSpace.single k 1) - g z)

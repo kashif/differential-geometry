@@ -73,7 +73,7 @@ def metricCcTensorFib (g : SmoothRiemannianMetric I M) (x : M) : Tensor0SSpace 2
         fin_cases i <;>
           simp only [Fin.reduceFinMk, Fin.isValue, Function.update_self, ne_eq,
             Function.update_of_ne, h01, h10, not_false_eq_true, map_smul,
-            smul_apply]
+            smul_apply, RingHom.id_apply]
       cont := ((g.inner x).continuous.comp (continuous_apply 0)).clm_apply
         (continuous_apply 1) }
     : Tensor0SSpace 2 I x)

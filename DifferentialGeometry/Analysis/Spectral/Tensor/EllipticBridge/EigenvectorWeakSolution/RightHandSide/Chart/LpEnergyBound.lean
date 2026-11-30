@@ -132,8 +132,8 @@ private lemma eLpNorm_chartPulledWeighted_le_of_ae_zero_off_compact
     · rw [Set.indicator_of_mem hyK]
     · rw [Set.indicator_of_notMem hyK, hy hyK]
   rw [eLpNorm_congr_ae h_ind_w, eLpNorm_congr_ae h_ind_v,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas,
-    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas,
+    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet,
+    eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet,
     Measure.restrict_restrict_of_subset hK_in,
     Measure.restrict_restrict_of_subset hK_in]
   have h_mono :

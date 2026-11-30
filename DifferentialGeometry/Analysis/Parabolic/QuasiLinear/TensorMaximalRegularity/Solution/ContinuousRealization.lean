@@ -22,7 +22,7 @@ private theorem continuousOn_scalarH1PiToContinuous_apply
     ContinuousOn (fun p : AddCircle (1 : ℝ) × ℝ => scalarH1PiToContinuous g (f p.2) p.1)
       (univ ×ˢ K) := by
   exact (((scalarH1PiToContinuous g).continuous.comp_continuousOn hf).comp
-    continuousOn_snd (fun _ h => h.2)).eval continuousOn_fst
+    continuousOn_snd (fun _ h => (Set.mem_prod.mp h).2)).eval continuousOn_fst
 
 theorem exists_continuousOn_parameterDerivative_representative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
@@ -79,7 +79,7 @@ theorem exists_continuousOn_parameterDerivative_representative
     exact h
   refine ⟨fun t => D (w t), continuousOn_scalarH1PiToContinuous_apply g u.continuousOn_toFun,
     hd, ?_, ?_, hder, ?_⟩
-  · exact (hd.comp continuousOn_snd (fun _ h => h.2)).eval continuousOn_fst
+  · exact (hd.comp continuousOn_snd (fun _ h => (Set.mem_prod.mp h).2)).eval continuousOn_fst
   · intro t ht
     apply contDiff_one_iff_deriv.mpr
     refine ⟨fun x => (hder t ht x).differentiableAt, ?_⟩

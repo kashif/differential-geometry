@@ -110,12 +110,12 @@ lemma chartTransitionEuclid_preimage_overlap_null
 
 theorem chartTransitionEuclid_quasiMeasurePreserving_restrict
     [I.Boundaryless] (γ α : M) :
-    MeasureTheory.Measure.QuasiMeasurePreserving
+    MeasureTheory.QuasiMeasurePreserving
       (chartTransitionEuclidRestr (I := I) (M := M) γ α)
       ((volume : Measure EuclN).restrict
         (chartOverlapEuclid (I := I) (M := M) γ α))
       (volume : Measure EuclN) := by
-  refine ⟨chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α, ?_⟩
+  refine ⟨(chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α).aemeasurable, ?_⟩
   refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_
   intro s hs_meas hs_zero
   have h_overlap_meas : MeasurableSet (chartOverlapEuclid (I := I) (M := M) γ α) :=
@@ -148,13 +148,13 @@ theorem chartTransitionEuclidRestr_comp_ae_eq_restrict
           (chartOverlapEuclid (I := I) (M := M) γ α)]
       fun y => h (chartTransitionEuclidRestr (I := I) (M := M) γ α y) := by
   have h_qmp_into :
-      MeasureTheory.Measure.QuasiMeasurePreserving
+      MeasureTheory.QuasiMeasurePreserving
         (chartTransitionEuclidRestr (I := I) (M := M) γ α)
         ((volume : Measure EuclN).restrict
           (chartOverlapEuclid (I := I) (M := M) γ α))
         ((volume : Measure EuclN).restrict
           (chartOverlapEuclid (I := I) (M := M) α γ)) := by
-    refine ⟨chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α, ?_⟩
+    refine ⟨(chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α).aemeasurable, ?_⟩
     refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_
     intro s hs_meas hs_zero
     have h_overlap_α_meas :

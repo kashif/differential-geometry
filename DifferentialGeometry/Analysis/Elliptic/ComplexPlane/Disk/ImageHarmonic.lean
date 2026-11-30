@@ -40,7 +40,8 @@ theorem hasDerivAt_weighted_diskImageComplexKernel {κ : ℂ → ℝ} {w z : ℂ
       (diskImageComplexDerivative κ z w) z := by
   have harg := ((hasDerivAt_id z).const_mul (conj w)).const_sub 1
   have hlog := (Complex.hasDerivAt_log
-    (diskImageComplexKernel_argument_mem_slitPlane h)).comp z harg
+    (diskImageComplexKernel_argument_mem_slitPlane h)).comp
+    (h := fun q : ℂ => 1 - conj w * q) z harg
   simpa only [diskImageComplexDerivative, Function.comp_apply, id_eq, neg_mul, mul_one] using!
     HasDerivAt.const_mul (κ w : ℂ) hlog
 
@@ -144,10 +145,10 @@ theorem integrable_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
     (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) R) :
     Integrable (fun w : ℂ => (κ w : ℂ) * Complex.log (1 - conj w * z)) := by
   have hcont : Continuous (fun w : ℂ => (κ w : ℂ) * Complex.log (1 - conj w * z)) := by
-    rw [← continuousOn_univ]
-    exact (continuousOn_weighted_diskImageComplexKernel hκ hρ hρR hs).comp
-      (continuous_const.prodMk continuous_id).continuousOn
+    have h := (continuousOn_weighted_diskImageComplexKernel hκ hρ hρR hs).comp
+      (((continuous_const (y := z)).prodMk continuous_id).continuousOn (s := univ))
       (fun _ _ => ⟨hz, mem_univ _⟩)
+    exact continuousOn_univ.mp h
   apply hcont.integrable_of_hasCompactSupport
   exact HasCompactSupport.intro hc fun w hw => by
     have hk : κ w = 0 := by

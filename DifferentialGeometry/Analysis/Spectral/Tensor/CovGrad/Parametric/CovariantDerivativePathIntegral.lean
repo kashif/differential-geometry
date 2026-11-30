@@ -307,7 +307,7 @@ private theorem hasFDerivAt_chartRepr_pathIntegral
         fun t ht => ⟨ht, Metric.mem_closedBall_self hε2_pos.le⟩
       have hmap_cont : ContinuousOn (fun t : ℝ => (t, y₀)) (Set.Icc (0:ℝ) 1) :=
         (continuous_id.prodMk continuous_const).continuousOn
-      exact (hfderiv_cont_swap.comp hmap_cont hmapsto)
+      exact ContinuousOn.comp (f := fun t : ℝ => (t, y₀)) hfderiv_cont_swap hmap_cont hmapsto
     exact hcont.mono Set.Ioc_subset_Icc_self
   have h_bound : ∀ᵐ t ∂μ.restrict (Ι (0:ℝ) 1), ∀ y ∈ Metric.ball y₀ ε2, ‖F' y t‖ ≤ C := by
     rw [Set.uIoc_of_le (by norm_num : (0:ℝ) ≤ 1)]
@@ -373,7 +373,8 @@ private theorem fderiv_chartRepr_pathIntegral_apply_data
       (U := interior ((extChartAt I α).target : Set E)) isOpen_interior interior_subset hjoint
     have hmaps : Set.MapsTo (fun t : ℝ => (t, y₀)) (Set.uIcc (0:ℝ) 1)
         (S ×ˢ interior ((extChartAt I α).target : Set E)) := fun t ht => ⟨hSI ht, hy₀⟩
-    exact hjc.comp ((continuous_id.prodMk continuous_const).continuousOn) hmaps
+    exact ContinuousOn.comp (f := fun t : ℝ => (t, y₀)) hjc
+      ((continuous_id.prodMk continuous_const).continuousOn) hmaps
   have hII : IntervalIntegrable (fun t : ℝ => fderiv ℝ (fun y : E =>
       DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) r s α (fun z : M => (Φ t).toSection z) ((extChartAt I α).symm y)) y₀)

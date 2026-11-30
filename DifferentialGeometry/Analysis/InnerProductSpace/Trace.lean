@@ -10,18 +10,23 @@ variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpac
 theorem LinearMap.IsSymmetric.re_trace_sq_le_finrank_mul_re_trace_comp
     {A : V →ₗ[𝕜] V} (hA : A.IsSymmetric) :
     (RCLike.re (LinearMap.trace 𝕜 V A)) ^ 2 ≤ (Module.finrank 𝕜 V : ℝ) * RCLike.re (LinearMap.trace 𝕜 V (A.comp A)) := by
-  let b := hA.eigenvectorBasis (show Module.finrank 𝕜 V = Module.finrank 𝕜 V from rfl)
-  let d := hA.eigenvalues (show Module.finrank 𝕜 V = Module.finrank 𝕜 V from rfl)
-  have hd : LinearMap.toMatrix b.toBasis b.toBasis A = Matrix.diagonal (fun i => (d i : 𝕜)) :=
-    hA.toMatrix_eigenvectorBasis rfl
+  let n := Module.finrank 𝕜 V
+  have hn : Module.finrank 𝕜 V = n := rfl
+  let b := hA.eigenvectorBasis hn
+  let d := hA.eigenvalues hn
+  have hd := hA.toMatrix_eigenvectorBasis hn
   have hsq : LinearMap.toMatrix b.toBasis b.toBasis (A.comp A) =
-      Matrix.diagonal (fun i => (d i : 𝕜) ^ 2) := by
+      Matrix.diagonal (fun i => RCLike.ofReal (d i) ^ 2) := by
     rw [LinearMap.toMatrix_comp b.toBasis b.toBasis b.toBasis, hd,
       Matrix.diagonal_mul_diagonal]
-    simp only [pow_two]
-  have htr : LinearMap.trace 𝕜 V A = ∑ i, (d i : 𝕜) := by
+    congr 1
+    ext i
+    simp only [Function.comp_apply, pow_two]
+    rfl
+  have htr : LinearMap.trace 𝕜 V A = ∑ i, RCLike.ofReal (d i) := by
     rw [LinearMap.trace_eq_matrix_trace 𝕜 b.toBasis, hd, Matrix.trace_diagonal]
-  have htrsq : LinearMap.trace 𝕜 V (A.comp A) = ∑ i, (d i : 𝕜) ^ 2 := by
+    rfl
+  have htrsq : LinearMap.trace 𝕜 V (A.comp A) = ∑ i, RCLike.ofReal (d i) ^ 2 := by
     rw [LinearMap.trace_eq_matrix_trace 𝕜 b.toBasis, hsq, Matrix.trace_diagonal]
   rw [htr, htrsq]
   simp only [map_sum, ← RCLike.ofReal_pow, RCLike.ofReal_re]

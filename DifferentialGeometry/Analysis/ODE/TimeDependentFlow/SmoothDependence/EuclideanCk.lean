@@ -36,12 +36,10 @@ theorem exists_uniform_norm_fderiv_le_on_flow_box
       (Set.univ : Set (ℝ × E)) := by
     have h := DifferentialGeometry.Analysis.ODE.continuousOn_partialFDeriv_uncurry (f := f)
       (s := (Set.univ : Set ℝ)) (u := (Set.univ : Set E))
-      (by rwa [Set.univ_prod_univ]) isOpen_univ isOpen_univ
+      (by rw [Set.univ_prod_univ]; exact hf_C1) isOpen_univ isOpen_univ
     rwa [Set.univ_prod_univ] at h
-  have horbit : ContinuousOn (fun q : E × ℝ => (q.2, Φ q)) B :=
-    continuousOn_snd.prodMk hΦ.continuousOn
-  have hnorm : ContinuousOn (fun q : E × ℝ => ‖fderiv ℝ (f q.2) (Φ q)‖) B :=
-    linearizationNorm_continuousOn_box hpartial horbit
+  have horbit := (continuousOn_snd (s := B)).prodMk hΦ.continuousOn
+  have hnorm := linearizationNorm_continuousOn_box hpartial horbit
   have hK : IsCompact B :=
     (ProperSpace.isCompact_closedBall x₀ (r : ℝ)).prod isCompact_Icc
   have hne : B.Nonempty :=
@@ -50,7 +48,9 @@ theorem exists_uniform_norm_fderiv_le_on_flow_box
        Set.mem_Icc.mpr ⟨hΦ.minTime_le_initial, hΦ.initial_le_maxTime⟩⟩⟩
   obtain ⟨q₀, _, hq₀_max⟩ := hK.exists_isMaxOn hne hnorm
   refine ⟨‖fderiv ℝ (f q₀.2) (Φ q₀)‖, norm_nonneg _, fun x hx τ hτ => ?_⟩
-  exact hq₀_max (show (x, τ) ∈ B from ⟨hx, hτ⟩)
+  have h := @hq₀_max (x, τ) (Set.mem_prod.mpr ⟨hx, hτ⟩)
+  dsimp only at h
+  exact h
 
 theorem isVariationalFlowProjection_mono_box
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

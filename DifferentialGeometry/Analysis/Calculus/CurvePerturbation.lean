@@ -55,8 +55,8 @@ theorem contDiffOn_curve_spacetime_perturbation
     ContDiffOn ℝ ∞ (fun q : F × (ℝ × ℝ) =>
       (q.2.1, c q.2 - ρ q.2 • q.1)) (univ ×ˢ O) :=
   (contDiff_fst.comp contDiff_snd).contDiffOn.prodMk
-    ((hc.comp contDiffOn_snd (fun _ h => h.2)).sub
-      ((hρ.comp contDiffOn_snd (fun _ h => h.2)).smul contDiffOn_fst))
+    ((hc.comp contDiffOn_snd (fun _ (h : _ ∈ univ ×ˢ O) => h.2)).sub
+      ((hρ.comp contDiffOn_snd (fun _ (h : _ ∈ univ ×ˢ O) => h.2)).smul contDiffOn_fst))
 
 
 theorem exists_pos_curve_perturbation_mem_open

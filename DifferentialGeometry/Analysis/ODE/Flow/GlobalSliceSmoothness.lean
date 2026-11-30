@@ -28,8 +28,7 @@ theorem orbit_unique_on
   apply isPreconnected_Ioo.subset_of_closure_inter_subset (s := Ioo a b) (u := u) _
     ⟨t₀, ht₀, h₀, ht₀⟩
   · rw [hu, inter_comm, ← Subtype.image_preimage_val, inter_comm,
-      ← Subtype.image_preimage_val, image_subset_image_iff Subtype.val_injective,
-      preimage_ofPred_eq]
+      ← Subtype.image_preimage_val, image_subset_image_iff Subtype.val_injective]
     intro t ht
     rw [mem_preimage, ← closure_subtype] at ht
     revert ht t

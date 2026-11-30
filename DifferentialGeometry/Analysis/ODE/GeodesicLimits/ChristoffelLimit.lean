@@ -38,6 +38,117 @@ theorem tendstoUniformlyOn_prodMk {α β β' ι : Type*} [PseudoMetricSpace β]
   rw [Prod.dist_eq]
   exact max_lt (hi x hx) (hi' x hx)
 
+private theorem christoffel_limit_deriv_eq
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {K : Set F} (hK : IsCompact K) (Γ : ℕ → F → F →L[ℝ] F →L[ℝ] F)
+    (ΓInf : F → F →L[ℝ] F →L[ℝ] F) (hΓInf : ContinuousOn ΓInf K)
+    (hconvM : ∀ ε > 0, ∀ᶠ n in atTop, ∀ x ∈ K, dist (ΓInf x) (Γ n x) < ε)
+    {B T L : ℝ} (hB : ∀ x ∈ K, ‖ΓInf x‖ ≤ B)
+    {γ γ' : ℕ → ℝ → F} {φ : ℕ → ℕ} (hφtop : Tendsto φ atTop atTop)
+    {c c' : ℝ → F}
+    (hmaps : ∀ i, ∀ t ∈ Icc 0 T, γ i t ∈ K)
+    (hvel : ∀ i, ∀ t ∈ Icc 0 T, HasDerivWithinAt (γ i) (γ' i t) (Icc 0 T) t)
+    (hacc : ∀ i, ∀ t ∈ Icc 0 T,
+      HasDerivWithinAt (γ' i) (-(Γ i (γ i t) (γ' i t) (γ' i t))) (Icc 0 T) t)
+    (hbound : ∀ i, ∀ t ∈ Icc 0 T, ‖γ' i t‖ ≤ L)
+    (hcontγ : ∀ i, ContinuousOn (γ i) (Icc 0 T))
+    (hcontγ' : ∀ i, ContinuousOn (γ' i) (Icc 0 T))
+    (hconvγ : TendstoUniformlyOn (fun i => γ (φ i)) c atTop (Icc 0 T))
+    (hconvγ' : TendstoUniformlyOn (fun i => γ' (φ i)) c' atTop (Icc 0 T)) :
+    ∀ t ∈ Icc 0 T, c t ∈ K ∧ HasDerivWithinAt c (c' t) (Icc 0 T) t ∧
+      HasDerivWithinAt c' (-(ΓInf (c t) (c' t) (c' t))) (Icc 0 T) t := by
+  have hcK : ∀ t ∈ Icc 0 T, c t ∈ K := fun t ht =>
+    hK.isClosed.mem_of_tendsto (hconvγ.tendsto_at ht)
+      (Eventually.of_forall fun i => hmaps (φ i) t ht)
+  have hc'L : ∀ t ∈ Icc 0 T, c' t ∈ closedBall (0 : F) L := fun t ht =>
+    isClosed_closedBall.mem_of_tendsto (hconvγ'.tendsto_at ht)
+      (Eventually.of_forall fun i => mem_closedBall_zero_iff.mpr (hbound (φ i) t ht))
+  have hc_cont : ContinuousOn c (Icc 0 T) :=
+    hconvγ.continuousOn (Eventually.of_forall fun i => hcontγ (φ i)).frequently
+  have hc'_cont : ContinuousOn c' (Icc 0 T) :=
+    hconvγ'.continuousOn (Eventually.of_forall fun i => hcontγ' (φ i)).frequently
+  -- uniform convergence of the coefficients along the curves
+  have hcoefM : ∀ ε > 0, ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T,
+      dist (ΓInf (c t)) (Γ (φ i) (γ (φ i) t)) < ε := by
+    have h1 := hconvγ.comp_continuousOn_of_isCompact (Ψ := ΓInf) hK
+      (fun i t ht => hmaps (φ i) t ht) hcK hΓInf
+    rw [Metric.tendstoUniformlyOn_iff] at h1
+    intro ε hε
+    have h2 := hφtop.eventually (hconvM (ε / 2) (by positivity))
+    exact ((h1 (ε / 2) (by positivity)).and h2).mono fun i ⟨hi, hi'⟩ t ht => by
+      have hi1 : dist (ΓInf (c t)) (ΓInf (γ (φ i) t)) < ε / 2 := hi t ht
+      have hi2 : dist (ΓInf (γ (φ i) t)) (Γ (φ i) (γ (φ i) t)) < ε / 2 :=
+        hi' _ (hmaps (φ i) t ht)
+      linarith [dist_triangle (ΓInf (c t)) (ΓInf (γ (φ i) t)) (Γ (φ i) (γ (φ i) t))]
+  have haccconv : TendstoUniformlyOn
+      (fun i t => -(Γ (φ i) (γ (φ i) t) (γ' (φ i) t) (γ' (φ i) t)))
+      (fun t => -(ΓInf (c t) (c' t) (c' t))) atTop (Icc 0 T) := by
+    rw [Metric.tendstoUniformlyOn_iff]
+    intro ε hε
+    set M : ℝ := max L 0 + 1
+    set C : ℝ := max B 0 + 1
+    have hMpos : 0 < M := by positivity
+    have hCpos : 0 < C := by positivity
+    have hLM : L ≤ M := (le_max_left L 0).trans (by linarith)
+    have hBC : B ≤ C := (le_max_left B 0).trans (by linarith)
+    have hδ1 : 0 < ε / (3 * M * M) := by positivity
+    have hδ2 : 0 < ε / (3 * C * M) := by positivity
+    have hγ'M := (Metric.tendstoUniformlyOn_iff.mp hconvγ') (ε / (3 * C * M)) hδ2
+    filter_upwards [hcoefM (ε / (3 * M * M)) hδ1, hγ'M] with i hi hi' t ht
+    rw [dist_eq_norm, neg_sub_neg]
+    set A := Γ (φ i) (γ (φ i) t)
+    set A₀ := ΓInf (c t)
+    set u := γ' (φ i) t
+    set u₀ := c' t
+    have hA₀ : ‖A₀‖ ≤ C := (hB _ (hcK t ht)).trans hBC
+    have hu : ‖u‖ ≤ M := (hbound (φ i) t ht).trans hLM
+    have hu₀ : ‖u₀‖ ≤ M := (mem_closedBall_zero_iff.mp (hc'L t ht)).trans hLM
+    have hAA₀ : ‖A - A₀‖ < ε / (3 * M * M) := by
+      have h := hi t ht
+      rwa [dist_eq_norm, norm_sub_rev] at h
+    have huu₀ : ‖u - u₀‖ < ε / (3 * C * M) := by
+      have h := hi' t ht
+      rwa [dist_eq_norm, norm_sub_rev] at h
+    have hsplit : A u u - A₀ u₀ u₀ = (A - A₀) u u + A₀ (u - u₀) u + A₀ u₀ (u - u₀) := by
+      simp only [ContinuousLinearMap.sub_apply, map_sub]
+      abel
+    have ht1 : ‖(A - A₀) u u‖ < ε / 3 := by
+      have h1 : ‖(A - A₀) u u‖ ≤ ‖A - A₀‖ * ‖u‖ * ‖u‖ :=
+        (((A - A₀) u).le_opNorm u).trans
+          (mul_le_mul_of_nonneg_right ((A - A₀).le_opNorm u) (norm_nonneg u))
+      have h2 : ‖A - A₀‖ * ‖u‖ * ‖u‖ ≤ ‖A - A₀‖ * M * M := by gcongr
+      have h3 : ‖A - A₀‖ * M * M < ε / (3 * M * M) * M * M := by gcongr
+      have h4 : ε / (3 * M * M) * M * M = ε / 3 := by field_simp
+      linarith
+    have ht2 : ‖A₀ (u - u₀) u‖ < ε / 3 := by
+      have h1 : ‖A₀ (u - u₀) u‖ ≤ ‖A₀‖ * ‖u - u₀‖ * ‖u‖ :=
+        ((A₀ (u - u₀)).le_opNorm u).trans
+          (mul_le_mul_of_nonneg_right (A₀.le_opNorm (u - u₀)) (norm_nonneg u))
+      have h2 : ‖A₀‖ * ‖u - u₀‖ * ‖u‖ ≤ C * ‖u - u₀‖ * M := by gcongr
+      have h3 : C * ‖u - u₀‖ * M < C * (ε / (3 * C * M)) * M := by gcongr
+      have h4 : C * (ε / (3 * C * M)) * M = ε / 3 := by field_simp
+      linarith
+    have ht3 : ‖A₀ u₀ (u - u₀)‖ < ε / 3 := by
+      have h1 : ‖A₀ u₀ (u - u₀)‖ ≤ ‖A₀‖ * ‖u₀‖ * ‖u - u₀‖ :=
+        ((A₀ u₀).le_opNorm (u - u₀)).trans
+          (mul_le_mul_of_nonneg_right (A₀.le_opNorm u₀) (norm_nonneg (u - u₀)))
+      have h2 : ‖A₀‖ * ‖u₀‖ * ‖u - u₀‖ ≤ C * M * ‖u - u₀‖ := by gcongr
+      have h3 : C * M * ‖u - u₀‖ < C * M * (ε / (3 * C * M)) := by gcongr
+      have h4 : C * M * (ε / (3 * C * M)) = ε / 3 := by field_simp
+      linarith
+    rw [hsplit]
+    linarith [norm_add_le ((A - A₀) u u + A₀ (u - u₀) u) (A₀ u₀ (u - u₀)),
+      norm_add_le ((A - A₀) u u) (A₀ (u - u₀) u)]
+  have haccInf_cont : ContinuousOn (fun t => -(ΓInf (c t) (c' t) (c' t))) (Icc 0 T) := by
+    have hΓc := hΓInf.comp hc_cont (fun t ht => hcK t ht)
+    exact ((hΓc.clm_apply hc'_cont).clm_apply hc'_cont).neg
+  exact fun t ht =>
+    ⟨hcK t ht,
+      hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+        (fun i => hvel (φ i)) (fun s hs => hconvγ.tendsto_at hs) hconvγ' hc'_cont t ht,
+      hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+        (fun i => hacc (φ i)) (fun s hs => hconvγ'.tendsto_at hs) haccconv haccInf_cont t ht⟩
+
 /-- **CM4.a.** Moving-coefficient geodesic limit (Arzelà–Ascoli on position and velocity). -/
 theorem exists_C1_subseq_limit_of_christoffel_tendsto
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -142,50 +253,8 @@ theorem exists_C1_subseq_limit_of_christoffel_tendsto
       exact dite_eq_left_of_eq_true (eq_true x.2)
     rw [hceq]
     exact h
-  have hcK : ∀ t ∈ Icc 0 T, c t ∈ K := fun t ht =>
-    hK.isClosed.mem_of_tendsto (hconvγ.tendsto_at ht)
-      (Eventually.of_forall fun i => hmaps (φ i) t ht)
-  have hc'L : ∀ t ∈ Icc 0 T, c' t ∈ closedBall (0 : F) L := fun t ht =>
-    isClosed_closedBall.mem_of_tendsto (hconvγ'.tendsto_at ht)
-      (Eventually.of_forall fun i => mem_closedBall_zero_iff.mpr (hbound (φ i) t ht))
-  have hc_cont : ContinuousOn c (Icc 0 T) :=
-    hconvγ.continuousOn (Eventually.of_forall fun i => hcontγ (φ i)).frequently
-  have hc'_cont : ContinuousOn c' (Icc 0 T) :=
-    hconvγ'.continuousOn (Eventually.of_forall fun i => hcontγ' (φ i)).frequently
-  -- uniform convergence of the coefficients along the curves
-  have hcoefM : ∀ ε > 0, ∀ᶠ i in atTop, ∀ t ∈ Icc 0 T,
-      dist (ΓInf (c t)) (Γ (φ i) (γ (φ i) t)) < ε := by
-    have h1 := hconvγ.comp_continuousOn_of_isCompact (Ψ := ΓInf) hK
-      (fun i t ht => hmaps (φ i) t ht) hcK hΓInf
-    rw [Metric.tendstoUniformlyOn_iff] at h1
-    intro ε hε
-    have h2 := hφtop.eventually (hconvM (ε / 2) (by positivity))
-    filter_upwards [h1 (ε / 2) (by positivity), h2] with i hi hi' t ht
-    calc dist (ΓInf (c t)) (Γ (φ i) (γ (φ i) t))
-        ≤ dist (ΓInf (c t)) (ΓInf (γ (φ i) t)) +
-            dist (ΓInf (γ (φ i) t)) (Γ (φ i) (γ (φ i) t)) := dist_triangle _ _ _
-      _ < ε / 2 + ε / 2 := add_lt_add (hi t ht) (hi' _ (hmaps (φ i) t ht))
-      _ = ε := add_halves ε
-  have hpair := tendstoUniformlyOn_prodMk (Metric.tendstoUniformlyOn_iff.mpr hcoefM) hconvγ'
-  let Ψ : (F →L[ℝ] F →L[ℝ] F) × F → F := fun q => -(q.1 q.2 q.2)
-  have hΨ : Continuous Ψ :=
-    ((continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd).neg
-  have : ProperSpace (F →L[ℝ] F →L[ℝ] F) := FiniteDimensional.proper ℝ (F →L[ℝ] F →L[ℝ] F)
-  have haccconv : TendstoUniformlyOn
-      (fun i t => -(Γ (φ i) (γ (φ i) t) (γ' (φ i) t) (γ' (φ i) t)))
-      (fun t => -(ΓInf (c t) (c' t) (c' t))) atTop (Icc 0 T) :=
-    hpair.comp_continuousAt_of_isCompact (Ψ := Ψ)
-      ((isCompact_closedBall (0 : F →L[ℝ] F →L[ℝ] F) B).prod (isCompact_closedBall (0 : F) L))
-      (fun t ht => Set.mk_mem_prod (mem_closedBall_zero_iff.mpr (hB _ (hcK t ht))) (hc'L t ht))
-      (fun y _ => hΨ.continuousAt)
-  have haccInf_cont : ContinuousOn (fun t => -(ΓInf (c t) (c' t) (c' t))) (Icc 0 T) := by
-    have hΓc : ContinuousOn (fun t => ΓInf (c t)) (Icc 0 T) :=
-      hΓInf.comp hc_cont (fun t ht => hcK t ht)
-    exact ((hΓc.clm_apply hc'_cont).clm_apply hc'_cont).neg
-  refine ⟨φ, hφ, c, c', hconvγ, hconvγ', fun t ht => ⟨hcK t ht, ?_, ?_⟩⟩
-  · exact hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
-      (fun i => hvel (φ i)) (fun s hs => hconvγ.tendsto_at hs) hconvγ' hc'_cont t ht
-  · exact hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
-      (fun i => hacc (φ i)) (fun s hs => hconvγ'.tendsto_at hs) haccconv haccInf_cont t ht
+  exact ⟨φ, hφ, c, c', hconvγ, hconvγ',
+    christoffel_limit_deriv_eq hK Γ ΓInf hΓInf hconvM hB hφtop hmaps hvel hacc hbound
+      hcontγ hcontγ' hconvγ hconvγ'⟩
 
 end DifferentialGeometry.Analysis.ODE.GeodesicLimits

@@ -132,9 +132,8 @@ theorem fixedBaseFDerivTimeDerivativeAt_of_contDiff
   let G : ℝ × E -> ℝ := fun p => F p.1 p.2
   let A : ℝ × E -> ℝ := fun p => (fderiv ℝ G p) (0, V)
   let B : ℝ × E -> ℝ := fun p => (fderiv ℝ G p) (1, 0)
-  have hAcont : ContDiff ℝ 1 A := by
-    have hDA := hF.contDiff_fderiv_apply (m := (1 : WithTop ℕ∞)) (by norm_num)
-    exact hDA.comp (contDiff_id.prodMk contDiff_const)
+  have hAcont : ContDiff ℝ 1 A :=
+    (hF.fderiv_right (m := (1 : WithTop ℕ∞)) (by norm_num)).clm_apply contDiff_const
   have hA : DifferentiableAt ℝ A (t, x) :=
     (ContDiff.differentiable hAcont (by norm_num : (1 : WithTop ℕ∞) ≠ 0)) (t, x)
   have h0 := model_hasDerivAt_fixed_snd (E := E) A t x hA
@@ -159,9 +158,8 @@ theorem fixedBaseFDerivTimeDerivativeAt_of_contDiff
       linarith
     rw [hlie']
     symm
-    have hBcont : ContDiff ℝ 1 B := by
-      have hDB := hF.contDiff_fderiv_apply (m := (1 : WithTop ℕ∞)) (by norm_num)
-      exact hDB.comp (contDiff_id.prodMk contDiff_const)
+    have hBcont : ContDiff ℝ 1 B :=
+      (hF.fderiv_right (m := (1 : WithTop ℕ∞)) (by norm_num)).clm_apply contDiff_const
     have hBdiff : DifferentiableAt ℝ B (t, x) :=
       (ContDiff.differentiable hBcont (by norm_num : (1 : WithTop ℕ∞) ≠ 0)) (t, x)
     let L : E -> ℝ × E := fun y => (t, y)

@@ -41,9 +41,9 @@ theorem chartGramOnE_det_continuous_in_metric_at
     rw [Matrix.det_apply]
     simp [Units.smul_def]
   rw [hrewrite]
-  refine continuousOn_finsetSum _ (fun σ _ => ?_)
+  refine continuousOn_finsetSum (Finset.univ : Finset (Equiv.Perm (Fin (Module.finrank ℝ E)))) (fun σ _ => ?_)
   refine ContinuousOn.mul continuousOn_const ?_
-  refine continuousOn_finsetProd _ (fun k _ => ?_)
+  refine continuousOn_finsetProd (Finset.univ : Finset (Fin (Module.finrank ℝ E))) (fun k _ => ?_)
   have h := h_entry (σ k) k
   refine h.congr ?_
   intro t _
@@ -74,9 +74,9 @@ theorem chartGramOnE_adjugate_continuous_in_metric_at
     rw [Matrix.adjugate_apply, Matrix.det_apply]
     simp [Units.smul_def]
   rw [hrewrite]
-  refine continuousOn_finsetSum _ (fun σ _ => ?_)
+  refine continuousOn_finsetSum (Finset.univ : Finset (Equiv.Perm (Fin (Module.finrank ℝ E)))) (fun σ _ => ?_)
   refine ContinuousOn.mul continuousOn_const ?_
-  refine continuousOn_finsetProd _ (fun k _ => ?_)
+  refine continuousOn_finsetProd (Finset.univ : Finset (Fin (Module.finrank ℝ E))) (fun k _ => ?_)
   by_cases hσk : σ k = j
   · have heq :
         (fun t : ℝ =>
@@ -175,23 +175,18 @@ theorem chartChristoffel_continuous_in_metric_at
   have hrewrite : (fun t : ℝ => chartChristoffel (I := I) (g_DT t) α a b k y) =
       fun t : ℝ =>
         (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) (g_DT t) α ((extChartAt I α).symm y) k l *
+          chartInvGramOnE (I := I) (g_DT t) α k l y *
             (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) (g_DT t) α l b) y +
              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartGramOnE (I := I) (g_DT t) α l a) y -
              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g_DT t) α a b) y) := by
     funext t
     rw [chartChristoffel_def]
+    rfl
   rw [hrewrite]
   refine ContinuousOn.mul continuousOn_const ?_
-  refine continuousOn_finsetSum _ (fun l _ => ?_)
+  refine continuousOn_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E))) (fun l _ => ?_)
   refine ContinuousOn.mul ?_ ?_
-  · have hcongr : (fun t : ℝ => chartInvGramMatrix (I := I) (g_DT t) α
-            ((extChartAt I α).symm y) k l)
-        = fun t : ℝ => chartInvGramOnE (I := I) (g_DT t) α k l y := by
-      funext t
-      rfl
-    rw [hcongr]
-    exact chartInvGramOnE_continuous_in_metric_at (I := I) g_DT α y s h_entry hx k l
+  · exact chartInvGramOnE_continuous_in_metric_at (I := I) g_DT α y s h_entry hx k l
   · refine ContinuousOn.sub ?_ ?_
     · refine ContinuousOn.add ?_ ?_
       · exact h_partial a l b

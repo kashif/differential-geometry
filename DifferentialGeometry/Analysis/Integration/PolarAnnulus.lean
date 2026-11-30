@@ -52,7 +52,7 @@ theorem integral_annulus_eq_polar
       exact ⟨⟨hr.trans_le hp.1, hθ⟩, hp⟩
   rw [hset, ← Icc_prod_Icc]
   apply setIntegral_congr_set
-  exact Measure.set_prod_ae_eq Filter.EventuallyEq.rfl
+  exact Measure.set_prod_ae_eq Filter.EventuallyEqSet.rfl
     (Ioo_ae_eq_Icc (α := ℝ) (μ := volume))
 
 end DifferentialGeometry.Analysis
@@ -289,7 +289,8 @@ private theorem norm_deriv_comp_circleMap_le
       ‖fderiv ℝ u (circleMap 0 ρ (2 * Real.pi * t - Real.pi))‖ * (2 * Real.pi * ρ) := by
   have hθ : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
     simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
-  have hc := (hasDerivAt_circleMap 0 ρ (2 * Real.pi * t - Real.pi)).scomp t hθ
+  have hc := HasDerivAt.scomp (g₁ := circleMap 0 ρ)
+    (h := fun t : ℝ => 2 * Real.pi * t - Real.pi) t (hasDerivAt_circleMap 0 ρ _) hθ
   have hchain := hu.hasFDerivAt.comp_hasDerivAt t hc
   rw [show deriv (fun t => u (circleMap 0 ρ (2 * Real.pi * t - Real.pi))) t =
       fderiv ℝ u (circleMap 0 ρ (2 * Real.pi * t - Real.pi))

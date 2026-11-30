@@ -114,13 +114,7 @@ lemma continuous_evenReflectFun {n : ℕ} [NeZero n] :
     continuous_pi h_cont_components
   have hWithLp : Continuous
       (fun g : Fin n → ℝ => (WithLp.toLp 2 g : EuclideanSpace ℝ (Fin n))) := by
-    have h_lin_eq : (fun g : Fin n → ℝ =>
-          (WithLp.toLp 2 g : EuclideanSpace ℝ (Fin n))) =
-        ((WithLp.linearEquiv 2 ℝ (Fin n → ℝ)).symm :
-          (Fin n → ℝ) →ₗ[ℝ] (EuclideanSpace ℝ (Fin n))) := by
-      funext g; rfl
-    rw [h_lin_eq]
-    exact LinearMap.continuous_of_finiteDimensional _
+    fun_prop
   exact hWithLp.comp h_pi_cont
 
 lemma measurable_evenReflectFun {n : ℕ} [NeZero n] :
@@ -610,7 +604,7 @@ theorem aestronglyMeasurable_evenReflectGrad_component_of_contDiff
         rw [evenReflectGrad_apply_lower_component_zero f hlt]
     rw [h_eq]
     refine AEStronglyMeasurable.piecewise (μ := volume)
-      Euclidean.measurableSet_closedHalfSpace ?_ ?_
+      Euclidean.measurableSet_closedHalfSpace.nullMeasurableSet ?_ ?_
     · exact h_uppercont.aestronglyMeasurable.restrict
     · exact h_lowercont.aestronglyMeasurable.restrict
   · exact (continuous_evenReflectGrad_component_of_contDiff_ne_zero hf hi).aestronglyMeasurable

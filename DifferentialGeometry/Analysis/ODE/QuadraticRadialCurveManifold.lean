@@ -73,17 +73,19 @@ theorem exists_pos_curveAt_eq_quadraticRadialCurve_on_compact
     have hr : ContinuousAt (fun p : E × ℝ => 1 + 2 * b * p.2 / ‖p.1‖ ^ 2) (x, 0) :=
       continuousAt_const.add ((continuousAt_const.mul continuousAt_snd).div
         (continuousAt_fst.norm.pow 2) (pow_ne_zero 2 (norm_ne_zero_iff.mpr hx0)))
-    have hcurve := continuousAt_quadraticRadialCurve b (p := (x, 0)) hx0
-    have hχ : ContinuousAt (fun p : E × ℝ => χ (quadraticRadialCurve b p.1 p.2)) (x, 0) :=
-      (χ.toOpenPartialHomeomorph.continuousAt
-        (show quadraticRadialCurve b x 0 ∈ χ.source by simpa using (hCχ hx).1)).comp
-          (f := fun p : E × ℝ => quadraticRadialCurve b p.1 p.2) hcurve
+    have hq0 : quadraticRadialCurve b x 0 = x := quadraticRadialCurve_zero b x
+    have hcurve : ContinuousAt (fun q : E × ℝ => quadraticRadialCurve b q.1 q.2) (x, 0) :=
+      continuousAt_quadraticRadialCurve b (p := (x, 0)) hx0
+    have hχ0 : ContinuousAt χ x :=
+      χ.toOpenPartialHomeomorph.continuousAt (hCχ hx).1
+    have hχ : ContinuousAt (fun q : E × ℝ => χ (quadraticRadialCurve b q.1 q.2)) (x, 0) :=
+      hχ0.comp_of_eq hcurve hq0
     have hrpos : ∀ᶠ p : E × ℝ in 𝓝 (x, 0), 0 < 1 + 2 * b * p.2 / ‖p.1‖ ^ 2 :=
-      hr.eventually (Ioi_mem_nhds (by simp))
+      hr.eventually (Ioi_mem_nhds (show (0 : ℝ) < 1 + 2 * b * 0 / ‖x‖ ^ 2 by simp))
     have hsource : ∀ᶠ p : E × ℝ in 𝓝 (x, 0), quadraticRadialCurve b p.1 p.2 ∈ χ.source :=
-      hcurve.preimage_mem_nhds (χ.open_source.mem_nhds (by simpa using (hCχ hx).1))
+      hcurve.eventually (by dsimp only; rw [hq0]; exact χ.open_source.mem_nhds (hCχ hx).1)
     have htarget : ∀ᶠ p : E × ℝ in 𝓝 (x, 0), χ (quadraticRadialCurve b p.1 p.2) ∈ U :=
-      hχ.preimage_mem_nhds (hU.mem_nhds (by simpa using hCU (mem_image_of_mem χ hx)))
+      hχ.eventually (by dsimp only; rw [hq0]; exact hU.mem_nhds (hCU (mem_image_of_mem χ hx)))
     exact hrpos.and (hsource.and htarget)
   obtain ⟨S, hS, T, hT, hST⟩ := Filter.mem_prod_iff.mp hgood
   obtain ⟨ε, hε, hεT⟩ := Metric.mem_nhds_iff.mp hT

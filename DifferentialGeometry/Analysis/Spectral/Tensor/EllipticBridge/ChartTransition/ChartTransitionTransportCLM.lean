@@ -516,7 +516,7 @@ private lemma exists_eLpNorm_transportFun_bound
       eLpNorm (fun y => (f : EuclN → ℝ) (D.Φ.toFun y)) 2
         ((volume : Measure EuclN).restrict D.Ωαβ) := by
     rw [eLpNorm_indicator_eq_eLpNorm_restrict
-      (Ωαβ_measurableSet (I := I) (M := M) r s β α P₀ Q D),
+      (Ωαβ_measurableSet (I := I) (M := M) r s β α P₀ Q D).nullMeasurableSet,
       chartLebesgueMeasure_restrict_Ωαβ (I := I) (M := M) r s β α P₀ Q D]
   have h_chg : eLpNorm (fun y => (f : EuclN → ℝ) (D.Φ.toFun y)) 2
       ((volume : Measure EuclN).restrict D.Ωαβ) ≤

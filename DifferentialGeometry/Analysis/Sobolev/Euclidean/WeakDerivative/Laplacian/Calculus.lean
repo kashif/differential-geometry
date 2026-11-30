@@ -66,10 +66,11 @@ theorem integral_laplacian_mul_cutoff_eq_of_hasWeakDiv
   have hparts (j : Fin d) : DeGiorgi.HasWeakPartialDeriv j (fun x => H x j) (fun x => Q x j) univ :=
     hasWeakPartialDeriv_mul_cutoff_univ hΩ hu.memLp (hu.weakGrad_component_memLp j) j
       (hu.isWeakGrad j) (hD j) (hDc j) (hDs j)
-  have hdivQ : DeGiorgi.HasWeakDiv B Q univ :=
-    DeGiorgi.hasWeakDiv_of_hasWeakPartialDeriv
+  have hdivQ : DeGiorgi.HasWeakDiv B Q univ := by
+    have h := DeGiorgi.hasWeakDiv_of_hasWeakPartialDeriv
       (fun j => (hQ j).locallyIntegrable (by norm_num))
       (fun j => (hH j).locallyIntegrable (by norm_num)) hparts
+    simpa only [H, PiLp.toLp_apply] using h
   have hdivPQ := hdivP.add hdivQ
     (fun j => (hP j).locallyIntegrable (by norm_num))
     (fun j => (hQ j).locallyIntegrable (by norm_num))

@@ -202,7 +202,8 @@ private theorem contDiffOn_timePieceFn_local
     ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ) with hS_def
   have heq : timePieceFn f Φ = S ∘ (fun q : E × ℝ => f q.2 (Φ q)) := by
     funext q
-    simp [timePieceFn, S, ContinuousLinearMap.smulRightL]
+    ext r
+    simp [timePieceFn, S]
   rw [heq]
   exact horbit.continuousLinearMap_comp S
 

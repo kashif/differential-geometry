@@ -90,7 +90,8 @@ private theorem map_restrict_source_eq_restrict_target
         ψ.targetᶜ = 0 := by
       rw [Measure.restrict_apply ψ.open_target.measurableSet.compl]
       simp
-    exact measure_mono_null (fun z hz hzt => hz (hleft hzt)) hcompl
+    exact measure_mono_null
+      (show {a | ¬ψ.invFun a = p a} ⊆ ψ.targetᶜ from fun z hz hzt => hz (hleft hzt)) hcompl
   calc Measure.map p ((riemannianVolumeMeasure (I := I) (M := M) gM).restrict ψ.target)
       = Measure.map (fun z : M => ψ.invFun z)
           ((riemannianVolumeMeasure (I := I) (M := M) gM).restrict ψ.target) :=

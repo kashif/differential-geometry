@@ -26,7 +26,8 @@ private theorem ae_im_ne_zero : ∀ᵐ z : ℂ ∂volume, z.im ≠ 0 := by
       (measurable_snd (measurableSet_singleton 0).compl)).mpr
     filter_upwards with x
     simp [ae_iff, measure_singleton]
-  exact Complex.volume_preserving_equiv_real_prod.quasiMeasurePreserving.ae h
+  exact (Complex.volume_preserving_equiv_real_prod.quasiMeasurePreserving.ae
+    (p := fun q : ℝ × ℝ => q.2 ≠ 0) h).mono fun z hz => hz
 
 /-- Zero extension of the actual upper-half holomorphic function has a lower-half
 zero germ. A finite Lipschitz bound, rather than a derivative jump assumption,

@@ -727,13 +727,15 @@ private lemma correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
           Tensor0SSpace.eval (om p.1) (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r p.1))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     refine contMDiffOn_finsetSum (fun r _ => ?_)
-    refine ContMDiffOn.mul ?_ (omAppChartBasisVec_jointContMDiffOn (I := I) om α r)
+    refine ContMDiffOn.mul (f := fun p : M × ℝ => ∑ l : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I) g₀ α p.1 r l * (∑ q : Fin (Module.finrank ℝ E), (chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α (σ 1) (σ 0) q (extChartAt I α p.1) - chartChristoffel (I := I) g₀ α (σ 1) (σ 0) q (extChartAt I α p.1)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 q l)) ?_
+      (omAppChartBasisVec_jointContMDiffOn (I := I) om α r)
     refine contMDiffOn_finsetSum (fun l _ => ?_)
-    refine (correctionField_chartInvGramMatrix_g0_jointContMDiffOn (I := I) g₀ α r l).mul ?_
+    refine (correctionField_chartInvGramMatrix_g0_jointContMDiffOn (I := I) g₀ α r l).mul
+      (g := fun p : M × ℝ => ∑ q : Fin (Module.finrank ℝ E), (chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α (σ 1) (σ 0) q (extChartAt I α p.1) - chartChristoffel (I := I) g₀ α (σ 1) (σ 0) q (extChartAt I α p.1)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 q l) ?_
     refine contMDiffOn_finsetSum (fun q _ => ?_)
-    refine ContMDiffOn.mul ?_
+    refine ContMDiffOn.mul (f := fun p : M × ℝ => chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α (σ 1) (σ 0) q (extChartAt I α p.1) - chartChristoffel (I := I) g₀ α (σ 1) (σ 0) q (extChartAt I α p.1)) ?_
       (correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α q l)
-    refine ContMDiffOn.sub ?_ ?_
+    refine ContMDiffOn.sub (f := fun p : M × ℝ => chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α (σ 1) (σ 0) q (extChartAt I α p.1)) (g := fun p : M × ℝ => chartChristoffel (I := I) g₀ α (σ 1) (σ 0) q (extChartAt I α p.1)) ?_ ?_
     · have hΓs := correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
         α (σ 1) (σ 0) q
       exact hΓs.mono (fun z hz => ⟨hz.1, hz.2⟩)

@@ -681,11 +681,11 @@ theorem exists_eLpNorm_sq_pou_mul_sqrt_sum_christoffel_correction_le_const_mul_h
       simpa only [real_inner_self_eq_norm_sq] using hinner
     have hsum : ContinuousOn SumSq (chartAt H α).source := by
       apply ContinuousOn.add
-      · exact continuousOn_finsetSum _ (fun k _ => hnorm_sq _
+      · exact continuousOn_finsetSum (Finset.univ : Finset (Fin r)) (fun k _ => hnorm_sq _
           (chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_chartSource
             (I := I) (M := M) g r s α (fun b => S.toCcTensor.toSection b)
             S.toCcTensor.toSection.contMDiff j k))
-      · exact continuousOn_finsetSum _ (fun l _ => hnorm_sq _
+      · exact continuousOn_finsetSum (Finset.univ : Finset (Fin s)) (fun l _ => hnorm_sq _
           (chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_chartSource
             (I := I) (M := M) g r s α (fun b => S.toCcTensor.toSection b)
             S.toCcTensor.toSection.contMDiff j l))

@@ -180,7 +180,7 @@ private lemma upd_natAdd_last
 private noncomputable def chartLowerAllUpperIndices_modelML
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) :
-    MultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ := by
+    MultilinearMap (RingHom.id ℝ) (fun _ : Fin (r + s) => E) ℝ := by
   classical
   refine MultilinearMap.mk'
     (fun v => chartLowerAllUpperIndices_modelFn (I := I) (M := M) r s g α b T v)
@@ -216,6 +216,7 @@ private noncomputable def chartLowerAllUpperIndices_modelML
       rw [chartSeparableFormAt_update_smul,
           ContinuousLinearMap.map_smul,
           smul_apply]
+      rfl
     · intro j'
       simp only [chartLowerAllUpperIndices_modelFn]
       rw [upd_natAdd_last_noop_first,
@@ -223,6 +224,7 @@ private noncomputable def chartLowerAllUpperIndices_modelML
           upd_natAdd_last,
           upd_natAdd_last]
       rw [ContinuousMultilinearMap.map_update_smul]
+      rfl
 
 @[simp]
 private lemma chartLowerAllUpperIndices_modelML_apply

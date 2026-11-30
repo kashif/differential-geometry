@@ -104,7 +104,7 @@ theorem contDiffOn_glue_of_seam_param_of_uniqueDiffOn
         hTR.fderivWithin m (hm_lt m) (x1, x2) ⟨hxge, hx2⟩
       have hnhds : sR ∈ 𝓝[((Set.univ : Set ℝ) ×ˢ V)] ((x1, x2) : ℝ × E) := by
         refine mem_of_superset (inter_mem_nhdsWithin ((Set.univ : Set ℝ) ×ˢ V)
-          ((isOpen_Ioi.prod isOpen_univ).mem_nhds ⟨hx1, mem_univ x2⟩)) ?_
+          ((isOpen_Ioi (a := (0 : ℝ)).prod isOpen_univ).mem_nhds ⟨Set.mem_Ioi.mpr hx1, mem_univ x2⟩)) ?_
         intro y hy
         exact ⟨(Set.mem_Ioi.mp hy.2.1).le, hy.1.2⟩
       rw [hpR_succ (x1, x2) hx1]

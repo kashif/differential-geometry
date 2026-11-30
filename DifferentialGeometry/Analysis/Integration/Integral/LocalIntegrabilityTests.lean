@@ -31,7 +31,7 @@ theorem locallyIntegrableOn_of_integrable_mul_contDiff
     apply ((hprod.aestronglyMeasurable.div₀
       hφ.continuous.aestronglyMeasurable).restrict).congr
     filter_upwards [ae_restrict_mem hV.measurableSet] with y hy
-    have hyφ : φ y ≠ 0 := ne_of_gt (lt_trans (by norm_num) hy)
+    have hyφ : φ y ≠ 0 := ne_of_gt (lt_trans (by norm_num) (show 1 / 2 < φ y from hy))
     exact mul_div_cancel_right₀ (q y) hyφ
   refine hbound.mono' hqV ?_
   filter_upwards [ae_restrict_mem hV.measurableSet] with y hy

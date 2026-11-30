@@ -991,7 +991,13 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)))
         (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) :=
       (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g hu).aestronglyMeasurable
-    refine (eLpNorm_add_le hp_one).trans ?_
+    refine (eLpNorm_add_le
+      (f := fun x : M => |u x|)
+      (g := fun x : M => Real.sqrt
+        (g.inner x
+          (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)
+          (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)))
+      hp_one).trans ?_
     have h_eLp_u_eq : eLpNorm (fun x : M => |u x|) p
         (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) =
         eLpNorm u p

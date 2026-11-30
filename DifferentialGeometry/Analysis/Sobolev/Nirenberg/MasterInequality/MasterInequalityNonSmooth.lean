@@ -67,8 +67,7 @@ theorem nirenbergMasterYoungConstant_nonneg
       (sq_nonneg _)
     exact (one_div_pos.mpr hε'_pos).le
   · refine mul_nonneg ?_ (sq_nonneg _)
-    refine mul_nonneg (sq_nonneg _) ?_
-    refine inv_nonneg.mpr (by linarith [hε'_pos])
+    exact div_nonneg (sq_nonneg _) (by positivity)
   · refine mul_nonneg ?_ (sq_nonneg _)
     refine mul_nonneg ?_ hN
     refine mul_nonneg (by linarith) ?_
@@ -298,8 +297,7 @@ theorem nirenberg_master_inequality_after_young_nonsmooth_quantitative
   have hC2_nn : 0 ≤ C2 := by
     rw [hC2_def]
     refine mul_nonneg ?_ (sq_nonneg _)
-    refine mul_nonneg (sq_nonneg _) ?_
-    refine inv_nonneg.mpr (by linarith [hε'_pos])
+    exact div_nonneg (sq_nonneg _) (by positivity)
   have hC3_nn : 0 ≤ C3 := by
     rw [hC3_def]
     refine mul_nonneg ?_ (sq_nonneg _)

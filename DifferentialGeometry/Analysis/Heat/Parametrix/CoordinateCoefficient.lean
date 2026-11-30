@@ -38,7 +38,7 @@ theorem heatParametrixCoefficientInCoordinates_comp_linearEquiv
       funext q
       simp only [heatParametrixCoefficientInCoordinates, ih, Function.comp_apply,
         LinearEquiv.apply_symm_apply]
-      congr 1
+      apply congrArg (HMul.hMul _)
       exact (radialIntegral_comp_linear k (fun v => Real.sqrt (J v) *
         laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v))
         L.toLinearMap (L.symm (Ψ q))).trans (congrArg _ (L.apply_symm_apply (Ψ q)))
@@ -98,7 +98,7 @@ theorem heatParametrixCoefficientInCoordinates_congrOn
     intro q hq
     simp only [heatParametrixCoefficientInCoordinates]
     rw [hJeq (hΨU hq), ← hΨeq hq]
-    congr 1
+    apply congrArg (HMul.hMul _)
     apply intervalIntegral.integral_congr
     intro s hs
     have hs01 : s ∈ Icc (0 : ℝ) 1 := by
@@ -172,7 +172,7 @@ private theorem contMDiffOn_weighted_radial_integral_comp
   have hinvB : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
       (fun z : P × M => (Real.sqrt (J z.1 (Ψ z.1 z.2)))⁻¹) D := hInv.comp hB hΨU
   have hradB : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : P × M => radialIntegral k (f z.1) (Ψ z.1 z.2)) D := hrad.comp hB hΨU
+      (fun z : P × M => radialIntegral k (f z.1) (Ψ z.1 z.2)) D := (hrad.comp hB hΨU :)
   exact hinvB.mul hradB
 
 omit [I.Boundaryless] in

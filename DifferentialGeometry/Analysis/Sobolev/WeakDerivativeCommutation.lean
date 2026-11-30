@@ -41,8 +41,10 @@ theorem integral_weak_deriv_fderiv_comm
     {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ Ω) :
     (∫ x, V x * fderiv ℝ φ x w ∂μ) = ∫ x, R x * fderiv ℝ φ x v ∂μ := by
-  have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) :=
-    (hφ.contDiff_fderiv_apply (by simp)).comp (contDiff_id.prodMk contDiff_const)
+  have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) := by
+    have h := (hφ.contDiff_fderiv_apply (m := (⊤ : ℕ∞)) (by simp)).comp
+      (contDiff_id.prodMk (contDiff_const (c := z)))
+    exact h
   have h₁ := hv (fun x => fderiv ℝ φ x w) (hd w) (hφc.fderiv_apply ℝ w)
     ((tsupport_fderiv_apply_subset ℝ w).trans hφs)
   have h₂ := hw (fun x => fderiv ℝ φ x v) (hd v) (hφc.fderiv_apply ℝ v)
@@ -70,8 +72,10 @@ theorem integral_weak_deriv_divergence
     (hφs : tsupport φ ⊆ Ω) :
     (∫ x, W x * fderiv ℝ φ x w ∂μ) =
       (∑ i ∈ s, ∫ x, H i x * fderiv ℝ φ x (e i) ∂μ) - ∫ x, DR x * φ x ∂μ := by
-  have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) :=
-    (hφ.contDiff_fderiv_apply (by simp)).comp (contDiff_id.prodMk contDiff_const)
+  have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) := by
+    have h := (hφ.contDiff_fderiv_apply (m := (⊤ : ℕ∞)) (by simp)).comp
+      (contDiff_id.prodMk (contDiff_const (c := z)))
+    exact h
   have hc (z : E) : HasCompactSupport (fun x => fderiv ℝ φ x z) := hφc.fderiv_apply ℝ z
   have hs (z : E) : tsupport (fun x => fderiv ℝ φ x z) ⊆ Ω :=
     (tsupport_fderiv_apply_subset ℝ z).trans hφs
@@ -195,8 +199,10 @@ theorem integral_weak_deriv_weighted_divergence
         fderiv ℝ φ x (e i) ∂μ) + (∫ x, L x * fderiv ℝ φ x v ∂μ) +
         ∫ x, (fderiv ℝ ρ x v * R x +
           fderiv ℝ (fun y => fderiv ℝ ρ y v) x w * U x) * φ x ∂μ := by
-  have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) :=
-    (hφ.contDiff_fderiv_apply (by simp)).comp (contDiff_id.prodMk contDiff_const)
+  have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) := by
+    have h := (hφ.contDiff_fderiv_apply (m := (⊤ : ℕ∞)) (by simp)).comp
+      (contDiff_id.prodMk (contDiff_const (c := z)))
+    exact h
   have hdc (z : E) : HasCompactSupport (fun x => fderiv ℝ φ x z) :=
     hφc.fderiv_apply ℝ z
   have hds (z : E) : tsupport (fun x => fderiv ℝ φ x z) ⊆ Ω :=

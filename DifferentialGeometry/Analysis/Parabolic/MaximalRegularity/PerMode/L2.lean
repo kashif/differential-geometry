@@ -194,8 +194,8 @@ theorem abs_perModeConvolution_timeL2_le (lam : ℝ) (hlam : 0 ≤ lam) (f : tim
     have hintT : IntegrableOn (fun s => ‖f s‖) (Set.Icc (0 : ℝ) T) volume :=
       (TimeSobolev.integrableOn f).norm
     refine setIntegral_mono_set hintT (Eventually.of_forall fun s => norm_nonneg _) ?_
-    exact LE.le.eventuallyLE
-      (Set.Ioc_subset_Icc_self.trans (Set.Icc_subset_Icc le_rfl htT))
+    exact Filter.Eventually.of_forall fun _ hx =>
+      (Set.Ioc_subset_Icc_self.trans (Set.Icc_subset_Icc le_rfl htT)) hx
   calc |perModeConvolution lam (fun s => f s) t|
       ≤ ∫ s in Set.Ioc (0 : ℝ) t, ‖f s‖ := hconv_le
     _ ≤ ∫ s in Set.Icc (0 : ℝ) T, ‖f s‖ := hmono

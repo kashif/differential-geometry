@@ -138,22 +138,18 @@ private theorem hasDerivAt_part_cube (u : ℝ) :
     HasDerivAt (fun v => part v ^ 3) (60 * part u ^ 2) u := by
   have hlin : HasDerivAt (fun v : ℝ => 20 * v - 1) 20 u :=
     (hasDerivAt_const_mul (x := u) (20 : ℝ)).sub_const 1
-  have h : HasDerivAt (fun v : ℝ => (max (20 * v - 1) 0) ^ 3)
-      (3 * (max (20 * u - 1) 0) ^ 2 * 20) u := by
-    simpa only [Function.comp_def, Nat.cast_ofNat, Nat.reduceSub] using
-      (hasDerivAt_max_pow 3 (by norm_num) (20 * u - 1)).comp u hlin
-  exact h.congr_deriv (by dsimp only [part]; ring)
+  have h := (hasDerivAt_max_pow 3 (by norm_num) (20 * u - 1)).comp
+    (h := fun v : ℝ => 20 * v - 1) u hlin
+  exact h.congr_deriv (by dsimp only [part]; norm_num; ring)
 
 private theorem hasDerivAt_denominator (u : ℝ) :
     HasDerivAt denominator (-80 * part u ^ 3) u := by
   have hlin : HasDerivAt (fun v : ℝ => 20 * v - 1) 20 u :=
     (hasDerivAt_const_mul (x := u) (20 : ℝ)).sub_const 1
-  have h : HasDerivAt (fun v : ℝ => (max (20 * v - 1) 0) ^ 4)
-      (4 * (max (20 * u - 1) 0) ^ 3 * 20) u := by
-    simpa only [Function.comp_def, Nat.cast_ofNat, Nat.reduceSub] using
-      (hasDerivAt_max_pow 4 (by norm_num) (20 * u - 1)).comp u hlin
+  have h := (hasDerivAt_max_pow 4 (by norm_num) (20 * u - 1)).comp
+    (h := fun v : ℝ => 20 * v - 1) u hlin
   exact HasDerivAt.congr_deriv (HasDerivAt.const_sub (1 : ℝ) h)
-    (by dsimp only [part]; ring)
+    (by dsimp only [part]; norm_num; ring)
 
 private theorem hasDerivAt_value {u : ℝ} (hu : u < 1 / 10) :
     HasDerivAt value (320 * part u ^ 3 / denominator u ^ 5) u := by

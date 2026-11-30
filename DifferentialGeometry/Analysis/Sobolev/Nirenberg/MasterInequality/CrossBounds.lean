@@ -361,9 +361,7 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
   set C : ℝ := (M^2 / (4 * (ε / d_real))) * d_real^2 with hC_def
   have hC_nn : 0 ≤ C := by
     rw [hC_def]
-    refine mul_nonneg ?_ (sq_nonneg _)
-    refine mul_nonneg (sq_nonneg _) ?_
-    refine inv_nonneg.mpr (by linarith [hε'_pos])
+    positivity
   refine ⟨C, hC_nn, ?_⟩
   intro u hu h hh hh_le
   have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le

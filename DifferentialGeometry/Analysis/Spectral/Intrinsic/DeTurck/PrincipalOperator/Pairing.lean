@@ -963,7 +963,7 @@ private theorem inverse_comm
     simp only [A, B, J, ContinuousLinearMap.comp_apply,
       add_apply, one_apply_eq_self,
       map_add]
-    congr 1
+    refine congrArg (_ + ·) ?_
     simpa only [ContinuousLinearMap.comp_apply] using hp.symm
   have hi := inv_intertwine J A B hfull hA hB
   apply ContinuousLinearMap.ext

@@ -58,7 +58,7 @@ theorem contDiff_and_continuousOn_iteratedDeriv_duhamel_realization
     exact AddCircle.contDiff_scalarH1PiToContinuous g n (f₀ + w t)
   · have hW : ContinuousOn (fun p : ℝ × ℝ => (f₀ + w p.1, p.2))
         (Icc 0 T ×ˢ univ) :=
-      (continuousOn_const.add (hw.comp continuousOn_fst (fun _ h => h.1))).prodMk continuousOn_snd
+      (continuousOn_const.add (hw.comp continuousOn_fst (fun _ h => (Set.mem_prod.mp h).1))).prodMk continuousOn_snd
     have h := (AddCircle.continuous_iteratedDeriv_scalarH1PiToContinuous g n).comp_continuousOn hW
     apply h.congr
     intro p hp

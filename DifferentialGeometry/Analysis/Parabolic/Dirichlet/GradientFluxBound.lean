@@ -50,7 +50,7 @@ theorem exists_cutoff_gradient_flux_error_norm_sq_bound
         MetricExtension.densityOnEuclid q α p.2 *
           MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) (J ×ˢ closure Ω) :=
       (((MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
-        (fun p hp => htarget hp.2)).mul
+        (fun p hp => htarget (Set.mem_prod.mp hp).2)).mul
           (MetricExtension.invGramOnEuclid_family_contDiffOn hG hJ α hΩs i j)).continuousOn
     have hd : Continuous (fun p : ℝ × EuStd => fderiv ℝ η p.2 (EuclideanSpace.single i 1)) :=
       ((hη.continuous_fderiv (by simp)).clm_apply continuous_const).comp continuous_snd

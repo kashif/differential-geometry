@@ -77,7 +77,8 @@ private lemma exists_W_and_constant_tangent_symmL
   set C₂ : ℝ := ‖ccF y₀‖ + 1 with hC₂_def
   have hC₂_pos : 0 < C₂ := by rw [hC₂_def]; positivity
   have h_cc_ev : ∀ᶠ b in 𝓝 y₀, ‖ccF b‖ < C₂ := by
-    exact h_norm_continuousAt (Iio_mem_nhds (by rw [hC₂_def]; linarith))
+    have hlt : ‖ccF y₀‖ < C₂ := by rw [hC₂_def]; linarith
+    exact h_norm_continuousAt (Iio_mem_nhds hlt)
   rcases (Filter.eventually_iff_exists_mem.mp hC₁_ev) with ⟨U₁, hU₁_nhd, hU₁_bound⟩
   rcases mem_nhds_iff.mp hU₁_nhd with ⟨V₁, hV₁_sub, hV₁_open, hV₁_mem⟩
   rcases (Filter.eventually_iff_exists_mem.mp h_cc_ev) with ⟨U₂, hU₂_nhd, hU₂_bound⟩

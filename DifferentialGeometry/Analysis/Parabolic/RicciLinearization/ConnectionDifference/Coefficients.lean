@@ -632,7 +632,7 @@ lemma sum_cons_coeff_collapse {n : ℕ} {x : M}
       Tensor0SBundle.Tensor0SSpace.toModel D
         (Function.update (Fin.cons (0 : E) w) 0 ((Module.finBasis ℝ E) i)) from rfl]
   rw [← hupd ((Module.finBasis ℝ E) i)]
-  rw [smul_eq_mul, mul_comm]
+  rw [smul_eq_mul, mul_comm, RingHom.id_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -2100,7 +2100,7 @@ private theorem lichnerowicz_velocitySecondCovGrad_eq_covariantJet_symm
       fin_cases j <;> rfl
     refine h2.trans (h3.trans ?_)
     rw [← h4, add_apply, add_apply]
-    congr 1
+    refine congrArg₂ (· + ·) ?_ ?_
     · congr 1
       change (linearizedRicciConnectionDifferenceOrder1CLM (I := I) x
           ((connectionDifferenceSection (I := I)

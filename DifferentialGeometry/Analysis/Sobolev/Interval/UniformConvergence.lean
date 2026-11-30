@@ -69,9 +69,9 @@ private theorem norm_sq_le_integral_norm_sq_add_deriv_of_lipschitz_real
     have hp' : IntegrableOn p (uIoc y x) :=
       (show IntegrableOn p (Icc (0 : ℝ) 1) volume from hp).mono_set hsub
     have hi : IntegrableOn (fun t => 2 * inner ℝ (f t) (deriv f t)) (uIoc y x) := by
-      apply (hp'.const_mul 2).mono'
-        (((hfm.aestronglyMeasurable.inner hdfm.aestronglyMeasurable).const_mul 2).mono_measure
-          (Measure.restrict_mono hsub le_rfl))
+      have h1 := hfm.aestronglyMeasurable.inner (𝕜 := ℝ) hdfm.aestronglyMeasurable
+      have h2 := (h1.const_mul 2).mono_measure (Measure.restrict_mono hsub le_rfl)
+      apply (hp'.const_mul 2).mono' h2
       exact Eventually.of_forall fun t => by
         rw [norm_mul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
         exact mul_le_mul_of_nonneg_left (norm_inner_le_norm _ _) (by norm_num)
@@ -91,7 +91,7 @@ private theorem norm_sq_le_integral_norm_sq_add_deriv_of_lipschitz_real
           apply mul_le_mul_of_nonneg_left _ (by norm_num)
           exact setIntegral_mono_set hp
             (Eventually.of_forall fun t => mul_nonneg (norm_nonneg _) (norm_nonneg _))
-            hsub.eventuallyLE
+            (Eventually.of_forall fun _ ht => hsub ht)
     linarith [le_abs_self (q x - q y)]
   have hbound : q x ≤ (∫ t, q t ∂μ) + 2 * ∫ t, p t ∂μ := by
     have h := setIntegral_mono_on

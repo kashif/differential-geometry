@@ -75,8 +75,7 @@ lemma tendsto_lp_inner_integral
   rw [h_inner_eq g_lim,
     show (fun n => ∫ a, (m : β → ℝ) a * (g n : β → ℝ) a ∂μ) =
       (fun n => ⟪m, g n⟫_ℝ) from funext (fun n => h_inner_eq (g n))]
-  exact (continuous_inner.tendsto (m, g_lim)).comp
-    (Filter.Tendsto.prodMk_nhds tendsto_const_nhds h_tendsto)
+  exact tendsto_const_nhds.inner h_tendsto
 
 def eigenvectorPouApprox
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

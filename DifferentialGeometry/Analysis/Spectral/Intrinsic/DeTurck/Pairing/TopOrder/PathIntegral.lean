@@ -599,7 +599,7 @@ private theorem path_app_zero
   have hcontApp : ContinuousOn
       (fun t : Real => (TensorRSSpace.toModel ((Psi t).toSection x)) u) S :=
     (ContinuousLinearMap.apply Real (Tensor0SModel c Real E) u).continuous.comp_continuousOn
-      hcontPsi
+      (f := fun t : Real => TensorRSSpace.toModel ((Psi t).toSection x)) hcontPsi
   have hPsiAppInt : IntervalIntegrable
       (fun t : Real => (TensorRSSpace.toModel ((Psi t).toSection x)) u)
       volume 0 1 :=

@@ -222,7 +222,8 @@ lemma covariantJet_unitModel_operatorFieldApplication_intervalIntegrable
         (Tensor0SBundle.TensorRSSpace.toModel ((Φ s).toSection x)) (Tensor0SSpace.toModel u))
         (metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
       (ContinuousLinearMap.apply ℝ (Tensor0SModel 2 ℝ E)
-        (Tensor0SSpace.toModel u)).continuous.comp_continuousOn (hcont x)
+        (Tensor0SSpace.toModel u)).continuous.comp_continuousOn
+        (f := fun s => Tensor0SBundle.TensorRSSpace.toModel ((Φ s).toSection x)) (hcont x)
     exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin 2 => E) ℝ v).continuous.comp_continuousOn
       hstep
   have hcontFinal : ContinuousOn (fun s : ℝ =>
@@ -1090,6 +1091,10 @@ private lemma raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 1) p.1)))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   classical
+  have hmul : ∀ {f g : M × ℝ → ℝ} {s : Set (M × ℝ)},
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞ f s → ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞ g s →
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞ (fun p => f p * g p) s :=
+    fun hf hg => hf.mul hg
   have hcomb : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => ∑ r : Fin (Module.finrank ℝ E),
         (∑ l : Fin (Module.finrank ℝ E),
@@ -1102,11 +1107,11 @@ private lemma raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
           (om p.1) (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r p.1))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     refine contMDiffOn_finsetSum (fun r _ => ?_)
-    refine ContMDiffOn.mul ?_ (omAppChartBasisVec_jointContMDiffOn (I := I) om α r)
+    refine hmul ?_ (omAppChartBasisVec_jointContMDiffOn (I := I) om α r)
     refine contMDiffOn_finsetSum (fun l _ => ?_)
-    refine (chartInvGramMatrix_g0_jointContMDiffOn (I := I) g₀ α r l).mul ?_
+    refine hmul (chartInvGramMatrix_g0_jointContMDiffOn (I := I) g₀ α r l) ?_
     refine contMDiffOn_finsetSum (fun q _ => ?_)
-    refine ContMDiffOn.mul ?_
+    refine hmul ?_
       (metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α q l)
     refine ContMDiffOn.sub ?_ ?_
     · have hΓs := metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ'

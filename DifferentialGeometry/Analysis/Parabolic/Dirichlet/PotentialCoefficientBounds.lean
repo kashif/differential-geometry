@@ -57,7 +57,7 @@ theorem potentialCoefficient_family_fderiv_memLp_top
       fderiv ℝ (fun y => Q (p.1, y)) p.2 v -
         a p.1 * fderiv ℝ (fun y => ρ (p.1, y)) p.2 v) (J ×ˢ closure Ω) :=
     (hDQ.continuousOn.mono (prod_mono hJ hΩs)).sub
-      ((ha.comp continuousOn_fst (fun _ hp => hp.1)).mul
+      ((ha.comp continuousOn_fst (fun _ (hp : _ ∈ J ×ˢ closure Ω) => hp.1)).mul
         (hDρ.continuousOn.mono (prod_mono hJ hΩs)))
   have heq (p : ℝ × EuclN) (hp : p ∈ J ×ˢ closure Ω) :
       fderiv ℝ (fun y => ρ (p.1, y) * ((1 / 2 : ℝ) * τ (p.1, y) - a p.1)) p.2 v =

@@ -136,7 +136,7 @@ private lemma germ_deriv
         exact hρ.le
       _ ≤ ENNReal.ofReal δ := ENNReal.ofReal_le_ofReal h2ρδ
   have hSsmall : eLpNorm (S.indicator q) 2 (timeMeasure T) ≤ ENNReal.ofReal η :=
-    hsmall S hSmeas (hμS.trans (by simpa only [δ, ENNReal.ofReal_coe_nnreal] using hrδ₀.le))
+    hsmall S hSmeas.nullMeasurableSet (hμS.trans (by simpa only [δ, ENNReal.ofReal_coe_nnreal] using hrδ₀.le))
   let χ : ContDiffBump (T / 2) :=
     ⟨T / 2 - ρ, T / 2 - ρ / 2, by linarith [hρT], by linarith [hρ]⟩
   let q' : ℝ → X := fun t => χ t • q t

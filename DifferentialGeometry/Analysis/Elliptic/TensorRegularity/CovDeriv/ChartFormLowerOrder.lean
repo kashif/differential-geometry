@@ -408,7 +408,7 @@ theorem covLowerOrderIntegrand_symm
   refine Finset.sum_congr rfl (fun P _ => ?_)
   refine Finset.sum_congr rfl (fun Q _ => ?_)
   rw [covChartMetricGram_symm (I := I) (M := M) g r s α Q P y]
-  congr 1
+  refine congrArg (_ * ·) ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   refine Finset.sum_congr rfl (fun l _ => ?_)

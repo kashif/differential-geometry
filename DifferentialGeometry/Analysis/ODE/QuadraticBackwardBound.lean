@@ -114,7 +114,8 @@ theorem derivWithin_const_mul_comp_affine_Iic
   have hmaps : MapsTo (fun u : ℝ => T + u / Q) (Iic s) (Iic (T + s / Q)) := by
     intro u hu
     exact add_le_add_right (div_le_div_of_nonneg_right hu hQ.le) T
-  have hd := (hf.hasDerivWithinAt.comp s htime.hasDerivWithinAt hmaps).const_mul Q⁻¹
+  have hd1 := hf.hasDerivWithinAt.comp (h := fun u : ℝ => T + u / Q) s htime.hasDerivWithinAt hmaps
+  have hd := hd1.const_mul Q⁻¹
   calc
     _ = Q⁻¹ * (derivWithin f (Iic (T + s / Q)) (T + s / Q) * Q⁻¹) :=
       hd.derivWithin (uniqueDiffWithinAt_Iic s)
@@ -191,7 +192,8 @@ theorem differentiableWithinAt_of_eqOn_comp_affine_Icc
     change Q * (t - T) ≤ s
     rw [← hback]
     exact mul_le_mul_of_nonneg_left (sub_le_sub_right ht T) hQ.le
-  have hd := (hdhat.comp (T + s / Q) hdback hmaps).const_mul Q
+  have hd1 := hdhat.comp (f := fun t => Q * (t - T)) (T + s / Q) hdback hmaps
+  have hd := hd1.const_mul Q
   apply hd.congr_of_eventuallyEq_of_mem ?_ (mem_Iic.mpr le_rfl)
   have hphys : T + s / Q ∈ Ioc (T + a / Q) (T + b / Q) := by
     constructor

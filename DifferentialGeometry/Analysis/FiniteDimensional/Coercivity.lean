@@ -53,7 +53,7 @@ theorem ContinuousLinearMap.isCoercive_of_posDef
   have hc : ContinuousOn (fun p : Unit × F => B p.2 p.2)
       ((univ : Set Unit) ×ˢ (univ : Set F)) :=
     ((B.continuous.comp continuous_snd).clm_apply continuous_snd).continuousOn
-  obtain ⟨c, hcpos, hbound⟩ := hc.exists_uniform_bilin_quadratic_lower_bound
+  obtain ⟨c, hcpos, hbound⟩ := hc.exists_uniform_bilin_quadratic_lower_bound (B := fun _ : Unit => B)
     isCompact_univ (fun _ _ v hv => hpos v hv)
   refine ⟨c, hcpos, ?_⟩
   intro v
@@ -89,7 +89,7 @@ theorem ContinuousOn.exists_uniform_bilin_quadratic_bounds
     ∃ C : ℝ, 1 ≤ C ∧ ∀ z ∈ K, ∀ v : E,
       C⁻¹ * ‖v‖ ^ 2 ≤ B z v v ∧ B z v v ≤ C * ‖v‖ ^ 2 := by
   have hc : ContinuousOn (fun p : Z × E => B p.1 p.2 p.2) (K ×ˢ univ) :=
-    ((hB.comp continuous_fst.continuousOn (fun _ hp => hp.1)).clm_apply
+    ((hB.comp continuous_fst.continuousOn (fun p (hp : p ∈ K ×ˢ (univ : Set E)) => hp.1)).clm_apply
       continuous_snd.continuousOn).clm_apply continuous_snd.continuousOn
   obtain ⟨c, hcp, hc⟩ := hc.exists_uniform_bilin_quadratic_lower_bound hK hpos
   obtain ⟨A, hA⟩ := hK.exists_bound_of_continuousOn hB

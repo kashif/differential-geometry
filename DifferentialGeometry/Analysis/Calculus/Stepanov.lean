@@ -169,8 +169,9 @@ theorem ae_differentiableAt_smallPiece {f : E → F} (hf : Continuous f) (N k j 
   filter_upwards [hd, (lipschitzOnWith_smallPiece f N k j).ae_differentiableWithinAt_of_mem
       (μ := μ)] with x hx hdx hxs
   obtain ⟨A, hA⟩ := hdx hxs
-  exact (hasFDerivAt_of_relative_dense (Nat.cast_nonneg N) (by positivity)
-    (fun z hz => hz.1) (hx hxs) hA).differentiableAt
+  exact (hasFDerivAt_of_relative_dense (Nat.cast_nonneg N)
+    (show (0 : ℝ) < ((k : ℝ) + 1)⁻¹ by positivity)
+    (fun (z : E) (hz : z ∈ smallPiece f N k j) => hz.1) (hx hxs) hA).differentiableAt
 
 theorem ae_differentiableAt_of_ae_centered_bound {f : E → F} (hf : Continuous f)
     (hbound : ∀ᵐ x ∂μ, ∃ C r : ℝ, 0 < r ∧

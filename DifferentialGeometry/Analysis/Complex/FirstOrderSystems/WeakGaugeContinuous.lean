@@ -145,12 +145,14 @@ private theorem weakSection_scalar_product
         -(∫ z, φ z * (complexDbar b z * ξ z + b z * f z)) := by
   have hleft : Integrable (fun z => complexDbar φ z * (b z * ξ z)) :=
     weakSection_integrable_left hΩ (hb.continuous.continuousOn.mul hξ) hφ hc hs
-  have hder : Integrable (fun z => φ z * (complexDbar b z * ξ z)) :=
-    (((weakSection_dbar_continuous hb).continuousOn.mul hξ).locallyIntegrableOn
-      hΩ.measurableSet).integrable_smul_left_of_hasCompactSupport hφ.continuous hc hs
-  have hforce : Integrable (fun z => φ z * (b z * f z)) :=
-    (hf.continuousOn_mul hb.continuous.continuousOn hΩ.isLocallyClosed).integrable_smul_left_of_hasCompactSupport
+  have hder : Integrable (fun z => φ z * (complexDbar b z * ξ z)) := by
+    have h := (((weakSection_dbar_continuous hb).continuousOn.mul hξ).locallyIntegrableOn
+      (μ := volume) hΩ.measurableSet).integrable_smul_left_of_hasCompactSupport hφ.continuous hc hs
+    exact h
+  have hforce : Integrable (fun z => φ z * (b z * f z)) := by
+    have h := (hf.continuousOn_mul hb.continuous.continuousOn hΩ.isLocallyClosed).integrable_smul_left_of_hasCompactSupport
       hφ.continuous hc hs
+    exact h
   have heq := hweak (φ * b) (hφ.mul hb) hc.mul_right (tsupport_mul_subset_left.trans hs)
   have hld : (fun z => complexDbar (φ * b) z * ξ z) =
       (fun z => complexDbar φ z * (b z * ξ z) + φ z * (complexDbar b z * ξ z)) := by

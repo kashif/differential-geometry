@@ -34,8 +34,8 @@ theorem continuousOn_integral_heatKernel_mul_time_dependent
       ∂riemannianVolumeMeasure (I := I) (M := M) g) (U ∩ Iio t) := by
   let _ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts g
   apply continuousOn_integral_of_compact_support (k := (univ : Set M)) isCompact_univ
-  · apply ContinuousOn.mul
-    · exact (continuousOn_heatKernel g).comp
+  · apply ContinuousOn.fun_mul
+    · exact (continuousOn_heatKernel g).comp (f := fun q : ℝ × M => (t - q.1, (x, q.2)))
         (show ContinuousOn (fun q : ℝ × M => (t - q.1, (x, q.2)))
           ((U ∩ Iio t) ×ˢ univ) from by fun_prop)
         (fun q hq => ⟨show 0 < t - q.1 from sub_pos.mpr hq.1.2, mem_univ _⟩)
@@ -122,7 +122,7 @@ private theorem hasDerivAt_integral_jointSmoothOn
   apply hd.hasDerivAt.congr_deriv
   calc
     _ = ∫ y, L (deriv (fun r => f r y) t) 1 ∂μ := hcomm.symm
-    _ = _ := by simp [L, ContinuousLinearMap.smulRightL, μ]
+    _ = _ := by simp [L, μ]
 
 private theorem heatKernel_hasDerivAt_right (g : SmoothRiemannianMetric I M)
     {t : ℝ} (ht : 0 < t) (x y : M) :

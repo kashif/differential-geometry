@@ -444,7 +444,7 @@ private lemma tendsto_integral_w_diffQuot_phi
         (volume : Measure E) := by
     have h_finite : (volume : Measure E) K_thick ≠ ∞ :=
       hK_thick_compact.measure_lt_top.ne
-    refine memLp_indicator_const _ hK_thick_meas (1 : ℝ) (Or.inr h_finite)
+    refine memLp_indicator_const _ hK_thick_meas.nullMeasurableSet (1 : ℝ) (Or.inr h_finite)
   have h_abs_eq_norm : (fun x => |w x|) = fun x => ‖w x‖ := by
     funext x; rw [Real.norm_eq_abs]
   have h_abs_w_memLp : MemLp (fun x => |w x|) 2 (volume : Measure E) := by

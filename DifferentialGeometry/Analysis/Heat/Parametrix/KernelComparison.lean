@@ -55,7 +55,7 @@ private theorem integrable_cutoffHeatParametrix_mul_heatKernel
   apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
     g _ ((hasCompactSupport_cutoffHeatParametrix B (HasCompactSupport.of_compactSpace χ) N s).mul_right)
   exact (contMDiff_cutoffHeatParametrix B hχ hs N s).continuous.mul
-    ((continuousOn_heatKernel g).comp_continuous
+    ((continuousOn_heatKernel g).comp_continuous (f := fun y => (r, (x, y)))
       (continuous_const.prodMk (continuous_const.prodMk continuous_id))
       (fun _ => ⟨hr, mem_univ _⟩))
 
@@ -90,7 +90,7 @@ theorem tendsto_integral_heatKernel_mul_cutoffHeatParametrix
     apply DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       g _ ((hasCompactSupport_cutoffHeatParametrix B (HasCompactSupport.of_compactSpace χ) N s).mul_right)
     exact (contMDiff_cutoffHeatParametrix B hχ hs N s).continuous.mul
-      ((continuousOn_heatKernel g).comp_continuous
+      ((continuousOn_heatKernel g).comp_continuous (f := fun y => (t, (x, y)))
         (continuous_const.prodMk (continuous_const.prodMk continuous_id))
         (fun _ => ⟨ht, mem_univ _⟩))
   have hbound : ∀ᶠ s in 𝓝[>] (0 : ℝ), (∫ y, ‖K s y‖ ∂μ) ≤ 2 := by
@@ -104,7 +104,7 @@ theorem tendsto_integral_heatKernel_mul_cutoffHeatParametrix
     simpa only [K, f₀, μ, mul_comm] using
       (tendsto_integral_cutoffHeatParametrix_mul B N χ (heatKernel g t x)
         hχ.continuous (HasCompactSupport.of_compactSpace χ) hχ0 hχs hsmall
-        (by exact ((continuousOn_heatKernel g).comp_continuous
+        (by exact ((continuousOn_heatKernel g).comp_continuous (f := fun y => (t, (x, y)))
           (continuous_const.prodMk (continuous_const.prodMk continuous_id))
           (fun _ => ⟨ht, mem_univ _⟩))))
   have hmain := MeasureTheory.tendsto_integral_mul_of_tendstoUniformly_of_integral_norm_bounded

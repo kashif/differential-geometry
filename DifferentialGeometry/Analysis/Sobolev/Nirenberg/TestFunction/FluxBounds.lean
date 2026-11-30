@@ -232,7 +232,7 @@ private theorem memLp_indicator_translate_coeff
     let shift : E → E := fun x => x + h • EuclideanSpace.single k 1
     have hs : Continuous shift := continuous_id.add continuous_const
     exact hc.comp hs.continuousOn (fun x hx => translate_mem_of_support k h hηs hx)
-  exact (memLp_indicator_iff_restrict (isClosed_tsupport η).measurableSet).mpr
+  exact (memLp_indicator_iff_restrict (isClosed_tsupport η).measurableSet.nullMeasurableSet).mpr
     (hcont.memLp_top_of_isCompact hηc (isClosed_tsupport η).measurableSet)
 
 private theorem integral_sum_quadratic_ge
@@ -645,7 +645,7 @@ theorem integral_mul_diffQuot_eq_neg_integral_diffQuot_mul_local
     (∫ x in Ω, F x * diffQuot k (-h) G x) = -∫ x, diffQuot k h F x * G x := by
   by_cases hh : h = 0
   · simp [hh]
-  have hF0 : MemLp (Ω.indicator F) 2 volume := (memLp_indicator_iff_restrict hΩ).mpr hF
+  have hF0 : MemLp (Ω.indicator F) 2 volume := (memLp_indicator_iff_restrict hΩ.nullMeasurableSet).mpr hF
   have hi := integral_diffQuot_mul_eq_neg_integral_mul_diffQuot k hh hF0 hG
   have hleft : (∫ x, Ω.indicator F x * diffQuot k (-h) G x) =
       ∫ x in Ω, F x * diffQuot k (-h) G x := by

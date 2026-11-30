@@ -444,9 +444,7 @@ theorem abs_dirichletEnergy_le_norm
       (eLpNorm fv 2
         (riemannianVolumeMeasure (I := I_half n) (M := M) h)).toReal := by
     have h := DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
-    rw [abs_of_nonneg (integral_nonneg fun x =>
-      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))] at h
-    exact h
+    exact (le_abs_self _).trans h
   unfold dirichletEnergy
   calc
     |∫ x, h.inner x (gradFun (I := I_half n) h u.toFun x)
@@ -500,9 +498,7 @@ theorem abs_dirichletDrift_le_norm
       (eLpNorm fv 2
         (riemannianVolumeMeasure (I := I_half n) (M := M) h)).toReal := by
     have h := DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
-    rw [abs_of_nonneg (integral_nonneg fun x =>
-      mul_nonneg (Real.sqrt_nonneg _) (abs_nonneg _))] at h
-    exact h
+    exact (le_abs_self _).trans h
   have hfvnorm : (eLpNorm fv 2
       (riemannianVolumeMeasure (I := I_half n) (M := M) h)).toReal ≤ ‖v‖ := by
     rw [show eLpNorm fv 2

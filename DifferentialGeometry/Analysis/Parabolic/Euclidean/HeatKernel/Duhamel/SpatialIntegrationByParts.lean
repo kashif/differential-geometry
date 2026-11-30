@@ -152,8 +152,9 @@ theorem heatD2_ibp {t : ℝ} (v w x : V) (g : V → ℝ)
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 private theorem dir_smooth (g : V → ℝ) (hg : ContDiff ℝ ∞ g) (v : V) :
     ContDiff ℝ ∞ (fun y : V ↦ fderiv ℝ g y v) := by
-  exact (hg.contDiff_fderiv_apply (m := ∞) (by simp)).comp
-    (contDiff_id.prodMk contDiff_const)
+  have h := (hg.contDiff_fderiv_apply (m := ∞) (by simp)).comp
+    (contDiff_id.prodMk (contDiff_const (c := v)))
+  exact h
 
 omit [Nontrivial V] in
 theorem heatD2_ibp2 {t : ℝ} (v w x : V) (g : V → ℝ)

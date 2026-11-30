@@ -32,8 +32,7 @@ theorem fourier_toLp_two (f : E → ℂ) (hf₁ : Integrable f)
       rw [TemperedDistribution.fourier_apply]
       simp only [Lp.toTemperedDistribution_apply]
       calc
-        (∫ x, (𝓕 g) x • (hf₂.toLp f) x)
-            = ∫ x, (𝓕 (g : E → ℂ)) x • f x := by
+        _ = ∫ x, (𝓕 (g : E → ℂ)) x • f x := by
               apply integral_congr_ae
               filter_upwards [hf₂.coeFn_toLp] with x hx
               rw [hx, SchwartzMap.fourier_coe]

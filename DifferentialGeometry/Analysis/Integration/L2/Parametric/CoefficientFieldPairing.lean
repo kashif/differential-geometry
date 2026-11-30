@@ -138,7 +138,7 @@ theorem operatorFieldApplication_pathIntegralCoeffField
   have hcontApp : ContinuousOn
       (fun t : ℝ => (TensorRSSpace.toModel ((Ψ t).toSection x)) u) S :=
     (ContinuousLinearMap.apply ℝ (Tensor0SModel c ℝ E) u).continuous.comp_continuousOn
-      hcontΨ
+      (f := fun t : ℝ => TensorRSSpace.toModel ((Ψ t).toSection x)) hcontΨ
   have hΨAppInt : IntervalIntegrable
       (fun t : ℝ => (TensorRSSpace.toModel ((Ψ t).toSection x)) u)
       volume 0 1 := (hcontApp.mono hSI).intervalIntegrable

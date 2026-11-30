@@ -2,6 +2,7 @@ import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.
 import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
+import Batteries.Tactic.OpenPrivate
 
 set_option autoImplicit false
 noncomputable section
@@ -10,6 +11,9 @@ open Set Filter MeasureTheory InnerProductSpace
 open scoped Topology ContDiff Convolution NNReal RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
+
+open private logGradient from
+  DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.TruncatedGradient
 
 
 /-- The literal annular error in the Laplacian of the cutoff logarithm. -/
@@ -116,15 +120,10 @@ private theorem cutoffLogError_as_partials {χ : ℂ → ℝ}
       2 * (truncatedLogGradient (fun y => fderiv ℝ χ y 1) z 1 +
         truncatedLogGradient (fun y => fderiv ℝ χ y Complex.I) z Complex.I) -
       truncatedLogKernel (Laplacian.laplacian χ) z := by
-  change -(2 * Real.pi)⁻¹ * (Real.log ‖z‖ * Laplacian.laplacian χ z +
-      2 * (‖z‖ ^ 2)⁻¹ * fderiv ℝ χ z z) =
-    2 * (-(2 * Real.pi)⁻¹ *
-      (Real.log ‖z‖ * fderiv ℝ (fun y => fderiv ℝ χ y 1) z 1 +
-        fderiv ℝ χ z 1 * ((‖z‖ ^ 2)⁻¹ * ⟪z, (1 : ℂ)⟫_ℝ)) +
-      -(2 * Real.pi)⁻¹ *
-      (Real.log ‖z‖ * fderiv ℝ (fun y => fderiv ℝ χ y Complex.I) z Complex.I +
-        fderiv ℝ χ z Complex.I * ((‖z‖ ^ 2)⁻¹ * ⟪z, Complex.I⟫_ℝ))) -
-      -(2 * Real.pi)⁻¹ * (Laplacian.laplacian χ z * Real.log ‖z‖)
+  have hlog : ∀ v : ℂ, logGradient z v = (‖z‖ ^ 2)⁻¹ * ⟪z, v⟫_ℝ := fun v => by
+    simp [logGradient]
+  simp only [cutoffLogError, truncatedLogGradient, truncatedLogKernel,
+    ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply, smul_eq_mul, hlog]
   rw [fderiv_partial hχ, fderiv_partial hχ, laplacian_complex_eq_fderiv,
     realLinear_apply (fderiv ℝ χ z) z]
   simp [real_inner_eq_re_inner]

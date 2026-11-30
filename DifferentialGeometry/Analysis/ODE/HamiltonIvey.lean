@@ -455,8 +455,11 @@ theorem exists_orthonormalBasis_diagonal_of_normalized_curvature_reaction_ode
   have hcurve : IsIntegralCurveOn (fun t => selfAdjointMatrixMap b (A t))
       (fun _ C => C + curvatureOperatorReaction3 C) J := by
     exact isIntegralCurveOn_linearMap hA L (fun _ C => hL C)
-  have hinit : selfAdjointMatrixMap b (A t₀) = Matrix.diagonal (hS.eigenvalues hdim) :=
-    hS.toMatrix_eigenvectorBasis hdim
+  have hinit : selfAdjointMatrixMap b (A t₀) = Matrix.diagonal (hS.eigenvalues hdim) := by
+    change LinearMap.toMatrix b.toBasis b.toBasis ((A t₀ : W →L[ℝ] W) : W →ₗ[ℝ] W) = _
+    ext i j
+    simp [b, LinearMap.toMatrix_apply, Matrix.diagonal_apply]
+    by_cases h : i = j <;> simp [h]
   have hdiag : selfAdjointMatrixMap b (A t₀) =
       Matrix.diagonal ![(selfAdjointMatrixMap b (A t₀)) 0 0,
         (selfAdjointMatrixMap b (A t₀)) 1 1,

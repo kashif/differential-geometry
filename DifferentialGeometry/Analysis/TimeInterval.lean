@@ -316,7 +316,7 @@ noncomputable def openWindowLeft (a t₀ : Real) (n : Nat) : Real :=
 noncomputable def openWindowRight (b t₀ : Real) (n : Nat) : Real :=
   b - (b - t₀) / ((n : Real) + 2)
 
-def openWindow (a b t₀ : Real) (n : Nat) : Set Real :=
+noncomputable def openWindow (a b t₀ : Real) (n : Nat) : Set Real :=
   Set.Icc (openWindowLeft a t₀ n) (openWindowRight b t₀ n)
 
 theorem openWindow_subset {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b) (n : Nat) :

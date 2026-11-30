@@ -235,11 +235,13 @@ theorem maximalRegularityDuhamelSolutionFieldHa1_coeff_ae (hT : 0 < T) (hT1 : T 
   have hint_hom : IntervalIntegrable
       (fun s => (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) s)
       volume 0 t :=
-    ((TimeSobolev.integrableOn _).mono_set (uIcc_subset_Icc hh0 htmem')).intervalIntegrable
+    ((TimeSobolev.integrableOn (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i)).mono_set
+      (uIcc_subset_Icc hh0 htmem')).intervalIntegrable
   have hint_duhamel : IntervalIntegrable
       (fun s => (derivModeCoeff (I := I) (M := M) (a := a) hT.le gforce i) s)
       volume 0 t :=
-    ((TimeSobolev.integrableOn _).mono_set (uIcc_subset_Icc hh0 htmem')).intervalIntegrable
+    ((TimeSobolev.integrableOn (derivModeCoeff (I := I) (M := M) (a := a) hT.le gforce i)).mono_set
+      (uIcc_subset_Icc hh0 htmem')).intervalIntegrable
   rw [add_assoc, ← intervalIntegral.integral_add hint_hom hint_duhamel]
   have hcongr : (∫ s in (0 : ℝ)..t,
         ((homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) s +

@@ -1901,7 +1901,7 @@ private noncomputable def palatiniFixLoweredCovec (g₀ gA gB : SmoothRiemannian
         fin_cases i <;>
           simp only [Fin.reduceFinMk, Fin.isValue, Function.update_self, ne_eq,
             Function.update_of_ne, h01, h02, h03, h10, h12, h13, h20, h21, h23, h30, h31, h32,
-            not_false_eq_true, ContinuousLinearMap.map_smul, smul_apply]
+            not_false_eq_true, ContinuousLinearMap.map_smul, smul_apply, RingHom.id_apply]
       cont := by
         have hK : Continuous (fun m : Fin 4 → TangentSpace I x =>
             palatiniKernelCLM (I := I) (M := M) gA gB x (m 1) (m 2) (m 3)) :=

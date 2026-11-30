@@ -315,7 +315,7 @@ private lemma chartTensorWeakHessianRaw_memLp_chartTarget
     · have hy_V : y ∈ V := ⟨hy_Ω, hy_K⟩
       rw [Set.indicator_of_notMem hy_K, h_y_zero hy_V]
   refine MemLp.ae_eq h_H_ae_eq_indicator.symm ?_
-  rw [memLp_indicator_iff_restrict hK_meas]
+  rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
   have h_restrict_eq : ((volume : Measure EuclN).restrict Ω).restrict K =
       (volume : Measure EuclN).restrict K := by
     rw [Measure.restrict_restrict hK_meas]

@@ -75,6 +75,8 @@ private lemma partialDeriv_testLinearForm (x : M) (ξ : E)
     have hlin : (fun z : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (z - extChartAt I x x) a) =
         fun z : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a (z - extChartAt I x x) := by
       funext z; rw [Module.Basis.coord_apply]
+    change DifferentiableAt ℝ
+      (fun z : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (z - extChartAt I x x) a) y
     rw [hlin]
     exact (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a).toContinuousLinearMap.differentiableAt).comp y
       ((differentiableAt_id).sub (differentiableAt_const _))
@@ -152,6 +154,8 @@ private lemma partialDeriv_partialDeriv_symbolTestPerturbation_self (x : M) (ξ 
     have hlin : (fun z : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (z - extChartAt I x x) a) =
         fun z : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a (z - extChartAt I x x) := by
       funext w; rw [Module.Basis.coord_apply]
+    change DifferentiableAt ℝ
+      (fun z : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (z - extChartAt I x x) a) z
     rw [hlin]
     exact (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a).toContinuousLinearMap.differentiableAt).comp z
       ((differentiableAt_id).sub (differentiableAt_const _))

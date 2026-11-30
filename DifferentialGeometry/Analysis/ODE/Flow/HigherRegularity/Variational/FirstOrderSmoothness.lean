@@ -155,7 +155,7 @@ theorem exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow
       (t₀ := t₀) (x₀ := p₀) (r := R_aug) (tmin := t₀ - ε_aug) (tmax := t₀ + ε_aug)
       (Φ := aΦ) haΦ hk_aug h_augmentedVectorField_C1 hT_a_pos hT_a_lt_mid' hT_a_mid'_lt_out
       hM_aug_nn hMTmid' hsub_a (ρ_out := R_a_outN) (ρ_mid := R_a_midN) (ρ := R_aN)
-      hr'a_pos
+      (NNReal.coe_pos.mp hr'a_pos)
       ?_ ?_ ?_ ?_ hA_bd_a
     · rw [hR_aN_eq, hR_a_midN_eq]; linarith [hR_a_lt_mid]
     · rw [hR_a_midN_eq, hR_a_outN_eq]; linarith [hR_a_mid_lt_out]

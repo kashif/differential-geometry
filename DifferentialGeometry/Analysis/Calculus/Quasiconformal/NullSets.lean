@@ -304,7 +304,7 @@ omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem quasiMeasurePreserving_symm_of_image_null (μ : Measure E) (f : E ≃ₜ E)
     (hN : ∀ s : Set E, μ s = 0 → μ (f '' s) = 0) :
     QuasiMeasurePreserving f.symm μ μ where
-  measurable := f.symm.continuous.measurable
+  aemeasurable := f.symm.continuous.measurable.aemeasurable
   absolutelyContinuous := Measure.AbsolutelyContinuous.mk fun s hs hnull => by
     rw [Measure.map_apply f.symm.continuous.measurable hs]
     have he : f.symm ⁻¹' s = f '' s := by

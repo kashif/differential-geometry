@@ -399,7 +399,7 @@ theorem endoCovariantDerivative_metricComparisonDifferenceEndomorphismField_reso
     simp only [ContinuousLinearMap.coe_coe, neg_apply,
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
     rw [show (cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x (W x)))
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) =
+            ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip (V x) (Z x)) =
           g₀.inner x (W x) (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) from
       cotangentToDual_g0FlatCLM (I := I) g₀ x (W x)
         (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x))]

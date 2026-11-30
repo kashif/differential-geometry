@@ -321,7 +321,7 @@ private theorem exists_graphical_curve_shortening_coordinates
     rfl
   · have hstate := ((scalarH1PiToContinuous g).comp C).continuous.comp_continuousOn
       ((continuousOn_const (c := K f₀)).add u.continuousOn_toFun)
-    exact (hstate.comp continuousOn_fst (fun _ h => h.1)).eval
+    exact (hstate.comp continuousOn_fst (fun _ h => (Set.mem_prod.mp h).1)).eval
       ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd).continuousOn
   · intro x
     let L := (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp

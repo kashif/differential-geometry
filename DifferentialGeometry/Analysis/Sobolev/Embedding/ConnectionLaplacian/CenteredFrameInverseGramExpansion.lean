@@ -585,10 +585,10 @@ private lemma centred_cov_RS_finsum_smul_section_leibniz_apply
         (LeviCivita (I := I) g)).isCovariantDerivativeOn.add
       (σ := fun z : M => f k z • σ k z)
       (σ' := fun z : M => ∑ i ∈ t, f i z • σ i z)
-      (x := b) h_fkσk_mdiff h_sum_mdiff]
+      (x := b) h_fkσk_mdiff h_sum_mdiff (Set.mem_univ b)]
     have h_leib_k := (TensorRSNabla.tensorRSCovariantDerivative I M r s
         (LeviCivita (I := I) g)).isCovariantDerivativeOn.leibniz
-      (σ := σ k) (g := f k) (x := b) hσ_k hf_k
+      (σ := σ k) (g := f k) (x := b) hσ_k hf_k (Set.mem_univ b)
     have h_smul_form : (fun z : M => f k z • σ k z) = (f k • σ k :
         Π z : M, TensorRSSpace r s I z) := rfl
     rw [h_smul_form]

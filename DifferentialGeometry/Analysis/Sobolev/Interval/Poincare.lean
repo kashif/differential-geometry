@@ -232,8 +232,10 @@ theorem poincare_interval_of_eq_zero_left
     have hder : ∀ t ∈ Icc (0 : ℝ) 1,
         HasDerivWithinAt (fun t => y (c * t + a)) (c • v (c * t + a)) (Icc 0 1) t := by
       intro t ht
-      exact (hy _ (hmap ht)).scomp t
-        ((hasDerivAt_const_mul c).add_const a).hasDerivWithinAt hmap
+      have hg : HasDerivWithinAt (fun t : ℝ => c * t + a) c (Icc 0 1) t :=
+        ((hasDerivAt_const_mul c).add_const a).hasDerivWithinAt
+      have h := (hy _ (hmap ht)).scomp (h := fun t : ℝ => c * t + a) t hg hmap
+      exact h
     have hcont : ContinuousOn (fun t => c • v (c * t + a)) (Icc (0 : ℝ) 1) :=
       (hv.comp (continuousOn_const.mul continuousOn_id |>.add continuousOn_const) hmap).const_smul c
     have hzero : y (c * 0 + a) = 0 := by simpa using hya

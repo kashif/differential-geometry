@@ -232,9 +232,9 @@ lemma continuousOn_traceTimeDerivMetric_on_base
       simp [Units.smul_def]
       rfl
     rw [hexp]
-    refine continuousOn_finsetSum _ (fun σ _ => ?_)
+    refine continuousOn_finsetSum (Finset.univ : Finset (Equiv.Perm n)) (fun σ _ => ?_)
     refine ContinuousOn.mul continuousOn_const ?_
-    refine continuousOn_finsetProd _ (fun i _ => ?_)
+    refine continuousOn_finsetProd (Finset.univ : Finset n) (fun i _ => ?_)
     exact hG_joint (σ i) i
   have h_adj_cont : ∀ k v : n, ContinuousOn
       (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) α p.2).adjugate k v)
@@ -265,9 +265,9 @@ lemma continuousOn_traceTimeDerivMetric_on_base
                   (Pi.single k 1)) (σ i) i := by
       funext p; rw [hform p, hexp p]
     rw [hfn_eq]
-    refine continuousOn_finsetSum _ (fun σ _ => ?_)
+    refine continuousOn_finsetSum (Finset.univ : Finset (Equiv.Perm n)) (fun σ _ => ?_)
     refine ContinuousOn.mul continuousOn_const ?_
-    refine continuousOn_finsetProd _ (fun i _ => ?_)
+    refine continuousOn_finsetProd (Finset.univ : Finset n) (fun i _ => ?_)
     by_cases hiv : σ i = v
     · have hconst :
           (fun p : ℝ × M =>
@@ -467,9 +467,9 @@ lemma continuousOn_chartDensity_family
       simp [Units.smul_def]
       rfl
     rw [hexp]
-    refine continuousOn_finsetSum _ (fun σ _ => ?_)
+    refine continuousOn_finsetSum (Finset.univ : Finset (Equiv.Perm n)) (fun σ _ => ?_)
     refine ContinuousOn.mul continuousOn_const ?_
-    refine continuousOn_finsetProd _ (fun i _ => ?_)
+    refine continuousOn_finsetProd (Finset.univ : Finset n) (fun i _ => ?_)
     exact hG_joint (σ i) i
   have h_sqrtdet_cont : ContinuousOn
       (fun p : ℝ × M =>

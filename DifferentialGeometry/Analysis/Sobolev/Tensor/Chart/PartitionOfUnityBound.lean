@@ -671,9 +671,9 @@ private lemma lintegral_inter_eq_of_eq_zero_outside
     by_cases hxC : x ∈ C
     · have hxAC : x ∈ A ∩ C := ⟨hxA, hxC⟩
       rw [Set.indicator_of_mem hxAC]
-    · rw [Set.indicator_of_notMem (fun hx => hxC hx.2), hf x hxA hxC]
+    · rw [Set.indicator_of_notMem (fun hx => hxC ((Set.mem_inter_iff _ _ _).mp hx).2), hf x hxA hxC]
   · rw [Set.indicator_of_notMem hxA,
-      Set.indicator_of_notMem (fun hx => hxA hx.1)]
+      Set.indicator_of_notMem (fun hx => hxA ((Set.mem_inter_iff _ _ _).mp hx).1)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M]

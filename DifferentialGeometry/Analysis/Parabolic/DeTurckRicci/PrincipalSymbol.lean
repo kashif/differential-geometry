@@ -148,6 +148,8 @@ private lemma testLinear_differentiableAt (x α : M) (ξ : E) (y : E) :
   have hlin : (fun y : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a) =
       fun y : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a (y - extChartAt I α x) := by
     funext z; rw [Module.Basis.coord_apply]
+  change DifferentiableAt ℝ
+    (fun y : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (y - extChartAt I α x) a) y
   rw [hlin]
   exact (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord a).toContinuousLinearMap.differentiableAt).comp y
     ((differentiableAt_id).sub (differentiableAt_const _))

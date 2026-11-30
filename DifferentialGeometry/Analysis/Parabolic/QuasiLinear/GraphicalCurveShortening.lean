@@ -190,15 +190,16 @@ theorem graph_second_derivative_interior_bound_on_closed_time_interval {f : ℝ 
     exact (contDiffAt_deriv_fst (m := ∞)
       (contDiffAt_deriv_fst (m := ∞) hfat (by simp)) (by simp)).norm_sq ℝ
   have hux (x : ℝ) (hx : x ∈ Set.Ioo (-R) R) (t : ℝ) (ht : t ∈ Set.Ioo 0 T) :
-      ContDiffAt ℝ ∞ (fun y => u y t) x :=
-    (huat x hx t ht).comp x (contDiffAt_id.prodMk contDiffAt_const)
+      ContDiffAt ℝ ∞ (fun y => u y t) x := by
+    have h := (huat x hx t ht).comp x (contDiffAt_id.prodMk (contDiffAt_const (c := t)))
+    exact h
   have hbound := quadratic_reaction_interior_upper_bound_on_closed_time_interval (u := u) (a := a)
     hR (by norm_num : 0 < (1 / 2 : ℝ)) (by norm_num : 0 ≤ (1 : ℝ)) hcont
     (fun t ht x hx => ((hux x hx t ht).differentiableAt (by simp)).differentiableWithinAt)
     (fun t ht x hx => (((hux x hx t ht).derivWithin (m := ∞) (by simp)).differentiableAt
       (by simp)).differentiableWithinAt)
     (fun x hx t ht => ((huat x hx t ht).comp t
-      (contDiffAt_const.prodMk contDiffAt_id)).differentiableAt (by simp))
+      ((contDiffAt_const (c := x)).prodMk contDiffAt_id)).differentiableAt (by simp))
     (fun x _ t _ => ⟨(graphDiffusionCoefficient_pos _).le, graphDiffusionCoefficient_le_one _⟩)
     (fun x hx t ht => graph_second_derivative_norm_sq_parabolic_le
       isOpen_Ioo isOpen_Ioo hf heq hx ht (hp x hx t ht))

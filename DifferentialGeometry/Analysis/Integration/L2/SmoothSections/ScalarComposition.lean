@@ -109,7 +109,7 @@ theorem scalarComp_sub [CompactSpace M]
 
 @[simp] theorem scalarComp_apply [CompactSpace M]
     (u : ι → SmoothCcTensor g 0 0) (i : ι) :
-    scalarComp u (fun v => v i) (contDiff_apply ℝ ℝ i) = u i := by
+    scalarComp u (fun v => v i) (contDiff_apply ℝ (fun _ : ι => ℝ) i) = u i := by
   apply ext_scalar0
   rw [scalar0_scalarComp]
 

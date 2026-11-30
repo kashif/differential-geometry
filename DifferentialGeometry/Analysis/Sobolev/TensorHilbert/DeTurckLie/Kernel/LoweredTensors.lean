@@ -213,11 +213,11 @@ private noncomputable def deTurckLieConnectionDifferenceDerivativeLoweredCovec (
             (deTurckLieConnectionDifferenceDerivKernelCLM (I := I) (M := M) g₁ g_bg x
               (m 1) (m 2) (m 3))).map_smul c a
         · rw [(deTurckLieConnectionDifferenceDerivKernelCLM (I := I) (M := M) g₁ g_bg x).map_smul,
-            smul_apply, smul_apply, (g₀.inner x).map_smul, smul_apply]
+            smul_apply, smul_apply, (g₀.inner x).map_smul, smul_apply, RingHom.id_apply]
         · rw [(deTurckLieConnectionDifferenceDerivKernelCLM (I := I) (M := M) g₁ g_bg x (m 1)).map_smul,
-            smul_apply, (g₀.inner x).map_smul, smul_apply]
+            smul_apply, (g₀.inner x).map_smul, smul_apply, RingHom.id_apply]
         · rw [(deTurckLieConnectionDifferenceDerivKernelCLM (I := I) (M := M) g₁ g_bg x (m 1) (m 2)).map_smul,
-            (g₀.inner x).map_smul, smul_apply]
+            (g₀.inner x).map_smul, smul_apply, RingHom.id_apply]
       cont := by
         have hK : Continuous (fun m : Fin 4 → TangentSpace I x =>
             deTurckLieConnectionDifferenceDerivKernelCLM (I := I) (M := M) g₁ g_bg x (m 1) (m 2) (m 3)) :=

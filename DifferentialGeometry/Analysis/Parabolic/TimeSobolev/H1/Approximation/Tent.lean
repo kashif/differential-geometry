@@ -20,7 +20,7 @@ private def tentSlope (T c : Real) (z : X) : Real → X :=
 omit [CompleteSpace X] in
 private theorem tentSlope_mem (T c : Real) (z : X) :
     MemLp (tentSlope T c z) 2 (timeMeasure T) := by
-  exact MemLp.piecewise measurableSet_Iic (memLp_const _)
+  exact MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
     (memLp_const _)
 
 namespace timeH1

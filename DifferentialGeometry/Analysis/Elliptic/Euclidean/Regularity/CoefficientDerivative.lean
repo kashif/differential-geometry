@@ -37,8 +37,9 @@ theorem locallyIntegrable_coefficientDerivativeField_apply
     (ha : ∀ i j, ContDiff ℝ 1 (fun x => a x i j))
     {u : E → ℝ} (hu : MemW1p p u Omega) (l i : Fin d) :
     LocallyIntegrable (fun x => coefficientDerivativeField p a u Omega l x i)
-      (volume.restrict Omega) :=
-  locallyIntegrable_finsetSum Finset.univ (fun j _ =>
+      (volume.restrict Omega) := by
+  simp only [coefficientDerivativeField, PiLp.toLp_apply]
+  exact locallyIntegrable_finsetSum Finset.univ (fun j _ =>
     ((chosenWeakPartialOrZero_memLp_of_mem hu j).locallyIntegrable hp).continuous_mul
       (((ha i j).continuous_fderiv one_ne_zero).clm_apply continuous_const))
 

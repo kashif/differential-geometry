@@ -91,7 +91,7 @@ def riemannLoweredCovec (gm gc : SmoothRiemannianMetric I M) (x : M) :
         fin_cases i <;>
           simp only [Fin.reduceFinMk, Fin.isValue, Function.update_self, ne_eq,
             Function.update_of_ne, h01, h02, h03, h10, h12, h13, h20, h21, h23, h30, h31, h32,
-            not_false_eq_true, map_smul, smul_apply]
+            not_false_eq_true, map_smul, smul_apply, RingHom.id_apply]
       cont := by
         have hR : Continuous (fun m : Fin 4 → TangentSpace I x =>
             riemannOp (LeviCivita (I := I) gc) x (m 0) (m 2) (m 3)) :=

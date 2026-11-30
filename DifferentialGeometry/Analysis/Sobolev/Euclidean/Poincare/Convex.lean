@@ -61,7 +61,7 @@ private theorem integral_affine_le_of_convex
     exact ((measurePreserving_add_left volume ((1 - t) • x)).setIntegral_image_emb
       (MeasurableEquiv.addLeft ((1 - t) • x)).measurableEmbedding h (t • Ω)).symm
   have hsmall : (∫ z in S, h z) ≤ ∫ z in Ω, h z :=
-    setIntegral_mono_set hi ((ae_restrict_iff' hΩ).mpr (Eventually.of_forall hpos)) hS.eventuallyLE
+    setIntegral_mono_set hi ((ae_restrict_iff' hΩ).mpr (Eventually.of_forall hpos)) hS.eventuallySubset
   have hpow : (t ^ d)⁻¹ ≤ (2 : ℝ) ^ d := by
     rw [← inv_pow]
     apply pow_le_pow_left₀ (inv_nonneg.mpr ht0.le)

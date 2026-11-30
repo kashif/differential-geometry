@@ -28,7 +28,7 @@ theorem eqOn_const_of_locally_analytic_coordinates
     obtain ⟨r, hr, hrsub⟩ := Metric.isOpen_iff.mp e.open_target (e x) (e.map_source hxe)
     let U := e.source ∩ e ⁻¹' Metric.ball (e x) r
     have hU : IsOpen U := e.continuousOn.isOpen_inter_preimage e.open_source Metric.isOpen_ball
-    have hxU : x ∈ U := ⟨hxe, Metric.mem_ball_self hr⟩
+    have hxU : x ∈ U := ⟨hxe, show e x ∈ Metric.ball (e x) r from Metric.mem_ball_self hr⟩
     obtain ⟨y, hyU, hyS⟩ := mem_closure_iff.mp hxcl U hU hxU
     have heyp : e y ∈ Metric.ball (e x) r := hyU.2
     have heyt : e y ∈ e.target := e.map_source hyU.1

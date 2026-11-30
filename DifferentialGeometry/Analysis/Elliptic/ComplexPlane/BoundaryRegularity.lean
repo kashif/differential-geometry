@@ -57,8 +57,9 @@ theorem exists_contDiff_one_extension_of_norm_laplacian_le
     exact hh
   have hDf (z : ℂ) (hz : ‖z‖ < r) (hi : 0 < z.im) : ‖fderiv ℝ f z‖ ≤ K := by
     apply norm_fderiv_le_of_lipschitzOn ℝ _ hLip
-    have hopen : IsOpen {z : ℂ | ‖z‖ < r ∧ 0 < z.im} :=
-      (isOpen_lt continuous_norm continuous_const).inter
+    have hopen : IsOpen {z : ℂ | ‖z‖ < r ∧ 0 < z.im} := by
+      rw [Set.setOf_and]
+      exact (isOpen_lt continuous_norm continuous_const).inter
         (isOpen_lt continuous_const Complex.continuous_im)
     exact mem_of_superset (hopen.mem_nhds ⟨hz, hi⟩) (fun w hw => ⟨hw.1.le, hw.2.le⟩)
   let χ : ℂ → ℝ := ballCutoff 0 (r / 4) (r / 2)

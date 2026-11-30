@@ -521,10 +521,11 @@ theorem exists_annular_parabolic_subsolution
       exact mul_nonpos_of_nonneg_of_nonpos
         (mul_nonneg hepsilon.le (Real.exp_pos _).le) hbracket
     have hvSlice : ContMDiff I 𝓘(Real, Real) ∞ (v q) :=
-      hvSmooth.comp (contMDiff_const.prodMk contMDiff_id)
+      (hvSmooth.comp ((contMDiff_const (c := q)).prodMk contMDiff_id) :)
     have hvTime : DifferentiableWithinAt Real (fun a => v a x) (Icc 0 T) q := by
       have htime : ContDiff Real ∞ (fun a => v a x) :=
-        contMDiff_iff_contDiff.mp (hvSmooth.comp (contMDiff_id.prodMk contMDiff_const))
+        contMDiff_iff_contDiff.mp
+          (hvSmooth.comp (contMDiff_id.prodMk (contMDiff_const (c := x))) :)
       exact (htime.differentiable (by norm_num) q).differentiableWithinAt
     have hscale : DifferentiableWithinAt Real (fun a : Real => Real.exp (-c * a))
         (Icc 0 T) q := by fun_prop
@@ -1277,8 +1278,9 @@ theorem scalar_hopf_boundary_point_of_defining_function
     rw [hgamma0, hp_outer]
   have hexp : HasDerivAt (fun s => Real.exp (-alpha * rho (gamma s)))
       (Real.exp (-alpha * R) * (-alpha * drho)) 0 := by
-    have hraw := (Real.hasDerivAt_exp
-      (-alpha * rho (gamma 0))).comp 0 harg
+    have hraw := HasDerivAt.comp (𝕜 := ℝ) (h₂ := Real.exp)
+      (h := fun s => -alpha * rho (gamma s)) 0 (Real.hasDerivAt_exp
+      (-alpha * rho (gamma 0))) harg
     rw [harg0] at hraw
     exact hraw
   have hv_deriv : HasDerivAt (fun s => v T (gamma s)) dv 0 := by

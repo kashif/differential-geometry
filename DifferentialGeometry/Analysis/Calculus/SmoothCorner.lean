@@ -13,16 +13,19 @@ noncomputable def smoothCorner (ε : ℝ) (p v w : E) (t : ℝ) : E :=
 
 namespace smoothCorner
 
-theorem contDiff (ε : ℝ) (p v w : E) : ContDiff ℝ ∞ (smoothCorner ε p v w) :=
-  (contDiff_const.add (contDiff_id.smul contDiff_const)).add
-    (((Real.smoothMax.contDiff ε).comp (contDiff_id.prodMk contDiff_const)).smul contDiff_const)
+theorem contDiff (ε : ℝ) (p v w : E) : ContDiff ℝ ∞ (smoothCorner ε p v w) := by
+  unfold smoothCorner
+  exact (contDiff_const.add (contDiff_id.smul contDiff_const)).add
+    (((Real.smoothMax.contDiff ε).comp
+      (contDiff_id.prodMk contDiff_const : ContDiff ℝ ∞ fun x : ℝ => (x, (0 : ℝ)))).smul contDiff_const)
 
 theorem hasDerivAt (ε : ℝ) (p v w : E) (t : ℝ) :
     HasDerivAt (smoothCorner ε p v w)
       ((1 - deriv (fun x => Real.smoothMax ε x 0) t) • v +
         deriv (fun x => Real.smoothMax ε x 0) t • w) t := by
   have hs : ContDiff ℝ ∞ (fun x : ℝ => Real.smoothMax ε x 0) :=
-    (Real.smoothMax.contDiff ε).comp (contDiff_id.prodMk contDiff_const)
+    ((Real.smoothMax.contDiff ε).comp
+      (contDiff_id.prodMk contDiff_const : ContDiff ℝ ∞ fun x : ℝ => (x, (0 : ℝ))) :)
   have hd := ((hasDerivAt_id t).smul_const v).const_add p |>.add
     ((hs.differentiable (by simp) t).hasDerivAt.smul_const (w - v))
   convert hd using 1

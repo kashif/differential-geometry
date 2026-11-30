@@ -231,8 +231,9 @@ theorem fderiv_derivWithin_time_comm {G : ℝ → E → F} {sₜ : Set ℝ} {V :
     have hpair : HasDerivWithinAt (fun s : ℝ => ((s, x) : ℝ × E)) (1, 0) sₜ t :=
       (hasDerivWithinAt_id t sₜ).prodMk (hasDerivWithinAt_const t sₜ x)
     have hcomp : HasDerivWithinAt (fun s : ℝ => fderivWithin ℝ H S (s, x))
-        (fderivWithin ℝ (fderivWithin ℝ H S) S (t, x) (1, 0)) sₜ t :=
-      (hHdiffOn1 (t, x) ⟨ht, hx⟩).hasFDerivWithinAt.comp_hasDerivWithinAt t hpair hmaps
+        (fderivWithin ℝ (fderivWithin ℝ H S) S (t, x) (1, 0)) sₜ t := by
+      simpa only [Function.comp_def] using
+        (hHdiffOn1 (t, x) ⟨ht, hx⟩).hasFDerivWithinAt.comp_hasDerivWithinAt t hpair hmaps
     exact (((ContinuousLinearMap.compL ℝ E (ℝ × E) F).flip
       (ContinuousLinearMap.inr ℝ ℝ E)).hasFDerivAt.comp_hasDerivWithinAt t hcomp).derivWithin
         (hsₜ t ht)

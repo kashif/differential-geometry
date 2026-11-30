@@ -137,17 +137,18 @@ theorem integral_realTestDbar_smul_planarGradientSection_of_weak_laplacian
     ring
   have hgi : Integrable (fun z => D z * g z) := by
     simp_rw [hgrad]
-    exact ((hux.add hty).ofReal.div_const 4).add
-      (((huy.sub htx).ofReal.div_const 4).const_mul Complex.I)
+    exact ((hux.add hty).ofReal (𝕜 := ℂ) |>.div_const 4).add
+      (((huy.sub htx).ofReal (𝕜 := ℂ) |>.div_const 4).const_mul Complex.I)
   have hvi : Integrable (fun z => D z * (v z : ℂ)) := by
     simp_rw [hvalue]
-    exact (hvx.ofReal.div_const 2).add ((hvy.ofReal.div_const 2).const_mul Complex.I)
+    exact (hvx.ofReal (𝕜 := ℂ) |>.div_const 2).add
+      ((hvy.ofReal (𝕜 := ℂ) |>.div_const 2).const_mul Complex.I)
   have hfi : Integrable (fun z => (φ z : ℂ) * (-(S z : ℂ) / 4)) := by
     simp_rw [hsource]
-    exact (hSp.ofReal.div_const 4).neg
+    exact (hSp.ofReal (𝕜 := ℂ) |>.div_const 4).neg
   have hci : Integrable (fun z => (φ z : ℂ) * conj (g z)) := by
     simp_rw [hconj]
-    exact (hup.ofReal.div_const 2).add ((htp.ofReal.div_const 2).const_mul Complex.I)
+    exact (hup.ofReal (𝕜 := ℂ) |>.div_const 2).add ((htp.ofReal (𝕜 := ℂ) |>.div_const 2).const_mul Complex.I)
   have hfirst : (∫ z, D z * g z) = -∫ z, (φ z : ℂ) * (-(S z : ℂ) / 4) := by
     simp_rw [hgrad, hsource]
     have hsplit :
@@ -156,8 +157,8 @@ theorem integral_realTestDbar_smul_planarGradientSection_of_weak_laplacian
         (∫ z, (((u z * x z + t z * y z : ℝ) : ℂ) / 4)) +
           ∫ z, Complex.I * (((u z * y z - t z * x z : ℝ) : ℂ) / 4) := by
       simpa only [Pi.add_apply, Pi.sub_apply] using!
-        integral_add ((hux.add hty).ofReal.div_const 4)
-          (((huy.sub htx).ofReal.div_const 4).const_mul Complex.I)
+        integral_add ((hux.add hty).ofReal (𝕜 := ℂ) |>.div_const 4)
+          (((huy.sub htx).ofReal (𝕜 := ℂ) |>.div_const 4).const_mul Complex.I)
     rw [hsplit, integral_const_mul, integral_div, integral_div, integral_complex_ofReal,
       integral_complex_ofReal, hpde, hcurl, integral_neg, integral_div,
       integral_complex_ofReal]
@@ -174,16 +175,16 @@ theorem integral_realTestDbar_smul_planarGradientSection_of_weak_laplacian
         (∫ z, (((v z * x z : ℝ) : ℂ) / 2)) +
           ∫ z, Complex.I * (((v z * y z : ℝ) : ℂ) / 2) := by
       simpa only [Pi.add_apply] using!
-        integral_add (hvx.ofReal.div_const 2)
-          ((hvy.ofReal.div_const 2).const_mul Complex.I)
+        integral_add (hvx.ofReal (𝕜 := ℂ) |>.div_const 2)
+          ((hvy.ofReal (𝕜 := ℂ) |>.div_const 2).const_mul Complex.I)
     have hsplitg :
         (∫ z, (((u z * φ z : ℝ) : ℂ) / 2) +
           Complex.I * (((t z * φ z : ℝ) : ℂ) / 2)) =
         (∫ z, (((u z * φ z : ℝ) : ℂ) / 2)) +
           ∫ z, Complex.I * (((t z * φ z : ℝ) : ℂ) / 2) := by
       simpa only [Pi.add_apply] using!
-        integral_add (hup.ofReal.div_const 2)
-          ((htp.ofReal.div_const 2).const_mul Complex.I)
+        integral_add (hup.ofReal (𝕜 := ℂ) |>.div_const 2)
+          ((htp.ofReal (𝕜 := ℂ) |>.div_const 2).const_mul Complex.I)
     rw [hsplitv, hsplitg]
     simp only [integral_const_mul, integral_div, integral_complex_ofReal, hxv, hyv,
       Complex.ofReal_neg]

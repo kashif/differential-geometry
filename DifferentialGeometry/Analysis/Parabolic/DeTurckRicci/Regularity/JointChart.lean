@@ -144,7 +144,7 @@ private theorem param_spatial_jet_continuity_closed
         (fun y hy => ⟨Set.left_mem_Icc.mpr (le_refl 0), hy⟩)
     have h_cts : ContinuousOn (iteratedFDerivWithin ℝ k (fun y => G (0, y)) V) V :=
       hslice.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) hV.uniqueDiffOn
-    apply ContinuousOn.congr (h_cts.comp continuousOn_snd (fun q hq => hq.2))
+    apply ContinuousOn.congr (h_cts.comp continuousOn_snd (fun q hq => (Set.mem_prod.mp hq).2))
     rintro ⟨t, y⟩ hq
     have ht0 : t = 0 := le_antisymm hq.1.2 hq.1.1
     subst ht0
@@ -369,7 +369,7 @@ private lemma gramOnE_partialDeriv_joint_contDiffOn
         (fun y hy => Set.mk_mem_prod (Set.left_mem_Icc.mpr (le_refl 0)) hy)
     exact ((hslice0.fderiv_of_isOpen hVopen (by exact_mod_cast le_top)).clm_apply
         (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m))).comp
-      contDiffOn_snd (fun q hq => hq.2) |>.congr
+      contDiffOn_snd (fun q hq => (Set.mem_prod.mp hq).2) |>.congr
       (fun ⟨t, y⟩ ⟨ht, _⟩ => by
         have ht0 : t = 0 := le_antisymm ht.2 ht.1; subst ht0; rfl)
   · have hUD : UniqueDiffOn ℝ S :=
@@ -679,7 +679,7 @@ private lemma param_spatial_partialDeriv_contDiffOn
         (fun y hy => Set.mk_mem_prod (Set.left_mem_Icc.mpr (le_refl 0)) hy)
     exact ((hslice0.fderiv_of_isOpen hVopen (by exact_mod_cast le_top)).clm_apply
         (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m))).comp
-      contDiffOn_snd (fun q hq => hq.2) |>.congr
+      contDiffOn_snd (fun q hq => (Set.mem_prod.mp hq).2) |>.congr
       (fun ⟨t, y⟩ ⟨ht, _⟩ => by
         have ht0 : t = 0 := le_antisymm ht.2 ht.1; subst ht0; rfl)
   · have hUD : UniqueDiffOn ℝ S :=

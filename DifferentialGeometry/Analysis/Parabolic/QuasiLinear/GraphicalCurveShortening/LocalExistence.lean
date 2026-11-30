@@ -45,14 +45,6 @@ private theorem graph_slope_inclusion
   funext x i
   change scalarH1ToContinuous g (tensorHsInclusion (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)) _) _ = _
   congr 2
-  apply TensorHs.ext
-  funext j
-  have hc {a b : ℝ} (hab : a = b) (u : TensorHs g 0 0 a) :
-      (tensorHsCongrL g 0 0 hab u).coeff = u.coeff := by
-    cases hab
-    rfl
-  simp only [tensorHsInclusion_coeff_apply, hc]
-  rfl
 
 
 private theorem graph_coefficient_eval_eq_slope

@@ -348,8 +348,8 @@ private theorem contMDiffAt_curveAt_slice_nonneg [FiniteDimensional ℝ E]
         have h2 : t₀ ≤ (i : ℝ) * δ := by nlinarith [hnt, hge, hδ]
         rw [min_eq_right h1, min_eq_right h2]
       simpa [hP, hs] using hPi
-  have hPle : ∀ i : ℕ, 0 ≤ i → hP i :=
-    Nat.le_induction (m := 0) (P := fun i _ => hP i) hP0 (fun i _ hPi => hPsucc i hPi)
+  have hPle : ∀ i : ℕ, 0 ≤ i → hP i := fun i hi =>
+    Nat.le_induction hP0 (fun j _ hPj => hPsucc j hPj) i hi
   have hPn : hP n := hPle n (Nat.zero_le n)
   simpa [hP, hsn] using hPn
 

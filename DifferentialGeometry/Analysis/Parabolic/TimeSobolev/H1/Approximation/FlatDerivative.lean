@@ -57,7 +57,7 @@ theorem exists_flat_deriv {T : ℝ} (hT : 0 < T) (v : timeL2 X T)
         rw [show 2 * ρ = ρ + ρ by ring, ENNReal.ofReal_add hρ.le hρ.le]
       _ ≤ ENNReal.ofReal δ := ENNReal.ofReal_le_ofReal h2ρδ
   have hSsmall : eLpNorm (S.indicator g) 2 (timeMeasure T) ≤ ENNReal.ofReal η :=
-    hsmall S hSmeas (hμS.trans hδle)
+    hsmall S hSmeas.nullMeasurableSet (hμS.trans hδle)
   let χ : ContDiffBump (T / 2) :=
     ⟨T / 2 - ρ, T / 2 - ρ / 2, by linarith [hρT], by linarith [hρ]⟩
   let q : ℝ → X := fun t ↦ χ t • g t

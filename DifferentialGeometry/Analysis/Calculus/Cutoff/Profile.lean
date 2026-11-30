@@ -302,7 +302,7 @@ theorem exists_deriv_bounds :
       · have hloc : deriv value =ᶠ[nhds s] fun _ => (0 : ℝ) := by
           filter_upwards [Ioi_mem_nhds hs3] with y hy
           have hval : value =ᶠ[nhds y] fun _ => (0 : ℝ) := by
-            filter_upwards [Ioi_mem_nhds hy] with z hz
+            filter_upwards [Ioi_mem_nhds (show (2 : ℝ) < y from hy)] with z hz
             exact zero_of_two_le hz.le
           rw [hval.deriv_eq, deriv_const]
         rw [hloc.deriv_eq, deriv_const, abs_zero]

@@ -26,7 +26,8 @@ theorem contDiff_normalizedFactor {d : V → ℝ} (hd : ContDiff ℝ ∞ d) :
   have hH := contDiff_hadamardFactor_param D hD 0
   have hP : ContDiff ℝ ∞ (fun q : ℝ × ((V × ℝ) × V) =>
       ((q.2.1.1, q.2.2), q.1 * q.2.1.2)) := by fun_prop
-  exact contDiff_const.add (contDiff_fst.mul (hH.comp hP))
+  have hHP := hH.comp hP
+  exact contDiff_const.add (contDiff_fst.mul hHP)
 
 theorem defining_function_eq_scale_mul_normalizedFactor
     {d : V → ℝ} (hd : ContDiff ℝ ∞ d) (dilation : ℝ) (a : V) (r : ℝ) (z : V)

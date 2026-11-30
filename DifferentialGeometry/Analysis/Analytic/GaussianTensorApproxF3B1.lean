@@ -168,7 +168,8 @@ theorem exists_pos_lower_bound_F3B1 {K : Set E} (hK : IsCompact K)
       inv_mul_cancel₀ (norm_ne_zero_iff.2 hv)]
   by_cases hne : (K ×ˢ Metric.sphere (0 : E) 1).Nonempty
   · have hcont : ContinuousOn (fun p : E × E => g p.1 p.2 p.2) (K ×ˢ Metric.sphere (0 : E) 1) :=
-      ((hg.comp continuousOn_fst (fun p hp => hp.1)).clm_apply continuousOn_snd).clm_apply
+      ((hg.comp continuousOn_fst
+        (fun p (hp : p ∈ K ×ˢ Metric.sphere (0 : E) 1) => hp.1)).clm_apply continuousOn_snd).clm_apply
         continuousOn_snd
     obtain ⟨p₀, hp₀, hmin⟩ := hS.exists_isMinOn hne hcont
     have hp₀n : p₀.2 ≠ 0 := by
@@ -219,7 +220,8 @@ theorem exists_analytic_approx_bilinear_F3B1 {U : Set E} (hU : IsOpen U) {K : Se
   refine ⟨gn, hga, hCk, fun hsymm n x v w => ?_, fun hpos => ?_⟩
   · let ev : E → E → (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] ℝ := fun a b =>
       (ContinuousLinearMap.apply ℝ ℝ b).comp (ContinuousLinearMap.apply ℝ (E →L[ℝ] ℝ) a)
-    have h := hL (ev v w - ev w v) (fun y hy => by
+    have h := hL ((ContinuousLinearMap.fst ℝ ℝ ℝ - ContinuousLinearMap.snd ℝ ℝ ℝ).comp
+        ((ev v w).prod (ev w v))) (fun y hy => by
       simp [ev, hsymm y hy v w]) n x
     simpa [ev, sub_eq_zero] using h
   · obtain ⟨c, hc, hcb⟩ := exists_pos_lower_bound_F3B1 hK (hg.continuousOn.mono hKU) hpos

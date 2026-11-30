@@ -454,7 +454,7 @@ theorem exists_lipschitzWith_chartPullZero_mul
     have hU : LocallyLipschitz
         ((chartTargetEuclid (I := I) (M := M) α).domRestrict rawU) :=
       locallyLipschitzOn_iff_restrict.mp hrawU_local
-    exact hmul_local.comp (hA.prodMk hU)
+    exact (hmul_local.comp (hA.prodMk hU) :)
   have hrawA_tsupport : tsupport rawA ⊆
       chartTargetEuclid (I := I) (M := M) α := by
     let K₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=

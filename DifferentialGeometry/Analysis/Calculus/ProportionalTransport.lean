@@ -83,7 +83,7 @@ private theorem exists_contDiffOn_supported_proportional_pair
           (fun q hq => ⟨mem_univ _, hq.1.2.1⟩),
           (fun q => ((-D q / L q w) • w, 0)), ?_, ?_⟩
         · exact ((hD.contDiffOn.neg.div hLw.contDiffOn
-            (fun q hq => hq.2)).smul contDiffOn_const).prodMk contDiffOn_const
+            (fun q (hq : q ∈ U) => hq.2)).smul contDiffOn_const).prodMk contDiffOn_const
         · intro q hq
           constructor
           · change D q + L q ((-D q / L q w) • w) = 0 * H q
@@ -106,7 +106,7 @@ private theorem exists_contDiffOn_supported_proportional_pair
           ⟨hcz, mem_univ _, hzN⟩, (fun q hq => ⟨mem_univ _, hNW hq.2.2⟩),
           (fun q => (0, (r - 1) / c q)), ?_, ?_⟩
         · exact contDiffOn_const.prodMk
-            (contDiffOn_const.div hc.contDiffOn (fun q hq => hq.1.ne'))
+            (contDiffOn_const.div hc.contDiffOn (fun q (hq : q ∈ U) => hq.1.ne'))
         · intro q hq
           refine ⟨?_, fun _ => rfl⟩
           change D q + L q 0 = (r - 1) / c q * H q
@@ -125,7 +125,7 @@ private theorem exists_contDiffOn_supported_proportional_pair
         ⟨⟨mem_univ _, z.2.2⟩, hz⟩, inter_subset_left,
         (fun q => (0, D q / H q)), ?_, ?_⟩
       · exact contDiffOn_const.prodMk
-          (hD.contDiffOn.div hH.contDiffOn (fun q hq => hq.2))
+          (hD.contDiffOn.div hH.contDiffOn (fun q (hq : q ∈ U) => hq.2))
       · intro q hq
         refine ⟨?_, fun _ => rfl⟩
         change D q + L q 0 = D q / H q * H q
@@ -179,7 +179,7 @@ private theorem exists_contDiff_compact_extension_of_spatial_vanishing
       EqOn V f U ∧ ∀ t x, x ∉ K → V (t, x) = 0 := by
   obtain ⟨χ, hχ, hsχ, hχone, hχΩ, _⟩ :=
     exists_bump_compact (isCompact_Icc.prod hK) hΩ
-      (fun z hz => hcover ⟨hz.1, hKW hz.2⟩)
+      (fun z (hz : z ∈ Icc (0 : ℝ) 1 ×ˢ K) => hcover ⟨hz.1, hKW hz.2⟩)
   obtain ⟨N, hN, hKN, hNone⟩ := mem_nhdsSet_iff_exists.mp hχone
   let V : ℝ × E → F := fun z => χ z • f z
   let U := Ω ∩ (N ∪ (univ ×ˢ Kᶜ))

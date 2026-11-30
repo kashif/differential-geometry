@@ -62,8 +62,8 @@ theorem exists_local_transverse_fiber_curve
   let H : E × F → G := fun z => f z.1 - g z.2
   let L : E × F →L[ℝ] G := (fderiv ℝ f a).coprod (-(fderiv ℝ g b))
   have hH : ContDiffOn ℝ ∞ H (A₀ ×ˢ B₀) :=
-    ((hf.mono hA₀A).comp contDiffOn_fst (fun _ hz => hz.1)).sub
-      ((hg.mono hB₀B).comp contDiffOn_snd (fun _ hz => hz.2))
+    ((hf.mono hA₀A).comp contDiffOn_fst Set.mapsTo_fst_prod).sub
+      ((hg.mono hB₀B).comp contDiffOn_snd Set.mapsTo_snd_prod)
   have hL : HasFDerivAt H L (a, b) := by
     have hLeq : L = (fderiv ℝ f a).comp (ContinuousLinearMap.fst ℝ E F) -
         (fderiv ℝ g b).comp (ContinuousLinearMap.snd ℝ E F) := by

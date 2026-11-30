@@ -93,7 +93,7 @@ private theorem lens_inner_derivative_bounds {ρ t : ℝ} (hρ : 0 < ρ) (hρ1 :
     (show -a + 4 * a * t ∈ Icc (-a) a from ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩)
   have hx : HasDerivAt (fun s : ℝ => -a + 4 * a * s) (4 * a) t := by
     simpa using ((hasDerivAt_id t).const_mul (4 * a)).const_add (-a)
-  have hd' := hd.comp t hx
+  have hd' := hd.comp (h := fun s : ℝ => -a + 4 * a * s) t hx
   refine ⟨((1 - Real.cos (-a + 4 * a * t) / 2) /
     ‖circleMap 0 1 (-a + 4 * a * t) - (1 / 2 : ℂ)‖ ^ 2) * (4 * a), ?_, ?_, ?_⟩
   · simpa only [lensInnerAngle, Function.comp_def, a] using! hd'
@@ -123,7 +123,7 @@ private theorem lens_outer_derivative_bounds {ρ t : ℝ} (hρ : 0 < ρ) (hρ1 :
     change 2 ≤ d * (9 * ρ) at h
     nlinarith
   have hhigh : d * ρ ≤ 4 := (le_div_iff₀ hρ).mp hhi
-  have hd' := hd.comp t hx
+  have hd' := hd.comp (h := fun s : ℝ => 2 * a + l * (2 * s - 1)) t hx
   refine ⟨d * (2 * l), ?_, ?_, ?_⟩
   · simpa only [lensOuterAngle, Function.comp_def, d, a, l] using! hd'
   · have h := mul_le_mul_of_nonneg_left hb.2.2.1 hd0

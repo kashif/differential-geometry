@@ -255,7 +255,7 @@ def raisedKoszulPairing (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
           · simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Function.update_self,
               Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true,
               raisedKoszulVec_apply, smul_apply, map_smul]
-            rw [tensor0SOne_apply_smul' (I := I) x om]
+            rw [tensor0SOne_apply_smul' (I := I) x om, RingHom.id_apply]
       cont := by
         have hpair : Continuous (fun YZ : Fin 2 → TangentSpace I x => (YZ 0, YZ 1)) :=
           (continuous_apply 0).prodMk (continuous_apply 1)
@@ -810,8 +810,8 @@ def flatTermPairing (g₀ g₁ : SmoothRiemannianMetric I M) (kind : Bool) (x : 
         fin_cases i <;>
           simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Function.update_self,
             Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true]
-        · rw [flatTermVec_smul_v0, map_smul, smul_apply]
-        · rw [map_smul]
+        · rw [flatTermVec_smul_v0, map_smul, smul_apply, RingHom.id_apply]
+        · rw [map_smul, RingHom.id_apply]
       cont := by
         have hpair : Continuous (fun YZ : Fin 2 → TangentSpace I x => (YZ 0, YZ 1)) :=
           (continuous_apply 0).prodMk (continuous_apply 1)

@@ -122,7 +122,8 @@ theorem gaussian_lintegral_le_inner_add_cubic_tail
           (((j : ℝ) + 2) ^ 3 * Real.exp (-collapsedVolumeChi * ((j : ℝ) + 1) ^ 2 / theta)) := by
       have hvolume : mu {x | r * ((j : ℝ) + 1) ≤ d x ∧ d x < r * ((j : ℝ) + 2)} ≤
           ENNReal.ofReal (W * ((j : ℝ) + 2) ^ 3 * r ^ 3) :=
-        (measure_mono (fun _ hx => hx.2)).trans (houterVolume j)
+        (measure_mono (fun _ (hx : _ ∈ {x | r * ((j : ℝ) + 1) ≤ d x ∧ d x < r * ((j : ℝ) + 2)}) =>
+          hx.2)).trans (houterVolume j)
       have h := mul_le_mul_of_nonneg_left hvolume (bot_le : (0 : ENNReal) ≤ a j)
       dsimp only [a] at h ⊢
       rw [← ENNReal.ofReal_mul (by positivity)] at h

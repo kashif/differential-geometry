@@ -30,7 +30,7 @@ theorem exists_open_isolated_fiber {f : E → E} {x : E}
     (hf : ContDiffAt ℝ 1 f x) (hdet : (fderiv ℝ f x).det ≠ 0) :
     ∃ V : Set E, IsOpen V ∧ x ∈ V ∧ ∀ y ∈ V, f y = f x → y = x := by
   let A := (fderiv ℝ f x).toContinuousLinearEquivOfDetNeZero hdet
-  have hd : HasStrictFDerivAt f (A : E →L[ℝ] E) x := hf.hasStrictFDerivAt one_ne_zero
+  have hd : HasStrictFDerivAt f (A : E →L[ℝ] E) x := hf.hasStrictFDerivAt_fderiv one_ne_zero
   let c := hd.toOpenPartialHomeomorph f
   exact ⟨c.source,c.open_source,hd.mem_toOpenPartialHomeomorph_source,
     fun y hy heq => c.injOn hy hd.mem_toOpenPartialHomeomorph_source heq⟩

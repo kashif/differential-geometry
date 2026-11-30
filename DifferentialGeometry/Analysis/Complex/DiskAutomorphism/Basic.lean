@@ -178,23 +178,24 @@ def diskAutomorphism (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
     rw [hinv, ← mul_assoc, mul_conj, normSq_eq_norm_sq, hη]
     norm_num
   continuous_toFun := by
-    apply Continuous.subtype_mk
-    apply continuous_const.mul
-    apply Continuous.div
-    · exact continuous_subtype_val.sub continuous_const
-    · exact continuous_const.sub (continuous_const.mul continuous_subtype_val)
-    · intro z
-      exact diskMoebius_denominator_ne_zero ha (mem_closedBall_zero_iff.mp z.property)
+    refine ((continuous_const (y := η)).mul ?_).subtype_mk _
+    unfold diskMoebius
+    exact (continuous_subtype_val.sub (continuous_const (y := a))).div
+      ((continuous_const (y := (1 : ℂ))).sub
+        ((continuous_const (y := conj a)).mul continuous_subtype_val))
+      (fun z => diskMoebius_denominator_ne_zero ha (mem_closedBall_zero_iff.mp z.property))
   continuous_invFun := by
-    apply Continuous.subtype_mk
-    apply Continuous.div
-    · exact (continuous_const.mul continuous_subtype_val).sub continuous_const
-    · exact continuous_const.sub
-        (continuous_const.mul (continuous_const.mul continuous_subtype_val))
-    · intro z
-      apply diskMoebius_denominator_ne_zero (by simpa using ha)
-      rw [norm_mul, norm_conj, hη, one_mul]
-      exact mem_closedBall_zero_iff.mp z.property
+    refine Continuous.subtype_mk ?_ _
+    unfold diskMoebius
+    exact (((continuous_const (y := conj η)).mul continuous_subtype_val).sub
+        (continuous_const (y := -a))).div
+      ((continuous_const (y := (1 : ℂ))).sub
+        ((continuous_const (y := conj (-a))).mul
+          ((continuous_const (y := conj η)).mul continuous_subtype_val)))
+      (fun z => by
+        apply diskMoebius_denominator_ne_zero (by simpa using ha)
+        rw [norm_mul, norm_conj, hη, one_mul]
+        exact mem_closedBall_zero_iff.mp z.property)
 
 theorem coe_diskAutomorphism_apply (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1)
     (z : Metric.closedBall (0 : ℂ) 1) :
@@ -246,22 +247,24 @@ def diskAutomorphismCircle (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) 
     rw [hi, ← mul_assoc, mul_conj, normSq_eq_norm_sq, hη]
     norm_num
   continuous_toFun := by
-    apply Continuous.subtype_mk
-    apply continuous_const.mul
-    apply Continuous.div
-    · exact continuous_subtype_val.sub continuous_const
-    · exact continuous_const.sub (continuous_const.mul continuous_subtype_val)
-    · intro z
-      exact diskMoebius_denominator_ne_zero ha (Circle.norm_coe z).le
+    refine ((continuous_const (y := η)).mul ?_).subtype_mk _
+    unfold diskMoebius
+    exact (continuous_subtype_val.sub (continuous_const (y := a))).div
+      ((continuous_const (y := (1 : ℂ))).sub
+        ((continuous_const (y := conj a)).mul continuous_subtype_val))
+      (fun z => diskMoebius_denominator_ne_zero ha (Circle.norm_coe z).le)
   continuous_invFun := by
-    apply Continuous.subtype_mk
-    apply Continuous.div
-    · exact (continuous_const.mul continuous_subtype_val).sub continuous_const
-    · exact continuous_const.sub
-        (continuous_const.mul (continuous_const.mul continuous_subtype_val))
-    · intro z
-      apply diskMoebius_denominator_ne_zero (by simpa using ha)
-      rw [norm_mul, norm_conj, hη, Circle.norm_coe, one_mul]
+    refine Continuous.subtype_mk ?_ _
+    unfold diskMoebius
+    exact (((continuous_const (y := conj η)).mul continuous_subtype_val).sub
+        (continuous_const (y := -a))).div
+      ((continuous_const (y := (1 : ℂ))).sub
+        ((continuous_const (y := conj (-a))).mul
+          ((continuous_const (y := conj η)).mul continuous_subtype_val)))
+      (fun z => by
+        apply diskMoebius_denominator_ne_zero (by simpa using ha)
+        rw [norm_mul, norm_conj, hη, one_mul]
+        exact (Circle.norm_coe z).le)
 
 theorem coe_diskAutomorphismCircle_apply (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1)
     (z : Circle) : (diskAutomorphismCircle a η ha hη z : ℂ) = η * diskMoebius a z := rfl

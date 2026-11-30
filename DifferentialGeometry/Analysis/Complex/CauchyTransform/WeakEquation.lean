@@ -101,9 +101,8 @@ private theorem integrable_joint_test_kernel {a : ℂ} {R : ℝ}
   let B : ℝ := ∫ z in closedBall (0 : ℂ) (2 * R), ‖((Real.pi : ℂ) * z)⁻¹‖
   have hmeas : AEStronglyMeasurable (Function.uncurry J) (μ.prod volume) := by
     have hk : Measurable (fun q : closedBall a R × ℂ =>
-        ((Real.pi : ℂ) * (q.2 - (q.1 : ℂ)))⁻¹) :=
-      (measurable_const.mul
-        (measurable_snd.sub (measurable_subtype_coe.comp measurable_fst))).inv
+        ((Real.pi : ℂ) * (q.2 - (q.1 : ℂ)))⁻¹) := by
+      fun_prop
     exact ((hD.comp continuous_snd).aestronglyMeasurable.mul
       hk.aestronglyMeasurable).smul (f.continuous.comp continuous_fst).aestronglyMeasurable
   have hfiber (w : closedBall a R) : Integrable (J w) := by

@@ -827,7 +827,7 @@ theorem sharpGradKoszulBiContrFib_eq_fixedFrame_on_neighborhood
   intro v
   rw [sharpGradKoszulBiContrFib, sharpGradKoszulBiContrFibFixedFrame_toModel,
     sharpGradKoszulBiContrFibFixedFrame_toModel]
-  congr 1
+  refine congrArg (2 * ·) ?_
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
   let e := (tangentSpaceModelContinuousLinearEquiv (I := I) y).toContinuousLinearMap

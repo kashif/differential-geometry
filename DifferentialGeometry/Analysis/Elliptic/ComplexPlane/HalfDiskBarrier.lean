@@ -28,9 +28,11 @@ theorem halfDiskBarrier_eq_zero_of_im_eq_zero {R : ℝ} {z : ℂ} (hz : z.im = 0
 theorem harmonicAt_halfDiskBarrier {R : ℝ} {z : ℂ}
     (hm : (R : ℂ) - z ≠ 0) (hp : (R : ℂ) + z ≠ 0) :
     HarmonicAt (halfDiskBarrier R) z := by
-  have ha : AnalyticAt ℂ (fun w : ℂ => (R : ℂ) / (R - w) - (R : ℂ) / (R + w)) z :=
-    (analyticAt_const.div (analyticAt_const.sub analyticAt_id) hm).sub
-      (analyticAt_const.div (analyticAt_const.add analyticAt_id) hp)
+  have h1 := (analyticAt_const (𝕜 := ℂ) (v := (R : ℂ))).div
+    ((analyticAt_const (𝕜 := ℂ) (v := (R : ℂ))).sub analyticAt_id) hm
+  have h2 := (analyticAt_const (𝕜 := ℂ) (v := (R : ℂ))).div
+    ((analyticAt_const (𝕜 := ℂ) (v := (R : ℂ))).add analyticAt_id) hp
+  have ha : AnalyticAt ℂ (fun w : ℂ => (R : ℂ) / (R - w) - (R : ℂ) / (R + w)) z := h1.sub h2
   simpa only [← halfDiskBarrier_eq_im] using ha.harmonicAt_im
 
 theorem lowerSemicontinuousOn_halfDiskBarrier {R : ℝ} (hR : 0 ≤ R) :

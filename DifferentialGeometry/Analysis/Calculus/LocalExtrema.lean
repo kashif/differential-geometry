@@ -63,10 +63,12 @@ theorem HasFDerivAt.apply_nonneg_of_eventually_nonneg
   by_contra! hn
   have hc : HasDerivAt (fun t : ℝ => a + t • v) v 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add a
-  have hfc : HasDerivAt (fun t : ℝ => f (a + t • v)) (f' v) 0 := by
-    exact (show HasFDerivAt f f' (a + (0 : ℝ) • v) by simpa using hf).comp_hasDerivAt 0 hc
-  have hgc : HasDerivAt (fun t : ℝ => g (a + t • v)) (g' v) 0 := by
-    exact (show HasFDerivAt g g' (a + (0 : ℝ) • v) by simpa using hg).comp_hasDerivAt 0 hc
+  have hfc : HasDerivAt (fun t : ℝ => f (a + t • v)) (f' v) 0 :=
+    (show HasFDerivAt f f' (a + (0 : ℝ) • v) by simpa using hf).comp_hasDerivAt
+      (f := fun t : ℝ => a + t • v) 0 hc
+  have hgc : HasDerivAt (fun t : ℝ => g (a + t • v)) (g' v) 0 :=
+    (show HasFDerivAt g g' (a + (0 : ℝ) • v) by simpa using hg).comp_hasDerivAt
+      (f := fun t : ℝ => a + t • v) 0 hc
   have hfs := eventually_nhdsWithin_sign_eq_of_deriv_pos
     (hfc.deriv.symm ▸ hv) (by simpa using hfa)
   have hgs := eventually_nhdsWithin_sign_eq_of_deriv_neg

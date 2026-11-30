@@ -159,7 +159,7 @@ theorem lintegral_gaussian_le_of_ball_growth {X : Type*} [PseudoMetricSpace X]
     _ = C * gaussianTail d decay N := by
       rw [ENNReal.tsum_mul_left]
       unfold gaussianTail
-      congr 1
+      refine congrArg (C * ·) ?_
       exact tsum_congr fun k => by rw [Nat.add_comm N k]
 
 

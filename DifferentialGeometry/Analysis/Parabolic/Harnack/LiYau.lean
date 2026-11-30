@@ -2289,7 +2289,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
           (fun p : ℝ × M => q p.1 p.2) (s, x₀) := hqOn.contMDiffAt hnh
       have hsliceAt : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
           (fun τ' : ℝ => q τ' x₀) s :=
-        hqat.comp (x := s) (contMDiffAt_id.prodMk contMDiffAt_const)
+        (hqat.comp (x := s) (contMDiffAt_id.prodMk (contMDiffAt_const (c := x₀))) :)
       exact MDifferentiableAt.differentiableAt
         (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
     have hval : deriv (fun τ' : ℝ => H eps τ' x₀) s =

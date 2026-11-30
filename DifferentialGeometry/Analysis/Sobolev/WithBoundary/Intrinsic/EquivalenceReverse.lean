@@ -858,7 +858,7 @@ private lemma exists_eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
         funext x
         exact (Real.norm_eq_abs _).symm]
       exact eLpNorm_norm u hu.continuous.measurable.aestronglyMeasurable
-    rw [habs]
+    exact add_le_add habs.le le_rfl
   calc
     ENNReal.ofReal K *
         eLpNorm (chartSmoothExt (n := n) (M := M) α vα)

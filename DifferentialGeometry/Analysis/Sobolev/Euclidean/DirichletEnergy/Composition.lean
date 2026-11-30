@@ -37,8 +37,8 @@ theorem Homeomorph.integral_norm_fderiv_comp_sq_le
   have ha : AntilipschitzWith K e := by
     intro x y
     simpa only [e.symm_apply_apply] using hei (e x) (e y)
-  have hq : Measure.QuasiMeasurePreserving e μ μ :=
-    ⟨e.continuous.measurable,
+  have hq : QuasiMeasurePreserving e μ μ :=
+    ⟨e.continuous.measurable.aemeasurable,
       Measure.absolutelyContinuous_of_le_smul (ha.map_addHaar_le μ e.continuous.measurable)⟩
   have hpre : μ (e ⁻¹' s) ≠ ∞ :=
     ne_top_of_le_ne_top (by finiteness) (ha.addHaar_preimage_le μ s)

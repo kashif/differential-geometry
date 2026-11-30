@@ -236,7 +236,7 @@ theorem exists_local_holder_bound_of_truncated_variance_bound
     refine ⟨hz.1, ?_⟩
     have hzy : dist z y < r := hz.2
     have hyx : dist y x = r := dist_comm y x
-    exact (dist_triangle z y x).trans_lt (by linarith)
+    exact (show dist z x < 2 * r from (dist_triangle z y x).trans_lt (by linarith))
   have hcrossy : ‖my - m‖ ≤ A * (2 * r) ^ α :=
     norm_setAverage_truncated_sub_double_le hvm (ball_subset_closedBall hy) hr hr1 hV hsuby hdouble
   have htri : ‖v x - v y‖ ≤ ‖v x - mx‖ + ‖mx - m‖ + ‖my - m‖ + ‖v y - my‖ := by

@@ -57,7 +57,7 @@ theorem exists_smooth_bilinear_normalized_eigenpair
   have hVo : IsOpen V := hU.inter (e.open_target.preimage (continuous_id.prodMk continuous_const))
   let s : P → ℝ × E := fun p ↦ (e.symm (p, 0)).2
   have hs : ContDiffOn ℝ ∞ s V :=
-    (hei.comp (contDiffOn_id.prodMk contDiffOn_const) (fun _ h ↦ h.2)).snd
+    (hei.comp (contDiffOn_id.prodMk contDiffOn_const) (fun (_ : P) (h : _ ∈ V) ↦ h.2)).snd
   have hs₀ : s p₀ = (μ₀, w₀) := by
     change (e.symm (p₀, 0)).2 = (μ₀, w₀)
     rw [← heval, e.left_inv he₀]

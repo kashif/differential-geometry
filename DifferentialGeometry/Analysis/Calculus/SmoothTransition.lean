@@ -152,11 +152,14 @@ theorem hasDerivAt_deriv_zero {ε : ℝ} (hε : ε ≠ 0) :
   have hh : HasDerivAt smoothTransition 2 ((ε - 0) / (2 * ε)) := by
     rw [heq]
     exact smoothTransition.hasDerivAt_half
-  have hd := ((hh.comp 0 ha).const_mul 2).const_sub 1
-  convert! hd using 1
-  · funext x
+  have hd : HasDerivAt (fun x : ℝ => 1 - 2 * smoothTransition ((ε - x) / (2 * ε))) (2 / ε) 0 :=
+    (((hh.comp (h := fun x : ℝ => (ε - x) / (2 * ε)) 0 ha).const_mul 2).const_sub 1).congr_deriv
+      (by field_simp)
+  have hfun : _root_.deriv (smoothAbs ε) = fun x : ℝ => 1 - 2 * smoothTransition ((ε - x) / (2 * ε)) := by
+    funext x
     exact deriv ε x
-  · field_simp
+  rw [hfun]
+  exact hd
 
 theorem deriv_deriv_zero {ε : ℝ} (hε : ε ≠ 0) :
     _root_.deriv (_root_.deriv (smoothAbs ε)) 0 = 2 / ε :=
