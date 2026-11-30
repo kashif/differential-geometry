@@ -71,7 +71,7 @@ theorem mem_image_ellDom_of_dist_lt_FXC1 (pt : E3) (q : Tor_FXC1 Λ) {r : ℝ}
     q ∈ torPi_FXC1 Λ '' ellDom_FXC1 Λ pt := by
   obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt_FXC1 Λ pt q h
   refine ⟨y, ?_, rfl⟩
-  change ‖planeL_FXC1 (y - pt)‖ < _
+  change ‖planeL_FXC1 (y - pt)‖ < planePeriod_FXC1 Λ / 2
   rw [norm_sub_rev] at hy
   linarith [norm_planeL_le_FXC1 (y - pt)]
 
@@ -118,7 +118,7 @@ theorem surjective_mfderiv_torEta_FXC1 (j q : Tor_FXC1 Λ) (hq : dist q j < 200 
   obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt_FXC1 Λ (torLift_FXC1 Λ j) q (r := 200 * R)
     (by rw [torPi_torLift_FXC1, dist_comm]; exact hq)
   have hmem : y ∈ ellDom_FXC1 Λ (torLift_FXC1 Λ j) := by
-    change ‖planeL_FXC1 (y - torLift_FXC1 Λ j)‖ < _
+    change ‖planeL_FXC1 (y - torLift_FXC1 Λ j)‖ < planePeriod_FXC1 Λ / 2
     rw [norm_sub_rev] at hy
     nlinarith [norm_planeL_le_FXC1 (y - torLift_FXC1 Λ j)]
   have hell := surjective_mfderiv_ell_FXC1 Λ (torLift_FXC1 Λ j) hmem
@@ -237,11 +237,11 @@ def torChart_FXC1 (j : Tor_FXC1 Λ) :
     (torEta_center_FXC1 Λ R j)
     (fun x hx hlt => by
       have h := torEta_enclosure_FXC1 Λ hR hβ2 hβ2s hL2 hLp j x hx (a := 100) hlt
-      exact lt_trans h (by norm_num))
+      exact lt_trans h (by norm_num : (100 : ℝ) + 1 / 10 ^ 7 < 102))
     (fun x hx h0 => by
       have h := torEta_enclosure_FXC1 Λ hR hβ2 hβ2s hL2 hLp j x hx (a := 1)
         (by rw [h0, norm_zero]; norm_num)
-      exact lt_trans h (by norm_num))
+      exact lt_trans h (by norm_num : (1 : ℝ) + 1 / 10 ^ 7 < 2))
 
 end Chart
 
