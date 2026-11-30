@@ -38,10 +38,14 @@ def threeBallDiffeomorph :
   contMDiff_invFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph ballHomeo (𝓡∂ 3) ∞
 
 theorem threeBallDiffeomorph_apply_val (x : DifferentialGeometry.Topology.ClosedCell 3) :
-    (threeBallDiffeomorph x).1 = x.1 := rfl
+    (threeBallDiffeomorph x).1 = x.1 := by
+  obtain ⟨v, hv⟩ := x
+  rfl
 
 theorem threeBallDiffeomorph_symm_apply_val (x : ThreeBall) :
-    (threeBallDiffeomorph.symm x).1 = x.1 := rfl
+    (threeBallDiffeomorph.symm x).1 = x.1 := by
+  obtain ⟨v, hv⟩ := x
+  rfl
 
 theorem isSmoothEmbedding_threeBall_inclusion :
     IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : ThreeBall → ThreeSpace) := by
@@ -53,6 +57,7 @@ theorem isSmoothEmbedding_threeBall_inclusion :
     threeBallDiffeomorph.symm
   convert h using 1
   funext x
+  obtain ⟨v, hv⟩ := x
   rfl
 
 theorem range_sphereToThreeBall :
@@ -93,8 +98,9 @@ theorem sphericalCutCap_capmap_eq (E : DifferentialGeometry.Topology.SphericalCu
 theorem sphericalCutCap_subtype_eq (x : ThreeBall) :
     (Subtype.val : ThreeBall → ThreeSpace) x =
       (Subtype.val : DifferentialGeometry.Topology.ClosedCell 3 → ThreeSpace)
-        (threeBallDiffeomorph.symm x) :=
-  threeBallDiffeomorph_symm_apply_val x
+        (threeBallDiffeomorph.symm x) := by
+  obtain ⟨v, hv⟩ := x
+  rfl
 
 theorem sphericalCutCap_cap_smooth
     (E : DifferentialGeometry.Topology.SphericalCutCapTransition M Q)
