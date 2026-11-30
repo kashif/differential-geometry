@@ -114,6 +114,7 @@ def cuttingCollarBand (δ : ℝ) (b : Bool) : Set (bufferedCylinder δ) :=
 theorem isOpen_cuttingCollarBand (δ : ℝ) (b : Bool) : IsOpen (cuttingCollarBand δ b) := by
   have hc : Continuous (fun q : bufferedCylinder δ => cuttingSign b * q.val.2) :=
     continuous_const.fun_mul (continuous_snd.comp continuous_subtype_val)
+  rw [cuttingCollarBand, Set.setOf_and]
   exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
 
 omit [TopologicalSpace M] in
