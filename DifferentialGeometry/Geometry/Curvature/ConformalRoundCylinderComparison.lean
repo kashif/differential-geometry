@@ -101,12 +101,16 @@ theorem normalized_height_rankOne_approx_of_roundCylinder_metric_jets
       7207 * ε := by
   obtain ⟨hv, hquad⟩ := old_quadratic_bound U h x ε hε hsmall B hB
   refine ⟨hv, ?_⟩
-  apply opNorm_le_of_abs_inner_self_le _
+  have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
+  have hC : 0 ≤ 7207 * ε := by positivity
+  have key := opNorm_le_of_abs_inner_self_le (E := E3)
+    (traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ
+      (NormedSpace.normalize (bivectorDifferentialAt (fun y : U => (y : Cyl (E := E)).2) x B))
+      (NormedSpace.normalize (bivectorDifferentialAt (fun y : U => (y : Cyl (E := E)).2) x B)))
     ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp
       (traceNormalizedCurvatureOperatorAt_isSelfAdjoint h x B)).sub
-        (InnerProductSpace.isSymmetric_rankOne_self _)) (7207 * ε) ?_ hquad
-  have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  positivity
+        (InnerProductSpace.isSymmetric_rankOne_self _)) (7207 * ε) hC hquad
+  exact key
 
 private theorem restricted_height_directional_sq_le
     (U : TopologicalSpace.Opens (Cyl (E := E)))
@@ -330,7 +334,7 @@ theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
   obtain ⟨hv, hOld⟩ := old_quadratic_bound U h x ε hε hsmall B hB
   change ‖v‖ = 1 at hv
   change ‖A' - Q‖ ≤ t * 7207 * ε + |t - 1| + 2 * t * K
-  apply opNorm_le_of_abs_inner_self_le _
+  apply opNorm_le_of_abs_inner_self_le (E := E3) (A' - Q)
     ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp
       (traceNormalizedCurvatureOperatorAt_isSelfAdjoint (conformalMetricOfContDiff h F hF) x
         (conformalBasisAt F x B))).sub (InnerProductSpace.isSymmetric_rankOne_self v))
