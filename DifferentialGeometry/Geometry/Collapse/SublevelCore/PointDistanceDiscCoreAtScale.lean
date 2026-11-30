@@ -177,7 +177,7 @@ theorem exists_point_distance_discCore_at_every_scale
       (ε := Real.toNNReal (1 / 64)) (by norm_num) hclose hlip hW hcollar hζ
       (fun x => R • V x) hbound hdir e (c := 1) one_pos (u := u) (fun x => by simp [u])
       hTzero hsmall (isOpen_lt continuous_const hu)
-      (fun x hx => hTzero.trans_le hx) (R • V).contMDiff.contMDiffOn hpositive
+      (fun x hx => Set.mem_setOf.mpr (hTzero.trans_le hx)) (R • V).contMDiff.contMDiffOn hpositive
   let T : ℝ := (Tzero + Tupper) / 2
   have hTinterval : T ∈ Ioo Tzero Tupper := by dsimp [T]; constructor <;> linarith
   have hT : 0 < T := hTzero.trans hTinterval.1
