@@ -71,7 +71,7 @@ theorem asymptoticReducedVolume_lt_one_of_ancient
   have hinf : asymptoticReducedVolume F.S b p ≤
       intrinsicReducedVolume F.S b p (2 * s) :=
     iInf_le (fun tau : Ioi (0 : ℝ) => intrinsicReducedVolume F.S b p tau)
-      ⟨2 * s, mul_pos (by norm_num) hs⟩
+      ⟨2 * s, mul_pos (by norm_num : (0 : ℝ) < 2) hs⟩
   exact hinf.trans_lt hstrict
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
