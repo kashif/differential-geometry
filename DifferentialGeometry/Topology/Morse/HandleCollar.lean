@@ -121,7 +121,7 @@ private theorem collarModelInverse_right {n k : ℕ} (hk : k ≤ n) [NeZero k]
 
 private theorem continuousOn_collarUnit {n k : ℕ} (hk : k ≤ n) [NeZero k] :
     ContinuousOn (collarUnit hk) {y : MorseModel n | negPart hk y ≠ 0} := by
-  apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  apply Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr
   have h : ContinuousOn (fun y : MorseModel n => ‖negPart hk y‖⁻¹ • negPart hk y)
       {y : MorseModel n | negPart hk y ≠ 0} :=
     ((continuous_negPart hk).norm.continuousOn.inv₀
@@ -214,7 +214,10 @@ private theorem contMDiffOn_collarUnit :
     (fun y => (cellBoundarySphereHomeomorph k (collarUnit hk y.val)).property)
   have h : ContMDiff 𝓘(ℝ, MorseModel n) (𝓡 (k - 1)) ∞
       (fun y : U => collarUnit hk y.val) :=
-    (cellBoundarySphereDiffeomorph k).symm.contMDiff.comp hs
+    (contMDiff_congr (fun y => Subtype.ext
+      ((Handle.cellBoundarySphereDiffeomorph_symm_apply_val k _).trans
+        (Set.val_codRestrict_apply (fun y : U => (collarUnit hk y.val).val) _ _ y)))).mp
+      ((cellBoundarySphereDiffeomorph k).symm.contMDiff.comp hs)
   intro y hy
   exact ((contMDiffAt_subtype_iff (I := 𝓘(ℝ, MorseModel n)) (I' := 𝓡 (k - 1))
     (U := U) (f := collarUnit hk) (x := ⟨y, hy⟩)).mp (h ⟨y, hy⟩)).contMDiffWithinAt
