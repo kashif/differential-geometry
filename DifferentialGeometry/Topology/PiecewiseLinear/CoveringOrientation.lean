@@ -390,16 +390,17 @@ omit [FiniteDimensional ℝ E] [Finite K.faces] [TopologicalSpace X'] in
 private theorem coveringOrientationVertexOrder_lt_iff
     {x y : EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))}
     (hxy : coveringBaseVertex K p x ≠ coveringBaseVertex K p y) :
-    let _ := coveringOrientationVertexOrder (K := K) (p := p)
-    x < y ↔
-      let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
-      coveringBaseVertex K p x < coveringBaseVertex K p y := by
+    @LT.lt _ (coveringOrientationVertexOrder (K := K) (p := p)).toLT x y ↔
+      @LT.lt E (linearOrderOfSTO WellOrderingRel).toLT
+        (coveringBaseVertex K p x) (coveringBaseVertex K p y) := by
   let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
   let _ : LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
     linearOrderOfSTO WellOrderingRel
-  change toLex (coveringBaseVertex K p x, x) <
-      toLex (coveringBaseVertex K p y, y) ↔ _
-  rw [Prod.Lex.toLex_lt_toLex]
+  change @LT.lt _ (inferInstance : LinearOrder
+      (E ×ₗ EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))).toLT
+      (toLex (coveringBaseVertex K p x, x)) (toLex (coveringBaseVertex K p y, y)) ↔ _
+  rw [@Prod.Lex.toLex_lt_toLex _ _ _ (linearOrderOfSTO (α := EuclideanSpace ℝ
+    (Fin (Nat.card (coveringVertex K p)))) WellOrderingRel).toLT]
   constructor
   · rintro (h | ⟨h, -⟩)
     · exact h
@@ -432,10 +433,9 @@ private theorem coveringOrientationVertexOrder_lt_iff_of_mem_face
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) {x y : _}
     (hx : x ∈ q) (hy : y ∈ q) :
-    let _ := coveringOrientationVertexOrder (K := K) (p := p)
-    x < y ↔
-      let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
-      coveringBaseVertex K p x < coveringBaseVertex K p y := by
+    @LT.lt _ (coveringOrientationVertexOrder (K := K) (p := p)).toLT x y ↔
+      @LT.lt E (linearOrderOfSTO WellOrderingRel).toLT
+        (coveringBaseVertex K p x) (coveringBaseVertex K p y) := by
   by_cases hxy : x = y
   · subst y
     simp
