@@ -309,7 +309,7 @@ theorem vderiv_mlieBracket
         fderivWithin Real (fun y => fderivWithin Real g s y (V' y)) s y₀ :=
     hXf_eq_v.fderivWithin_eq (hXf_eq_v.self_of_nhdsWithin hy₀s)
   have hmain := VectorField.fderivWithin_apply_lieBracket hg_smooth h_two_le huniq
-    hy₀closure hy₀s hW'_diff hV'_diff
+    hy₀closure hy₀s hV'_diff hW'_diff
   rw [hV'_y₀, hW'_y₀] at hmain
   rw [hYf_fd, hXf_fd]
   exact hmain

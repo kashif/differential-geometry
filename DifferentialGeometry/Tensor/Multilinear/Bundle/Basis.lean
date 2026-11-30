@@ -21,7 +21,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensio
 local notation "MLF" s => ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜
 
 noncomputable instance multilinearMap_finiteDimensional (s : ℕ) :
-    FiniteDimensional 𝕜 (MultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) := by
+    FiniteDimensional 𝕜 (MultilinearMap (RingHom.id 𝕜) (fun _ : Fin s => F) 𝕜) := by
   have : Module.Finite 𝕜 F := inferInstance
   have : Module.Free 𝕜 F := inferInstance
   have : Module.Finite 𝕜 𝕜 := inferInstance
@@ -30,7 +30,7 @@ noncomputable instance multilinearMap_finiteDimensional (s : ℕ) :
 
 noncomputable instance continuousMultilinearMap_finiteDimensional (s : ℕ) :
     FiniteDimensional 𝕜 (MLF s) := by
-  have : FiniteDimensional 𝕜 (MultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) :=
+  have : FiniteDimensional 𝕜 (MultilinearMap (RingHom.id 𝕜) (fun _ : Fin s => F) 𝕜) :=
     multilinearMap_finiteDimensional s
   exact FiniteDimensional.of_injective
     ContinuousMultilinearMap.toMultilinearMapLinear

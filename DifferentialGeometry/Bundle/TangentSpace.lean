@@ -257,6 +257,8 @@ noncomputable def tangentBilinearFormToModel [hI : IsManifold I 1 M] (x : M)
   letI : NormedAddCommGroup (TangentSpace I x) :=
     inferInstanceAs (NormedAddCommGroup E)
   letI : NormedSpace 𝕜 (TangentSpace I x) := ‹NormedSpace 𝕜 E›
+  letI : IsNormableSpace 𝕜 (TangentSpace I x) :=
+    inferInstanceAs (IsNormableSpace 𝕜 E)
   exact (((A.comp (tangentSpaceModelContinuousLinearEquiv
       (I := I) x).symm.toContinuousLinearMap).flip.comp
     (tangentSpaceModelContinuousLinearEquiv

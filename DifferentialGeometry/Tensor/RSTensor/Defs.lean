@@ -158,23 +158,23 @@ instance tensor0SSpaceInstFunLike (s : ℕ) (x : M) :
     (Bundle.continuousMultilinearMap 𝕜 s E (TangentSpace I : M → Type _) x) _ _)
 
 instance tensor0SSpace_isZeroApply (s : ℕ) (x : M) :
-    IsZeroApply (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsZeroApply (Tensor0SSpace s I x) where
   zero_apply _ := rfl
 
 instance tensor0SSpace_isAddApply (s : ℕ) (x : M) :
-    IsAddApply (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsAddApply (Tensor0SSpace s I x) where
   add_apply _ _ _ := rfl
 
 instance tensor0SSpace_isNegApply (s : ℕ) (x : M) :
-    IsNegApply (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsNegApply (Tensor0SSpace s I x) where
   neg_apply _ _ := rfl
 
 instance tensor0SSpace_isSubApply (s : ℕ) (x : M) :
-    IsSubApply (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsSubApply (Tensor0SSpace s I x) where
   sub_apply _ _ _ := rfl
 
 instance tensor0SSpace_isSMulApply (s : ℕ) (x : M) :
-    IsSMulApply 𝕜 (Tensor0SSpace s I x) (Fin s → TangentSpace I x) 𝕜 where
+    IsSMulApply 𝕜 (Tensor0SSpace s I x) where
   smul_apply _ _ _ := rfl
 
 omit [FiniteDimensional 𝕜 E] in
@@ -353,24 +353,23 @@ instance tensorRSSpace_instContinuousLinearMapClass (r s : ℕ) (x : M) :
     (Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x) 𝕜 _ _)
 
 instance tensorRSSpace_isZeroApply (r s : ℕ) (x : M) :
-    IsZeroApply (TensorRSSpace r s I x) (Tensor0SSpace r I x) (Tensor0SSpace s I x) where
+    IsZeroApply (TensorRSSpace r s I x) where
   zero_apply _ := rfl
 
 instance tensorRSSpace_isAddApply (r s : ℕ) (x : M) :
-    IsAddApply (TensorRSSpace r s I x) (Tensor0SSpace r I x) (Tensor0SSpace s I x) where
+    IsAddApply (TensorRSSpace r s I x) where
   add_apply _ _ _ := rfl
 
 instance tensorRSSpace_isNegApply (r s : ℕ) (x : M) :
-    IsNegApply (TensorRSSpace r s I x) (Tensor0SSpace r I x) (Tensor0SSpace s I x) where
+    IsNegApply (TensorRSSpace r s I x) where
   neg_apply _ _ := rfl
 
 instance tensorRSSpace_isSubApply (r s : ℕ) (x : M) :
-    IsSubApply (TensorRSSpace r s I x) (Tensor0SSpace r I x) (Tensor0SSpace s I x) where
+    IsSubApply (TensorRSSpace r s I x) where
   sub_apply _ _ _ := rfl
 
 instance tensorRSSpace_isSMulApply (r s : ℕ) (x : M) :
-    IsSMulApply 𝕜 (TensorRSSpace r s I x) (Tensor0SSpace r I x)
-      (Tensor0SSpace s I x) where
+    IsSMulApply 𝕜 (TensorRSSpace r s I x) where
   smul_apply _ _ _ := rfl
 
 def TensorRSSpace.toCLM {r s : ℕ} {x : M} (T : TensorRSSpace r s I x) :

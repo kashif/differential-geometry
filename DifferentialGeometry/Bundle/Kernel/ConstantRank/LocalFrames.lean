@@ -75,8 +75,10 @@ theorem exists_smooth_constant_rank_kernel_coordinates
   have hNsm (x : X) (hx : x ∈ s) (i j : Fin r ⊕ Fin (d - r)) :
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun y => N y i j) x := by
     simp only [N, Matrix.submatrix_apply, Matrix.mul_apply]
-    refine ContMDiffAt.sum fun a _ => (ContMDiffAt.sum fun b _ => ?_).mul contMDiffAt_const
-    exact contMDiffAt_const.mul ((hA b a).contMDiffAt (hs.mem_nhds hx))
+    refine ContMDiffAt.sum fun a _ =>
+      (ContMDiffAt.sum (f := fun b y => V (e.symm i) b * A y b a) fun b _ => ?_).mul
+        (contMDiffAt_const (c := U a (e.symm j)))
+    exact (contMDiffAt_const (c := V (e.symm i) b)).mul ((hA b a).contMDiffAt (hs.mem_nhds hx))
   have hDsm (x : X) (hx : x ∈ s) :
       ContMDiffAt I 𝓘(ℝ, Fin r → Fin r → ℝ) ∞ (fun y i j => D y i j) x := by
     apply contMDiffAt_pi_space.2
@@ -122,8 +124,9 @@ theorem exists_smooth_constant_rank_kernel_coordinates
       have hi := DifferentialGeometry.Analysis.contDiffAt_inv_of_entries
         (fun P : Fin r → Fin r → ℝ => Matrix.of P) hentries
         (x₀ := fun a b => D x a b) (hW x hx).2 i j
-      exact hi.contMDiffAt.comp_contMDiffWithinAt x
-        (hDsm x (hW x hx).1).contMDiffWithinAt
+      have hcomp := hi.contMDiffAt.comp_contMDiffWithinAt x
+        ((hDsm x (hW x hx).1).contMDiffWithinAt (s := W))
+      exact hcomp.congr (fun y _ => rfl) rfl
     have hBentry (i : Fin r) (j : Fin (d - r)) :
         ContMDiffWithinAt I 𝓘(ℝ, ℝ) ∞ (fun y => B y i j) W x :=
       (hNsm x (hW x hx).1 (Sum.inl i) (Sum.inr j)).contMDiffWithinAt

@@ -72,7 +72,7 @@ local notation "AE₁E₂" =>
   Bundle.TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; F₁, E₁; F₂, E₂⟯
 
 omit [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in
-theorem contMDiffOn_continuousAlternatingMapCoordChange
+theorem contMDiffOn_continuousAlternatingMapCoordChange_of_bundle
     [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
     [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁']
     [MemTrivializationAtlas e₂] [MemTrivializationAtlas e₂'] :
@@ -115,7 +115,7 @@ instance Bundle.continuousAlternatingMap.vectorPrebundle.isSmooth :
   exists_contMDiffCoordChange := by
     rintro _ ⟨e₁, e₂, he₁, he₂, rfl⟩ _ ⟨e₁', e₂', he₁', he₂', rfl⟩
     refine ⟨continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂',
-      contMDiffOn_continuousAlternatingMapCoordChange IB, ?_⟩
+      contMDiffOn_continuousAlternatingMapCoordChange_of_bundle IB, ?_⟩
     rintro b hb v
     apply continuousAlternatingMapCoordChange_apply
     exact hb

@@ -69,7 +69,7 @@ theorem continuousOn_continuousMultilinearMapCoordChange
         (fun _ : Fin s => L) : MLF →L[𝕜] MLF)) := by
     have h_bound := (ContinuousMultilinearMap.compContinuousLinearMapMultilinear 𝕜
       (fun _ : Fin s => F) (fun _ : Fin s => F) 𝕜 :
-      MultilinearMap 𝕜 (fun _ : Fin s => F →L[𝕜] F)
+      MultilinearMap (RingHom.id 𝕜) (fun _ : Fin s => F →L[𝕜] F)
         (MLF →L[𝕜] MLF)).continuous_of_bound 1
       (fun f => by simp only [one_mul]; exact
         ContinuousMultilinearMap.norm_compContinuousLinearMapL_le (G := 𝕜) f)

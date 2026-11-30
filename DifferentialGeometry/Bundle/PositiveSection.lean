@@ -61,7 +61,7 @@ theorem exists_contMDiff_section_covector_pos
       exact hh
     let U := t.baseSet ∩ {y | 0 < ν y (W y)}
     refine ⟨U, inter_mem (t.open_baseSet.mem_nhds hx)
-      (hc'.preimage_mem_nhds (isOpen_Ioi.mem_nhds (by rw [hWx]; norm_num))),
+      (hc'.eventually (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr (by dsimp only; rw [hWx]; norm_num)))),
       W, hW.mono inter_subset_left, fun y hy => hy.2⟩
   obtain ⟨W, hW⟩ := exists_contMDiffSection_forall_mem_convex_of_local I V
     (fun x => {v : V x | 0 < ν x v})

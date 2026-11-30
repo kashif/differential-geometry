@@ -74,7 +74,7 @@ theorem factorial_nsmul_wedge_product_eq_alternatization
   have hφ : ∀ a b, φ (a ⊗ₜ[𝕜] b) = f a b := fun _ _ => rfl
   have h_factor : (tensorProductMap g h f).toMultilinearMap =
       (φ.compMultilinearMap (MultilinearMap.domCoprod
-        ↑g.toAlternatingMap ↑h.toAlternatingMap)).domDomCongr finSumFinEquiv := by
+        g.toAlternatingMap.toMultilinearMap h.toAlternatingMap.toMultilinearMap)).domDomCongr finSumFinEquiv := by
     ext x; simp [tensorProductMap, MultilinearMap.domDomCongr_apply,
       LinearMap.compMultilinearMap_apply, MultilinearMap.domCoprod_apply, hφ]; rfl
   rw [h_factor, ContinuousAlternatingMap.alternatization_domDomCongr,

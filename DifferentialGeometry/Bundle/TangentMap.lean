@@ -20,7 +20,7 @@ theorem continuousOn_mfderiv_apply {r : F → M} {U : Set F}
       (TotalSpace.mk' F q.1 (q.2 v) : TangentBundle 𝓘(ℝ, F) F)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, F)).symm.continuous.comp
       (continuous_fst.prodMk (continuous_snd.clm_apply continuous_const))
-  have hcomp := ht.comp hv.continuousOn (fun q hq => hq)
+  have hcomp := ht.comp hv.continuousOn (fun (q : F × (G →L[ℝ] F)) (hq : q ∈ Prod.fst ⁻¹' U) => hq)
   apply hcomp.congr
   intro q hq
   dsimp only [Function.comp_apply, tangentMapWithin]

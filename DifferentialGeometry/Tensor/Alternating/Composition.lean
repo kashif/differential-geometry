@@ -30,14 +30,14 @@ variable
 
 def compContinuousAlternatingMap₂ (f : N →L[𝕜] N' →L[𝕜] N'')
     (g : M [⋀^ι]→L[𝕜] N) (h : M' [⋀^ι']→L[𝕜] N') : M [⋀^ι]→L[𝕜] M' [⋀^ι']→L[𝕜] N'' := by
-  let F₁ : MultilinearMap 𝕜 (fun _ ↦ M) (M' [⋀^ι']→L[𝕜] N'') := MultilinearMap.mk
+  let F₁ : MultilinearMap (RingHom.id 𝕜) (fun _ ↦ M) (M' [⋀^ι']→L[𝕜] N'') := MultilinearMap.mk
     (toFun := fun v => (f (g v)).compContinuousAlternatingMap h)
     (map_update_add' := fun m i x y => by
       simp only [ContinuousAlternatingMap.map_update_add, map_add]
       congr)
     (map_update_smul' := fun m i c x => by
       rw [ContinuousAlternatingMap.map_update_smul, ContinuousLinearMap.map_smul]
-      congr)
+      rfl)
   let F₂ : ContinuousMultilinearMap 𝕜 (fun _ ↦ M) (M' [⋀^ι']→L[𝕜] N'') :=
     F₁.mkContinuous (‖f‖ * ‖g‖ * ‖h‖) (H := by
       intro m
