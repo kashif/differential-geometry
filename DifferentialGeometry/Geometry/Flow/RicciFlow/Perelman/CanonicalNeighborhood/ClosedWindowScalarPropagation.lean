@@ -202,8 +202,8 @@ theorem scalar_le_of_left_derivative_bounds
     intro sg hsg
     have hline : HasDerivAt (fun sig : Real => s - sig * (s - v)) (-(s - v)) sg := by
       simpa using ((hasDerivAt_id sg).mul_const (s - v)).const_sub s
-    exact (hdiffy _ (htimes sg hsg)).comp sg hline.hasDerivWithinAt
-      (fun r hr => hJ (hwin (htimes r hr)))
+    exact (hdiffy _ (htimes sg hsg)).comp (h := fun sig : Real => s - sig * (s - v)) sg
+      hline.hasDerivWithinAt (fun r hr => hJ (hwin (htimes r hr)))
   have hcontT : ContinuousOn (fun sig : Real => S.scalar (s - sig * (s - v)) y)
       (Set.Icc 0 1) := fun sg hsg => (hftd sg hsg).continuousWithinAt
   have hkeyT : ∀ t ∈ Set.Icc (0 : Real) 1,
