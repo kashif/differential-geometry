@@ -94,7 +94,8 @@ theorem exists_contMDiff_approx_with_mvfderiv_bound_of_local
   have hBpos (x : M) : 0 ≤ B x := finsum_nonneg (fun _ => Real.sqrt_nonneg _)
   let θ : M → ℝ := fun x => min ε (1 / (1 + B x))
   have hθcont : Continuous θ := continuous_const.min
-    (continuous_const.div (continuous_const.add hBcont) (fun x => by linarith [hBpos x]))
+    (continuous_const.div (continuous_const.add hBcont)
+      (fun x => (add_pos_of_pos_of_nonneg zero_lt_one (hBpos x)).ne'))
   have hθpos (x : M) : 0 < θ x := lt_min hε (one_div_pos.mpr (by linarith [hBpos x]))
   have hθeps (x : M) : θ x ≤ ε := min_le_left _ _
   have hθB (x : M) : B x * θ x ≤ 1 := by

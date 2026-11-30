@@ -139,7 +139,7 @@ theorem contDiff_comp_planeDot {f : ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f (Set
   refine hf.comp_contDiff (f := fun p : ModelCoordinates => planeDot p p)
     (by unfold planeDot; fun_prop) fun p => ?_
   have := planeDot_self_nonneg p
-  change (-1 : ℝ) < _
+  show (-1 : ℝ) < planeDot p p
   linarith
 
 theorem contDiff_bilinear : ContDiff ℝ ∞ P.bilinear := by

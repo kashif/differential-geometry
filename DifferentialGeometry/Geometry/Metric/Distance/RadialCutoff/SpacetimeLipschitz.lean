@@ -23,9 +23,9 @@ theorem locallyLipschitzOn_mul_radialDistanceCutoff_comp_extChartAt_symm
   have hmul : LocallyLipschitz (fun z : ℝ × ℝ => z.1 * z.2) :=
     (contDiff_fst.mul contDiff_snd :
       ContDiff ℝ 1 (fun z : ℝ × ℝ => z.1 * z.2)).locallyLipschitz
-  exact hmul.locallyLipschitzOn.comp
+  exact (hmul.locallyLipschitzOn.comp
     (hη.prod_map (locallyLipschitzOn_radialDistanceCutoff_comp_extChartAt_symm g p α hR))
-    (Set.mapsTo_univ _ _)
+    (Set.mapsTo_univ _ _) :)
 
 end DifferentialGeometry.Geometry.Riemannian
 

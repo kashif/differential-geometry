@@ -11,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set Metric
-open scoped Topology ContDiff Manifold NNReal
+open scoped Topology ContDiff Manifold NNReal Pointwise
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Analysis.Calculus
 
 namespace Bundle.ContMDiffRiemannianMetric

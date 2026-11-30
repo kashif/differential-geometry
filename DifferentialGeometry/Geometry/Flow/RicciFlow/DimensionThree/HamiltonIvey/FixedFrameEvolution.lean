@@ -698,7 +698,7 @@ private lemma uhlenbeckPair_ginv
       S.base.rm04 t x (fun p : Fin 4 => f (J p)) =
         S.base.rm04 t x (vec4 (I := I) (f (J 0)) (f (J 1)) (f (J 2)) (f (J 3))) := by
     intro J
-    congr 1
+    apply congrArg (S.base.rm04 t x)
     funext p
     fin_cases p <;> simp [vec4]
   have hcollK : ∀ J : Fin 4 → Fin 3,

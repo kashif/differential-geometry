@@ -438,7 +438,7 @@ private lemma continuousOn_jointDet {s : Set (ℝ × E)}
     funext p; rw [Matrix.det_apply']
   rw [heq]
   refine continuousOn_finsetSum _ (fun σ _ => ?_)
-  refine (continuousOn_const).mul ?_
+  refine (continuousOn_const).fun_mul ?_
   exact continuousOn_finsetProd _ (fun i _ => hA (σ i) i)
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -538,9 +538,9 @@ private lemma chartChristoffel_joint_continuousOn
     refine Finset.sum_congr rfl (fun l _ => ?_)
     rfl
   rw [hrewrite]
-  refine (continuousOn_const).mul ?_
+  refine (continuousOn_const).fun_mul ?_
   refine continuousOn_finsetSum _ (fun l _ => ?_)
-  refine ContinuousOn.mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 k l) ?_
+  refine ContinuousOn.fun_mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 k l) ?_
   exact ((h_partial i l j).add (h_partial j l i)).sub (h_partial l i j)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -571,7 +571,7 @@ private lemma chartDeTurckVFComp_joint_continuousOn_E
   rw [hrewrite]
   refine continuousOn_finsetSum _ (fun a _ => ?_)
   refine continuousOn_finsetSum _ (fun b _ => ?_)
-  refine ContinuousOn.mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 a b) ?_
+  refine ContinuousOn.fun_mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 a b) ?_
   refine ContinuousOn.sub
     (chartChristoffel_joint_continuousOn (I := I) g_DT α T h_gram0 h_partial a b k) ?_
   have hbg : ContinuousOn (chartChristoffel (I := I) g₀ α a b k)
@@ -663,10 +663,10 @@ private lemma partialDeriv_chartInvGramOnE_joint_continuousOn
     intro q hq
     exact partialDeriv_chartInvGramOnE_eq (I := I) (g_DT q.1) α q.2 l j' p' hq.2
   refine ContinuousOn.congr ?_ hrw
-  refine ContinuousOn.neg ?_
+  refine ContinuousOn.fun_neg ?_
   refine continuousOn_finsetSum _ (fun a _ => ?_)
   refine continuousOn_finsetSum _ (fun b _ => ?_)
-  refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
+  refine ContinuousOn.fun_mul (ContinuousOn.mul ?_ ?_) ?_
   · exact chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 j' a
   · exact chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 b p'
   · exact h_partial l a b
@@ -804,14 +804,14 @@ private lemma partialDeriv_chartChristoffel_joint_continuousOn
     rw [partialDeriv_sub_eq m ((hParG i l j).fun_add (hParG j l i)) (hParG l i j)]
     rw [partialDeriv_add_eq m (hParG i l j) (hParG j l i)]
   refine ContinuousOn.congr ?_ hrw
-  refine (continuousOn_const).mul ?_
+  refine (continuousOn_const).fun_mul ?_
   refine continuousOn_finsetSum _ (fun l _ => ?_)
-  refine ContinuousOn.add ?_ ?_
+  refine ContinuousOn.fun_add ?_ ?_
   · refine ContinuousOn.mul
       (partialDeriv_chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 h_partial m k l)
       ?_
     exact ((h_partial i l j).add (h_partial j l i)).sub (h_partial l i j)
-  · refine ContinuousOn.mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 k l) ?_
+  · refine ContinuousOn.fun_mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 k l) ?_
     exact ((h_partial2 m i l j).add (h_partial2 m j l i)).sub (h_partial2 m l i j)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -897,7 +897,7 @@ private lemma partialDeriv_chartDeTurckVFComp_joint_continuousOn
   refine ContinuousOn.congr ?_ hrw
   refine continuousOn_finsetSum _ (fun a _ => ?_)
   refine continuousOn_finsetSum _ (fun b _ => ?_)
-  refine ContinuousOn.add ?_ ?_
+  refine ContinuousOn.fun_add ?_ ?_
   · refine ContinuousOn.mul
       (partialDeriv_chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 h_partial m a b)
       ?_
@@ -907,7 +907,7 @@ private lemma partialDeriv_chartDeTurckVFComp_joint_continuousOn
         (interior (extChartAt I α).target) :=
       (chartChristoffel_contDiffOn_interior (I := I) g₀ α a b k).continuousOn
     exact hbg.comp continuousOn_snd (fun p hp => hp.2)
-  · refine ContinuousOn.mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 a b) ?_
+  · refine ContinuousOn.fun_mul (chartInvGramOnE_joint_continuousOn (I := I) g_DT α T h_gram0 a b) ?_
     refine ContinuousOn.sub
       (partialDeriv_chartChristoffel_joint_continuousOn (I := I) g_DT α T h_gram0 h_partial
         h_partial2 m a b k) ?_

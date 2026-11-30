@@ -274,7 +274,7 @@ private theorem exists_log_one_add_sq_distance_base_support
   have hinsideO : 1 + 2 * energy O ≠ 0 := by rw [henergyO]; norm_num
   have hphiO : ContMDiffAt I (modelWithCornersSelf Real Real) ∞ phi O := by
     exact (Real.contDiffAt_log.2 hinsideO).comp_contMDiffAt
-      (x := O) (hinsideOn.contMDiffAt (B.hom.open_target.mem_nhds hOdom))
+      (f := fun y : M => 1 + 2 * energy y) (x := O) (hinsideOn.contMDiffAt (B.hom.open_target.mem_nhds hOdom))
   have hupper : ∀ᶠ y in nhds O,
       Real.log (1 + (riemannianEDistOf (I := I) g O y).toReal ^ 2) ≤ phi y := by
     filter_upwards [B.hom.open_target.mem_nhds hOdom] with y hy
@@ -319,7 +319,7 @@ private theorem exists_log_one_add_sq_distance_base_support
       norm_num
     have hopen : IsOpen (B.dom ∩ {y | 0 < 1 + 2 * energy y}) := by
       exact hinsideOn.continuousOn.isOpen_inter_preimage
-        B.hom.open_target isOpen_Ioi
+        B.hom.open_target (isOpen_Ioi (a := (0 : ℝ)))
     filter_upwards [hopen.mem_nhds hmem] with y hy
     exact ((hphiOn y hy).contMDiffAt
       (hopen.mem_nhds hy)).mdifferentiableAt (by simp)

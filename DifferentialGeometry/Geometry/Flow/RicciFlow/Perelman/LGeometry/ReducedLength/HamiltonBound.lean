@@ -304,8 +304,8 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_hamilton
     have hsec : Continuous (L.domRestrict fun u : Real ↦
         (TotalSpace.mk' E (beta u) (P i u) : TangentBundle I M)) := by
       simpa only [L, beta] using
-        ((hPsm i).continuousOn.mono (fun s hs ↦
-          hOmegaSegment ⟨ha0.le.trans hs.1, hs.2⟩)).domRestrict
+        ((hPsm i).continuousOn.mono (fun s hs ↦ by
+          exact hOmegaSegment ⟨ha0.le.trans hs.1, hs.2⟩)).domRestrict
     have hbase : Continuous (fun u : L ↦ beta u) :=
       (FiberBundle.continuous_proj E (TangentSpace I)).comp hsec
     have htime : Continuous (fun u : L ↦ T - (u : Real) ^ 2) :=

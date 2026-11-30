@@ -72,7 +72,7 @@ theorem immersedOn_Icc_of_leftInverse_of_speed_lower_bound
   rw [← hclosure] at hspeed ⊢
   apply immersedOn_closure_of_speed_lower_bound (m := fun _ => m) ?_ (fun _ => hm) hbound
   intro x
-  exact hspeed.comp (continuous_const.prodMk continuous_id).continuousOn
-    (fun s hs => ⟨mem_univ x, hs⟩)
+  exact (hspeed.comp ((continuous_const (y := x)).prodMk continuous_id).continuousOn
+    (fun s (hs : s ∈ closure (Ico a T)) => ⟨mem_univ x, hs⟩) :)
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap

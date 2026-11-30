@@ -129,8 +129,7 @@ theorem markerChosenRadius_halfTube [NormedAddCommGroup H] [NormedSpace ℝ H]
     linarith
   · exact (convex_ball (Q (F p)) (σ * ρ q)).segment_subset
       (mem_ball_self (mul_pos hσ hρq))
-      (show Q (g p) ∈ ball (Q (F p)) (σ * ρ q) from
-        hd.trans_lt (by nlinarith [mul_pos hσ hρq]))
+      (Metric.mem_ball.mpr (hd.trans_lt (by nlinarith [mul_pos hσ hρq])))
 
 theorem marker_support_scales_on_original_domains
     {M : Type*} [PseudoMetricSpace M] (f : M → H) (ρ : M → ℝ)

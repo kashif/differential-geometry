@@ -291,7 +291,8 @@ private theorem movingRicciPair_smooth
       (I := I) (g_fam := S.family.metric) hS.smoothMetric
       (J := D.regular) (fun _ hs ↦ hs) (alpha t) i j).contDiffAt
         (hopen.mem_nhds hpair)
-    with_unfolding_all exact hraw.comp t hbase
+    have h2 := ContDiffAt.comp (f := base) t hraw hbase
+    with_unfolding_all exact h2
   have hric (k j : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s ↦
         let x := (extChartAt I (alpha t)).symm (u s)
@@ -300,7 +301,8 @@ private theorem movingRicciPair_smooth
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (alpha t) j x))) t := by
     have hraw := (chartRicci_joint (I := I) S hS (alpha t) k j).contDiffAt
       (hopen.mem_nhds hpair)
-    with_unfolding_all exact hraw.comp t hbase
+    have h2 := ContDiffAt.comp (f := base) t hraw hbase
+    with_unfolding_all exact h2
   have hcoordV (k : Fin (Module.finrank Real E)) : ContDiffAt Real ∞
       (fun s ↦ chartCoord (E := E) k (vrep s)) t :=
     ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap.contDiff.contDiffAt.comp t hvrep
@@ -536,7 +538,7 @@ theorem exists_lAdaptedField_on_Icc
     change ContDiffOn Real ∞
       (fun p : Unit × Real ↦ ∑ j, aij p.2 i j * z j) (Set.univ ×ˢ Omega')
     exact ContDiffOn.sum fun j _ ↦
-      ((haij i j).comp contDiffOn_snd (fun p hp ↦ hp.2)).mul contDiffOn_const
+      ((haij i j).comp contDiffOn_snd (fun p (hp : p ∈ Set.univ ×ˢ Omega') ↦ hp.2)).mul contDiffOn_const
   have hbmem : b ∈ Set.Ioo lo hi := hIcc ⟨hab, le_rfl⟩
   let z0 : Unit → (Fin (Module.finrank Real E) → Real) := fun _ i ↦
     q.inner (alpha b) (F i b) V

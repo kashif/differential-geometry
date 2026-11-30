@@ -108,7 +108,7 @@ theorem SmoothDisk.intervalIntegrable_boundaryNormalVelocityError_isotopy
         by
     have hdensity := CurveMap.continuousOn_normalVelocityError_density G hG hJ hJuniq
       (curveOfLoopFamily γ) hγ hi
-    exact continuousOn_univ.mp (hdensity.comp
+    exact continuousOn_univ.mp (hdensity.comp (f := fun y : ℝ => (y, t))
       (continuous_id.prodMk continuous_const).continuousOn
       (show MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) from fun y _ => ⟨mem_univ y, ht⟩))
   have heq : (u.boundaryNormalVelocityErrorDensity (G t) gamma sigma htrace

@@ -181,6 +181,7 @@ private theorem exists_open_rank_neighborhood
 
 end RankHelpers
 
+set_option maxHeartbeats 400000 in
 /-- The literal forward-phase splice has one common regular seam chart at a
 positive-speed point. Its outer sheet retains the supplied forward map. Rank
 of the alternate sheet is derived from its trace and same-metric conformality. -/
@@ -460,7 +461,7 @@ theorem exists_regular_forward_phase_seam_chart
     ForwardPhaseAnnulus.norm_map r b hφ hp _
   have hOuterUpper (z : ℂ) (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
       ‖ψOuter z‖ < b := by
-    rw [hOuterNorm]
+    rw [hOuterNorm, hχvalue]
     exact (hbuffer (hbar (hunitTwo (hHalfUnit hz)))).2.2.2.2.2
   have hOuterOpen : MapsTo ψOuter (closedHalfDisk 0 (1 / 4)) (Metric.ball (0 : ℂ) 1) := by
     intro z hz
@@ -518,9 +519,10 @@ theorem exists_regular_forward_phase_seam_chart
   refine ⟨t₀, α, χ, ht₀, htpos, hα, fun _ => rfl,
     fun z hz => hχsource (hclosedTwo hz), ?_, ?_, ?_⟩
   · intro z hz
+    rw [hχvalue]
     exact (hbuffer (hclosedTwo hz)).2.2.2.2
   · rintro _ ⟨z, hz, rfl⟩
-    rw [Metric.mem_ball, dist_zero_right]
+    rw [Metric.mem_ball, dist_zero_right, hχvalue]
     exact (hbuffer (hclosedTwo hz)).2.2.2.2.2.trans hb
   · change χ 0 = r • p ∧ ψAlt 0 = p ∧ ψOuter 0 = r • B (φ t₀) ∧ _
     have hχzero : χ 0 = r • p := by rw [hχvalue, smul_zero, hcpoint]
@@ -542,7 +544,8 @@ theorem exists_regular_forward_phase_seam_chart
           sub_zero]
         exact abs_le.mpr hs
       have hc : conj (s : ℂ) = (s : ℂ) := Complex.conj_ofReal s
-      exact (heqAlt hsH).symm.trans
-        ((congrArg (diskExtension F ∘ χ) hc.symm).trans (heqOuter hsH))
+      have h2 : diskExtension F (χ (conj (s : ℂ))) = UOuter s := heqOuter hsH
+      rw [hc] at h2
+      exact (heqAlt hsH).symm.trans h2
 
 end DifferentialGeometry.Geometry

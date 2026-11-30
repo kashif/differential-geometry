@@ -400,6 +400,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       (243 / 40 : Real) * L.lamInf (alpha.1 : Nat) ^ 2 at hv
     have hlambda : 0 < L.lamInf (alpha.1 : Nat) :=
       inp.decay.lambda_pos inp.divisor_pos (L.rInf (alpha.1 : Nat))
+    show gInf 0 alpha v v < 49 / 8 * L.lamInf (alpha.1 : Nat) ^ 2
     exact hv.trans_lt <| mul_lt_mul_of_pos_right (by norm_num)
       (sq_pos_of_pos hlambda)
   have hdeepCompact : ∀ alpha, IsCompact (Cdeep alpha) := by

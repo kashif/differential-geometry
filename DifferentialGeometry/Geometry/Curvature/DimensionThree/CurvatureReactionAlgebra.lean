@@ -429,8 +429,10 @@ private theorem trace_pair_eq_eigenvalues
     LinearMap.trace ℝ V A = ∑ i, hA.eigenvalues hdim i ∧
       LinearMap.trace ℝ V (A.comp A) = ∑ i, (hA.eigenvalues hdim i) ^ 2 := by
   let b := (hA.eigenvectorBasis hdim).toBasis
-  have hd : LinearMap.toMatrix b b A = Matrix.diagonal (hA.eigenvalues hdim) :=
-    hA.toMatrix_eigenvectorBasis hdim
+  have hd : LinearMap.toMatrix b b A = Matrix.diagonal (hA.eigenvalues hdim) := by
+    ext i j
+    simp [b, LinearMap.toMatrix_apply, Matrix.diagonal_apply]
+    by_cases h : i = j <;> simp [h]
   constructor
   · exact hA.trace_eq_sum_eigenvalues hdim
   · rw [LinearMap.trace_eq_matrix_trace ℝ b, LinearMap.toMatrix_comp b b b, hd,

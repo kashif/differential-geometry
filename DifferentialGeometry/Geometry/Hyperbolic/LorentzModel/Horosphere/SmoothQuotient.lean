@@ -102,9 +102,9 @@ def quotientRayDiffeomorph
   invFun := quotientRay (by omega) P ξ hfix (-t)
   left_inv q := by rw [quotientRay_add, add_neg_cancel, quotientRay_zero]
   right_inv q := by rw [quotientRay_add, neg_add_cancel, quotientRay_zero]
-  contMDiff_toFun := (contMDiff_quotientRay P ξ hfix r).comp
+  contMDiff_toFun := (contMDiff_quotientRay P ξ hfix r).comp (f := fun q : Q => (q, t))
     (contMDiff_id.prodMk contMDiff_const)
-  contMDiff_invFun := (contMDiff_quotientRay P ξ hfix r).comp
+  contMDiff_invFun := (contMDiff_quotientRay P ξ hfix r).comp (f := fun q : Q => (q, -t))
     (contMDiff_id.prodMk contMDiff_const)
 
 @[simp] theorem quotientRayDiffeomorph_apply_mk

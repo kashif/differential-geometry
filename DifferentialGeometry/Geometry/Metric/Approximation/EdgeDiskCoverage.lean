@@ -32,7 +32,8 @@ theorem ball_subset_edgeDiskDomain_and_cutoff_one {p : X} {q : Y} {Δ b μ : ℝ
       ∃ hxD : x ∈ ball p (100 * Δ),
         |f ⟨x, hxD⟩| < 31 / 10 * Δ ∧ P x / ρ x < 31 / 10 * Δ := by
     have hxD : x ∈ ball p (100 * Δ) :=
-      (show dist x p < 3 * Δ from hx).trans (by linarith only [hΔpos])
+      (show dist x p < 100 * Δ from
+        (show dist x p < 3 * Δ from hx).trans (by linarith only [hΔpos]))
     have hxF : x ∈ ball p b⁻¹ := hxD.trans hsource
     have hu : |(F.toFun x).fst| ≤ dist x p + b := by
       have hd := (abs_le.mp (F.radial_error x hxF)).2

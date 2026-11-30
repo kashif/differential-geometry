@@ -84,7 +84,7 @@ theorem null_or_conull_of_invariant
   have hcompl : ν Vᶜ = 0 ↔ ((boundaryMeasure m).prod (boundaryMeasure m)) Uᶜ = 0 := by
     rw [hN Vᶜ hV.compl, preimage_compl, haar_preimage_descendedSet, ← preimage_compl]
     exact haar_endpointPair_null_iff hU.compl
-  rcases hE V hV (fun t => Filter.EventuallyEq.of_eq (descendedSet_flow Γ U hInv t)) with h | h
+  rcases hE V hV (fun t => (descendedSet_flow Γ U hInv t).eventuallyEqSet) with h | h
   · exact Or.inl (hzero.mp h)
   · exact Or.inr (hcompl.mp h)
 
@@ -106,7 +106,6 @@ theorem null_or_conull_of_ae_invariant
     MeasurableSet.iInter fun γ => (continuous_const_smul (γ : IsometryGroup m)).measurable hU
   have hSU : S =ᵐ[(boundaryMeasure m).prod (boundaryMeasure m)] U := by
     filter_upwards [ae_all_iff.mpr hInv] with p hp
-    apply propext
     change p ∈ S ↔ p ∈ U
     simp only [S, mem_iInter, mem_preimage]
     constructor

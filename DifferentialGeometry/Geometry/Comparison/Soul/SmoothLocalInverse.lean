@@ -67,7 +67,7 @@ theorem isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible {U : Set M}
   have hK : ContDiffOn ℝ ∞ K V := by
     exact (d.contMDiffOn_toFun.comp
       (hf.comp (c.contMDiffOn_invFun.mono inter_subset_left)
-        (fun _ hz => hz.2.1)) (fun _ hz => hz.2.2)).contDiffOn
+        (fun (_ : E) (hz : _ ∈ V) => hz.2.1)) (fun (_ : E) (hz : _ ∈ V) => hz.2.2)).contDiffOn
   have hinvK : (fderiv ℝ K (c x)).IsInvertible := hinv
   have hevent := eventually_isInvertible_fderiv hV hcxV hK hinvK
   have hgood : {z : E | (fderiv ℝ K z).IsInvertible} ∩ V ∈ 𝓝 (c x) :=

@@ -47,7 +47,7 @@ theorem exists_slice_image [CompleteSpace E] [FiniteDimensional ℝ E]
   have hW : IsOpen W := (hU.prod isOpen_univ).preimage e.symm.continuous
   have haW : j a ∈ W := by change e.symm (j a) ∈ U ×ˢ univ; rw [hej]; exact ⟨ha, mem_univ _⟩
   have haug : ContDiffOn ℝ ∞ aug (U ×ˢ (univ : Set Q)) :=
-    (hf.comp contDiffOn_fst fun _ hz => hz.1).add
+    (hf.comp contDiffOn_fst fun (_ : F × Q) (hz : _ ∈ U ×ˢ (univ : Set Q)) => hz.1).add
       (Q.subtypeL.contDiff.comp contDiff_snd).contDiffOn
   have hH : ContDiffOn ℝ ∞ H W :=
     haug.comp e.symm.contDiff.contDiffOn (fun _ hy => hy)

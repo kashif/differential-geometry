@@ -8,6 +8,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsomet
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CompatibleChainLimits
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Convergence
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+import Batteries.Tactic.OpenPrivate
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -363,8 +363,8 @@ theorem exists_bounded_branch_isothermal_lower_fields
   let Q₀ : ℝ := c₀ * CJ
   have hballT : ball (0 : ℂ) r ⊆ e.target := ball_subset_closedBall.trans hrT
   refine ⟨r, B₀, Q₀, hr, by dsimp [B₀]; positivity, by dsimp [Q₀]; positivity,
-    hrT, hBmeas.comp (measurable_inclusion hballT),
-    hqmeas.comp (measurable_inclusion hballT), ?_, ?_⟩
+    hrT, (hBmeas.comp (measurable_inclusion hballT) :),
+    (hqmeas.comp (measurable_inclusion hballT) :), ?_, ?_⟩
   · intro y hy
     have hyc := ball_subset_closedBall hy
     have hys := e.map_target (hballT hy)

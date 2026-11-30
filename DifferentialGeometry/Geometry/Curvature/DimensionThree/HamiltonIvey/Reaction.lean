@@ -1620,7 +1620,7 @@ private lemma hamiltonIveyConvexMatrixRegionSupportEuclidean_diag_eq_supportFunc
     ext i j
     dsimp [euclideanMatrixSymmetrization, euclideanToMatrix]
     by_cases h : i = j
-    · simp [h, matrixToEuclidean, Matrix.diagonal]
+    · simp [h, matrixToEuclidean, Matrix.diagonal, Function.swap]
       ring
     · simp [h, matrixToEuclidean, Matrix.diagonal, Ne.symm h]
   have hν' : (euclideanMatrixSymmetrization_isHermitian (matrixToEuclidean (Matrix.diagonal ν))).eigenvalues₀ = ν := by
@@ -2315,7 +2315,7 @@ private lemma support_formula_continuousOn
           (Set.Icc 0 T ×ˢ Set.Icc 0 Xmax) := by
         intro X hX
         exact ⟨hτ, hX⟩
-      exact hFcont.comp hmap hsub
+      exact (hFcont.comp hmap hsub :)
     exact (isCompact_Icc (a := (0 : ℝ)) (b := Xmax)).bddAbove_image hslice
   have hbddAll : ∀ τ : ℝ, τ ∈ Set.Icc 0 T →
       BddAbove {x : ℝ | ∃ X : ℝ, 0 ≤ X ∧ x = F τ X} := by
@@ -2909,7 +2909,7 @@ private lemma strictMonoOn_hamiltonIveyBarrier_above_E
         have h1 : 0 ≤ K * τ := mul_nonneg hK.le hτ
         nlinarith
       nlinarith
-    have hxpos : 0 < x := lt_of_lt_of_le (by positivity) (le_of_lt hx')
+    have hxpos : 0 < x := lt_of_lt_of_le (by positivity) (le_of_lt (Set.mem_Ioi.mp hx'))
     have hd : deriv (fun Y : ℝ => hamiltonIveyBarrier K τ Y) x =
         Real.log (x / K) + Real.log (1 + 2 * K * τ) - 2 := deriv_hamiltonIveyBarrier_x hK hxpos
     rw [hd]
@@ -3963,7 +3963,7 @@ private lemma support_formula_eq_kink_or_star
       ext i j
       dsimp [euclideanMatrixSymmetrization, euclideanToMatrix]
       by_cases h : i = j
-      · simp [h, matrixToEuclidean, Matrix.diagonal]
+      · simp [h, matrixToEuclidean, Matrix.diagonal, Function.swap]
         ring
       · simp [h, matrixToEuclidean, Matrix.diagonal, Ne.symm h]
     have hν' : (euclideanMatrixSymmetrization_isHermitian (matrixToEuclidean (Matrix.diagonal ν))).eigenvalues₀ = ν := by
@@ -4020,7 +4020,7 @@ private lemma support_formula_eq_kink_or_star
         linarith
       have hs_le_hXs : scalarSectionalLowerBarrier3 K τ ≤ hamiltonIveyBarrier K τ Xs := by
         have hmono := (strictMonoOn_hamiltonIveyBarrier_above_E hK hτ).monotoneOn
-        have hle := hmono hX2gtE hXsgtE h2s
+        have hle := hmono (show X₂ ∈ Ioi _ from hX2gtE) (show Xs ∈ Ioi _ from hXsgtE) h2s
         have hX2eq : hamiltonIveyBarrier K τ X₂ = scalarSectionalLowerBarrier3 K τ := kink_point_eq hK hτ
         dsimp [X₂] at hX2eq
         linarith

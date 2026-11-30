@@ -61,7 +61,8 @@ theorem chartGramDet_jointContMDiffOn {J : Set ℝ} (x₀ : M)
     simp [Units.smul_def]
   rw [hexp]
   refine contMDiffOn_finsetSum (fun σ _ => ?_)
-  refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
+  refine ContMDiffOn.mul (g := fun p : ℝ × M => ∏ k, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 (σ k) k)
+    (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
   exact contMDiffOn_finsetProd (fun k _ => hgram (σ k) k)
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
@@ -85,7 +86,9 @@ theorem chartGramAdj_jointContMDiffOn {J : Set ℝ} (x₀ : M)
     simp [Units.smul_def]
   rw [hexp]
   refine contMDiffOn_finsetSum (fun σ _ => ?_)
-  refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
+  refine ContMDiffOn.mul
+    (g := fun p : ℝ × M => ∏ k, (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).updateRow j (Pi.single i (1 : ℝ)) (σ k) k)
+    (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
   refine contMDiffOn_finsetProd (fun k _ => ?_)
   by_cases hσk : σ k = j
   · have heq : (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).updateRow j
@@ -128,12 +131,14 @@ theorem chartInvGram_jointContMDiffOn {J : Set ℝ} (x₀ : M)
     congr 1
     exact Ring.inverse_eq_inv _
   refine ContMDiffOn.congr ?_ hcongr
-  refine ContMDiffOn.mul ?_ (chartGramAdj_jointContMDiffOn (I := I) g x₀ hgram i j)
+  refine ContMDiffOn.mul (f := fun p : ℝ × M => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det)⁻¹) ?_
+    (chartGramAdj_jointContMDiffOn (I := I) g x₀ hgram i j)
   have hdet := chartGramDet_jointContMDiffOn (I := I) g x₀ hgram
   rintro p ⟨hpJ, hp⟩
   have hdet_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det ≠ 0 :=
     ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g p.1) x₀ hp)
-  exact (contDiffAt_inv _ hdet_ne).contMDiffAt.comp_contMDiffWithinAt p (hdet p ⟨hpJ, hp⟩)
+  exact (contDiffAt_inv _ hdet_ne).contMDiffAt.comp_contMDiffWithinAt
+    (f := fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det) p (hdet p ⟨hpJ, hp⟩)
 
 end JointInvGram
 

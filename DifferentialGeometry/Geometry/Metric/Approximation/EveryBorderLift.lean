@@ -60,7 +60,7 @@ theorem endpoint_lift_estimates_of_mem_ball {X : Type*} [MetricSpace X]
     constructor
     · exact (le_div_iff₀ (hρpos a)).mpr (by linarith only [hhi])
     · exact (div_le_iff₀ (hρpos a)).mpr (by linarith only [hlo])
-  have hca := hcompat a (h13.trans (by linarith only [hΔpos]))
+  have hca := hcompat a (show dist a p < 1000 * Δ from h13.trans (by linarith only [hΔpos]))
   have hfactor := WithLp.dist_snd_le (H.toFun a) (WithLp.toLp 2 (t, z))
   change dist (H.toFun a).snd z ≤ _ at hfactor
   have htri' := dist_triangle (V a) (H.toFun a).snd z

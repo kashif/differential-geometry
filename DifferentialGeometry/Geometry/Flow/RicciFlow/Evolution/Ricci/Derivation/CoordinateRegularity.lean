@@ -1223,7 +1223,7 @@ private theorem gammaRhsSm
       ((t : Real), x) := by
   classical
   unfold DifferentialGeometry.Geometry.Connection.leviCivitaChristoffelModelRHS
-  refine contMDiffAt_const.mul ?_
+  refine contMDiffAt_const.mul (g := fun p : Real × M => ∑ l : Fin (Module.finrank ℝ E), _) ?_
   refine ContMDiffAt.sum fun l _ => ?_
   have hInv :
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞

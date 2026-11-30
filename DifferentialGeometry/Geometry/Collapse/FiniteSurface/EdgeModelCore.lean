@@ -141,7 +141,7 @@ theorem edgeModelCore_eventuallyEq_zero (hF : Continuous F) {x : Z} (hx : F x < 
 
 theorem edgeModelCore_eventuallyEq_self (hF : Continuous F) {x : Z} (hx : 2 < F x) :
     edgeModelCore F =ᶠ[𝓝 x] F := by
-  filter_upwards [(isOpen_lt continuous_const hF).mem_nhds hx] with y hy
+  filter_upwards [(isOpen_lt (continuous_const (y := (2 : ℝ))) hF).mem_nhds hx] with y hy
   exact edgeSublevelProfile_eq_self (le_of_lt hy)
 
 /-- **LFR24, the constant core.** `h = 0` on an open set containing `{r ≤ 1/2}`. -/
@@ -194,7 +194,8 @@ theorem edgeModelCore_product_enclosure {Δ : ℝ} (hΔ : 0 < Δ) (hr : Continuo
       have := edgeCoreSublevel_subset hμ hFr h4 hz
       simp only [mem_ofPred_eq] at this ⊢
       linarith
-    exact interior_maximal (fun y hy => le_of_lt hy) (isOpen_lt hr continuous_const) hlt
+    exact interior_maximal (fun y (hy : y ∈ {z | r z < 5}) => (le_of_lt hy : r y ≤ 5))
+      (isOpen_lt hr (continuous_const (y := (5 : ℝ)))) hlt
 
 end Topology
 

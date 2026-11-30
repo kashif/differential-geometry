@@ -12,9 +12,10 @@ variable {X ι : Type*} [MetricSpace X]
 theorem continuousAt_comparisonAngleNegCurvature_one_dist {q a b : X}
     (ha : q ≠ a) (hb : q ≠ b) :
     ContinuousAt (fun z => comparisonAngleNegCurvature 1 (dist z a) (dist z b) (dist a b)) q := by
-  simp only [comparisonAngleNegCurvature, one_ne_zero, sqrt_one, one_mul]
+  simp only [comparisonAngleNegCurvature, one_ne_zero, sqrt_one, one_mul, ite_false]
   apply ContinuousAt.arccos
-  apply ContinuousAt.div
+  refine ContinuousAt.div (f := fun z => cosh (dist z a) * cosh (dist z b) - cosh (dist a b))
+    (g := fun z => sinh (dist z a) * sinh (dist z b)) ?_ ?_ ?_
   · fun_prop
   · fun_prop
   · exact (mul_pos (sinh_pos_iff.mpr (dist_pos.mpr ha))

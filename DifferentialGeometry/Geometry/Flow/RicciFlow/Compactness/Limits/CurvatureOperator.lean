@@ -352,7 +352,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
     rw [hidentity', hoperator', div_one] at hquotient
     exact hquotient
   have hidentityPositive : ∀ᶠ k in atTop, 0 < identitySeq k :=
-    hidentityTendsto (Ioi_mem_nhds (by rw [hidentity']; norm_num))
+    hidentityTendsto.eventually (lt_mem_nhds (by rw [hidentity']; norm_num))
   have hquotientLt : ∀ᶠ k in atTop,
       operatorSeq k / identitySeq k <
         leastCurvatureOperatorEigenvalueAt (I := I) g x A + ε :=

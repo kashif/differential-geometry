@@ -66,8 +66,8 @@ theorem exists_modelBoundary_inverse_of_one_sided
     exact hc
   let Ω := D₀ ∩ {z | 0 < fderiv ℝ q z (0, 1)}
   have hΩ : IsOpen Ω :=
-    ((hq.continuousOn_fderiv_of_isOpen hD₀ (by simp)).clm_apply continuousOn_const).isOpen_inter_preimage
-      hD₀ isOpen_Ioi
+    ((hq.continuousOn_fderiv_of_isOpen hD₀ (by simp)).clm_apply
+      continuousOn_const).isOpen_inter_preimage hD₀ (isOpen_Ioi (a := 0))
   obtain ⟨δ, hδ, hδΩ⟩ := Metric.mem_nhds_iff.mp (hΩ.mem_nhds ⟨hpD₀, hpos⟩)
   let D := Metric.ball p δ ×ˢ Ioo (-δ) δ
   have hD : IsOpen D := Metric.isOpen_ball.prod isOpen_Ioo

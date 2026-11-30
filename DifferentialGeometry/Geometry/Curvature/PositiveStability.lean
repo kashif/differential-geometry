@@ -210,7 +210,8 @@ private theorem exists_compact_frame_bounds
   have hS : IsCompact S := by
     have hprod := (isCompact_sphere (0 : E) 1).prod (isCompact_sphere (0 : E) 1)
     apply hprod.of_isClosed_subset
-    · exact (isClosed_eq (continuous_fst.norm) continuous_const).inter
+    · simp only [S, Set.setOf_and]
+      exact (isClosed_eq (continuous_fst.norm) continuous_const).inter
         ((isClosed_eq (continuous_snd.norm) continuous_const).inter
           (isClosed_eq (continuous_fst.inner continuous_snd) continuous_const))
     · intro p hp

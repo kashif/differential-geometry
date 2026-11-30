@@ -142,7 +142,7 @@ private theorem shortBigons_compact
         simpa only [pu, pv, huv] using hU
       have hV :
           {w : E × E × E | pu w ∈ U ∧ pv w ∈ U} ∈ 𝓝 z :=
-        Filter.inter_mem (hpu.continuousAt hUu) (hpv.continuousAt hUv)
+        Filter.inter_mem (s := pu ⁻¹' U) (t := pv ⁻¹' U) (hpu.continuousAt hUu) (hpv.continuousAt hUv)
       refine Filter.mem_of_superset hV ?_
       intro w hw
       change w ∉ Raw ∩ {r : E × E × E | r.2.1 ≠ r.2.2}

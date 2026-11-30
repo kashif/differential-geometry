@@ -426,7 +426,7 @@ theorem exists_closedStage (D : ClosedEarlyData) : Nonempty (ClosedStage D) := b
     e := ![e₁, e₂, e₃]
     c_pos := ?_, c₃_lt := hc₃l, c₂_le := le_rfl, c₁_le := le_rfl
     Γ_pos := ?_, Γ_le := ?_, Ξ_lt := ?_, Sig_pos := ?_, Sig_lt := ?_, e_pos := ?_, e_lt := ?_ }⟩
-  all_goals intro j; fin_cases j <;> simpa
+  all_goals intro j; fin_cases j <;> with_reducible simpa
 
 /-! ### Existence of the later block -/
 

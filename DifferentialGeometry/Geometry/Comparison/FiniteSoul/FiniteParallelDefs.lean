@@ -31,9 +31,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def chartCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) (x : E) :
     E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner ((extChartAt I q).symm x) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E)
-    (F' := E) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm x : E →L[ℝ] E)
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm x : E →L[ℝ] E)
+  (id (g.inner ((extChartAt I q).symm x)) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+    (id (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm x) : E →L[ℝ] E)
+    (id (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm x) : E →L[ℝ] E)
 
 local instance continuousDualEquivPTd : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional

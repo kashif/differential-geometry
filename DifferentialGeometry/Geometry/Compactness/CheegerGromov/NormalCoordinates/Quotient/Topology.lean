@@ -238,7 +238,7 @@ theorem IntrinsicBallChart.zero_mem_transitionGlueCore (i : ι) :
       ⟨0, Metric.mem_ball_self (by positivity)⟩ ∈
       IntrinsicBallChart.transitionGlueCore g hEnorm x hρ c near hclass J hcont hconv := by
   exact mem_iUnion.mpr ⟨i, ⟨⟨0, Metric.mem_ball_self (by positivity)⟩,
-    Metric.mem_ball_self (by positivity), rfl⟩⟩
+    (Metric.mem_ball_self (by positivity) : (0 : E) ∈ Metric.ball 0 (ρ / 10)), rfl⟩⟩
 
 theorem IntrinsicBallChart.isCompact_transitionGlueCompactCore [Finite ι] :
     IsCompact (IntrinsicBallChart.transitionGlueCompactCore g hEnorm x hρ c near hclass J hcont hconv) := by

@@ -64,6 +64,10 @@ theorem nabla0SFun_hasDerivWithinAt_pt {s : ℕ}
               ((cov (fun p : M => V a p) x₀) (X x₀)))) := by
       funext r
       simp only [Finset.sum_apply]
+    change HasDerivWithinAt
+      (fun r : Real => ∑ a : Fin s, (α r) x₀
+        (Function.update (fun b : Fin s => V b x₀) a
+          ((cov (fun p : M => V a p) x₀) (X x₀)))) _ _ _
     rw [key]
     exact HasDerivWithinAt.sum (fun (a : Fin s) (_ : a ∈ Finset.univ) => hpt a)
 

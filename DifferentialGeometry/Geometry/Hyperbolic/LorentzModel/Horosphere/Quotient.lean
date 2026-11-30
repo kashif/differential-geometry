@@ -52,7 +52,8 @@ theorem continuous_quotientRay
   have hp := (IsOpenQuotientMap.id (X := ℝ)).prodMap hq
   rw [← hp.continuous_comp_iff]
   exact continuous_quotient_mk'.comp
-    ((continuous_rayTo ξ).comp (continuous_snd.prodMk continuous_fst))
+    ((continuous_rayTo ξ).comp (f := fun p : ℝ × HUpper n => (p.2, p.1))
+      (continuous_snd.prodMk continuous_fst))
 
 private theorem busemann_smul
     (hhor : ∀ γ : P, (poBoundaryMulAction hn).smul (γ : PO n 1) ξ = ξ ∧
@@ -131,6 +132,7 @@ def quotientHorosphereHomeomorph
         continuous_id)).subtype_mk hR |>.prodMk
           (continuous_const.sub (continuous_quotientBusemann hn P ξ hhor))
   · exact (continuous_quotientRay hn P ξ hfix).comp
+      (f := fun z : (π '' horosphere ξ c) × ℝ => (z.2, z.1.val))
       (continuous_snd.prodMk (continuous_subtype_val.comp continuous_fst))
 
 @[simp] theorem quotientHorosphereHomeomorph_apply_mk

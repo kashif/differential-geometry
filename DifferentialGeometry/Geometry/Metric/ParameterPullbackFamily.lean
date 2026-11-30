@@ -51,8 +51,8 @@ theorem metricFamilySmoothOn_parameterPullback
       contMDiffWithinAt_fst contMDiffWithinAt_snd
       (hsub (D'.regular_subset hq.1)).1
       (D.regular_isOpen.mem_nhds (hsub (D'.regular_subset hq.1)).2)
-      ((hW.comp contMDiffOn_snd (fun _ hp => hp.2)) q hq)
-      ((hZ.comp contMDiffOn_snd (fun _ hp => hp.2)) q hq)
+      ((hW.comp contMDiffOn_snd (fun _ (hp : _ ∈ D'.regular ×ˢ u) => hp.2)) q hq)
+      ((hZ.comp contMDiffOn_snd (fun _ (hp : _ ∈ D'.regular ×ˢ u) => hp.2)) q hq)
   refine ⟨hcoeff, ?_, ?_, ?_⟩
   · intro x v w
     rw [hopen]

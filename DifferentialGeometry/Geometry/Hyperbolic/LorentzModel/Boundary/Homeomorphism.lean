@@ -183,7 +183,7 @@ theorem gromovProduct_cross_tendsto_atTop {x y : ℕ → HUpper n} {ξ : Boundar
     exact hxr.prodMap hyr
   have hL : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds (lorB ξ.val ξ.val)) :=
-    (continuous_lorB_pair.tendsto _).comp hprod
+    ((continuous_lorB_pair.tendsto _).comp hprod :)
   rw [ξ.is_null] at hL
   have hρ0 : Tendsto (fun p : ℕ × ℕ => bratio (x p.1) (y p.2)) (atTop ×ˢ atTop) (nhds 0) := by
     have heq : (fun p : ℕ × ℕ => bratio (x p.1) (y p.2))
@@ -223,7 +223,7 @@ theorem eq_of_gromovProduct_cross_tendsto {x y : ℕ → HUpper n} {ξ η : Boun
     exact hxr.prodMap hyr
   have hconv : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds (lorB ξ.val η.val)) :=
-    (continuous_lorB_pair.tendsto _).comp hprod
+    ((continuous_lorB_pair.tendsto _).comp hprod :)
   have hzero : Tendsto (fun p : ℕ × ℕ => lorB (radial (x p.1)) (radial (y p.2)))
       (atTop ×ˢ atTop) (nhds 0) := by
     rw [Metric.tendsto_nhds]
@@ -551,7 +551,7 @@ theorem bratioB_bExt_le {K C : ℝ} {Φ : HUpper n → HUpper n}
           radial (Φ (geodesicRay η (m : ℝ))))) atTop (nhds ((φ ξ).val, (φ η).val)) := by
         rw [nhds_prod_eq]
         exact hξ.prodMk hη
-      exact (continuous_lorB_pair.tendsto _).comp hprod
+      exact ((continuous_lorB_pair.tendsto _).comp hprod :)
     have hneg := hL.neg
     change Tendsto (fun m : ℕ => - lorB (radial (Φ (geodesicRay ξ (m : ℝ))))
         (radial (Φ (geodesicRay η (m : ℝ))))) atTop (nhds (bratioB (φ ξ) (φ η)))

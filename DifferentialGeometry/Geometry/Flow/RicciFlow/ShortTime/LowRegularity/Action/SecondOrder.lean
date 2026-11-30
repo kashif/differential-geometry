@@ -359,8 +359,8 @@ theorem secondOrderAction_sobolev_extension_difference_bound
     intro W
     exact congrFun hfun W
   constructor
-  · rwa [← hHi]
-  · rwa [← hLo]
+  · rw [← hHi]; exact hDhi
+  · rw [← hLo]; exact hDlo
 
 end IntrinsicSpectral
 end RicciFlow

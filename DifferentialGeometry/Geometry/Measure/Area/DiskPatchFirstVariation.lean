@@ -108,7 +108,6 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     simp
   have hcover : K =ᵐ[volume] S ∪ T := by
     filter_upwards [hnosphere, ae_complex_im_ne 0] with z hz hzi
-    apply propext
     change dist z (p : ℂ) ≤ r ↔
       (dist z (p : ℂ) < r ∧ 0 < z.im) ∨ (dist z (p : ℂ) < r ∧ z.im < 0)
     constructor
@@ -158,8 +157,8 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
       diskMapGramMetricVariationDensity G 0 (U ∘ conj) z =
         diskMapGramMetricVariationDensity G 0 U (conj z) := by
     have hzt : conj z ∈ T := by
-      change z ∈ (conj : ℂ → ℂ) ⁻¹' T
-      rwa [hpre]
+      have h' : z ∈ (conj : ℂ → ℂ) ⁻¹' T := by rwa [hpre]
+      exact Set.mem_preimage.mp h'
     have hd₁ := hasDerivAt_diskMapAreaDensity_metric_of_immersion hG ht₀ (hiT hzt)
     have hd₂ := hasDerivAt_diskMapAreaDensity_metric_of_immersion hG ht₀ (hir z hz)
     exact hd₂.unique (hd₁.congr_of_eventuallyEq

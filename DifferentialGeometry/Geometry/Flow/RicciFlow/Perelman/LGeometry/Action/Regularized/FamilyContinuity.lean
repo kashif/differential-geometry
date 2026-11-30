@@ -142,7 +142,8 @@ theorem continuousOn_lRegularizedAction_family_of_contMDiffOn_one
     ContinuousOn (fun A => lRegularizedAction S T (fun s => alpha (A, s)) a b) V := by
   have hlag := continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one
     S hS T hVopen hKopen halpha hslab hcarrier
-  exact intervalIntegral.continuousOn_integral_of_continuousOn_prod hVopen hlag
+  simp only [lRegularizedAction]
+  exact (intervalIntegral.continuousOn_integral_of_continuousOn_prod hVopen hlag :)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman
 

@@ -82,7 +82,7 @@ theorem exists_uhlenbeckFrame_on_Icc
   · intro x
     exact (hs.2.1 x).comp (continuous_id.sub continuous_const).continuousOn hmap
   · intro t ht x i k
-    have hd := (hder (t - a) (hmap ht) x i k).scomp t
+    have hd := HasDerivWithinAt.scomp (h := fun s : ℝ => s - a) t (hder (t - a) (hmap ht) x i k)
       (((hasDerivAt_id t).sub_const a).hasDerivWithinAt) hmap
     have hR : ∀ l k,
         uhlenbeckRupOfSolution S₀ (solutionInverseMetricComponents S₀ basisAt)

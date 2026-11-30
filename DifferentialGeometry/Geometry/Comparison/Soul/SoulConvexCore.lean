@@ -109,7 +109,8 @@ theorem convexOn_busemann_intrinsicGeodesic_unit
     have h := convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
       (I := I) g hEnorm hsec (c t) q u hu hD
     simp only [riemannian_toReal_eq_dist (I := I)] at h
-    exact (h.add_const ((t : ℝ) ^ 2)).smul (by positivity)
+    exact ConvexOn.smul (c := 1 / 2 * (t : ℝ)⁻¹) (f := fun s => s ^ 2 - dist (c t) (gamma s) ^ 2 + (t : ℝ) ^ 2)
+      (by positivity) (h.add_const ((t : ℝ) ^ 2))
   have hlim (s : ℝ) : Tendsto (fun t => F t s) atTop (𝓝 (busemann c (gamma s))) := by
     have hB := tendsto_busemannApprox hc (gamma s)
     have hinv : Tendsto (fun t : ℝ≥0 => (t : ℝ)⁻¹) atTop (𝓝 0) :=

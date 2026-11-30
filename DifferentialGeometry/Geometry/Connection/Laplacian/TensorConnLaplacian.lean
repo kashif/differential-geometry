@@ -1068,9 +1068,9 @@ private theorem rawTensorConnLap_psi_tensorialAt_left
           (covApply cov_RS X T z)) y :=
       covApply_covRS_X_T_mdiff_at (I := I) g r s hT_total hX
     have h_leib_RS := cov_RS.isCovariantDerivativeOn.leibniz
-      (σ := covApply cov_RS X T) (g := f) hAppX hf
+      (σ := covApply cov_RS X T) (g := f) hAppX hf (hx := Set.mem_univ y)
     have h_leib_TM := cov_TM.isCovariantDerivativeOn.leibniz
-      (σ := X) (g := f) hX hf
+      (σ := X) (g := f) hX hf (hx := Set.mem_univ y)
     change cov_RS.toFun (covApply cov_RS (f • X) T) y (Y y) -
         cov_RS.toFun T y (cov_TM.toFun (f • X) y (Y y)) =
       f y • (cov_RS.toFun (covApply cov_RS X T) y (Y y) -
@@ -1109,10 +1109,10 @@ private theorem rawTensorConnLap_psi_tensorialAt_left
         covApply cov_RS X' T) y =
       cov_RS.toFun (covApply cov_RS X T) y +
         cov_RS.toFun (covApply cov_RS X' T) y :=
-      cov_RS.isCovariantDerivativeOn.add hAppX hAppX'
+      cov_RS.isCovariantDerivativeOn.add hAppX hAppX' (hx := Set.mem_univ y)
     have h_add_TM : cov_TM.toFun (X + X') y =
         cov_TM.toFun X y + cov_TM.toFun X' y :=
-      cov_TM.isCovariantDerivativeOn.add hX hX'
+      cov_TM.isCovariantDerivativeOn.add hX hX' (hx := Set.mem_univ y)
     change cov_RS.toFun (covApply cov_RS (X + X') T) y (Y y) -
         cov_RS.toFun T y (cov_TM.toFun (X + X') y (Y y)) =
       (cov_RS.toFun (covApply cov_RS X T) y (Y y) -

@@ -25,8 +25,9 @@ def sigmaFun_LTP1 : (TorusIdx_LTP1 T × Torus) × ℝ → M := fun p =>
 /-- Source `-1 < s < 1`. -/
 def sigmaSource_LTP1 : Set ((TorusIdx_LTP1 T × Torus) × ℝ) := {p | -1 < p.2 ∧ p.2 < 1}
 
-theorem isOpen_sigmaSource_LTP1 : IsOpen (sigmaSource_LTP1 T) :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+theorem isOpen_sigmaSource_LTP1 : IsOpen (sigmaSource_LTP1 T) := by
+  rw [sigmaSource_LTP1, Set.setOf_and]
+  exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
 
 variable {T D f c}
 

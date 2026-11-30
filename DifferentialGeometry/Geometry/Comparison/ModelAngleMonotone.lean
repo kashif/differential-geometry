@@ -59,7 +59,8 @@ private theorem mul_cosh_mul_sinh_le {p a s : ℝ} (hp : 0 ≤ p) (hpa : p ≤ a
   · simp
   have hsp : 0 < s * p := mul_pos hs hp
   have hsa : 0 < s * a := mul_pos hs (hp.trans_le hpa)
-  have hk := monotoneOn_mul_cosh_div_sinh hsp hsa (mul_le_mul_of_nonneg_left hpa hs.le)
+  have hk := monotoneOn_mul_cosh_div_sinh (show s * p ∈ Ioi 0 from hsp) (show s * a ∈ Ioi 0 from hsa)
+    (mul_le_mul_of_nonneg_left hpa hs.le)
   simp only at hk
   rw [div_le_div_iff₀ (Real.sinh_pos_iff.2 hsp) (Real.sinh_pos_iff.2 hsa)] at hk
   have h : s * (p * Real.cosh (s * p) * Real.sinh (s * a)) ≤

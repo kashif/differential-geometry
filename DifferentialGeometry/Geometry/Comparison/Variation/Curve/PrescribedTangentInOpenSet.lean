@@ -48,7 +48,7 @@ theorem exists_smooth_curve
       simpa using (hasDerivAt_id (0 : Real)).div_const ρ
     have hsin : HasDerivAt Real.sin (Real.cos (0 / ρ)) (0 / ρ) :=
       Real.hasDerivAt_sin _
-    have hmul := (hsin.comp 0 hinner).const_mul ρ
+    have hmul := (HasDerivAt.comp (h₂ := Real.sin) (h := fun u : Real => u / ρ) 0 hsin hinner).const_mul ρ
     simpa [θ, hρ.ne'] using hmul
   have hθbound : ∀ u, |θ u| ≤ ρ := by
     intro u
@@ -150,7 +150,8 @@ theorem exists_smooth_curve
         rw [hθ0, zero_smul, add_zero]
       rw [hbase]
       exact hsymmD
-    have hcomp := hsymmD'.comp 0 hline
+    have hcomp := HasMFDerivAt.comp (g := (extChartAt I y).symm)
+      (f := fun u : Real => φ + θ u • w) 0 hsymmD' hline
     rw [Function.comp_def] at hcomp
     have hmap :
         (tangentLinearMapOfModel (I := 𝓘(Real, E)) (I' := I)

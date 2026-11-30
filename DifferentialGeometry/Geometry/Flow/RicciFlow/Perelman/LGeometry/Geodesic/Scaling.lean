@@ -454,7 +454,7 @@ theorem isLRegularizedCurve_unpara
       _ = R • covDerivAlong (I := I) (SR.base.metric (TR - (c * s) ^ 2)) beta
           (fun q => lVelocity (I := I) beta q) (c * s) := by
         rw [smul_smul, hcSq]
-        congr 1
+        refine congrArg (R • ·) ?_
         rw [hmetric]
         exact (covDerivAlong_scale (I := I) R hR _ _ _ (c * s)).symm
       _ = R • lRegularizedAccel SR TR (c * s) (beta (c * s))

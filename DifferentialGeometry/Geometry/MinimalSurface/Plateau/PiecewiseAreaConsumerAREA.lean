@@ -137,7 +137,7 @@ theorem prepared_localBiLip_AREA {f : C(closedDisk, M)} {F : ℂ → M}
   have hcd : ContDiffAt ℝ ∞ α x := (hprep.alpha_smooth s hs hc).contDiffAt hnhd
   have hrank := hprep.alpha_rank s hs hc x ⟨interior_subset hxs.1, hxs.2⟩
   rw [fderivWithin_of_mem_nhds hhull] at hrank
-  exact exists_nhds_lower_bound_of_hasStrictFDerivAt_AREA (hcd.hasStrictFDerivAt (by simp)) hrank
+  exact exists_nhds_lower_bound_of_hasStrictFDerivAt_AREA (hcd.hasStrictFDerivAt_fderiv (by simp)) hrank
 
 variable [T3Space M]
 
@@ -231,7 +231,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 （凸集的边界零测），所以 G2 的开 cells 取 `interior (q i)` 即可。 -/
 theorem iUnion_interior_ae_eq_of_convex_AREA {ι : Type*} [Finite ι] (q : ι → Set ℂ)
     (hqc : ∀ i, Convex ℝ (q i)) : (⋃ i, interior (q i)) =ᵐ[volume] ⋃ i, q i := by
-  refine EventuallyLE.antisymm
+  refine Filter.EventuallySubset.antisymm
     (LE.le.eventuallySubset (iUnion_mono fun i => interior_subset)) (ae_le_set.mpr ?_)
   refine measure_mono_null (t := ⋃ i, frontier (q i)) ?_ ?_
   · intro x hx

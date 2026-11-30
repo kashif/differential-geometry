@@ -60,7 +60,7 @@ private theorem contDiff_firstJetCoordinates (n : ℕ) :
   have hp : ContDiff ℝ ∞ (fun z : Option (Fin n ⊕ Fin n) → ℝ =>
       WithLp.toLp 2 (fun i => z (some (Sum.inr i : Fin n ⊕ Fin n)))) :=
     (contDiff_piLp 2).mpr (fun i => contDiff_apply ℝ _ (some (Sum.inr i : Fin n ⊕ Fin n)))
-  exact (contDiff_apply ℝ ℝ (none : Option (Fin n ⊕ Fin n))).prodMk (hz.prodMk hp)
+  exact (contDiff_apply ℝ (fun _ => ℝ) (none : Option (Fin n ⊕ Fin n))).prodMk (hz.prodMk hp)
 
 private theorem isOpen_firstJetCoordinates_preimage
     {n : ℕ} {S : Set (ℝ × EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))}

@@ -531,8 +531,8 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     have hy' : η y < ρ := hy
     by_cases h1 : 1 / 8 < η y
     · have hev : Jf =ᶠ[𝓝 y] G := by
-        filter_upwards [((isOpen_lt continuous_const hη).inter
-          (isOpen_lt hη continuous_const)).mem_nhds ⟨h1, hy'⟩] with z hz
+        filter_upwards [((isOpen_lt (continuous_const (y := (1 / 8 : ℝ))) hη).inter
+          (isOpen_lt hη (continuous_const (y := ρ)))).mem_nhds ⟨h1, hy'⟩] with z hz
         exact hJf_band z hz.1 hz.2
       exact IsLocalDiffeomorphAt.of_eventuallyEq hev ⟨G, hG_src y h1 hy', fun _ _ => rfl⟩
     · have hyc : η y < c := by linarith

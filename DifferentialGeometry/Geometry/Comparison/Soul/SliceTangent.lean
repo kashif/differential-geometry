@@ -321,7 +321,7 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
   have hgfd : HasFDerivAt (fun u : L' => πc (f u)) T 0 :=
     HasFDerivAt.comp (0 : L') (πc.hasFDerivAt) hfd
   have hstrict : HasStrictFDerivAt (fun u : L' => πc (f u)) (e : L' →L[ℝ] L) 0 := by
-    have h := hgC.hasStrictFDerivAt (by simp)
+    have h := hgC.hasStrictFDerivAt_fderiv (by simp)
     rwa [hgfd.fderiv, ← hecoe] at h
   have hmapnhds : Filter.map (fun u : L' => πc (f u)) (𝓝 0) = 𝓝 (πc (f 0)) :=
     hstrict.map_nhds_eq_of_equiv

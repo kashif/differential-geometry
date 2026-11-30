@@ -122,7 +122,7 @@ theorem exists_localBiLip_of_contDiffAt_R5 {Φ : ℂ → ℂ} {z : ℂ} (hΦ : C
     (hinj : Injective (fderiv ℝ Φ z)) :
     ∃ W ∈ 𝓝 z, ∃ K L : ℝ≥0, LipschitzOnWith K Φ W ∧
       ∀ y ∈ W, ∀ y' ∈ W, edist y y' ≤ (L : ℝ≥0∞) * edist (Φ y) (Φ y') := by
-  have hs : HasStrictFDerivAt Φ (fderiv ℝ Φ z) z := hΦ.hasStrictFDerivAt (by simp)
+  have hs : HasStrictFDerivAt Φ (fderiv ℝ Φ z) z := hΦ.hasStrictFDerivAt_fderiv (by simp)
   obtain ⟨W₁, hW₁, hlip⟩ := hs.exists_lipschitzOnWith_of_nnnorm_lt (‖fderiv ℝ Φ z‖₊ + 1)
     (by simp)
   obtain ⟨W₂, hW₂, L, hL⟩ := exists_nhds_lower_bound_of_hasStrictFDerivAt_AREA hs hinj

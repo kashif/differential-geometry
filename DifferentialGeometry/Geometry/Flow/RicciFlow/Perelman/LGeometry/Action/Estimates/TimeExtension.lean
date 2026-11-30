@@ -54,10 +54,13 @@ theorem exists_lRegularizedAction_extension_bound_on_compact
         lRegularizedAction S T γ 0 b < lRegularizedAction S T η 0 a + C * (b - a) + ε := by
   have hcont : ContinuousOn (fun z : ℝ × M => 2 * z.1 ^ 2 * S.scalar (T - z.1 ^ 2) z.2)
       (Icc 0 bmax ×ˢ Q) := by
-    apply ContinuousOn.mul
+    apply ContinuousOn.fun_mul
     · fun_prop
-    · exact hSc.scalar_continuousOn.comp (f := fun z : ℝ × M => (T - z.1 ^ 2, z.2))
-        (by fun_prop) (fun z hz => ⟨hclock z.1 hz.1, mem_univ z.2⟩)
+    · have hfz : Continuous (fun z : ℝ × M => (T - z.1 ^ 2, z.2)) := by fun_prop
+      exact (hSc.scalar_continuousOn.comp (g := fun q : ℝ × M => S.scalar q.1 q.2)
+        (f := fun z : ℝ × M => (T - z.1 ^ 2, z.2)) hfz.continuousOn
+        (fun z (hz : z ∈ Icc 0 bmax ×ˢ Q) =>
+          Set.mk_mem_prod (hclock z.1 hz.1) (mem_univ z.2)) :)
   obtain ⟨K, hK⟩ := (isCompact_Icc.prod hQ).bddAbove_image hcont
   let C := max 0 K
   refine ⟨C, le_max_left _ _, ?_⟩

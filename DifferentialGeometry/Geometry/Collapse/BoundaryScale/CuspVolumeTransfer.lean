@@ -193,15 +193,16 @@ theorem CuspEmbedding.volume_transfer_of_pos (e : CuspEmbedding W g K δ X) (hδ
   set gT := e.cusp.torusMetric
   set KS := cuspAngleSet S with hKSdef
   set U : Set E₃ := {v | 0 < v 2 ∧ v 2 < cuspDepth} with hU
-  have hUo : IsOpen U :=
-    (isOpen_lt continuous_const (by fun_prop : Continuous fun v : E₃ => v 2)).inter
+  have hUo : IsOpen U := by
+    rw [hU, Set.setOf_and]
+    exact (isOpen_lt continuous_const (by fun_prop : Continuous fun v : E₃ => v 2)).inter
       (isOpen_lt (by fun_prop : Continuous fun v : E₃ => v 2) continuous_const)
   have hKU : KS ⊆ U := fun v hv => hSd _ hv.2
   have hKm : MeasurableSet KS := measurableSet_cuspAngleSet hS
   have hΨ : ContMDiffOn 𝓘(ℝ, E₃) W.model 1 (e.toFun ∘ cuspAngleParam) U :=
     (e.contMDiffOn.of_le (by exact_mod_cast Nat.le_add_left 1 K)).comp
-      ((contMDiffOn_cuspAngleParam.mono fun v hv => hv.1.le).of_le (by exact_mod_cast le_top))
-      fun v hv => cuspAngleParam_mem_cuspDomain hv.2
+      ((contMDiffOn_cuspAngleParam.mono fun v (hv : v ∈ U) => hv.1.le).of_le (by exact_mod_cast le_top))
+      fun v (hv : v ∈ U) => cuspAngleParam_mem_cuspDomain hv.2
   have hinj : InjOn (e.toFun ∘ cuspAngleParam) KS := by
     intro v hv v' hv' h
     have hvU := hKU hv

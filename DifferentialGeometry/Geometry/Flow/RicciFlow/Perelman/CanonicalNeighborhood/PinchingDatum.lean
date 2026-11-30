@@ -122,7 +122,8 @@ theorem AdmissiblePinchingFunction.rescale_le {Phi : ℝ → ℝ}
   have hQpos : 0 < Q := zero_lt_one.trans_le hQ
   by_cases hu : 0 < u
   · have huQ : u ≤ Q * u := by nlinarith
-    have hquot := hPhi.quotientAntitoneOn hu (mul_pos hQpos hu) huQ
+    have hquot := hPhi.quotientAntitoneOn (show u ∈ Set.Ioi 0 from hu)
+      (show Q * u ∈ Set.Ioi 0 from mul_pos hQpos hu) huQ
     dsimp only at hquot
     rw [← rescalePinchingFunction_div hQpos Phi hu] at hquot
     exact (div_le_div_iff_of_pos_right hu).mp hquot

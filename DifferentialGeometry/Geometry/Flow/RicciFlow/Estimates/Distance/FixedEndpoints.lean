@@ -2,6 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.EndpointR
 import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 import DifferentialGeometry.Geometry.Comparison.DistanceFamily
+import Batteries.Tactic.OpenPrivate
 
 set_option autoImplicit false
 noncomputable section

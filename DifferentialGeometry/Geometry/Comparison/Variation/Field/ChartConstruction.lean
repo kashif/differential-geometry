@@ -193,14 +193,12 @@ theorem exists_chartVar
   have hη'0 : HasDerivAt η 1 0 := by
     have hinner : HasDerivAt (fun u : Real => u / ρ) (1 / ρ) 0 := by
       simpa using (hasDerivAt_id (0 : Real)).div_const ρ
-    have hsin : HasDerivAt Real.sin (Real.cos (0 / ρ)) (0 / ρ) :=
-      Real.hasDerivAt_sin _
-    have hmul := (hsin.comp 0 hinner).const_mul ρ
-    simp only [Real.cos_zero, zero_div] at hmul
+    have hmul := hinner.sin.const_mul ρ
+    simp only [zero_div, Real.cos_zero] at hmul
     rw [one_div] at hmul
     have hmul' : HasDerivAt (fun u : Real => ρ * Real.sin (u / ρ))
         (ρ * (1 * ρ⁻¹)) 0 := by
-      simpa only [Function.comp_apply] using hmul
+      simpa only [mul_comm] using hmul
     have hcoef : ρ * (1 * ρ⁻¹) = 1 := by
       rw [one_mul, mul_inv_cancel₀ hρ.ne']
     rw [hcoef] at hmul'

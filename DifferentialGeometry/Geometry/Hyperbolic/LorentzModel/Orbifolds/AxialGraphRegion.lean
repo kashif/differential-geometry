@@ -172,7 +172,7 @@ theorem exists_pos_radius_sublevel_subset_axisGraphInward [CompactSpace S]
       have hpos : 0 < Real.sinh (R z) :=
         Real.sinh_pos_iff.mpr (quotientAxisDistance_pos_of_mem_axisOffCore m P ξ η hne hpair w)
       apply (Real.log_lt_iff_lt_exp hpos).mpr
-      have hs := Real.sinh_lt_sinh.mpr hz
+      have hs := Real.sinh_lt_sinh.mpr (show R z < Real.arsinh (Real.exp c) from hz)
       rwa [Real.sinh_arsinh] at hs
     refine Or.inr ⟨d w, ht.trans_le (hc ⟨(d w).1, rfl⟩), ?_⟩
     exact congrArg Subtype.val (d.symm_apply_apply w)

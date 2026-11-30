@@ -51,7 +51,7 @@ theorem lKTail_sq
     intervalIntegral.integral_comp_mul_deriv_of_deriv_nonneg
       (g := k) (f := fun s : Real ↦ s ^ 2)
       (f' := fun s : Real ↦ 2 * s) (a := a) (b := b)
-      (continuous_id.pow 2).continuousOn
+      (continuous_pow 2).continuousOn
       (by
         intro s _hs
         simpa using hasDerivAt_pow 2 s)

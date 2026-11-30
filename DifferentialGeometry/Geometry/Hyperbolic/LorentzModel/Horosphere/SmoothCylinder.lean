@@ -178,7 +178,8 @@ def quotientHorosphereDiffeomorph :
         (fun z : S × ℝ => (z.1.val, z.2)) :=
       ((contMDiff_quotient_horosphere_inclusion P ξ hhor c).comp contMDiff_fst).prodMk
         contMDiff_snd
-    exact (contMDiff_quotientRay P ξ (fun γ => (hhor γ).1) ∞).comp hp
+    exact (contMDiff_quotientRay P ξ (fun γ => (hhor γ).1) ∞).comp
+      (f := fun z : S × ℝ => (z.1.val, z.2)) hp
 
 theorem quotientHorosphereDiffeomorph_toHomeomorph :
     let _ := quotientHorosphereChartedSpace P ξ hhor c

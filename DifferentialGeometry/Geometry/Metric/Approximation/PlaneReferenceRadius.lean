@@ -39,8 +39,8 @@ theorem exists_planeComparison_at_radius (hΔ : 0 < Δ) (hν : 0 < ν) (hν1 : �
     have hyr : dist y x < q * ν⁻¹ := by
       rw [← div_eq_inv_mul, div_lt_iff₀ hq] at hy
       simpa only [mul_comm] using hy
-    exact lt_of_le_of_lt (dist_triangle y x p) (by
-      linarith [Metric.mem_ball.mp hx])
+    exact Metric.mem_ball.mpr (lt_of_le_of_lt (dist_triangle y x p) (by
+      linarith [Metric.mem_ball.mp hx]))
   have hmap (y : X) (hy : y ∈ ball p (200 * Δ)) :
       planeComparisonMap Q p x Δ q y = q⁻¹ • (Q y - Q x) :=
     planeComparisonMap_of_mem hy

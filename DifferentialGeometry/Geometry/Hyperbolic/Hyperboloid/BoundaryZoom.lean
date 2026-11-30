@@ -215,7 +215,8 @@ theorem exists_eventually_origin_bound_homothety_conjugate (z : ℂ)
     rw [(boundaryTranslation (h z)).dist_eq] at ht
     rw [(boundarySimilarity (D s) hDs).dist_eq] at hu
     linarith only [ht, hu, hsim]
-  have hEN : E (N origin) = a s hs (f (b s hs origin)) := E.apply_symm_apply _
+  have hEN : E (N origin) = a s hs (f (b s hs origin)) :=
+    (E.apply_symm_apply (a s hs (f (b s hs origin))) :)
   change dist (origin : H3) (a s hs (f (b s hs origin))) ≤ R
   rw [← hEN]
   have ht := dist_triangle (origin : H3) (E origin) (E (N origin))

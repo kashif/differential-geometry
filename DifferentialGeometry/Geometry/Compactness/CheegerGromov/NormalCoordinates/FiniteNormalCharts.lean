@@ -262,9 +262,9 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
   have hbD (q : ℕ) (hq : q ≤ K) : b q ≤ D := by
     let j : Fin (K + 1) := ⟨q, by omega⟩
     refine (le_max_left (b q) 0).trans ?_
-    exact Finset.single_le_sum (s := Finset.univ)
+    exact (Finset.single_le_sum (s := Finset.univ)
       (f := fun k : Fin (K + 1) => max (b k) 0)
-      (fun k _ => le_max_right (b k) 0) (Finset.mem_univ j)
+      (fun k _ => le_max_right (b k) 0) (Finset.mem_univ j) :)
   let T : ℝ := (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K
   have hT : 0 ≤ T := by positivity
   refine ⟨a, 1 + D + T, ha, by linarith, lt_min (by linarith) h2ai, ?_⟩

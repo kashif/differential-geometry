@@ -679,7 +679,7 @@ theorem isSolutionOn_timeShift
         Set.MapsTo (fun s : Real => s + τ) (D.timeShift τ).carrier D.carrier := by
       intro s hs
       exact hs
-    have hcomp := hOld.scomp (x := (t : Real)) hshift hmaps
+    have hcomp := hOld.scomp (h := fun s : Real => s + τ) (x := (t : Real)) hshift hmaps
     have hcomp' : HasDerivWithinAt
         (fun s : Real => ((S.timeShift τ).family.metric s).inner x X Y)
         ((1 : Real) • ((-2 : Real) * S.ricciAt (t' : Real) x

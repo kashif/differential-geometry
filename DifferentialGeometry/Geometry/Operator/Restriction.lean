@@ -82,7 +82,7 @@ private theorem inner_cov_gradient_restrictOpen
       g.inner (x : M) (gradientFun g f (x : M)) (LeviCivita g X (x : M) v) := by
     rw [inner_gradientFun, mvfderiv_restrictOpen U f x _ (hf.mdifferentiableAt (by norm_num)),
       inner_gradientFun]
-    congr 1
+    refine congrArg (mfderiv I 𝓘(ℝ, ℝ) f (x : M)) ?_
     exact metricCov_restrictOpen_globalSection g U X x v
   rw [hconn] at hc1
   have hY : Y x = X (x : M) := restrictOpenTangentSection_apply U X x
@@ -126,8 +126,9 @@ theorem hessFun_restrictOpen_of_contMDiff (g : SmoothRiemannianMetric I M)
     funext y
     rw [restrictOpenTangentField_apply]
     exact grad_restrict_identified g U F y (hF.mdifferentiable (by simp) (y : M))
-  erw [hessFun_eq_cov_grad _ hFU, hessFun_eq_cov_grad _ hF, hgrad,
-    SmoothRiemannianMetric.restrictOpen_inner]
+  rw [hessFun_eq_cov_grad (g.restrictOpen U) hFU]
+  erw [hessFun_eq_cov_grad g hF]
+  rw [hgrad, SmoothRiemannianMetric.restrictOpen_inner]
   exact congrArg (fun a : TangentSpace I (x : M) => g.inner (x : M) a w)
     (metricCov_restrictOpen_globalSection g U Y x v)
 

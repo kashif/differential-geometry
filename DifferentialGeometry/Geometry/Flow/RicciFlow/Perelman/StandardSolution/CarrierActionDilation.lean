@@ -221,7 +221,7 @@ theorem lRegAction_dilation_tendsto_on_carrier
           simpa only [uIcc_of_le zero_le_one, id_eq] using uIoc_subset_uIcc hu
         have hslice : ContinuousOn
             (fun b : ℝ ↦ dilatedActionIntegrand S T B alpha b u) J := by
-          exact hF.comp (continuous_id.prodMk continuous_const).continuousOn
+          exact hF.comp (f := fun b : ℝ => (b, u)) (continuous_id.prodMk continuous_const).continuousOn
             (fun b hb ↦ ⟨hb, hu'⟩)
         exact hslice B hBmem
   have hnear : J ∈ 𝓝[Ioc (0 : ℝ) B] B := by

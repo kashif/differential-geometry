@@ -83,7 +83,7 @@ private theorem mfderiv_zero_eq_initial_velocity
     refine ⟨J ∩ (fun t => (f t).proj) ⁻¹' (chartAt H p).source,
       Filter.inter_mem (hJ.mem_nhds h0J) hsrc, ?_⟩
     apply (Geodesic.isMIntegralCurveOn_geodesicVectorFieldChart_iff
-      (I := I) g p (fun _ ht => ht.2)).mpr
+      (I := I) g p (fun (_ : ℝ) (ht : _ ∈ J ∩ (fun t => (f t).proj) ⁻¹' (chartAt H p).source) => ht.2)).mpr
     exact hf.mono inter_subset_left
   have hvel := Geodesic.IsMIntegralCurveAt.mfderiv_proj_one (I := I) hfchart hsrc0
   have hfun : (fun t => (f t).proj) = γ := funext hproj

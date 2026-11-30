@@ -111,10 +111,10 @@ theorem hasDerivAt_geodesicFlow_chart
     (hq : (g.geodesicFlow p t).proj ∈ (chartAt H q.proj).source) :
     HasDerivAt (fun s => extChartAt I.tangent q (g.geodesicFlow p s))
       (DifferentialGeometry.MetricKoszul.metricSpray
-        (fun x => (g.inner ((extChartAt I q.proj).symm x) :
-          E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E)
-          (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E)
-            (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E))
+        (fun x => (id (g.inner ((extChartAt I q.proj).symm x)) :
+          E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+          (id (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x) : E →L[ℝ] E)
+            (id (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x) : E →L[ℝ] E))
         (extChartAt I.tangent q (g.geodesicFlow p t))) t := by
   have hqT : g.geodesicFlow p t ∈ (chartAt (ModelProd H E) q).source := by
     simpa only [TangentBundle.mem_chart_source_iff] using hq

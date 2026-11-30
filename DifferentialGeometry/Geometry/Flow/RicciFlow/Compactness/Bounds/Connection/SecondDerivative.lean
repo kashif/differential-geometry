@@ -1967,7 +1967,7 @@ private theorem covStep2_mixedComm_split
         - covStep (I := I) g₂ (s + 2)
           (diffStep (I := I) g₁ g₂ (s + 1) (covStep (I := I) g₂ s S)) := by
   rw [← covStep_sub]
-  congr 1
+  refine congrArg (covStep (I := I) g₂ (s + 2)) ?_
   rw [diffStep_leibniz (I := I) g₁ g₂ s S]
   abel
 

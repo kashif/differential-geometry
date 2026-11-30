@@ -51,8 +51,9 @@ theorem contDiffOn_finiteJointAction
       (fun z : P × ℝ => lRegularizedAction (S i.castSucc) T
         (fun r => f i.castSucc (z.1, r)) (a i.castSucc) (b i.castSucc))
       (V ×ˢ K (Fin.last n)) :=
-    (hact i.castSucc).comp (contDiffOn_fst.prodMk contDiffOn_const)
-      (fun _ hz => ⟨hz.1, hb i.castSucc⟩)
+    (hact i.castSucc).comp (f := fun z : P × ℝ => (z.1, b i.castSucc))
+      (contDiffOn_fst.prodMk contDiffOn_const)
+      (fun _ (hz : _ ∈ V ×ˢ K (Fin.last n)) => ⟨hz.1, hb i.castSucc⟩)
   exact (ContDiffOn.sum (s := Finset.univ) (fun i _ => hfixed i)).add (hact (Fin.last n))
 
 /-- The actual C2 joint action branch of a finite family with its physical

@@ -326,9 +326,9 @@ private theorem perChart_jointContinuity_of_flowIdentifiedOn
       ((Metric.ball v₀ r) ×ˢ Set.Ioo (tₖ - ε) (tₖ + ε))
       ((Metric.ball v₀ r) ×ˢ Set.Ioo (-ε) ε) := by
     intro vt hvt
-    refine ⟨hvt.1, ?_, ?_⟩
-    · exact lt_sub_iff_add_lt.mpr (by linarith [hvt.2.1])
-    · exact sub_lt_iff_lt_add.mpr (by linarith [hvt.2.2])
+    exact Set.mem_prod.mpr ⟨hvt.1, Set.mem_Ioo.mpr
+      ⟨lt_sub_iff_add_lt.mpr (by linarith [hvt.2.1]),
+       sub_lt_iff_lt_add.mpr (by linarith [hvt.2.2])⟩⟩
   have hbase_cont : ContinuousOn
       (fun vτ : TangentSpace I p × ℝ => flowProj (I := I) α Φ (z vτ.1) vτ.2)
       ((Metric.ball v₀ r) ×ˢ Set.Ioo (-ε) ε) := by
@@ -1487,9 +1487,9 @@ private theorem intrinsicVelocityLift_window_of_junction_data
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (tₖ - Tfin) (tₖ + Tfin))
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-Tfin) Tfin) := by
     intro vt hvt
-    refine ⟨hvt.1, ?_, ?_⟩
-    · exact lt_sub_iff_add_lt.mpr (by linarith [hvt.2.1])
-    · exact sub_lt_iff_lt_add.mpr (by linarith [hvt.2.2])
+    exact Set.mem_prod.mpr ⟨hvt.1, Set.mem_Ioo.mpr
+      ⟨lt_sub_iff_add_lt.mpr (by linarith [hvt.2.1]),
+       sub_lt_iff_lt_add.mpr (by linarith [hvt.2.2])⟩⟩
   have hTfin_lt_TΦ : Tfin < TΦ :=
     lt_of_le_of_lt hTfin_le_T' (lt_of_lt_of_le hT'_lt_Tcap hTcap_le_TΦ)
   have hΦorbit_cont : ContinuousOn
@@ -1497,9 +1497,8 @@ private theorem intrinsicVelocityLift_window_of_junction_data
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-Tfin) Tfin) := by
     have hpair_cont : ContinuousOn
         (fun vτ : TangentSpace I p × ℝ => ((z vτ.1, vτ.2) : (E × E) × ℝ))
-        ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-Tfin) Tfin) := by
-      refine ContinuousOn.prodMk ?_ continuousOn_snd
-      exact hz_cont_r.comp continuousOn_fst (fun x hx => hx.1)
+        ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-Tfin) Tfin) :=
+      (hz_cont_r.comp continuousOn_fst Set.mapsTo_fst_prod).prodMk continuousOn_snd
     have hΦ_cont'' : ContinuousOn Φ
         ((Metric.ball ((x₀, w₀) : E × E) ρΦ) ×ˢ Set.Ioo (-Tfin) Tfin) :=
       hΦ_cont.mono (Set.prod_mono (le_refl _)
@@ -1528,12 +1527,7 @@ private theorem intrinsicVelocityLift_window_of_junction_data
           (Φ (z vτ.1, vτ.2)))
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-Tfin) Tfin) :=
     hsymm_cont.comp hΦorbit_cont horbit_maps
-  have hcomp_cont : ContinuousOn
-      (fun vt : TangentSpace I p × ℝ =>
-        (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).symm
-          (Φ (z vt.1, vt.2 - tₖ)))
-      ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (tₖ - Tfin) (tₖ + Tfin)) :=
-    hlift_orbit_cont.comp hshift_cont hshift_maps
+  have hcomp_cont := hlift_orbit_cont.comp hshift_cont hshift_maps
   apply hcomp_cont.congr
   rintro ⟨v, s⟩ ⟨hv, hs⟩
   have hgeo_source_s : intrinsicGeodesic (I := I) g hEnorm p v s ∈ (chartAt H α).source :=
@@ -2460,17 +2454,16 @@ private theorem intrinsicVelocityLift_window_of_flow
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (tₖ - T') (tₖ + T'))
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-T') T') := by
     intro vt hvt
-    refine ⟨hvt.1, ?_, ?_⟩
-    · exact lt_sub_iff_add_lt.mpr (by linarith [hvt.2.1])
-    · exact sub_lt_iff_lt_add.mpr (by linarith [hvt.2.2])
+    exact Set.mem_prod.mpr ⟨hvt.1, Set.mem_Ioo.mpr
+      ⟨lt_sub_iff_add_lt.mpr (by linarith [hvt.2.1]),
+       sub_lt_iff_lt_add.mpr (by linarith [hvt.2.2])⟩⟩
   have hΦorbit_cont : ContinuousOn
       (fun vτ : TangentSpace I p × ℝ => Φ (z vτ.1, vτ.2))
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-T') T') := by
     have hpair_cont : ContinuousOn
         (fun vτ : TangentSpace I p × ℝ => ((z vτ.1, vτ.2) : (E × E) × ℝ))
-        ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-T') T') := by
-      refine ContinuousOn.prodMk ?_ continuousOn_snd
-      exact hz_cont_r.comp continuousOn_fst (fun x hx => hx.1)
+        ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-T') T') :=
+      (hz_cont_r.comp continuousOn_fst Set.mapsTo_fst_prod).prodMk continuousOn_snd
     have hpair_maps : Set.MapsTo
         (fun vτ : TangentSpace I p × ℝ => ((z vτ.1, vτ.2) : (E × E) × ℝ))
         ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-T') T')
@@ -2493,12 +2486,7 @@ private theorem intrinsicVelocityLift_window_of_flow
           (Φ (z vτ.1, vτ.2)))
       ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (-T') T') :=
     hsymm_cont.comp hΦorbit_cont horbit_maps
-  have hcomp_cont : ContinuousOn
-      (fun vt : TangentSpace I p × ℝ =>
-        (extChartAt I.tangent (⟨α, (0 : E)⟩ : TangentBundle I M)).symm
-          (Φ (z vt.1, vt.2 - tₖ)))
-      ((Metric.ball v₀ rfin) ×ˢ Set.Ioo (tₖ - T') (tₖ + T')) :=
-    hlift_orbit_cont.comp hshift_cont hshift_maps
+  have hcomp_cont := hlift_orbit_cont.comp hshift_cont hshift_maps
   apply hcomp_cont.congr
   rintro ⟨v, s⟩ ⟨hv, hs⟩
   have hs' : s - tₖ ∈ Set.Ioo (-T') T' := by

@@ -230,7 +230,8 @@ private lemma exists_chartLineCurve_global
       exact heqNative ▸ hdiff.hasMFDerivWithinAt
     have hLine0 : (fun r : ℝ => φ + (reparam ε r) • vE) 0 = φ := by
       simp [reparam_zero]
-    have hcomp := (hLine0.symm ▸ hsymmD).comp 0 hLine
+    have hcomp := HasMFDerivAt.comp (g := (extChartAt I x).symm)
+      (f := fun r : ℝ => φ + (reparam ε r) • vE) 0 (hLine0.symm ▸ hsymmD) hLine
     rw [Function.comp_def] at hcomp
     have hmap :
         (tangentLinearMapOfModel (I := 𝓘(ℝ, E)) (I' := I)
@@ -373,7 +374,7 @@ theorem flow_cov_variation
     refine covDerivAlong_locality (I := I) g (fun s' : ℝ => Gg s' 0)
       (fun s' : ℝ => (Φ_fam s' : M → M) x) _ _ t hfoot_t ?_ ?_
     · have hslice : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun s' : ℝ => Gg s' 0) :=
-        (hGg_var : ContMDiff _ _ _ _).comp (contMDiff_id.prodMk contMDiff_const)
+        ((hGg_var : ContMDiff _ _ _ _).comp (contMDiff_id.prodMk (contMDiff_const (c := (0 : ℝ)))) :)
       exact hslice.continuous.continuousAt
     · filter_upwards [hρ_nhds] with s' hs'
       have hslice : (fun w : ℝ => Gg s' w) = (fun w : ℝ => (Φ_fam s' : M → M) (cc w)) := by
@@ -406,7 +407,7 @@ theorem flow_cov_variation
       refine covDerivAlong_locality (I := I) g (fun r : ℝ => Gg t r)
         (fun r : ℝ => (Φ_fam t : M → M) (cc r)) _ _ 0 (hRb 0) ?_ ?_
       · have hslice : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun r : ℝ => Gg t r) :=
-          (hGg_var : ContMDiff _ _ _ _).comp (contMDiff_const.prodMk contMDiff_id)
+          ((hGg_var : ContMDiff _ _ _ _).comp ((contMDiff_const (c := t)).prodMk contMDiff_id) :)
         exact hslice.continuous.continuousAt
       · filter_upwards with r
         rw [hsec r, hRb r]

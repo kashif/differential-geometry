@@ -504,7 +504,8 @@ theorem lRegularizedJacobi_unique
       ← Subtype.image_preimage_val J {s | za s = zb s},
       image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
     intro s hs
-    rw [mem_preimage, ← closure_subtype] at hs
+    change (↑s ∈ closure (Subtype.val '' (Subtype.val ⁻¹' {s | za s = zb s}))) at hs
+    rw [← closure_subtype] at hs
     revert hs s
     apply IsClosed.closure_subset (isClosed_eq _ _)
     · rw [continuous_iff_continuousAt]

@@ -40,7 +40,7 @@ theorem exists_inward_localFlow_of_model
     ((hρ.continuousOn_fderiv_of_isOpen hA (by simp)).mono inter_subset_left).clm_apply
       (hg.continuousOn.mono inter_subset_right)
   let Ω := D ∩ {z | 0 < fderiv ℝ ρ z (g z)}
-  have hΩ : IsOpen Ω := hder.isOpen_inter_preimage hD isOpen_Ioi
+  have hΩ : IsOpen Ω := hder.isOpen_inter_preimage hD (isOpen_Ioi (a := (0 : ℝ)))
   have hpΩ : modelBoundaryParam I p ∈ Ω := by
     refine ⟨⟨hpA, hpW⟩, ?_⟩
     obtain ⟨w, c, hc, hvc⟩ := hinward

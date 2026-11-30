@@ -165,7 +165,6 @@ theorem HyperbolicCusp.volume_closed_tail_tendsto_zero (H : HyperbolicCusp) :
   have hf : Tendsto (fun a : ℝ => ENNReal.ofReal (Real.exp (-a))) atTop (𝓝 0) := by
     convert! (ENNReal.continuous_ofReal.tendsto 0).comp
       Real.tendsto_exp_neg_atTop_nhds_zero using 1
-    simp only [ENNReal.ofReal_zero]
   have ht := ENNReal.Tendsto.const_mul hf (Or.inr (measure_ne_top μ Set.univ))
   simp only [mul_zero] at ht
   apply ht.congr'

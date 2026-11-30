@@ -388,9 +388,7 @@ theorem pinchQuotient_initial_continuous
   have htf : ContinuousAt
       (fun y : M => traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S) 0 y) x := by
     unfold traceFreeRicciNormSq traceFreeRicciNormSqOf traceFreeRicciNormSqAtOf
-    change ContinuousAt ((fun y : M => ricciNorm (I := I) S 0 y) -
-      (fun y : M => S.scalar 0 y) ^ 2 * fun _ : M => (3 : ℝ)⁻¹) x
-    exact hnorm.sub ((hscalarAt.pow 2).mul continuousAt_const)
+    exact hnorm.fun_sub ((hscalarAt.pow 2).fun_mul continuousAt_const)
   have hpow : ContinuousAt (fun y : M => S.scalar 0 y ^ (-(2 - epsilon))) x :=
     hscalarAt.rpow_const (Or.inl (ne_of_gt (hscalar0 x)))
   unfold pinchQuotient quotField
@@ -643,11 +641,7 @@ theorem pinchQuotient_slab_continuous_of_ricciNorm
         traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S) p.1 p.2)
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) := by
     unfold traceFreeRicciNormSq traceFreeRicciNormSqOf traceFreeRicciNormSqAtOf
-    change ContinuousOn ((fun p : Real × M => ricciNorm (I := I) S p.1 p.2) -
-      (fun p : Real × M => S.scalar p.1 p.2) ^ 2 *
-        fun _ : Real × M => (3 : ℝ)⁻¹)
-      (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T)
-    exact hricciNorm_cont.sub ((hscalar_cont.pow 2).mul continuousOn_const)
+    exact hricciNorm_cont.fun_sub ((hscalar_cont.pow 2).fun_mul continuousOn_const)
   have hpow_cont : ContinuousOn
       (fun p : Real × M => S.scalar p.1 p.2 ^ (-(2 - epsilon)))
       (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) T) :=

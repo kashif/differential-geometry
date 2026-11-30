@@ -82,8 +82,8 @@ theorem exists_cosh_midpoint_of_intrinsic_8_buffer
     @exists_isometric_segment_in_ball_of_recentered_complete_buffer U m hlocally
       hcurvesU z' z' (27 * R / 4) (9 * R / 4) (by positivity) hc
       (by rw [@dist_self U m.toPseudoMetricSpace]; linarith)
-      (σ' t') z' (by change @dist U m.toDist (σ' t') z' < _; linarith)
-      (by change @dist U m.toDist z' z' < _; rw [@dist_self U m.toPseudoMetricSpace]; positivity)
+      (σ' t') z' (by change @dist U m.toDist (σ' t') z' < 9 * R / 4; linarith)
+      (by change @dist U m.toDist z' z' < 9 * R / 4; rw [@dist_self U m.toPseudoMetricSpace]; positivity)
   have hmid := @cosh_midpoint_le_of_endpoint_comparison U m κ A (45 * R / 22) t h
     hκ hA σ' hσiso t'.property hh hleft hright z' hcmp hsum τ hτ hτ0 hτend (hlocal (σ' t'))
   have hminus : t - h ∈ Icc (0 : ℝ) A := ⟨by linarith, by linarith [ht.2]⟩

@@ -152,7 +152,7 @@ private theorem action_chart_tendsto_on_carrier
     exact hback (a + r) ⟨by linarith [hr.1], by linarith [hr.2]⟩
   have hkin := chartKin_tendsto_on_carrier hMet p (sub_nonneg.mpr hab)
     (fun r : ℝ ↦ T - (a + r) ^ 2)
-    (continuous_const.sub ((continuous_const.add continuous_id).pow 2)).continuousOn
+    (by fun_prop : Continuous fun r : ℝ ↦ T - (a + r) ^ 2).continuousOn
     hclock hKc hKchart u uLim huK huLimK hu
   let Q : Set M := (extChartAt I p).symm '' K
   have hQc : IsCompact Q := hKc.image_of_continuousOn

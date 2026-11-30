@@ -834,7 +834,7 @@ theorem exists_uniform_retracted_loop_homotopy {K : Type*} [TopologicalSpace K]
     A.uncurry.continuous.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd)
   have hcB : Continuous (fun p : (unitInterval × K) × Surgery.Topology.Circle =>
       B p.1.2 p.2) :=
-    B.uncurry.continuous.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd)
+    by fun_prop
   have hcv : Continuous v := hcA.add
     ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).smul (hcB.sub hcA))
   have hvclose (p : (unitInterval × K) × Surgery.Topology.Circle) :
@@ -865,8 +865,8 @@ theorem exists_uniform_retracted_loop_homotopy {K : Type*} [TopologicalSpace K]
       (har (Γ k (t : Surgery.Topology.Circle)) _ (hclose k _)).1
     have hB : ContDiff ℝ ∞
         (fun t : ℝ => B k (t : Surgery.Topology.Circle)) :=
-      DifferentialGeometry.Analysis.smoothPeriodic_contDiff φ
-        ((A k).continuous.comp (AddCircle.continuous_mk' (1 : ℝ)))
+      (DifferentialGeometry.Analysis.smoothPeriodic_contDiff φ
+        ((A k).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))) :)
     have hs := ((hr _ htU).contMDiffAt (hU.mem_nhds htU)).comp t hB.contMDiff.contMDiffAt
     simpa only [hS, Function.comp_def] using hs
   · intro d a ha j
@@ -1144,7 +1144,8 @@ private theorem exists_compact_source_metric_mfderiv_bound {F : Type*} [NormedAd
       (TotalSpace.mk' E (r p.1) (mfderiv 𝓘(ℝ, F) I r p.1 p.2) : TangentBundle I Q))
       (U ×ˢ univ) := DifferentialGeometry.Geometry.continuousOn_source_tangentMap hU hr
   have hc : ContinuousOn A (S ×ˢ Metric.closedBall (0 : F) 1) :=
-    ((hcont.comp_continuousOn hsrc).mono (fun p hp => ⟨hSU hp.1, mem_univ _⟩)).congr
+    ((hcont.comp_continuousOn hsrc).mono
+      (fun p (hp : p ∈ S ×ˢ Metric.closedBall (0 : F) 1) => ⟨hSU hp.1, mem_univ _⟩)).congr
       (fun p _ => rfl)
   obtain ⟨B, hB⟩ :=
     ((hS.prod (isCompact_closedBall (0 : F) 1)).image_of_continuousOn hc).isBounded.exists_norm_le

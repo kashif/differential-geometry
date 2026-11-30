@@ -52,6 +52,8 @@ theorem minimizingDirectionsTo_eq_setOf_expMap
         g.expMap (⟨q, Metric.infDist q S • u⟩ : TangentBundle I M) ∈ S} := by
   ext u
   change (g.inner q u u = 1 ∧ _ ∈ S) ↔ _
-  rw [Set.mem_ofPred_eq, expMap_smul_eq_intrinsicGeodesic g hEnorm q u (Metric.infDist q S)]
+  rw [Set.mem_ofPred_eq, Set.mem_setOf_eq,
+    expMap_smul_eq_intrinsicGeodesic g hEnorm q u (Metric.infDist q S)]
+  rfl
 
 end Bundle.ContMDiffRiemannianMetric

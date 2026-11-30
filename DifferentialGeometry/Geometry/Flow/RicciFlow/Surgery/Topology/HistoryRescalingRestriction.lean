@@ -118,7 +118,15 @@ theorem restrict_rescale (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     time_eq := htime
     stage_eq := fun _ => rfl
     initialMetric_heq := fun _ => HEq.rfl
-    event_eq := fun _ => MetricCutCapEvent.SamePresentation.refl _
+    event_eq := fun i => by
+      have hidx : (Fin.castLE (Nat.le_of_lt_succ (H.activeStage t).isLt) i : Fin H.eventCount) =
+          Fin.castLE (Nat.le_of_lt_succ ((H.rescale r hr).activeStage s).isLt)
+            (Fin.cast hc i) := Fin.ext rfl
+      change ((H.event (Fin.castLE (Nat.le_of_lt_succ (H.activeStage t).isLt) i)).rescale r hr
+        ).SamePresentation ((H.event (Fin.castLE
+          (Nat.le_of_lt_succ ((H.rescale r hr).activeStage s).isLt) (Fin.cast hc i))).rescale r hr)
+      rw [hidx]
+      exact MetricCutCapEvent.SamePresentation.refl _
     metric_heq := ?_ }
   intro j τ hτ
   have hdom := stageDomain_eq_of_count_time hc rfl htime j

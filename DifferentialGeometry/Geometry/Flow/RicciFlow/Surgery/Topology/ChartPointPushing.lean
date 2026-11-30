@@ -106,7 +106,7 @@ theorem exists_diffeomorphIsotopy_apply_eq_of_mem_nhds [T2Space M] (x : M) :
       fun y hy => hρsub (Metric.closedBall_subset_ball (by linarith) hy)⟩
   let U : Set M := e.source ∩ e ⁻¹' ball (e x) R
   have hUopen : IsOpen U := by simpa only [U] using e.isOpen_inter_preimage isOpen_ball
-  have hxU : x ∈ U := ⟨hxsrc, mem_ball_self hRpos⟩
+  have hxU : x ∈ U := ⟨hxsrc, (mem_ball_self hRpos : e x ∈ ball (e x) R)⟩
   refine ⟨U, hUopen, hxU, ?_⟩
   rintro z ⟨hzsrc, hzball⟩
   have hznorm : ‖e z - e x‖ < R := by

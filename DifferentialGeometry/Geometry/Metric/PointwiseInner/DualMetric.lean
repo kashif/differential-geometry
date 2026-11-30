@@ -362,7 +362,7 @@ private lemma separableFormAt_update_smul
 private noncomputable def lowerAllUpperIndicesML
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (T : TensorRSModel r s ℝ E) :
-    MultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ := by
+    MultilinearMap (RingHom.id ℝ) (fun _ : Fin (r + s) => E) ℝ := by
   classical
   refine MultilinearMap.mk'
     (fun v => lowerAllUpperIndicesFn (I := I) (M := M) g r s x T v)
@@ -398,6 +398,7 @@ private noncomputable def lowerAllUpperIndicesML
       rw [separableFormAt_update_smul,
           ContinuousLinearMap.map_smul,
           smul_apply]
+      rfl
     · intro j'
       simp only [lowerAllUpperIndicesFn]
       rw [update_natAdd_last_noop_first,
@@ -405,6 +406,7 @@ private noncomputable def lowerAllUpperIndicesML
           update_natAdd_last,
           update_natAdd_last]
       rw [ContinuousMultilinearMap.map_update_smul]
+      rfl
 
 @[simp]
 private lemma lowerAllUpperIndicesML_apply

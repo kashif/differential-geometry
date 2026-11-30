@@ -97,7 +97,7 @@ theorem exists_lRegularizedFamily_of_lPhaseField_contDiffAt
   have hph : ContDiffOn ℝ ∞ ph (V ×ˢ Ioo (-ε) ε) := by
     have hin : ContDiff ℝ ∞ (fun p : E × ℝ => ((((0 : ℝ), seed p.1) : ℝ × (E × E)), p.2)) :=
       (contDiff_const.prodMk (hseed.comp contDiff_fst)).prodMk contDiff_snd
-    exact (hΨsm.comp hin.contDiffOn fun p hp => ⟨hp.1, hp.2⟩).snd
+    exact (hΨsm.comp hin.contDiffOn fun p (hp : p ∈ V ×ˢ Ioo (-ε) ε) => ⟨hp.1, hp.2⟩).snd
   have hdata : ∀ Z ∈ V, ∀ s ∈ Ioo (-ε) ε,
       HasDerivAt (fun r => ph (Z, r)) (lPhaseField S T x s (ph (Z, s))) s ∧
         T - s ^ 2 ∈ D.regular ∧ (ph (Z, s)).1 ∈ interior (extChartAt I x).target := by

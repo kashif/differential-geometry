@@ -57,7 +57,7 @@ theorem exists_uniform_closed_metric_covariant_bounds
             metricCovDerivNorm q (S.base.metric t) R x ≤ C := by
     intro q
     induction q using Nat.strong_induction_on with
-    | h q ih =>
+    | ind q ih =>
       intro hqN
       by_cases hq : q = 0
       · subst q

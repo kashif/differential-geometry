@@ -180,8 +180,8 @@ lemma chartGramMatrix_det_contMDiffOn
   refine contMDiffOn_finsetSum (fun σ _ => ?_)
   refine ContMDiffOn.mul
     (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
-  refine contMDiffOn_finsetProd (fun i _ => ?_)
-  exact chartGramMatrix_entry_contMDiffOn (I := I) g x₀ (σ i) i
+  exact contMDiffOn_finsetProd (t := Finset.univ)
+    (fun i _ => chartGramMatrix_entry_contMDiffOn (I := I) g x₀ (σ i) i)
 
 end DifferentialGeometry.Tensor.Coordinates
 

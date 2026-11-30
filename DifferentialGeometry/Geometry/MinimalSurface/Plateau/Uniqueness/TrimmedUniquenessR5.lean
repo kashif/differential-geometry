@@ -74,7 +74,7 @@ theorem continuousOn_diskMobius_R5 {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
   intro z hz
   apply ContinuousAt.continuousWithinAt
   unfold diskMobius_R5
-  apply ContinuousAt.div
+  apply ContinuousAt.div (f := fun z => c * (z - a)) (g := fun z => 1 - conj a * z)
   · fun_prop
   · fun_prop
   · exact one_sub_conj_mul_ne_zero_R5 ha (mem_closedBall_zero_iff.mp hz)

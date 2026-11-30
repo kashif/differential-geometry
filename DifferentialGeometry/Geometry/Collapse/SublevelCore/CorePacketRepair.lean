@@ -122,13 +122,13 @@ theorem radialSublevel_lc36_clauses (g : SmoothRiemannianMetric I M)
       (fun x => sub_add_cancel (η x) (dist p x))
   have hcl : IsClosed {x | η x ≤ ρ} := isClosed_le hη continuous_const
   have hopen : IsOpen {x | η x < ρ} := isOpen_lt hη continuous_const
-  refine ⟨hcl, fun x hx => interior_maximal (fun y hy => le_of_lt hy) hopen
+  refine ⟨hcl, fun x hx => interior_maximal (fun y (hy : y ∈ {x | η x < ρ}) => show η y ≤ ρ from le_of_lt hy) hopen
     (lt_of_le_of_lt hx hρ.1), fun x hx => lt_of_le_of_lt hx hρ.2, ?_⟩
   intro q hq
   have hqle : η q ≤ ρ := hcl.frontier_subset hq
   have hqge : ρ ≤ η q := by
     by_contra h
-    exact hq.2 (interior_maximal (fun y hy => le_of_lt hy) hopen (lt_of_not_ge h))
+    exact hq.2 (interior_maximal (fun y (hy : y ∈ {x | η x < ρ}) => show η y ≤ ρ from le_of_lt hy) hopen (lt_of_not_ge h))
   have hqρ : η q = ρ := le_antisymm hqle hqge
   have hqK : q ∈ η ⁻¹' Icc (1 / 8 : ℝ) 3 := by
     change η q ∈ Icc (1 / 8 : ℝ) 3

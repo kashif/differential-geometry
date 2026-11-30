@@ -24,7 +24,7 @@ private theorem boundaryHomeomorph_nonpole_iff (ξ : Metric.sphere (0 : E3) 1) :
   · intro hξ heq
     exact hξ ((boundaryHomeomorphOfCoarseInverse f g hf hg hgf hfg).injective (heq.trans hp.symm))
   · intro hξ heq
-    exact hξ (heq ▸ hp)
+    exact hξ (by rw [heq]; exact hp)
 
 def boundaryPlaneHomeomorph : ℂ ≃ₜ ℂ :=
   stereographicComplex.symm.trans

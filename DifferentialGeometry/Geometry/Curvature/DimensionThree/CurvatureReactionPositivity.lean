@@ -18,8 +18,10 @@ theorem curvatureOperatorReactionEndomorphism3_isPositive
   let n := Module.finrank ℝ V
   let b := hA.isSymmetric.eigenvectorBasis (show Module.finrank ℝ V = n from rfl)
   let d := hA.isSymmetric.eigenvalues (show Module.finrank ℝ V = n from rfl)
-  have hd : LinearMap.toMatrix b.toBasis b.toBasis A = Matrix.diagonal d :=
-    hA.isSymmetric.toMatrix_eigenvectorBasis rfl
+  have hd : LinearMap.toMatrix b.toBasis b.toBasis A = Matrix.diagonal d := by
+    ext i j
+    simp [b, d, LinearMap.toMatrix_apply, Matrix.diagonal_apply]
+    by_cases h : i = j <;> simp [h]
   have hsq : LinearMap.toMatrix b.toBasis b.toBasis (A.comp A) =
       Matrix.diagonal (fun i => d i ^ 2) := by
     rw [LinearMap.toMatrix_comp b.toBasis b.toBasis b.toBasis, hd,

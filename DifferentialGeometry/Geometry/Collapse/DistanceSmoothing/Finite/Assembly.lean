@@ -50,7 +50,7 @@ theorem exists_riemannian_segment_of_isRiemannianManifold [CompleteSpace M] (x y
     refine (LipschitzOnWith.of_dist_le_mul (K := 1) fun s hs t ht => ?_).continuousOn
     rw [hseg s hs t ht, NNReal.coe_one, one_mul, Real.dist_eq]
   have hclc : Continuous cl := continuous_const.mul
-    (continuous_const.max (continuous_const.min continuous_id))
+    ((continuous_const (y := (0 : ℝ))).max ((continuous_const (y := (1 : ℝ))).min continuous_id))
   refine ⟨fun t => c₀ (cl t), hc₀cont.comp_continuous hclc hclmem, ?_, ?_, fun s t hst => ?_⟩
   · simp only [hcl, min_eq_right zero_le_one, max_self, mul_zero]; exact hc0
   · simp only [hcl, min_self, max_eq_right zero_le_one, mul_one]; exact hc1

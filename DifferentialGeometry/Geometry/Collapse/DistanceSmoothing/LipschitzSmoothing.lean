@@ -69,7 +69,7 @@ theorem exists_local_lipschitz_approximation (g : SmoothRiemannianMetric I M)
       _ = a * N (y - y') := by rw [ha]; ring
   refine ⟨(chartAt H b).source ∩ φ ⁻¹' Metric.ball (φ b) (ρ₀ / 2) ∩ Metric.ball b r₁ ∩ U,
     (((isOpen_extChartAt_preimage b Metric.isOpen_ball).inter Metric.isOpen_ball).inter hU),
-    ⟨⟨⟨mem_chart_source H b, Metric.mem_ball_self (by positivity)⟩, Metric.mem_ball_self hr₁⟩,
+    ⟨⟨⟨mem_chart_source H b, Metric.mem_ball_self (half_pos hρ₀)⟩, Metric.mem_ball_self hr₁⟩,
       hb⟩, inter_subset_right, ?_, ?_⟩
   · exact (isCompact_closedBall b r₁).of_isClosed_subset isClosed_closure
       ((closure_mono (inter_subset_left.trans inter_subset_right)).trans

@@ -70,7 +70,7 @@ def compactCorePointedMaps {D : RealTimeInterval}
     change (0 : E3) ∈ Metric.ball 0 (compactCapApproximationRadius (j + 2) - 2)
     rw [Metric.mem_ball, dist_self]
     linarith [compactCapApproximationRadius_large (j + 2), le_max_right transitionEnd 2]
-  basepoint_map := fun _ => rfl
+  basepoint_map := fun j => compactDoubleCorePartialDiffeomorph_apply north _ _
 
 section Sequence
 variable {D : RealTimeInterval} (g : SmoothRiemannianMetric (𝓡 3) E3) (north : S3)

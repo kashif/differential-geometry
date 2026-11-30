@@ -35,10 +35,9 @@ private theorem affineFree_halfTurn_norm_obstruction (G : Subgroup (E3 ≃ᵃⁱ
   have hgadd (y z : E3) : g.val (y + z) = g.val.linearIsometryEquiv y + g.val z :=
     g.val.map_vadd z y
   have hpoint : (a.val ^ 2) p = p := by
+    rw [pow_two]
     change x + g.val (x + g.val p) = p
-    rw [hgadd]
-    change x + (g.val.linearIsometryEquiv x + (g.val ^ 2) p) = p
-    rw [hperiod]
+    rw [hgadd, show g.val (g.val p) = (g.val ^ 2) p from by rw [pow_two]; rfl, hperiod]
     calc
       x + (g.val.linearIsometryEquiv x + (u + p)) =
           (u + x + g.val.linearIsometryEquiv x) + p := by abel

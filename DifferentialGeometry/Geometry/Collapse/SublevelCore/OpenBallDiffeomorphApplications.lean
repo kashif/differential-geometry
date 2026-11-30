@@ -60,7 +60,7 @@ theorem exists_open_distance_ball_diffeomorph_symm {m : ℕ} (hdim : Module.finr
       have hU : IsOpen {x : M | η x < ρ} := isOpen_lt
         ((hlip.continuous.add (continuous_const.dist continuous_id)).congr
           (fun x => sub_add_cancel (η x) (dist p x))) continuous_const
-      exact interior_maximal (fun x (hx : η x < ρ) => show η x ≤ ρ from le_of_lt hx) hU
+      exact interior_maximal (fun x (hx : x ∈ {x : M | η x < ρ}) => show η x ≤ ρ from le_of_lt hx) hU
         (show η y < ρ by linarith)
     have hJy : J y = y := hJid y hys hηy
     refine ⟨?_, ?_⟩

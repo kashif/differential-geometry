@@ -105,8 +105,7 @@ theorem comparisonAngleNegCurvature_comm (κ a b c : ℝ) :
   unfold comparisonAngleNegCurvature
   split
   · exact comparisonAngle_comm a b c
-  · congr 1
-    congr 1 <;> ring
+  · refine congrArg Real.arccos (congrArg₂ (· / ·) (by ring) (by ring))
 
 private noncomputable def sinhRatio : ℝ → ℝ :=
   Function.update (fun x => Real.sinh x / x) 0 1

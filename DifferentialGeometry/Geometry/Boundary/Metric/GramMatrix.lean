@@ -293,10 +293,9 @@ lemma boundaryGramMatrix_det_contMDiffOn
     simp [Units.smul_def]
   rw [hexp]
   refine contMDiffOn_finsetSum (fun σ _ => ?_)
-  refine ContMDiffOn.mul
-    (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
-  refine contMDiffOn_finsetProd (fun i _ => ?_)
-  exact boundaryGramMatrix_entry_contMDiffOn (M := M) g α₀ (σ i) i
+  exact (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))).mul
+    (contMDiffOn_finsetProd (fun i _ =>
+      boundaryGramMatrix_entry_contMDiffOn (M := M) g α₀ (σ i) i))
 
 def boundaryInvGramMatrix (g : SmoothRiemannianMetric I M)
     (α₀ : BoundaryManifold I M) (α : BoundaryManifold I M) :
@@ -361,7 +360,8 @@ lemma boundaryGramMatrix_adjugate_entry_contMDiffOn
     simp [Units.smul_def]
   rw [hexp2]
   refine contMDiffOn_finsetSum (fun σ _ => ?_)
-  refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
+  refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ)))
+    (g := fun α => ∏ k, (boundaryGramMatrix (M := M) g α₀ α).updateRow j (Pi.single i 1) (σ k) k) ?_
   refine contMDiffOn_finsetProd (fun k _ => ?_)
   by_cases hσk : σ k = j
   · have heq : (fun α : BoundaryManifold I M =>
@@ -424,7 +424,7 @@ theorem boundaryInvGramMatrix_entry_contMDiffOn
     have hsmooth_inv : ContDiffAt ℝ ∞ (fun y : ℝ => y⁻¹)
         (boundaryGramMatrix (M := M) g α₀ α).det := contDiffAt_inv _ hdet_ne
     have h_at := hdet_smooth α hα
-    exact hsmooth_inv.contMDiffAt.comp_contMDiffWithinAt α h_at
+    exact (hsmooth_inv.contMDiffAt.comp_contMDiffWithinAt α h_at :)
   · exact boundaryGramMatrix_adjugate_entry_contMDiffOn (M := M) g α₀ i j
 
 end WithBoundary

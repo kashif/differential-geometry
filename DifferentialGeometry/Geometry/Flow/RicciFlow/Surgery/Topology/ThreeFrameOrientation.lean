@@ -25,6 +25,7 @@ private theorem continuousAt_basis_det {X : Type*} [TopologicalSpace X]
     intro j
     exact (continuous_apply i).continuousAt.comp
       (A.equivFunL.continuous.continuousAt.comp (hv j))
+  simp only [Basis.det_apply]
   exact (continuous_id.matrix_det).continuousAt.comp hmat
 
 theorem three_orientation_isLocallyConstant_frame_agrees

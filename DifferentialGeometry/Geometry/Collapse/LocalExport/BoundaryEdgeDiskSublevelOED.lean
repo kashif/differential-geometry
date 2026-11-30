@@ -175,7 +175,7 @@ theorem regularSublevel_isImmersionAt_of_chart_OED
   have hcoord : Continuous fun q : EuclideanHalfSpace (d + 1) × G => q.1.1 0 := by fun_prop
   have hopen : IsOpen (Φ.source ∩ {y | 0 < (Φ y).1.1 0}) :=
     Φ.contMDiffOn.continuousOn.isOpen_inter_preimage Φ.open_source
-      (isOpen_lt continuous_const hcoord)
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) hcoord)
   let Φ' := DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ
     (Φ.source ∩ {y | 0 < (Φ y).1.1 0}) hopen
   have hsrc : Φ'.source = Φ.source ∩ (Φ.source ∩ {y | 0 < (Φ y).1.1 0}) := rfl

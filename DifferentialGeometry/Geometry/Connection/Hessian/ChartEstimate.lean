@@ -297,9 +297,9 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
   have hQc : ContinuousOn Q (S ×ˢ univ) := by
     rw [hQeq]
     refine continuousOn_finsetSum _ fun i _ => ?_
-    refine ((continuous_apply i).comp continuous_snd).continuousOn.mul ?_
+    refine ((continuous_apply i).comp continuous_snd).continuousOn.fun_mul ?_
     refine continuousOn_finsetSum _ fun j _ => ?_
-    exact ((hGc i j).comp continuous_fst.continuousOn fun p hp => hSb hp.1).mul
+    exact ((hGc i j).comp continuous_fst.continuousOn fun p (hp : p ∈ S ×ˢ univ) => hSb hp.1).fun_mul
       ((continuous_apply j).comp continuous_snd).continuousOn
   have hQsmul : ∀ y (t : ℝ) (c : Fin n → ℝ), Q (y, t • c) = t ^ 2 * Q (y, c) := by
     intro y t c

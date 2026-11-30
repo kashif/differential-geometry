@@ -68,32 +68,34 @@ theorem positiveMap_eq_cover_comp_of_first_jet (Tr : HyperbolicTruncation H)
     (positiveMap_preserves_positiveMetric Tr i hq hqmetric) hpres (basePoint r₀ hr₀)
   · change positiveMap Tr i q (basePoint r₀ hr₀) = P (positiveModel r₀ (basePoint r₀ hr₀))
     rw [hb, hPbase]
-  · ext v
+  · change (id (mfderiv 𝓘(ℝ, V₃) (𝓡 3) (positiveMap Tr i q) (basePoint r₀ hr₀)) : V₃ →L[ℝ] E₃) =
+      id (mfderiv 𝓘(ℝ, V₃) (𝓡 3) (P ∘ positiveModel r₀) (basePoint r₀ hr₀))
+    refine ContinuousLinearMap.ext fun v => ?_
     have hm := congrArg (fun L : V₃ →L[ℝ] E₃ => L v)
       (positiveModel_mfderiv r₀ (basePoint r₀ hr₀))
     have ht := congrArg (fun y : Hyperboloid E₃ =>
       (mfderiv 𝓘(ℝ, E₃) (𝓡 3) P y
-        (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (positiveModel r₀) (basePoint r₀ hr₀) v) : E₃)) hb
+        (id (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (positiveModel r₀) (basePoint r₀ hr₀) v) : E₃) : E₃)) hb
     have hf :
         (mfderiv 𝓘(ℝ, V₃) (𝓡 3) (positiveMap Tr i q) (basePoint r₀ hr₀) v : E₃) =
           comparisonFrame Tr i hq hqmetric r₀ (basePoint r₀ hr₀)
-            (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (Horospherical.shiftedModel r₀)
-              (basePoint r₀ hr₀).val v) :=
+            (id (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (Horospherical.shiftedModel r₀)
+              (basePoint r₀ hr₀).val v) : E₃) :=
       (comparisonFrame_comp_model_derivative Tr i hq hqmetric
         r₀ (basePoint r₀ hr₀) v).symm
     have hmodel :
         (comparisonFrame Tr i hq hqmetric r₀ (basePoint r₀ hr₀)
-          (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (Horospherical.shiftedModel r₀)
-            (basePoint r₀ hr₀).val v) : E₃) =
+          (id (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (Horospherical.shiftedModel r₀)
+            (basePoint r₀ hr₀).val v) : E₃) : E₃) =
           comparisonFrame Tr i hq hqmetric r₀ (basePoint r₀ hr₀)
-            (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (positiveModel r₀) (basePoint r₀ hr₀) v) :=
+            (id (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (positiveModel r₀) (basePoint r₀ hr₀) v) : E₃) :=
       congrArg (fun w : E₃ =>
         (comparisonFrame Tr i hq hqmetric r₀ (basePoint r₀ hr₀) w : E₃)) hm.symm
     have hj :
         (comparisonFrame Tr i hq hqmetric r₀ (basePoint r₀ hr₀)
-          (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (positiveModel r₀) (basePoint r₀ hr₀) v) : E₃) =
+          (id (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (positiveModel r₀) (basePoint r₀ hr₀) v) : E₃) : E₃) =
           mfderiv 𝓘(ℝ, E₃) (𝓡 3) P Hyperboloid.origin
-            (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (positiveModel r₀) (basePoint r₀ hr₀) v) :=
+            (id (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) (positiveModel r₀) (basePoint r₀ hr₀) v) : E₃) :=
       (hPjet _).symm
     exact hf.trans (hmodel.trans (hj.trans (ht.symm.trans (hderiv (basePoint r₀ hr₀) v).symm)))
 

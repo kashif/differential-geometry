@@ -184,7 +184,8 @@ theorem exists_nhds_slice_jet_close {N : ℕ} (e : Width.SmoothLoopEmbedding (I 
               (univ ×ˢ Icc a d) q -
             iteratedFDerivWithin ℝ m (fun s : ℝ × ℝ => e.map ((c q₀.1).lift s.1 s.2))
               (univ ×ˢ Icc a d) q‖ ≤ ρ} ∧ |q.2.1 - q₀.2.1| < δ}, ?_, ?_⟩
-    · refine Filter.inter_mem ?_ ?_
+    · rw [Set.setOf_and]
+      refine Filter.inter_mem ?_ ?_
       · exact continuous_fst.continuousAt.preimage_mem_nhds hW
       · exact (continuous_subtype_val.continuousAt.comp continuous_snd.continuousAt).preimage_mem_nhds
           (Metric.ball_mem_nhds q₀.2.1 hδpos)

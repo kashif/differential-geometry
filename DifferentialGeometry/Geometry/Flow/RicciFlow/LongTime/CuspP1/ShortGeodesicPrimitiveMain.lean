@@ -56,6 +56,7 @@ theorem exists_primitive_closed_geodesic_CPA2 (g : SmoothRiemannianMetric torusM
       have hgen : loopDegreeClass (ContinuousMap.id loopCircle) 1 =
           FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath) := by
         unfold loopDegreeClass
+        apply CategoryTheory.End.ext
         change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.mk _
         congr 1
         ext t

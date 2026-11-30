@@ -146,7 +146,7 @@ private theorem regionSupport_eq_of_mem_algebraic
       4 * hamiltonIveyConvexMatrixRegionSupportEuclidean K τ
         (matrixToEuclidean (curvatureOperatorMatrixAt (I := I) x (basisAt x) ⟨ν, hν⟩)) := by
   unfold regionSupport
-  congr 1
+  refine congrArg (4 * ·) ?_
   congr 1
   rw [regionProjMatrix_eq_curvatureOperatorMatrixAt (I := I) g (basisAt x) hν]
 

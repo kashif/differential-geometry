@@ -193,7 +193,7 @@ theorem exists_local_normalTube
     have hcs0 : HasMFDerivAt 𝓘(ℝ, E) I c.symm (y₀ + (0 : ℝ) • u) dcs := by
       rw [zero_smul, add_zero]
       exact hcsd.hasMFDerivAt
-    have h2 := hcs0.comp 0 hlin
+    have h2 := HasMFDerivAt.comp (g := c.symm) (f := fun h : ℝ => y₀ + h • u) 0 hcs0 hlin
     have h1 : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun h : ℝ => c.symm (y₀ + h • u)) 0
         (L.comp ((1 : ℝ →L[ℝ] ℝ).smulRight u)) := by
       rw [← hfun]
@@ -223,7 +223,8 @@ theorem exists_local_normalTube
         ((0 : ℝ) • X) (ContinuousLinearMap.id ℝ E) := by
       rw [zero_smul]
       exact hexp0
-    have h2 := hX0.comp 0 (hsmul X)
+    have h2 := HasMFDerivAt.comp (g := fun v : E => g.expMap (⟨s₀, v⟩ : TangentBundle I M))
+      (f := fun h : ℝ => h • X) 0 hX0 (hsmul X)
     have h1 : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun h : ℝ => g.expMap (⟨s₀, h • X⟩ : TangentBundle I M)) 0
         (L.comp ((1 : ℝ →L[ℝ] ℝ).smulRight w)) := by
       rw [← hfun]

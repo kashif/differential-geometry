@@ -32,7 +32,7 @@ theorem contMDiffOn_source_tangentMap {r : V → M} {U : Set V}
     simpa only [trivializationAt_model_space_apply] using
       (contMDiffAt_snd : ContMDiffAt (𝓘(ℝ, V).prod 𝓘(ℝ, V)) 𝓘(ℝ, V) m
         (fun q : V × V => q.2) p)
-  apply (htr.comp hv.contMDiffOn (fun p hp => hp.1)).congr
+  apply (htr.comp hv.contMDiffOn (fun p hp => (Set.mem_prod.mp hp).1)).congr
   intro p hp
   dsimp only [comp_apply, tangentMapWithin]
   rw [mfderivWithin_of_mem_nhds (hU.mem_nhds hp.1)]

@@ -344,8 +344,9 @@ theorem curvatureOperatorEndomorphism_finrank_range_trichotomy
     hA.isSymmetric.eigenvectorBasis hDim
   let matrix : Matrix (Fin 3) (Fin 3) Real :=
     LinearMap.toMatrix basis.toBasis basis.toBasis A
-  have hmatrix_positive : matrix.PosSemidef :=
-    (LinearMap.posSemidef_toMatrix_iff basis).mpr hA
+  have hmatrix_positive : matrix.PosSemidef := by
+    have h := (LinearMap.posSemidef_toMatrix_iff (A := A) basis).mpr hA
+    set_option maxRecDepth 4000 in exact h
   have hmatrix_null : ∀ v : Fin 3 → Real,
       Matrix.mulVec matrix v = 0 →
         Matrix.mulVec (curvatureOperatorReaction3 matrix) v = 0 := by

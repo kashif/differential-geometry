@@ -142,9 +142,9 @@ theorem injective_mfderiv_horoballCylinderMap_slice (d : Set.Ici (0 : ℝ)) :
   have he : (fun t : S => D.horoballCylinderMap hΓ ξ (t, d)) =
       (fun t : S => D.horosphereGraphChart hΓ ξ (t, D.level ξ - d.val)) :=
     funext (slice_eq_graph_chart D ξ d)
-  rw [he]
-  exact injective_mfderiv_slice_comp (D.horosphereGraphChart hΓ ξ)
+  have key := injective_mfderiv_slice_comp (D.horosphereGraphChart hΓ ξ)
     (D.isLocalDiffeomorph_horosphereGraphChart ξ) (D.level ξ - d.val) s
+  exact (congrArg (fun f => Function.Injective (mfderiv K I f s)) he).mpr key
 
 theorem pathConnectedSpace_quotient_horosphere : PathConnectedSpace S := by
   let _ := D.horosphereQuotientChartedSpace hΓ ξ

@@ -223,12 +223,14 @@ private theorem bound_normalized_coeff
   have hA : ContDiff ℝ ∞ A :=
     contDiff_fst.fst.add ((contDiff_const.mul contDiff_fst.snd).smul contDiff_snd)
   have hR : ContDiff ℝ ∞ R :=
-    (contDiff_normalizedFactor hd).comp (contDiff_const.prodMk contDiff_id)
+    ContDiff.comp (g := fun q : ℝ × ((V × ℝ) × V) =>
+        normalizedFactor d q.1 q.2.1.1 q.2.1.2 q.2.2) (f := fun p => (dilation, p))
+      (contDiff_normalizedFactor hd) (contDiff_const.prodMk contDiff_id)
   let Ω : Set ((V × ℝ) × V) := A ⁻¹' s ∩ R ⁻¹' ({0}ᶜ : Set ℝ)
   have hΩ : IsOpen Ω :=
     (hs.preimage hA.continuous).inter (isClosed_singleton.isOpen_compl.preimage hR.continuous)
   have hF : ContDiffOn ℝ ∞ (fun p => dilation ^ 2 / (R p) ^ 2 * G (A p)) Ω :=
-    (contDiffOn_const.div (hR.pow 2).contDiffOn (fun _ hp => pow_ne_zero 2 hp.2)).mul
+    (contDiffOn_const.div (hR.pow 2).contDiffOn (fun _ (hp : _ ∈ Ω) => pow_ne_zero 2 hp.2)).mul
       (hG.comp hA.contDiffOn (fun _ hp => hp.1))
   have hsub : K ×ˢ Z ⊆ Ω := by
     rintro ⟨p, z⟩ ⟨hp, hz⟩

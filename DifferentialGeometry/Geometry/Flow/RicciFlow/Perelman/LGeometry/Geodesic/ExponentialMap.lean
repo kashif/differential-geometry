@@ -149,7 +149,8 @@ theorem lRegularizedCurve_eqOn_of_initial_data
       ← Subtype.image_preimage_val (J ∩ K) {s | za s = zb s},
       image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
     intro s hs
-    rw [mem_preimage, ← closure_subtype] at hs
+    change (↑s ∈ closure (Subtype.val '' (Subtype.val ⁻¹' {s | za s = zb s}))) at hs
+    rw [← closure_subtype] at hs
     revert hs s
     apply IsClosed.closure_subset (isClosed_eq _ _)
     · rw [continuous_iff_continuousAt]
@@ -282,7 +283,8 @@ theorem lRegularizedSolution_eqOn
       ← Subtype.image_preimage_val (J ∩ K) {s | za s = zb s},
       image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
     intro s hs
-    rw [mem_preimage, ← closure_subtype] at hs
+    change (↑s ∈ closure (Subtype.val '' (Subtype.val ⁻¹' {s | za s = zb s}))) at hs
+    rw [← closure_subtype] at hs
     revert hs s
     apply IsClosed.closure_subset (isClosed_eq _ _)
     · rw [continuous_iff_continuousAt]
@@ -1117,7 +1119,7 @@ theorem lRegularizedFamily_step_of
   have hinput : ContDiffOn Real ∞ input (W ×ˢ K) := by
     have hseedW : ContDiffOn Real ∞ seed W :=
       hseed.mono (fun _ h => h.1)
-    exact (hseedW.comp contDiffOn_fst (fun p hp => hp.1)).prodMk contDiffOn_snd
+    exact (hseedW.comp contDiffOn_fst (fun p (hp : p ∈ W ×ˢ K) => hp.1)).prodMk contDiffOn_snd
   have hinputMap : MapsTo input (W ×ˢ K) (U ×ˢ K) := by
     rintro ⟨Z, s⟩ ⟨hZ, hs⟩
     exact ⟨hZ.2, hs⟩

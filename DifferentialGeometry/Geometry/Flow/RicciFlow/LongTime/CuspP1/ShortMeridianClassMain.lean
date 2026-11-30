@@ -23,6 +23,7 @@ theorem cb_cast_CPA3 {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (
       (fundamentalGroupChangeBasepoint β₀ g)
   generalize fundamentalGroupChangeBasepoint β₀ g = c
   rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
+  obtain ⟨c, rfl⟩ : ∃ q, c = FundamentalGroup.fromPath q := ⟨c.toPath, rfl⟩
   induction c using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
@@ -103,6 +104,7 @@ theorem exists_closed_geodesic_of_class_CPA3 (g : SmoothRiemannianMetric torusMo
     have hgen : loopDegreeClass (ContinuousMap.id loopCircle) 1 =
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath) := by
       unfold loopDegreeClass
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.mk _
       congr 1
       ext t

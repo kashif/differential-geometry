@@ -309,7 +309,7 @@ theorem core_eq_core {y y' : S2} {t t' : ℝ} (ht : t ∈ dihedralDomain)
     have h' : dihedralProfile t • D.rot (y : E3) =
         dihedralProfile (-t') • D.rot ((-y' : S2) : E3) := by
       rw [h, coe_neg_sphere, map_neg, smul_neg, ← neg_smul, hneg]
-      congr 1
+      refine congrArg₂ (· • ·) ?_ rfl
       field_simp
     obtain ⟨h1, h2⟩ := D.profile_rot_injective ht (neg_mem_dihedralDomain ht') h'
     right

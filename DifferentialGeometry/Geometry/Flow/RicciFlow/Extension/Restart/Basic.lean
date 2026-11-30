@@ -381,7 +381,7 @@ theorem metricEquiv_of_ricBound
     intro y hy
     have hd : HasDerivWithinAt (fun t : ℝ => (g_fam t).inner x v v)
         ((-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v) (Set.Ici α) y := hpde y (hsub hy) x v v
-    exact (hd.mono fun z hz => hz.1).log (ne_of_gt (hpos y))
+    exact (hd.mono fun z hz => by exact hz.1).log (ne_of_gt (hpos y))
   have hbound : ∀ y ∈ Set.Icc α s,
       ‖(-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v / (g_fam y).inner x v v‖ ≤ 2 * K := by
     intro y hy

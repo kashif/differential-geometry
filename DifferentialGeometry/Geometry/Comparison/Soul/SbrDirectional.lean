@@ -132,7 +132,7 @@ theorem abs_intrinsicRightDerivative_le
   apply le_of_tendsto (tendsto_intrinsicRightDerivative g hEnorm F p v hconc).abs
   filter_upwards [self_mem_nhdsWithin] with t ht
   have htpos : 0 < t := ht
-  have hdist := intrinsicGeodesic_riemannianEDist_le g hEnorm p v ht.le
+  have hdist := intrinsicGeodesic_riemannianEDist_le g hEnorm p v htpos.le
   have hd := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdist
   rw [← IsRiemannianManifold.out (I := I), edist_dist,
     ENNReal.toReal_ofReal dist_nonneg,

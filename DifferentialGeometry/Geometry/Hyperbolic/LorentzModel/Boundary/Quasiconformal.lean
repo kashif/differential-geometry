@@ -37,8 +37,9 @@ theorem exists_local_ratio_bound (φ : BoundaryH n ≃ₜ BoundaryH n)
     (continuous_bratioB_right (φ d)).comp φ.continuous
   let U : Set (BoundaryH n) :=
     {x | 1 < bratioB x d ∧ P / 2 < bratioB (φ x) (φ d) ∧ bratioB (φ x) (φ d) < 2 * P}
-  have hU : IsOpen U :=
-    (isOpen_lt continuous_const hs).inter
+  have hU : IsOpen U := by
+    simp only [U, Set.setOf_and]
+    exact (isOpen_lt continuous_const hs).inter
       ((isOpen_lt continuous_const ht).inter (isOpen_lt ht continuous_const))
   have haU : a ∈ U := by
     change 1 < bratioB a (antipode a) ∧ P / 2 < P ∧ P < 2 * P

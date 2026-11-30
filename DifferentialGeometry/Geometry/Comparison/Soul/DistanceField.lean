@@ -184,7 +184,7 @@ theorem exists_smooth_outward_field_infDist
           exact hvu u hu hup)
       have hnorm : ∀ᶠ y in 𝓝 q, g.inner y (W y) (W y) < 4 :=
         (continuous_metric_inner g W.contMDiff.continuous W.contMDiff.continuous).continuousAt
-          (gt_mem_nhds (by rw [hWq, hv]; norm_num))
+          |>.eventually_lt_const (by beta_reduce; rw [hWq, hv]; norm_num)
       have houter : ∀ᶠ y in 𝓝 q, a < Metric.infDist y S :=
         (Metric.continuous_infDist_pt S).continuousAt (lt_mem_nhds hfar)
       refine ⟨_, hneg.and (hnorm.and houter), W, W.contMDiff.contMDiffOn, ?_⟩

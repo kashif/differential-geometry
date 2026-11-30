@@ -390,8 +390,7 @@ theorem infDist_stays_exterior_of_outward_integralCurve
         exact infDist_growth_of_outward_integralCurve g hEnorm hS hSne V (hγ.comp_add δ) haz
           (fun t ht => hb.trans_le (hfar t ht))
           (fun t ht u hu hup => by
-            convert! (hout (γ (t + δ)) (hfar t ht) u hu hup).le using 1
-            simp only [neg_zero]))
+            convert! (hout (γ (t + δ)) (hfar t ht) u hu hup).le using 1))
     exact fun t ht => (hh t ht).1
   obtain ⟨c, ε, hc, hε, hlocal⟩ := local_infDist_growth g hEnorm hS hSne V hV hγ
     (hb.trans_le hstart) (hout (γ 0) hstart)

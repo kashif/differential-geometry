@@ -485,10 +485,6 @@ private theorem coreInclusionMap_boundary_false (y : Sphere 2) :
     rw [coreBoundarySphere_false_coe y]
   rw [coreInclusionMap_lower hle]
   congr 1
-  refine Subtype.ext ?_
-  simp only [lowerPoint, halfPoint, Subtype.coe_mk, coreBoundarySphere_false_coe y,
-    sphereToThreeBall, ContinuousMap.coe_mk]
-  norm_num
 
 private theorem coreInclusionMap_boundary_true (y : Sphere 2) :
     coreInclusionMap (cylinderTubeSystem.coreBoundarySphere (PUnit.unit, true) y) =

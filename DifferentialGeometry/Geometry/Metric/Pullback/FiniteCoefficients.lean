@@ -1,4 +1,5 @@
 import DifferentialGeometry.Bundle.Hom
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
@@ -37,10 +38,10 @@ theorem contDiffOn_pullback_inner {n r s : ℕ∞ω}
     (hrn : r ≤ n) (hrs : r + 1 ≤ s) {f : V → M} {U : Set V} (hU : IsOpen U)
     (hf : ContMDiffOn 𝓘(ℝ, V) I s f U) :
     ContDiffOn ℝ r
-      (fun y => (g.inner (f y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-        (E := E) (F := E) (E' := V) (F' := V)
-        (mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)
-        (mfderiv 𝓘(ℝ, V) I f y : V →L[ℝ] E)) U := by
+      (fun y =>
+        let G : E →L[ℝ] E →L[ℝ] ℝ := g.inner (f y)
+        let D : V →L[ℝ] E := mfderiv 𝓘(ℝ, V) I f y
+        G.bilinearComp D D) U := by
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   intro x hx
   have hfx := (hf x hx).contMDiffAt (hU.mem_nhds hx)

@@ -73,8 +73,8 @@ theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
   obtain ⟨y₀, ⟨pi, hpi, hpix⟩, ⟨pj, hpj, hpjx⟩⟩ := hover
   have hpi' : pi.2.val 0 < 92 := hpi
   have hpj' : pj.2.val 0 < 92 := hpj
-  have hpid : pi ∈ cuspDomain := lt_trans hpi' (by unfold cuspDepth; norm_num)
-  have hpjd : pj ∈ cuspDomain := lt_trans hpj' (by unfold cuspDepth; norm_num)
+  have hpid : pi ∈ cuspDomain := lt_trans hpi' (show (_ : ℝ) < cuspDepth by unfold cuspDepth; norm_num)
+  have hpjd : pj ∈ cuspDomain := lt_trans hpj' (show (_ : ℝ) < cuspDepth by unfold cuspDepth; norm_num)
   have hp : ei.toFun pi = ej.toFun pj := hpix.trans hpjx.symm
   have hcover := B.overlap_cover hij hK hδ hηi hηj le_rfl hηiz hηiv hdηi hHηi hηjz hηjv hdηj
     hHηj hpid hpjd hpi' hpj' hp
@@ -89,21 +89,21 @@ theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
     push Not at hlt
     obtain ⟨q, hq, rfl⟩ := hGi97 x (by linarith)
     exact B.not_mem_image_of_mem_component hij hx
-      ⟨q, lt_trans (show q.2.val 0 < 98 from hq) (by unfold cuspDepth; norm_num), rfl⟩
+      ⟨q, lt_trans (show q.2.val 0 < 98 from hq) (show (_ : ℝ) < cuspDepth by unfold cuspDepth; norm_num), rfl⟩
   have hbd : ∀ x, W.model.IsBoundaryPoint x → x ∈ B.component i ∨ x ∈ B.component j := by
     intro x hx
     have hxb : x ∈ W.model.boundary W.Carrier := hx
     rcases hcover x with ⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩
     · left
       have hqd : q ∈ cuspDomain := lt_trans (show q.2.val 0 < 97 from hq)
-        (by unfold cuspDepth; norm_num)
+        (show (_ : ℝ) < cuspDepth by unfold cuspDepth; norm_num)
       have hz := (ei.boundary_preimage hqd).mp hxb
       refine (Set.ext_iff.mp ei.boundary_image _).mp ⟨q.1, ?_⟩
       change ei.toFun (q.1, halfZero) = ei.toFun q
       rw [← cusp_eq_halfZero_of_height_eq_zero hz]
     · right
       have hqd : q ∈ cuspDomain := lt_trans (show q.2.val 0 < 97 from hq)
-        (by unfold cuspDepth; norm_num)
+        (show (_ : ℝ) < cuspDepth by unfold cuspDepth; norm_num)
       have hz := (ej.boundary_preimage hqd).mp hxb
       refine (Set.ext_iff.mp ej.boundary_image _).mp ⟨q.1, ?_⟩
       change ej.toFun (q.1, halfZero) = ej.toFun q
@@ -113,7 +113,7 @@ theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
     refine hGjreg x ?_
     rcases hcover x with ⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩
     · have hq' : q.2.val 0 < 97 := hq
-      have hqd : q ∈ cuspDomain := lt_trans hq' (by unfold cuspDepth; norm_num)
+      have hqd : q ∈ cuspDomain := lt_trans hq' (show (_ : ℝ) < cuspDepth by unfold cuspDepth; norm_num)
       have hq93 : 9299 / 100 < q.2.val 0 := by
         by_contra hle
         push Not at hle
@@ -123,7 +123,7 @@ theorem NearlyCuspidalBoundary.bcp03_product [ConnectedSpace W.Carrier]
       rw [← hq'x]
       exact hGj96 q' hq'd (by linarith)
     · have hq' : q.2.val 0 < 97 := hq
-      have hqd : q ∈ cuspDomain := lt_trans hq' (by unfold cuspDepth; norm_num)
+      have hqd : q ∈ cuspDomain := lt_trans hq' (show (_ : ℝ) < cuspDepth by unfold cuspDepth; norm_num)
       rcases lt_or_ge (q.2.val 0) (959 / 10) with hlt | hge
       · exact hGj96 q hqd hlt
       · exfalso

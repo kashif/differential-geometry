@@ -381,7 +381,7 @@ theorem lIndex_squareReparametrization
       (g := lIndexIntegrand S T gamma Y W) (f := fun s : Real ↦ s ^ 2)
       (f' := fun s : Real ↦ 2 * s)
       (a := Real.sqrt tau1) (b := Real.sqrt tau2)
-      (continuous_id.pow 2).continuousOn
+      (continuous_pow 2).continuousOn
       (by
         intro s _
         simpa using hasDerivAt_pow 2 s)

@@ -145,9 +145,9 @@ def shiftChart {n : ℕ∞ω}
 def shiftCoeff {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     (ξ : ℝ → E) (bE : Module.Basis (Fin 2) ℝ E) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner (shiftChart g p ξ bE y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E)
-    (E' := E) (F' := E) (mfderiv 𝓘(ℝ, E) I (shiftChart g p ξ bE) y : E →L[ℝ] E)
-    (mfderiv 𝓘(ℝ, E) I (shiftChart g p ξ bE) y : E →L[ℝ] E)
+  (id (g.inner (shiftChart g p ξ bE y)) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+    (id (mfderiv 𝓘(ℝ, E) I (shiftChart g p ξ bE) y) : E →L[ℝ] E)
+    (id (mfderiv 𝓘(ℝ, E) I (shiftChart g p ξ bE) y) : E →L[ℝ] E)
 
 variable (bE : Module.Basis (Fin 2) ℝ E)
 

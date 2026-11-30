@@ -57,6 +57,7 @@ noncomputable local instance rankTrichotomyTwoFormFiniteDimensional
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
     (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
 
+set_option maxRecDepth 8000 in
 private theorem inner_pos_of_isPositive_of_finrank_range_eq
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace Real V]
     [FiniteDimensional Real V]

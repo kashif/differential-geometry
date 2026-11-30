@@ -77,7 +77,8 @@ theorem continuousOn_chartDensity
       (Iio 0 ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
     (chartDensity_family_contMDiffOn (I := I) (M := P.M) co.gInf α
       (gramSmooth (I := I) (Φ := Φ) co hreg α)).continuousOn
-  exact continuousOn_chart_pullback (I := I) α _ hc
+  exact continuousOn_chart_pullback (I := I) α
+    (fun p : ℝ × P.M => chartDensity (I := I) (co.gInf p.1) α p.2) hc
 
 theorem continuousOn_chartGradientBilin
     (hreg : Iio 0 ⊆ X.D.regular) (α : P.M) :
@@ -92,7 +93,7 @@ theorem continuousOn_chartGradientBilin
     exact continuousOn_chart_pullback (I := I) α _
       ((gramSmooth (I := I) (Φ := Φ) co hreg α i j).continuousOn)
   have hc := Geometry.Curvature.continuousOn_smul_chartGradientBilin G α
-    (fun z hz => hz.2) hgram (fun _ => (1 : ℝ)) continuousOn_const
+    (fun z hz => (Set.mem_prod.mp hz).2) hgram (fun _ => (1 : ℝ)) continuousOn_const
   simpa only [one_smul, G, MetricConnectionFamily.restrict_metric, lcMetricFamily] using hc
 
 end HalfLineMetricConvergenceData

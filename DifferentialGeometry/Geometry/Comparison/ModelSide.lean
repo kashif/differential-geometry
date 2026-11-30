@@ -141,8 +141,7 @@ theorem modelSideNegCurvature_comm (κ a b θ : ℝ) :
   split
   · congr 1
     ring
-  · congr 2
-    ring
+  · rw [mul_comm (cosh (√κ * a)), mul_comm (sinh (√κ * a))]
 
 theorem modelSideNegCurvature_zero_left {κ b θ : ℝ} (hκ : 0 ≤ κ) (hb : 0 ≤ b) :
     modelSideNegCurvature κ 0 b θ = b := by

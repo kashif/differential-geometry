@@ -27,6 +27,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
+set_option synthInstance.maxHeartbeats 100000 in
 private theorem cylinder_antipodal_scalar_one (x : CylinderAntipodalQuotient) :
     metricScalarAt cylinderAntipodalQuotientMetric x = 1 := by
   obtain ⟨y, rfl⟩ := cylinderAntipodalQuotientMap_surjective x
@@ -35,6 +36,7 @@ private theorem cylinder_antipodal_scalar_one (x : CylinderAntipodalQuotient) :
     localPullMetric_cylinderAntipodalQuotientMetric]
   exact roundThreeCylinderShrinkerMetric_scalarCurvature y
 
+set_option synthInstance.maxHeartbeats 100000 in
 private theorem cylinder_diagonal_scalar_one (x : DifferentialGeometry.Geometry.CylinderDiagonalQuotient) :
     metricScalarAt cylinderDiagonalQuotientMetric x = 1 := by
   obtain ⟨y, rfl⟩ := cylinderDiagonalQuotientMap_surjective x

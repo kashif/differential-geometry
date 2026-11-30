@@ -113,9 +113,9 @@ private theorem lWeakScal_dcont
     exact continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)
   have hpos : ContinuousOn pos K := by
-    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2).add
       (continuousOn_fst.smul
-        (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2))
+        (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2))
   have hpair : ContinuousOn
       (fun q : Real × Real ↦ (tau q.2, pos q)) K := htau.prodMk hpos
   have hpair_mem : MapsTo (fun q : Real × Real ↦ (tau q.2, pos q)) K U := by
@@ -129,7 +129,7 @@ private theorem lWeakScal_dcont
     exact (((continuousOn_const.add continuousOn_snd).pow 2 |>.const_mul 2).smul
       hcov)
   exact hscaled.clm_apply
-    (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2)
+    (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2)
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
@@ -153,9 +153,9 @@ private theorem lWeakScalLine_cont
     exact continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)
   have hpos : ContinuousOn pos K := by
-    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2).add
       (continuousOn_fst.smul
-        (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2))
+        (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2))
   have hchart : ContinuousOn
       (fun q : Real × Real ↦ (extChartAt I p).symm (pos q)) K := by
     exact (continuousOn_extChartAt_symm (I := I) p).comp' hpos
@@ -196,9 +196,9 @@ private theorem compactLine_deriv
       IntervalIntegrable (lag c) volume 0 L := by
     intro c hc
     have hs : ContinuousOn (lag c) (Icc (0 : Real) L) := by
-      with_unfolding_all
-        exact hlagJoint.comp (continuousOn_const.prodMk continuousOn_id)
-          (fun r hr ↦ ⟨hc, hr⟩)
+      have h2 := hlagJoint.comp ((continuousOn_const (c := c)).prodMk
+        (continuousOn_id (s := Icc (0 : Real) L))) (fun r hr ↦ Set.mk_mem_prod hc hr)
+      with_unfolding_all exact h2
     exact ContinuousOn.intervalIntegrable_of_Icc hL hs
   have hKcompact : IsCompact K := isCompact_Icc.prod isCompact_Icc
   obtain ⟨C₀, hC₀⟩ := hKcompact.bddAbove_image hdJoint.norm
@@ -219,9 +219,10 @@ private theorem compactLine_deriv
       (hlagInt 0 (by norm_num))
       (by
         have hs : ContinuousOn (dLag 0) (Icc (0 : Real) L) := by
-          with_unfolding_all
-            exact hdJoint.comp (continuousOn_const.prodMk continuousOn_id)
-              (fun r hr ↦ ⟨by norm_num, hr⟩)
+          have h2 := hdJoint.comp ((continuousOn_const (c := (0 : Real))).prodMk
+            (continuousOn_id (s := Icc (0 : Real) L)))
+            (fun r hr ↦ Set.mk_mem_prod (by norm_num : (0 : Real) ∈ Icc (-1 : Real) 1) hr)
+          with_unfolding_all exact h2
         exact (hs.mono (by
           simpa only [uIcc_of_le hL] using
             (uIoc_subset_uIcc : uIoc (0 : Real) L ⊆ uIcc (0 : Real) L)))
@@ -330,7 +331,7 @@ private theorem bilin_cont_bound
       ((isCompact_closedBall (0 : E) 1).prod (isCompact_closedBall (0 : E) 1))
   have hEval : ContinuousOn
       (fun z : Q × (E × E) ↦ F z.1 z.2.1 z.2.2) K3 := by
-    exact ((hF.comp continuousOn_fst fun z hz ↦ hz.1).clm_apply
+    exact ((hF.comp continuousOn_fst fun z hz ↦ (Set.mem_prod.mp hz).1).clm_apply
       ((continuous_fst.comp continuous_snd).continuousOn)).clm_apply
         ((continuous_snd.comp continuous_snd).continuousOn)
   obtain ⟨C₀, hC₀⟩ := hK3.exists_bound_of_continuousOn hEval
@@ -489,9 +490,9 @@ private theorem coeff_int_deriv
     exact continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)
   have hpos : ContinuousOn pos K := by
-    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+    exact (u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2).add
       (continuousOn_fst.smul
-        (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2))
+        (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2))
   have hpair : ContinuousOn
       (fun q : Real × Real ↦ (tau q.2, pos q)) K := htau.prodMk hpos
   have hpair_mem : MapsTo (fun q : Real × Real ↦ (tau q.2, pos q)) K U := by
@@ -549,7 +550,7 @@ private theorem coeff_int_deriv
       simpa only [uIcc_of_le hL] using uIoc_subset_uIcc hr
     have hchart : u.toFun r + c • v.toFun r ∈
         interior (extChartAt I p).target :=
-      hbuf (show (c, r) ∈ K from ⟨hc, hr'⟩)
+      by simpa only using hbuf (Set.mk_mem_prod hc hr')
     have hq : (tau r, u.toFun r + c • v.toFun r) ∈ U := by
       exact ⟨hreg r hr', hchart⟩
     have hfull := (hGram.contDiffAt (hUopen.mem_nhds hq)).differentiableAt
@@ -823,9 +824,9 @@ private theorem lWeakCoeff_line
   have hpair : ContinuousOn (fun q : Real × Real ↦ (tau q.2, pos q)) K :=
     (continuousOn_const.sub
       ((continuousOn_const.add continuousOn_snd).pow 2)).prodMk
-      ((u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2).add
+      ((u.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2).add
         (continuousOn_fst.smul
-          (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ hq.2)))
+          (v.continuousOn_toFun.comp continuousOn_snd fun q hq ↦ (Set.mem_prod.mp hq).2)))
   have hpair_mem : MapsTo (fun q : Real × Real ↦ (tau q.2, pos q)) K U := by
     intro q hq
     exact ⟨hreg q.2 hq.2, hbuf hq⟩

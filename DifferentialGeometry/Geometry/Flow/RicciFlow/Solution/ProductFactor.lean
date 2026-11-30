@@ -106,7 +106,7 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
   · have hmap : Continuous (fun p : ℝ × M => (p.1, Y p.2)) :=
       continuous_fst.prodMk (hY.continuous.comp continuous_snd)
     apply (hS.scalarCont.comp hmap.continuousOn
-      (fun p hp => ⟨hp.1, mem_univ _⟩)).congr
+      (fun p hp => ⟨(Set.mem_prod.mp hp).1, mem_univ _⟩)).congr
     intro p hp
     exact (hscalar p.1 hp.1 p.2).symm
   · intro t ht x

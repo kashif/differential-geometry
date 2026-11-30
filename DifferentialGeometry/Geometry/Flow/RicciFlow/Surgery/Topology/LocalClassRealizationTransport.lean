@@ -69,12 +69,15 @@ theorem localClassTransport_of_localOrientationPreservingSelfDiffeomorphismTrans
     exact ⟨e, hex, hhom, localOrientationClass_natural_diffeomorph o o e heo x⟩⟩
 
 def realizationSet (o : TangentOrientationSection M) (z : IntegralHomology M 3) : Set M :=
-  fun x => absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x
+  {x | absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x}
 
 theorem localClassRealizationLocallyConstant_iff_forall_isClopen
     (o : TangentOrientationSection M) :
     localClassRealizationLocallyConstant o ↔
       ∀ z : IntegralHomology M 3, IsClopen (realizationSet o z) := by
+  have hmem : ∀ (z : IntegralHomology M 3) (y : M), y ∈ realizationSet o z ↔
+      absoluteToRelative M ({y}ᶜ) 3 z = localOrientationClass o y := fun z y => by
+    simp [realizationSet]
   constructor
   · intro h z
     refine ⟨?_, ?_⟩
@@ -82,16 +85,18 @@ theorem localClassRealizationLocallyConstant_iff_forall_isClopen
       rw [isOpen_iff_mem_nhds]
       intro x hx
       obtain ⟨U, hU, hxU, hconst⟩ := h z x
-      exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy hyS => hx ((hconst y hy).mp hyS)
+      exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy hyS => hx ((hmem z x).mpr ((hconst y hy).mp ((hmem z y).mp hyS)))
     · rw [isOpen_iff_mem_nhds]
       intro x hx
       obtain ⟨U, hU, hxU, hconst⟩ := h z x
-      exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy => (hconst y hy).mpr hx
+      exact Filter.mem_of_superset (hU.mem_nhds hxU) fun y hy => (hmem z y).mpr ((hconst y hy).mpr ((hmem z x).mp hx))
   · intro h z x
-    by_cases hx : (realizationSet o z) x
-    · exact ⟨realizationSet o z, (h z).2, hx, fun y hy => ⟨fun _ => hx, fun _ => hy⟩⟩
+    by_cases hx : x ∈ realizationSet o z
+    · exact ⟨realizationSet o z, (h z).2, hx, fun y hy =>
+        ⟨fun _ => (hmem z x).mp hx, fun _ => (hmem z y).mp hy⟩⟩
     · exact ⟨(realizationSet o z)ᶜ, (h z).1.isOpen_compl, hx,
-        fun y hy => ⟨fun hy' => absurd hy' hy, fun hxc => absurd hxc hx⟩⟩
+        fun y hy => ⟨fun hy' => absurd ((hmem z y).mpr hy') hy,
+          fun hxc => absurd ((hmem z x).mpr hxc) hx⟩⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 

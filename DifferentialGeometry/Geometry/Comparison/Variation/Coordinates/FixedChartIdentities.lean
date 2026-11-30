@@ -956,7 +956,7 @@ lemma curvPart_eq_chartRiemannCLM
             F w.1.1 w.1.2 w.2.1 w.2.2 := by
       intro F
       simp only [Fintype.sum_prod_type]
-    congr 1
+    apply congrArg₂ (· - ·)
     · rw [hcollapse (fun i j p q => chartChristoffel (I := I) g x i j l y₀ * d₁ i *
           chartChristoffel (I := I) g x p q j y₀ * d₂ p * yc q)]
       rw [hcollapse (fun i j k m => yc i * d₁ j * d₂ k *
@@ -1285,7 +1285,8 @@ theorem mixed_partialFderivWithin_comm (Φ : ℝ × ℝ → E) (x t : ℝ) {J : 
     have hι : HasFDerivWithinAt (fun u : ℝ => (u, t)) (ContinuousLinearMap.inl ℝ ℝ ℝ) univ x :=
       (hasFDerivAt_prodMk_left x t).hasFDerivWithinAt
     have hmap : MapsTo (fun u : ℝ => (u, t)) univ S := fun u _ => hmem u t htJ
-    have hcomp := HasFDerivWithinAt.comp (x := x) hQ hι hmap
+    have hcomp := HasFDerivWithinAt.comp (g := fun z : ℝ × ℝ => fderivWithin ℝ Φ S z (0, 1))
+      (f := fun u : ℝ => (u, t)) (x := x) hQ hι hmap
     have h1 : fderivWithin ℝ (fun u : ℝ => fderivWithin ℝ Φ S (u, t) (0, 1)) univ x
         = (ev₂.comp D).comp (ContinuousLinearMap.inl ℝ ℝ ℝ) :=
       hcomp.fderivWithin uniqueDiffWithinAt_univ

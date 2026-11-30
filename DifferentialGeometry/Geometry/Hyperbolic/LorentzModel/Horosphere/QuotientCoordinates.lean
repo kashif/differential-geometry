@@ -37,7 +37,7 @@ private theorem contMDiff_horosphereCoordinateLift (ξ : BoundaryH (m + 1)) (c :
   let h : (TopologicalSpace.Opens.mk (Set.Ioi (0 : ℝ)) isOpen_Ioi) :=
     ⟨Real.exp (Real.log (poConfFactor (Nat.le_add_left 1 m) a ξ) - c), Real.exp_pos _⟩
   exact (HyperbolicAction.contMDiff_po_smul m ∞ a⁻¹).comp
-    ((Horospherical.coordsDiffeomorph m).symm.contMDiff.comp
+    ((Horospherical.coordsDiffeomorph m).symm.contMDiff.comp (f := fun z => (z, h))
       (contMDiff_id.prodMk (contMDiff_const (c := h))))
 
 private theorem horosphereCoordinateLift_mem (ξ : BoundaryH (m + 1)) (c : ℝ)

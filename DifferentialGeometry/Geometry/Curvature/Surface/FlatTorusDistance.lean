@@ -178,9 +178,8 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
       ∀ w w', ∃ w'', Ψ w'' = Ψ w' ∧ dist (Ψ w) (Ψ w') = dist w w'' := by
   have : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
   -- the pulled-back field
-  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun z => (k.inner (cov z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-    (E := E) (F := E) (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I cov z : E →L[ℝ] E)
+  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun z => (id (k.inner (cov z)) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+    (id (mfderiv 𝓘(ℝ, E) I cov z) : E →L[ℝ] E) (id (mfderiv 𝓘(ℝ, E) I cov z) : E →L[ℝ] E)
   have hsmooth : ContMDiff 𝓘(ℝ, E) I ∞ cov := hcov.contMDiff
   have hB : ContDiff ℝ 2 B := contDiffOn_univ.mp
     (contDiffOn_pullback_inner k hn (by decide : (2 : ℕ∞ω) + 1 ≤ (∞ : ℕ∞ω)) isOpen_univ
@@ -191,7 +190,7 @@ theorem exists_developing_cover_of_flat (hE : Module.finrank ℝ E = 2)
   have hpos : ∀ y v, v ≠ 0 → 0 < B y v v := fun y v hv =>
     k.pos (cov y) _ (fun h => hv (hinjd y (h.trans (map_zero _).symm)))
   let Gf : M → (E →L[ℝ] E) → (E →L[ℝ] E →L[ℝ] ℝ) := fun p D =>
-    (k.inner p : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E) D D
+    (id (k.inner p) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp D D
   have hperB : ∀ {w : E}, (∀ y, cov (y + w) = cov y) → ∀ y, B (y + w) = B y := by
     intro w hw y
     have h2 : (mfderiv 𝓘(ℝ, E) I cov (y + w) : E →L[ℝ] E) =

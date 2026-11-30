@@ -123,7 +123,8 @@ theorem exists_segment_lineCoordinate_zero
 omit [ProperSpace X] in
 theorem dimH_lineCoordinate_zero_le :
     dimH (univ : Set {x : X // lineCoordinate γ x = 0}) ≤ dimH (univ : Set X) := by
-  rw [← isometry_subtype_coe.dimH_image]
+  rw [← (show Isometry (Subtype.val : {x : X // lineCoordinate γ x = 0} → X) from
+    fun _ _ => rfl).dimH_image]
   exact dimH_mono (subset_univ _)
 
 include hs hγ hsegments in

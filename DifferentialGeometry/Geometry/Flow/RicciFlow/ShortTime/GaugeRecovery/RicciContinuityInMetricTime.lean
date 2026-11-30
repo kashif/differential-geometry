@@ -166,7 +166,7 @@ private lemma chartChristoffelBracket_continuous_of_hC2
             DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g_DT t) α i j) y := by
     funext t; rfl
   rw [heq]
-  refine ContinuousOn.sub (ContinuousOn.add ?_ ?_) ?_
+  refine ContinuousOn.fun_sub (ContinuousOn.add ?_ ?_) ?_
   · exact partialDeriv_chartGramOnE_continuous_of_hC2 (I := I) g_DT α i l j y s (h1 l j)
   · exact partialDeriv_chartGramOnE_continuous_of_hC2 (I := I) g_DT α j l i y s (h1 l i)
   · exact partialDeriv_chartGramOnE_continuous_of_hC2 (I := I) g_DT α l i j y s (h1 i j)
@@ -191,7 +191,7 @@ private lemma chartChristoffelBracketDeriv_continuous_of_hC2
               (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) (g_DT t) α i j)) y := by
     funext t; rfl
   rw [heq]
-  refine ContinuousOn.sub (ContinuousOn.add ?_ ?_) ?_
+  refine ContinuousOn.fun_sub (ContinuousOn.add ?_ ?_) ?_
   · exact partialDeriv_partialDeriv_chartGramOnE_continuous_of_hC2
       (I := I) g_DT α m i l j hy s (h2 l j)
   · exact partialDeriv_partialDeriv_chartGramOnE_continuous_of_hC2
@@ -230,10 +230,10 @@ private lemma partialDeriv_chartInvGramOnE_continuous_of_hC2
     intro t _
     exact partialDeriv_chartInvGramOnE_eq (I := I) (g_DT t) α y m k l hy
   refine ContinuousOn.congr ?_ heq
-  refine ContinuousOn.neg ?_
+  refine ContinuousOn.fun_neg ?_
   refine continuousOn_finsetSum _ (fun a _ => ?_)
   refine continuousOn_finsetSum _ (fun b _ => ?_)
-  refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
+  refine ContinuousOn.fun_mul (ContinuousOn.mul ?_ ?_) ?_
   · exact chartInvGramOnE_continuous_in_metric_at (I := I) g_DT α y s hentry hx k a
   · exact chartInvGramOnE_continuous_in_metric_at (I := I) g_DT α y s hentry hx b l
   · exact partialDeriv_chartGramOnE_continuous_of_hC2 (I := I) g_DT α m a b y s (h1 a b)
@@ -272,9 +272,9 @@ private lemma partialDeriv_chartChristoffel_continuous_of_hC2
     intro t _
     exact partialDeriv_chartChristoffel_eq (I := I) (g_DT t) α m i j k hy
   refine ContinuousOn.congr ?_ heq
-  refine ContinuousOn.mul continuousOn_const ?_
+  refine ContinuousOn.fun_mul continuousOn_const ?_
   refine continuousOn_finsetSum _ (fun l _ => ?_)
-  refine ContinuousOn.add (ContinuousOn.mul ?_ ?_) (ContinuousOn.mul ?_ ?_)
+  refine ContinuousOn.fun_add (ContinuousOn.mul ?_ ?_) (ContinuousOn.mul ?_ ?_)
   · exact partialDeriv_chartInvGramOnE_continuous_of_hC2
       (I := I) g_DT α m k l hy s hx h0 h1
   · exact chartChristoffelBracket_continuous_of_hC2 (I := I) g_DT α i j l y s h1
@@ -313,7 +313,7 @@ private lemma chartRiemannTensor_continuous_of_hC2
                   chartChristoffel (I := I) (g_DT t) α i j n y)) := by
     funext t; rw [chartRiemannTensor_def]
   rw [heq]
-  refine ContinuousOn.add (ContinuousOn.sub ?_ ?_) ?_
+  refine ContinuousOn.fun_add (ContinuousOn.sub ?_ ?_) ?_
   · exact partialDeriv_chartChristoffel_continuous_of_hC2
       (I := I) g_DT α j i k r hy s hx h0 h1 h2
   · exact partialDeriv_chartChristoffel_continuous_of_hC2
@@ -433,7 +433,7 @@ private lemma partialDeriv_chartDeTurckVFComp_continuous_of_hC2
   refine ContinuousOn.congr ?_ heq
   refine continuousOn_finsetSum _ (fun a _ => ?_)
   refine continuousOn_finsetSum _ (fun b _ => ?_)
-  refine ContinuousOn.add (ContinuousOn.mul ?_ ?_) (ContinuousOn.mul ?_ ?_)
+  refine ContinuousOn.fun_add (ContinuousOn.mul ?_ ?_) (ContinuousOn.mul ?_ ?_)
   · exact partialDeriv_chartInvGramOnE_continuous_of_hC2 (I := I) g_DT α m a b hy s hx h0 h1
   · exact (hΓ a b k).sub continuousOn_const
   · exact chartInvGramOnE_continuous_in_metric_at (I := I) g_DT α y s hentry hx a b
@@ -493,9 +493,9 @@ private lemma chartLieDeTurckComp_continuous_of_hC2
                   (DeTurckLinearization.chartDeTurckVFComp (I := I) (g_DT t) g_bg α k) y) := by
     funext t; rw [chartLieDeTurckComp_def]
   rw [heq]
-  refine ContinuousOn.add (ContinuousOn.add ?_ ?_) ?_
-  · exact continuousOn_finsetSum _ (fun k _ => (hVF k).mul (hgp k i j))
-  · exact continuousOn_finsetSum _ (fun k _ => (hgram k j).mul (hVFp i k))
+  refine ContinuousOn.fun_add (ContinuousOn.fun_add ?_ ?_) ?_
+  · exact continuousOn_finsetSum _ (fun k _ => (hVF k).fun_mul (hgp k i j))
+  · exact continuousOn_finsetSum _ (fun k _ => (hgram k j).fun_mul (hVFp i k))
   · exact continuousOn_finsetSum _ (fun k _ => (hgram i k).mul (hVFp j k))
 
 end RicciContinuityInMetric
@@ -579,7 +579,7 @@ private lemma jointDet_continuousOn
     funext q; rw [Matrix.det_apply]; simp [Units.smul_def]
   rw [hrewrite]
   refine continuousOn_finsetSum _ (fun σ _ => ?_)
-  refine ContinuousOn.mul continuousOn_const ?_
+  refine ContinuousOn.fun_mul continuousOn_const ?_
   exact continuousOn_finsetProd _ (fun k _ => hentry (σ k) k)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
@@ -603,7 +603,7 @@ private lemma jointAdjugate_continuousOn
     funext q; rw [Matrix.adjugate_apply, Matrix.det_apply]; simp [Units.smul_def]
   rw [hrewrite]
   refine continuousOn_finsetSum _ (fun σ _ => ?_)
-  refine ContinuousOn.mul continuousOn_const ?_
+  refine ContinuousOn.fun_mul continuousOn_const ?_
   refine continuousOn_finsetProd _ (fun k _ => ?_)
   by_cases hσk : σ k = j
   · have heq : (fun q : ℝ × M =>
@@ -663,7 +663,7 @@ private lemma jointInvGram_continuousOn
     congr 1
     exact Ring.inverse_eq_inv _
   refine ContinuousOn.congr ?_ hcongr
-  refine ContinuousOn.mul ?_ (jointAdjugate_continuousOn g_DT α Sp hentry i j)
+  refine ContinuousOn.fun_mul ?_ (jointAdjugate_continuousOn g_DT α Sp hentry i j)
   refine (jointDet_continuousOn g_DT α Sp hentry).inv₀ ?_
   intro q hq
   have hpos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g_DT q.1) α (hbase q hq)
@@ -749,7 +749,7 @@ private lemma jointInvGramPartial_continuousOn
     exact partialDeriv_chartInvGramOnE_eq (I := I) (g_DT q.1) α (extChartAt I α q.2) m k l
       (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) (hgood q hq))
   refine ContinuousOn.congr ?_ heq
-  refine ContinuousOn.neg ?_
+  refine ContinuousOn.fun_neg ?_
   refine continuousOn_finsetSum _ (fun a _ => ?_)
   refine continuousOn_finsetSum _ (fun b _ => ?_)
   exact ((jointInvGram_continuousOn g_DT α Sp hgood hentry k a).mul
@@ -787,9 +787,9 @@ private lemma jointChristoffel_continuousOn
                   (extChartAt I α q.2)) := by
     funext q; rw [chartChristoffel_def]
   rw [heq]
-  refine ContinuousOn.mul continuousOn_const ?_
+  refine ContinuousOn.fun_mul continuousOn_const ?_
   refine continuousOn_finsetSum _ (fun l _ => ?_)
-  refine ContinuousOn.mul ?_ ?_
+  refine ContinuousOn.fun_mul ?_ ?_
   · have hcongr : (fun q : ℝ × M => chartInvGramMatrix (I := I) (g_DT q.1) α
           ((extChartAt I α).symm (extChartAt I α q.2)) k l)
         = fun q : ℝ × M => chartInvGramOnE (I := I) (g_DT q.1) α k l (extChartAt I α q.2) := by
@@ -830,13 +830,13 @@ private lemma jointChristoffelPartial_continuousOn
     exact partialDeriv_chartChristoffel_eq (I := I) (g_DT q.1) α m i j k
       (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) (hgood q hq))
   refine ContinuousOn.congr ?_ heq
-  refine ContinuousOn.mul continuousOn_const ?_
+  refine ContinuousOn.fun_mul continuousOn_const ?_
   refine continuousOn_finsetSum _ (fun l _ => ?_)
   have hentry : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : ℝ × M => chartGramOnE (I := I) (g_DT q.1) α a b
         (extChartAt I α q.2)) Sp :=
     fun a b => jointGram_continuousOn g_DT α Sp h0 a b
-  refine ContinuousOn.add (ContinuousOn.mul ?_ ?_) (ContinuousOn.mul ?_ ?_)
+  refine ContinuousOn.fun_add (ContinuousOn.mul ?_ ?_) (ContinuousOn.mul ?_ ?_)
   · exact jointInvGramPartial_continuousOn g_DT α Sp hgood h0 h1 m k l
   · exact jointChartChristoffelBracket_continuousOn g_DT α Sp h1 i j l
   · exact jointInvGram_continuousOn g_DT α Sp hgood hentry k l
@@ -873,7 +873,7 @@ private lemma jointRiemann_continuousOn
                   chartChristoffel (I := I) (g_DT q.1) α i j n (extChartAt I α q.2))) := by
     funext q; rw [chartRiemannTensor_def]
   rw [heq]
-  refine ContinuousOn.add (ContinuousOn.sub ?_ ?_) ?_
+  refine ContinuousOn.fun_add (ContinuousOn.sub ?_ ?_) ?_
   · exact jointChristoffelPartial_continuousOn g_DT α Sp hgood h0 h1 h2 j i k r
   · exact jointChristoffelPartial_continuousOn g_DT α Sp hgood h0 h1 h2 k i j r
   · refine continuousOn_finsetSum _ (fun n _ => ?_)
@@ -1352,7 +1352,7 @@ theorem ricci_continuous_in_metric_time
     funext s; exact hbridge s]
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun k _ => ?_)
-  refine ContinuousOn.mul continuousOn_const ?_
+  refine ContinuousOn.fun_mul continuousOn_const ?_
   exact chartRicciTensor_continuous_of_hC2 (I := I) g_DT x i k hx_int (Set.Icc 0 T)
     hx_base h0 h1 h2
 
@@ -1511,7 +1511,7 @@ theorem lieDeriv_deTurckVF_continuous_in_metric_time
     funext s; exact hbridge s]
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
-  refine ContinuousOn.mul continuousOn_const ?_
+  refine ContinuousOn.fun_mul continuousOn_const ?_
   exact chartLieDeTurckComp_continuous_of_hC2 (I := I) g_DT g_bg x i j hx_int (Set.Icc 0 T)
     hx_base h0 h1 h2
 

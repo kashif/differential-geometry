@@ -38,7 +38,7 @@ theorem riemann_pullback_hasDerivWithinAt
   have hCml := e.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt (t : ℝ) hRm
   have h := hCml.continuousMultilinearMap_apply (fun q : Fin 4 => hι (v q))
   refine h.congr_deriv ?_
-  congr 1
+  refine congrArg₂ (· + ·) rfl ?_
   apply Finset.sum_congr rfl
   intro q _
   change S.base.rm04 (t : ℝ) x _ = S.base.rm04 (t : ℝ) x _

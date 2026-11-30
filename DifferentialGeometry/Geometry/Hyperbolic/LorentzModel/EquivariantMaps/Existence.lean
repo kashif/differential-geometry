@@ -314,7 +314,7 @@ theorem exists_fixed_point_of_finite_subgroup (hn : 1 ≤ n) (F : Subgroup (PO n
       rw [← hd, ← Subgroup.coe_mul]
       exact cosh_dist_le_energy hn F _ _
   have hfix : ∀ f₀ : ↥F, ((f₀ : PO n 1)) • y = y := fun f₀ =>
-    huniq _ _ (fun z => (hinv f₀).symm ▸ hyglobal z) hyglobal
+    huniq _ _ (fun z => (hinv f₀).le.trans (hyglobal z)) hyglobal
   exact ⟨y, fun g hg => hfix ⟨g, hg⟩, fun f₀ => by
     have h := hyC f₀
     rwa [hDdef] at h⟩

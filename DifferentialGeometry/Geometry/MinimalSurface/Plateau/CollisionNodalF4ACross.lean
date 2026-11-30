@@ -42,7 +42,7 @@ theorem exists_injOn_ball_of_injective_fderiv_F4A {X : ℂ → E} {z : ℂ}
   have hg : ContDiffAt ℝ 1 (fun w => P (X w)) z := P.contDiff.contDiffAt.comp z hX
   have hstrict : HasStrictFDerivAt (fun w => P (X w))
       ((ContinuousLinearEquiv.refl ℝ ℂ : ℂ →L[ℝ] ℂ)) z := by
-    have h1 := hg.hasStrictFDerivAt (by norm_num)
+    have h1 := hg.hasStrictFDerivAt_fderiv (by norm_num)
     have h2 : fderiv ℝ (fun w => P (X w)) z = P.comp (fderiv ℝ X z) :=
       (P.hasFDerivAt.comp z (hX.differentiableAt (by norm_num)).hasFDerivAt).fderiv
     rw [h2, hPL] at h1
@@ -109,8 +109,8 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
   let P : ℂ × ℂ →L[ℝ] E := (fderiv ℝ X a).coprod (-(fderiv ℝ X b))
   let f : ℂ × ℂ → E := fun p => X p.1 - X p.2
   have hf : ContDiffOn ℝ ∞ f (s ×ˢ s) :=
-    (hX.comp contDiff_fst.contDiffOn (fun p hp => hp.1)).sub
-      (hX.comp contDiff_snd.contDiffOn (fun p hp => hp.2))
+    (hX.comp contDiff_fst.contDiffOn (fun (p : ℂ × ℂ) (hp : p ∈ s ×ˢ s) => hp.1)).sub
+      (hX.comp contDiff_snd.contDiffOn (fun (p : ℂ × ℂ) (hp : p ∈ s ×ˢ s) => hp.2))
   have hXa : HasFDerivAt X (fderiv ℝ X a) a :=
     ((hX.contDiffAt (hs.mem_nhds ha)).differentiableAt (by norm_num)).hasFDerivAt
   have hXb : HasFDerivAt X (fderiv ℝ X b) b :=
@@ -213,6 +213,7 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
     ((hX.contDiffAt (hs.mem_nhds hb)).of_le (by norm_num)) hDb
   have hγcont : ContinuousAt γ 0 := (hγsmooth 0 h0T0).continuousAt
   have hnbhd : {t : ℝ | ((0 : E), (t₀ + t) • κ) ∈ ε.target ∧ (γ t).2 ∈ ball b rb} ∈ 𝓝 (0 : ℝ) := by
+    rw [Set.ofPred_and]
     refine Filter.inter_mem (hT0open.mem_nhds h0T0) ?_
     have hc2 : ContinuousAt (fun t => (γ t).2) 0 := continuous_snd.continuousAt.comp hγcont
     have hball : ball b rb ∈ 𝓝 ((γ 0).2) := by
@@ -263,14 +264,16 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
     have hh : HasDerivAt (fun s : ℝ => sg m * s) (sg m) 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).const_mul (sg m)
     have hg : HasDerivAt γ u (sg m * 0) := by rw [mul_zero]; exact hγd
-    exact hg.scomp (0 : ℝ) hh
+    exact hg.scomp (h := fun s : ℝ => sg m * s) (0 : ℝ) hh
   have hderiv1 : ∀ m, HasDerivAt (fun s : ℝ => (γ (sg m * s)).1) (sg m • u.1) 0 := by
     intro m
-    have := (hasFDerivAt_fst (𝕜 := ℝ) (p := (γ (sg m * 0)))).comp_hasDerivAt (0 : ℝ) (hderiv m)
+    have := (hasFDerivAt_fst (𝕜 := ℝ) (p := (γ (sg m * 0)))).comp_hasDerivAt
+      (f := fun s : ℝ => γ (sg m * s)) (0 : ℝ) (hderiv m)
     exact this
   have hderiv2 : ∀ m, HasDerivAt (fun s : ℝ => (γ (sg m * s)).2) (sg m • u.2) 0 := by
     intro m
-    have := (hasFDerivAt_snd (𝕜 := ℝ) (p := (γ (sg m * 0)))).comp_hasDerivAt (0 : ℝ) (hderiv m)
+    have := (hasFDerivAt_snd (𝕜 := ℝ) (p := (γ (sg m * 0)))).comp_hasDerivAt
+      (f := fun s : ℝ => γ (sg m * s)) (0 : ℝ) (hderiv m)
     exact this
   -- 选 `r₂`
   have hκn : 0 < ‖κ‖ := norm_pos_iff.mpr hκ0
@@ -400,7 +403,7 @@ theorem transverse_collision_arcs_F4A (hd3 : Module.finrank ℝ E = 3)
       · simp only [hsg1, neg_mul, one_mul, neg_neg, hγt]
       · simp only [hsg1, neg_mul, one_mul, neg_neg, hγt]
   · intro z' hz' w' hw' hXzw hz'a
-    exact hδ₃h ((hdist z' hz' w' hw').trans_le hr₂δ₃)
+    exact @hδ₃h (z', w') ((hdist z' hz' w' hw').trans_le hr₂δ₃)
   · intro m t ht
     have hmem : γ (sg m * t) ∈ ε.source := ε.map_target (hIS _ (hsgIcc m t ht)).1
     exact ⟨(hεU hmem).1, (hεU hmem).2⟩

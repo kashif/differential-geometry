@@ -40,7 +40,7 @@ private theorem riemannianEDistOf_restrictOpen_le_pathELength
   have hδ : CMDiff 1 δ := hf
   change riemannianEDist I x y ≤ _
   rw [riemannianEDist]
-  refine (biInf_le _ hδ).trans_eq ?_
+  refine (iInf₂_le δ hδ).trans_eq ?_
   have hint : (∫⁻ t, ‖mfderiv% δ t 1‖ₑ) =
       ∫⁻ t, ‖mfderiv% (δ.map continuous_subtype_val) t 1‖ₑ := by
     apply lintegral_congr

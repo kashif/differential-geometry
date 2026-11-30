@@ -352,7 +352,7 @@ theorem rmReactionInFrame_eq_rmReactionDown
         DifferentialGeometry.Geometry.Curvature.rm04Comp (I := I) (Rm04 t) frame x a b c d) := by
   classical
   unfold rmReactionInFrame rmReactionDown
-  congr 1
+  apply congrArg (fun s : Real => 4 * s)
   refine Finset.sum_congr rfl fun a _ => ?_
   refine Finset.sum_congr rfl fun b _ => ?_
   refine Finset.sum_congr rfl fun c _ => ?_

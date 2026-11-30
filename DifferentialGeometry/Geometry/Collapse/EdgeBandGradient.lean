@@ -47,8 +47,8 @@ private theorem edgeVertical_anchor {A : Set M} {p x a : M} {Q : M → WithLp 2 
       |dist x a - Δ / 40| ≤ 2 * τ * Δ := by
   have hxp : dist x p < 15 * Δ := hx
   have hap : dist a p < 20 * Δ := ha
-  have hx70 : x ∈ ball p (70 * Δ) := by change dist x p < _; linarith only [hxp, hΔpos]
-  have ha70 : a ∈ ball p (70 * Δ) := by change dist a p < _; linarith only [hap, hΔpos]
+  have hx70 : x ∈ ball p (70 * Δ) := by change dist x p < 70 * Δ; linarith only [hxp, hΔpos]
+  have ha70 : a ∈ ball p (70 * Δ) := by change dist a p < 70 * Δ; linarith only [hap, hΔpos]
   have hbx := coarseBorder_abs_infDist_sub_height_le hΔpos hτsmall hQp hdist hheight hpA
     hborder hbordercover hx70
   have hba := coarseBorder_abs_infDist_sub_height_le hΔpos hτsmall hQp hdist hheight hpA

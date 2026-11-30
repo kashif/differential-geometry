@@ -45,8 +45,11 @@ theorem MetricFamilySmoothOn.aemeasurable_metricQuadratic_mfderiv
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))) (μ.restrict Ω) := by
   apply Manifold.aemeasurable_continuous_tangentMap hΩ γ hγ hd
     (fun p => (g (τ p.1)).inner p.2.proj p.2.2 p.2.2)
-  exact hg.metricQuadratic_continuousOn_carrier.comp
-    ((hτ.comp continuous_fst.continuousOn (fun p hp => hp.1)).prodMk
-      continuous_snd.continuousOn) (fun p hp => ⟨hclock hp.1, mem_univ _⟩)
+  have hτ' := hτ.comp continuous_fst.continuousOn
+    (fun (p : ℝ × TangentBundle I M) (hp : p ∈ Ω ×ˢ univ) => hp.1)
+  have hcomp := hg.metricQuadratic_continuousOn_carrier.comp
+    (hτ'.prodMk continuous_snd.continuousOn)
+    (fun (p : ℝ × TangentBundle I M) (hp : p ∈ Ω ×ˢ univ) => ⟨hclock hp.1, mem_univ _⟩)
+  exact hcomp
 
 end DifferentialGeometry.Geometry.Curvature

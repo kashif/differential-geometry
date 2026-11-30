@@ -858,7 +858,7 @@ private theorem tangent_exists_local_upper_support
         have h1 : s - y < min δ₁ δ₂ / n := lt_of_lt_of_le (by linarith [hy.1]) hεδ
         have h2 := mul_lt_mul_of_pos_left h1 hn
         rwa [hndiv] at h2
-      have hres := hP₂ (by
+      have hres := hP₂ (y := n * (s - y)) (by
         rw [Real.dist_eq, sub_zero, abs_of_pos hh0]
         exact lt_of_lt_of_le hlt2 (min_le_right _ _)) hh0
       rw [hgeone, tangent_gInner_smul_right,
@@ -872,7 +872,7 @@ private theorem tangent_exists_local_upper_support
         have h1 : y - s < min δ₁ δ₂ / n := lt_of_lt_of_le (by linarith [hy.2]) hεδ
         have h2 := mul_lt_mul_of_pos_left h1 hn
         rwa [hndiv] at h2
-      have hres := hP₁ (by
+      have hres := hP₁ (y := n * (y - s)) (by
         rw [Real.dist_eq, sub_zero, abs_of_pos hh0]
         exact lt_of_lt_of_le hlt2 (min_le_left _ _)) hh0
       rw [hgeoe, show n⁻¹ * (n * (y - s)) + (s - r) = y - r by

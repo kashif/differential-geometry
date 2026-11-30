@@ -141,8 +141,8 @@ private theorem local_trivialization_of_parallel_transport
         ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, F)) ∞
         (fun q : U × F => (((1 : ℝ), q.1), q.2)) :=
       (contMDiff_const.prodMk contMDiff_fst).prodMk contMDiff_snd
-    have h := (hTi e).comp harg.contMDiffOn
-      (fun q hq => ⟨hone, by rw [hΓ₁]; exact hq⟩)
+    have h := (hTi e).comp (harg.contMDiffOn (s := {q : U × F | (q.1 : M) ∈ e.baseSet}))
+      (fun q (hq : q ∈ {q : U × F | (q.1 : M) ∈ e.baseSet}) => ⟨hone, by rw [hΓ₁]; exact hq⟩)
     apply contMDiffOn_fixed_fiber (F := F) (I := I)
     apply h.congr
     intro q hq

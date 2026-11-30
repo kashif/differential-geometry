@@ -440,10 +440,9 @@ lemma secondVariationBoundaryDensity_continuousOn
   have hsecond : ContinuousOn
       (fun t : ℝ => secondEnergyDensity (I := I) g f 0 t / 2)
       (Set.Icc 0 L) := by
-    have hslice : Continuous
-        (fun t : ℝ => secondEnergyDensity (I := I) g f 0 t) :=
+    have hslice :=
       (secondEnergyDensity_contDiff (I := I) (M := M) g f hf).continuous.comp
-        (continuous_const.prodMk continuous_id)
+        ((continuous_const (y := (0 : ℝ))).prodMk continuous_id)
     exact hslice.continuousOn.div_const 2
   have hindex := centralVariation_indexFormIntegrand_continuousOn
     (I := I) (M := M) g f hf L

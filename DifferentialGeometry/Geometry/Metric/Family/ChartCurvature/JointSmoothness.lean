@@ -138,7 +138,7 @@ lemma chartInvGramOnE_joint_contDiffAt {S : Set ℝ}
             (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α ((extChartAt I α).symm p.2)).adjugate) k l = _
     rw [Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv]
   rw [hcongr]
-  exact ((contDiffAt_inv _ hdet_ne).comp (s₀, y₀) hdet).mul (hadj k l)
+  exact (hdet.inv hdet_ne).mul (hadj k l)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartChristoffelBracket_joint_contDiffAt {S : Set ℝ}

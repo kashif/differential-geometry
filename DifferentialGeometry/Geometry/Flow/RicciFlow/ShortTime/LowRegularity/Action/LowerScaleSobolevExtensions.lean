@@ -747,8 +747,8 @@ theorem exists_firstOrderAction_spectralSobolev_difference_bounds
     intro W
     exact congrFun hfun W
   constructor
-  · rwa [← hHi]
-  · rwa [← hLo]
+  · rw [← hHi]; exact hDhi'
+  · rw [← hLo]; exact hDlo'
 
 end IntrinsicSpectral
 end RicciFlow

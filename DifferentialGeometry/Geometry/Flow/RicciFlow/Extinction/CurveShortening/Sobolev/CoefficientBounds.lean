@@ -354,15 +354,6 @@ private theorem ambientFirstJet_eq_initialJet
   intro g₀ f₀ J K
   change circleFirstJet g₀ _ = circleFirstJet g₀ _
   congr 1
-  apply PiLp.ext
-  intro i
-  change ccTensorToHs g₀ 0 (1 + 1) (ambientCoordinateCc c₀ g e he i) =
-    tensorHsCongrL g₀ 0 0
-      (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)
-      (tensorHsInclusion
-        (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-        (ccTensorToHs g₀ 0 (((1 : ℕ) : ℝ) + 2) (ambientCoordinateCc c₀ g e he i)))
-  rw [tensorHsInclusion_ccTensorToHs, tensorHsCongrL_ccTensorToHs]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem ambientFirstJet_eq_higher_initialJet

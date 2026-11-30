@@ -93,7 +93,7 @@ theorem exists_common_shortening_angle_pattern
       · subst κ
         simp only [comparisonAngleNegCurvature_zero, comparisonAngle]
         apply ContinuousAt.arccos
-        apply ContinuousAt.div
+        apply ContinuousAt.div₀
         · fun_prop
         · fun_prop
         · exact (mul_pos (mul_pos (by norm_num) (dist_pos.mpr (hne i)))

@@ -134,6 +134,7 @@ theorem contMDiff_axisOffCoreFlow :
   apply (Manifold.contMDiff_subtypeVal_comp_iff O _).mp
   exact (contMDiff_quotientAxisRadialFlow m Γ ξ η hne hpair
     (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))).comp
+      (f := fun z : O × ℝ => (z.1.val, z.2))
       ((contMDiff_subtype_val.comp contMDiff_fst).prodMk contMDiff_snd)
 
 private theorem contMDiff_axisOffCoreFlow_curve (z : O) :
@@ -142,7 +143,8 @@ private theorem contMDiff_axisOffCoreFlow_curve (z : O) :
   have hp : ContMDiff 𝓘(ℝ, ℝ) ((I).prod 𝓘(ℝ, ℝ)) ∞ (fun t : ℝ => (z.val, t)) :=
     contMDiff_const.prodMk contMDiff_id
   exact (contMDiff_quotientAxisRadialFlow m Γ ξ η hne hpair
-    (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))).comp hp
+    (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))).comp
+      (f := fun t : ℝ => (z.val, t)) hp
 
 theorem surjective_mfderiv_axisLogSinhRadius (z : O) :
     Function.Surjective (mfderiv I 𝓘(ℝ, ℝ) τ z) := by
@@ -235,7 +237,8 @@ private theorem contMDiff_axisFiberRetraction : ContMDiff I J ∞ (axisFiberRetr
   have hp : ContMDiff I ((I).prod 𝓘(ℝ, ℝ)) ∞ (fun z : O => (z.val, -τ z)) :=
     contMDiff_subtype_val.prodMk (contMDiff_axisLogSinhRadius m Γ ξ η hne hpair).neg
   exact (contMDiff_quotientAxisRadialFlow m Γ ξ η hne hpair
-    (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))).comp hp
+    (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))).comp
+      (f := fun z : O => (z.val, -τ z)) hp
 
 private theorem contMDiff_sectionFlow :
     ContMDiff ((J).prod 𝓘(ℝ, ℝ)) I ∞
@@ -245,7 +248,8 @@ private theorem contMDiff_sectionFlow :
       (fun z : S × ℝ => (z.1.val, z.2)) :=
     ((contMDiff_axisSection_inclusion m Γ ξ η hne hpair).comp contMDiff_fst).prodMk contMDiff_snd
   exact (contMDiff_quotientAxisRadialFlow m Γ ξ η hne hpair
-    (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))).comp hp
+    (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))).comp
+      (f := fun z : S × ℝ => (z.1.val, z.2)) hp
 
 def axisProductDiffeomorph : O ≃ₘ⟮I, (J).prod 𝓘(ℝ, ℝ)⟯ S × ℝ where
   toFun z := ((axisSectionFiberDiffeomorph m Γ ξ η hne hpair).symm

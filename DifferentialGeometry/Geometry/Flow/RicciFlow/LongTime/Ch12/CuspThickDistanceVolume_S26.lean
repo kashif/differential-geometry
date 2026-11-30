@@ -59,7 +59,7 @@ theorem cusp_measure_le_torusArea_exp_mul_S26 (Hc : HyperbolicCusp) {S : Set (To
     _ ≤ ENNReal.ofReal (Real.exp (-a)) *
           (riemannianVolumeMeasure torusModel Torus Hc.torusMetric univ * volume (Ioo a b)) := by
         gcongr
-        exact Measure.prod_prod_le _ _
+        exact (Measure.prod_prod _ _).le
     _ = riemannianVolumeMeasure torusModel Torus Hc.torusMetric univ *
           ENNReal.ofReal (Real.exp (-a)) * ENNReal.ofReal (b - a) := by
         rw [Real.volume_Ioo]
@@ -121,7 +121,7 @@ theorem volume_cuspMap_image_le_S26 {S : Set (Torus × ℝ)}
   have hKm : MeasurableSet KS := measurableSet_cuspAngleSet hS
   have hΨ : ContMDiffOn 𝓘(ℝ, E₃) (𝓡 3) 1 (T.cuspMap i ∘ cuspAngleParam) U :=
     ((T.cuspEmbedding i).contMDiff.of_le (by exact_mod_cast le_top)).comp_contMDiffOn
-      ((contMDiffOn_cuspAngleParam.mono fun v (hv : 0 < v 2) => hv.le).of_le
+      ((contMDiffOn_cuspAngleParam.mono fun v (hv : v ∈ U) => by exact (show (0 : ℝ) < v 2 from hv).le).of_le
         (by exact_mod_cast le_top))
   have hinj : InjOn (T.cuspMap i ∘ cuspAngleParam) KS := by
     intro v hv v' hv' h

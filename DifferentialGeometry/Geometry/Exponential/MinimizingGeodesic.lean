@@ -1653,8 +1653,7 @@ theorem broken_minimizer_velocity_match
     have hη'0 : HasDerivAt ηf 1 0 := by
       have h1 : HasDerivAt (fun s : ℝ => s / ρ) (1 / ρ) 0 := by
         simpa using (hasDerivAt_id (0 : ℝ)).div_const ρ
-      have h2 : HasDerivAt Real.sin (Real.cos (0 / ρ)) (0 / ρ) := Real.hasDerivAt_sin _
-      have h4 := ((h2.comp 0 h1).const_mul ρ)
+      have h4 := h1.sin.const_mul ρ
       simp only [Real.cos_zero, zero_div, one_mul] at h4
       have hρinv : ρ * (1 / ρ) = 1 := by
         field_simp

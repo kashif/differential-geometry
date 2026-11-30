@@ -208,19 +208,22 @@ theorem plane_no_fourth_point_SMR (D : EuclideanSpace ℝ (Fin 2))
   refine not_four_points_plane_five_SMR (e := 19 / 25) le_rfl
     ![!₂[0, 0], !₂[5, 0], !₂[5 / 2, 5 * Real.sqrt 3 / 2], D] (fun i j hij => ?_)
   fin_cases i <;> fin_cases j <;>
-    first
-      | exact absurd rfl hij
-      | exact mk5 _ _ dAB
-      | exact mk5 _ _ (by rw [dist_comm]; exact dAB)
-      | exact mk5 _ _ dAC
-      | exact mk5 _ _ (by rw [dist_comm]; exact dAC)
-      | exact mk5 _ _ dBC
-      | exact mk5 _ _ (by rw [dist_comm]; exact dBC)
-      | exact mk _ _ hA
-      | exact mk _ _ (by rw [dist_comm]; exact hA)
-      | exact mk _ _ hB
-      | exact mk _ _ (by rw [dist_comm]; exact hB)
-      | exact mk _ _ hC
-      | exact mk _ _ (by rw [dist_comm]; exact hC)
+    dsimp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  · exact absurd rfl hij
+  · exact mk5 _ _ dAB
+  · exact mk5 _ _ dAC
+  · rw [dist_comm]; exact mk _ _ hA
+  · rw [dist_comm]; exact mk5 _ _ dAB
+  · exact absurd rfl hij
+  · exact mk5 _ _ dBC
+  · rw [dist_comm]; exact mk _ _ hB
+  · rw [dist_comm]; exact mk5 _ _ dAC
+  · rw [dist_comm]; exact mk5 _ _ dBC
+  · exact absurd rfl hij
+  · rw [dist_comm]; exact mk _ _ hC
+  · exact mk _ _ hA
+  · exact mk _ _ hB
+  · exact mk _ _ hC
+  · exact absurd rfl hij
 
 end GC.MetricGeometry

@@ -261,9 +261,7 @@ theorem dist_lt_rIn_of_chartRadiusSq_lt
       (toEuclidean (E := E)).symm.toContinuousLinearMap]
   have hgap : 0 < b.rIn - dist (extChartAt I a c) (extChartAt I a a) :=
     sub_pos.mpr hc_dist
-  have hs : 0 < s := by
-    dsimp [s]
-    positivity
+  have hs : 0 < s := div_pos hgap (mul_pos (by norm_num) hC)
   have hxc_eucl : ‖(toEuclidean (E := E))
       (extChartAt I a x - extChartAt I a c)‖ < s := by
     apply (sq_lt_sq₀ (norm_nonneg _) hs.le).mp

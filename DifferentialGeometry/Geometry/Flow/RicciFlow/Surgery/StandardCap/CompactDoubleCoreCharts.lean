@@ -46,7 +46,8 @@ theorem compactDoubleCorePartialDiffeomorph_source
 theorem compactDoubleCorePartialDiffeomorph_target
     (north : S3) (R : ℝ) :
     (compactDoubleCorePartialDiffeomorph north R).target =
-      compactDoubleCapMap north R '' Metric.ball 0 (R - 2) := rfl
+      compactDoubleCapMap north R '' Metric.ball 0 (R - 2) :=
+  congrArg (· '' Metric.ball 0 (R - 2)) (funext (compactDoubleCorePartialDiffeomorph_apply north R))
 
 theorem compactDoubleCorePartialDiffeomorph_mfderiv
     (north : S3) (R : ℝ) (x : E3) :

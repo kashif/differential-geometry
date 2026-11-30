@@ -994,7 +994,8 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
           simp only [zero_smul, zero_add]
           rw [DifferentialGeometry.Analysis.ODE.curveAt_zero]
           rfl
-    rw [hexpand, hunitFlow, hzB, hAz, hpair, hh]
+    rw [hexpand, hunitFlow]
+    simp only [hzB, hAz, hpair, hh]
     ring
 
 theorem exists_global_product_diffeomorph_from_parallel_unit_section

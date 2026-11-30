@@ -343,7 +343,8 @@ private theorem chartLaplacian_contDiffAt_prod
     have hf' : ContDiffAt ℝ ∞ (Function.uncurry
         (fun (p : P × E) => fun (z : E) => chartVossWeylIntegrand (I := I) g α (f p.1) i z))
         ((p₀, y), y) := by
-      exact (hintegrand i y hy).comp ((p₀, y), y) hproj
+      have h := (hintegrand i y hy).comp ((p₀, y), y) hproj
+      exact h
     have hg : ContDiffAt ℝ ∞ (fun p : P × E => p.2) (p₀, y) := contDiffAt_snd
     have hfd := ContDiffAt.fderiv
       (f := fun (p : P × E) => fun (z : E) => chartVossWeylIntegrand (I := I) g α (f p.1) i z)

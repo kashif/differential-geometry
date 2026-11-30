@@ -120,15 +120,11 @@ private theorem warped_inner_deriv
   have hfc : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun x => f x ^ 2 * b * c) p.1 :=
     (((hf.pow 2).mul contMDiff_const).mul contMDiff_const).mdifferentiable (by simp) p.1
   have hfirst := mvfderiv_fst_apply p (hg.add hfc) v
-  change mvfderiv (I.prod 𝓘(ℝ, ℝ))
-      (fun z : M × ℝ => g.inner z.1 (Y z.1) (Z z.1) + f z.1 ^ 2 * b * c) p v =
-    mvfderiv I (fun x => g.inner x (Y x) (Z x) + f x ^ 2 * b * c) p.1 v.1 at hfirst
+  simp only [Pi.add_def] at hfirst
   rw [hfirst]
   have hadd := congrArg (fun L : TangentSpace I p.1 →L[ℝ] ℝ => L v.1)
     (mvfderiv_add hg hfc)
-  change mvfderiv I (fun x => g.inner x (Y x) (Z x) + f x ^ 2 * b * c) p.1 v.1 =
-    mvfderiv I (fun x => g.inner x (Y x) (Z x)) p.1 v.1 +
-      mvfderiv I (fun x => f x ^ 2 * b * c) p.1 v.1 at hadd
+  simp only [Pi.add_def, ContinuousLinearMap.add_apply] at hadd
   rw [hadd]
   exact congrArg (fun q : ℝ =>
     mvfderiv I (fun x => g.inner x (Y x) (Z x)) p.1 v.1 + q)

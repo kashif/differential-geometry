@@ -86,11 +86,17 @@ private theorem hasDerivAt_deriv_setIntegral_of_smooth
       rw [MeasureTheory.Measure.Subtype.volume_univ hK.measurableSet.nullMeasurableSet]
       exact hK.measure_lt_top }
   have hc : ContinuousOn (fun p : ℝ × K => f (p.1, p.2)) (T ×ˢ univ) :=
-    hf.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
+    hf.continuousOn.comp (f := fun p : ℝ × K => (p.1, (p.2 : ℂ)))
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
+      (fun p (hp : p ∈ T ×ˢ univ) => hsub (Set.mk_mem_prod hp.1 p.2.property))
   have hc1 : ContinuousOn (fun p : ℝ × K => D1 (p.1, p.2)) (T ×ˢ univ) :=
-    hD1.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
+    hD1.continuousOn.comp (f := fun p : ℝ × K => (p.1, (p.2 : ℂ)))
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
+      (fun p (hp : p ∈ T ×ˢ univ) => hsub (Set.mk_mem_prod hp.1 p.2.property))
   have hc2 : ContinuousOn (fun p : ℝ × K => D2 (p.1, p.2)) (T ×ˢ univ) :=
-    hD2.continuousOn.comp (by fun_prop) (fun p hp => hsub ⟨hp.1, p.2.property⟩)
+    hD2.continuousOn.comp (f := fun p : ℝ × K => (p.1, (p.2 : ℂ)))
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
+      (fun p (hp : p ∈ T ×ˢ univ) => hsub (Set.mk_mem_prod hp.1 p.2.property))
   have hfirst (t : ℝ) (ht : t ∈ T) :
       HasDerivAt (fun s => ∫ z : K, f (s, z)) (∫ z : K, D1 (t, z)) t :=
     hasDerivAt_integral_compactOn_scalar volume hT

@@ -117,11 +117,11 @@ theorem exists_local_distance_approximation (g : SmoothRiemannianMetric I M)
   have hlip := abs_sub_le_seminorm_of_eventually_increment_le N (convex_ball _ _) hcont hdini
   refine ⟨(chartAt H b).source ∩ φ ⁻¹' Metric.ball (φ b) (ρ₀ / 2) ∩ Metric.ball b r₁,
     ((isOpen_extChartAt_preimage b Metric.isOpen_ball).inter Metric.isOpen_ball),
-    ⟨⟨mem_chart_source H b, Metric.mem_ball_self (by positivity)⟩, Metric.mem_ball_self hr₁⟩,
+    ⟨⟨mem_chart_source H b, Metric.mem_ball_self (half_pos hρ₀)⟩, Metric.mem_ball_self hr₁⟩,
     ?_, ?_, ?_⟩
   · intro x hx
     have hxs : x ∈ φ.source := by rw [hφ, extChartAt_source]; exact hx.1.1
-    have hmem : φ x ∈ B := Metric.ball_subset_ball (by linarith) hx.1.2
+    have hmem : φ x ∈ B := Metric.ball_subset_ball (half_le_self hρ₀.le) hx.1.2
     have := (hball hmem).2
     rw [Set.mem_preimage, φ.left_inv hxs] at this
     exact this.1

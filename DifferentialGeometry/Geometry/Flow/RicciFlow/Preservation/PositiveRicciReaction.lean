@@ -372,7 +372,7 @@ theorem exists_nullOrthonormalBasis3At
   let _ := innerProductSpace
   let e0 : TangentSpace I x := (‖v‖)⁻¹ • v
   let f : Fin 3 -> TangentSpace I x := fun i => if i = 0 then e0 else 0
-  let s : Set (Fin 3) := fun i => i = 0
+  let s : Set (Fin 3) := {i | i = 0}
   have hvnorm : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
   have he0_norm : ‖e0‖ = 1 := by
     dsimp [e0]

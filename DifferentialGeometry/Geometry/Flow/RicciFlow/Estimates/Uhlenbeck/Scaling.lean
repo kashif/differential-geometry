@@ -30,7 +30,7 @@ theorem ricci_ode_parabolic_scaling
   let _ : NormedSpace ℝ (TangentSpace I x) := Tensor0SBundle.tangentSpaceNormedSpace x
   have ha : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
-  have hd := (hZ.scomp s ha.hasDerivWithinAt (fun _ hr => hr)).const_smul (Real.sqrt c)⁻¹
+  have hd := (hZ.scomp s ha.hasDerivWithinAt (fun _ (hr : _ ∈ {r | parabolicTime τ c r ∈ J}) => hr)).const_smul (Real.sqrt c)⁻¹
   exact hd.congr_deriv (by
     simp only [ricciSharp_scaleMetric, smul_apply, map_smul, smul_smul, mul_comm])
 
@@ -140,7 +140,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_parabolic_
   intro hR
   have htime : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
-  have h := (hR.scomp s htime.hasDerivWithinAt (fun _ hr => hr)).const_smul c⁻¹
+  have h := (hR.scomp s htime.hasDerivWithinAt (fun _ (hr : _ ∈ {r | parabolicTime τ c r ∈ J}) => hr)).const_smul c⁻¹
   apply (h.congr_deriv (smul_smul _ _ _)).congr
   · intro r _
     exact traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc (g (parabolicTime τ c r)) x
@@ -302,7 +302,7 @@ private theorem metric_evolution_scale (g : ℝ → SmoothRiemannianMetric I M) 
   intro h
   have htime : HasDerivAt (fun r => parabolicTime τ c r) c⁻¹ s := by
     simpa only [parabolicTime, one_div, id_eq] using ((hasDerivAt_id s).div_const c).const_add τ
-  have hd := (h.scomp s htime.hasDerivWithinAt (fun _ hr => hr)).const_smul c⁻¹
+  have hd := (h.scomp s htime.hasDerivWithinAt (fun _ (hr : _ ∈ {r | parabolicTime τ c r ∈ J}) => hr)).const_smul c⁻¹
   have heq : c⁻¹ • c⁻¹ •
       (metricLap (F := F) (g (parabolicTime τ c s)) (ι (parabolicTime τ c s))
         (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)) hmetric x +

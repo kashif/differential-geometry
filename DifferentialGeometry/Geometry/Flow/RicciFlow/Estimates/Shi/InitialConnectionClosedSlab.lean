@@ -40,7 +40,7 @@ private theorem continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular
     unfold nablaKRm04NormSqIntrinsic
     rw [nablaKRm_eq_iterCov]
     rfl
-  exact hn.comp (continuous_id.prodMk continuous_const).continuousOn
+  exact hn.comp (f := fun s : ℝ => (s, x)) (continuous_id.prodMk continuous_const).continuousOn
     (fun _ ht => ⟨ht, mem_univ x⟩)
 
 private theorem continuousWithinAt_initial_connection_pairing_of_metric_regular

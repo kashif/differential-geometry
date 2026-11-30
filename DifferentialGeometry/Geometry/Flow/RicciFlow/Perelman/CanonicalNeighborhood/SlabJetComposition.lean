@@ -38,8 +38,9 @@ theorem continuousOn_spatial_jet_comp
     change ContinuousOn
       (fun q : P × E => B (iteratedFDeriv ℝ c.length Φ (f q.1 q.2))
         (fun i => iteratedFDeriv ℝ (c.partSize i) (f q.1) q.2)) K
-    exact B.continuous_uncurry_of_multilinear.comp_continuousOn
+    have h := B.continuous_uncurry_of_multilinear.comp_continuousOn
       ((houter c.length).prodMk (continuousOn_pi.mpr fun i => hjets _ (c.partSize_le i)))
+    exact h
   refine hseries.congr ?_
   intro q hq
   exact iteratedFDeriv_comp

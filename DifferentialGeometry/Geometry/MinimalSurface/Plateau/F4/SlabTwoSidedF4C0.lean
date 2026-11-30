@@ -341,8 +341,8 @@ example :
       (sheetGraph_F4C0 (crossSheet_F4C0 1 false) {u : ℂ | 1 < u.re})
       (fun s => slabSec_F4C0 (fun _ => (1 / 2 : ℝ)) s ''
         sheetGraph_F4C0 (crossSheet_F4C0 1 false) {u : ℂ | 1 < u.re}) :=
-  crossBlock_twoSided_F4C0 ⟨one_pos, by norm_num, by norm_num⟩ false
-    (fun u hu => lt_of_lt_of_le hu (le_abs_self u.re)) (convex_halfSpace_re_gt 1).isPreconnected
+  crossBlock_twoSided_F4C0 (κ := 1) ⟨one_pos, by norm_num, by norm_num⟩ false
+    (fun u (hu : u ∈ {u : ℂ | 1 < u.re}) => lt_of_lt_of_le (show 1 < u.re from hu) (le_abs_self u.re)) (convex_halfSpace_re_gt 1).isPreconnected
 
 /-- consumer（flat lens 的块图实例）：单 sheet、`τ = 1 − ‖u‖`，开单位盘上的面两侧
 （与 `lens_isTwoSided_R10` 在块图下一致）。 -/

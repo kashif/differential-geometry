@@ -1103,7 +1103,8 @@ theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04
     intro i
     apply continuousOn_pi.2
     intro j
-    exact (PiLp.continuous_apply 2 (fun _ : Fin 3 × Fin 3 => ℝ) (i, j)).comp_continuousOn hmatrix
+    exact (PiLp.continuous_apply 2 (fun _ : Fin 3 × Fin 3 => ℝ) (i, j)).comp_continuousOn
+      (f := fun q : ℝ × M => DifferentialGeometry.Analysis.InnerProductSpace.matrixToEuclidean (flowFrameOperatorMatrix (I := I) hT S hdim α q)) hmatrix
   have hL : ContinuousOn (fun r => L (flowFrameOperatorMatrix (I := I) hT S hdim α r))
       (Set.Icc 0 T ×ˢ smoothOrthoOpen (I := I) (M := M) α) :=
     L.continuous_of_finiteDimensional.comp_continuousOn hm
@@ -1140,7 +1141,7 @@ theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04_time
       (EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)) :=
     LinearMap.toContinuousLinearMap.toLinearMap.comp Matrix.toEuclideanLin.toLinearMap
   have hmatrix := (flowFrameOperatorMatrix_continuousOn_local hT S hS hdim x).comp
-    (continuous_id.prodMk continuous_const).continuousOn
+    (f := fun t : ℝ => (t, x)) (continuous_id.prodMk continuous_const).continuousOn
     (fun t ht => ⟨ht, mem_smoothOrthoOpen (I := I) (M := M) x⟩)
   have hm : ContinuousOn (fun t => flowFrameOperatorMatrix (I := I) hT S hdim x (t, x))
       (Set.Icc 0 T) := by
@@ -1148,7 +1149,8 @@ theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04_time
     intro i
     apply continuousOn_pi.2
     intro j
-    exact (PiLp.continuous_apply 2 (fun _ : Fin 3 × Fin 3 => ℝ) (i, j)).comp_continuousOn hmatrix
+    exact (PiLp.continuous_apply 2 (fun _ : Fin 3 × Fin 3 => ℝ) (i, j)).comp_continuousOn
+      (f := fun t : ℝ => DifferentialGeometry.Analysis.InnerProductSpace.matrixToEuclidean (flowFrameOperatorMatrix (I := I) hT S hdim x (t, x))) hmatrix
   have hL : ContinuousOn (fun t => L (flowFrameOperatorMatrix (I := I) hT S hdim x (t, x)))
       (Set.Icc 0 T) := L.continuous_of_finiteDimensional.comp_continuousOn hm
   have hmin := ContinuousLinearMap.continuous_iInf_rayleighQuotient.comp_continuousOn hL
@@ -1194,7 +1196,7 @@ theorem curvatureOperatorImageAt_finrank_le_at_terminal
     LinearMap.toContinuousLinearMap.toLinearMap.comp Matrix.toEuclideanLin.toLinearMap
   let A := fun t : ℝ => L (flowFrameOperatorMatrix (I := I) hT S hdim x (t, x))
   have hmatrix := (flowFrameOperatorMatrix_continuousOn_local hT S hS hdim x).comp
-    (continuous_id.prodMk continuous_const).continuousOn
+    (f := fun t : ℝ => (t, x)) (continuous_id.prodMk continuous_const).continuousOn
     (fun t ht => ⟨ht, mem_smoothOrthoOpen (I := I) (M := M) x⟩)
   have hm : ContinuousOn (fun t => flowFrameOperatorMatrix (I := I) hT S hdim x (t, x))
       (Icc 0 T) := by
@@ -1202,7 +1204,8 @@ theorem curvatureOperatorImageAt_finrank_le_at_terminal
     intro i
     apply continuousOn_pi.2
     intro j
-    exact (PiLp.continuous_apply 2 (fun _ : Fin 3 × Fin 3 => ℝ) (i, j)).comp_continuousOn hmatrix
+    exact (PiLp.continuous_apply 2 (fun _ : Fin 3 × Fin 3 => ℝ) (i, j)).comp_continuousOn
+      (f := fun t : ℝ => DifferentialGeometry.Analysis.InnerProductSpace.matrixToEuclidean (flowFrameOperatorMatrix (I := I) hT S hdim x (t, x))) hmatrix
   have hcont : ContinuousOn A (Icc 0 T) := L.continuous_of_finiteDimensional.comp_continuousOn hm
   have hrank (t : ℝ) : Module.finrank ℝ (A t).range =
       Module.finrank ℝ (curvatureOperatorImageAt (S.base.metric t) x

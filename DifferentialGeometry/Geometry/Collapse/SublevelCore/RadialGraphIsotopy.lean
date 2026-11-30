@@ -249,8 +249,12 @@ theorem exists_band_graph_isotopy {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, �
       invFun := G1 t
       left_inv := hG10 t
       right_inv := hG01 t
-      contMDiff_toFun := hG0c.comp (contMDiff_const.prodMk contMDiff_id)
-      contMDiff_invFun := hG1c.comp (contMDiff_const.prodMk contMDiff_id) }
+      contMDiff_toFun := by
+        have h := hG0c.comp ((contMDiff_const (c := t)).prodMk contMDiff_id)
+        exact h
+      contMDiff_invFun := by
+        have h := hG1c.comp ((contMDiff_const (c := t)).prodMk contMDiff_id)
+        exact h }
   -- Membership in `D_h`.
   set D : Set M := {x | f x ≤ a} ∪ {y | ∃ x, f x = c ∧ ∃ u ∈ Icc a (h x), y = Φ (u - c) x}
     with hDdef

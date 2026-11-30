@@ -1,4 +1,5 @@
 import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+import Batteries.Tactic.OpenPrivate
 
 section
 open private closedSlab closedSlab_eq_image exists_normalized_slab_collar

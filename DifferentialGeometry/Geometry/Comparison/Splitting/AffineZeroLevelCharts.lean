@@ -157,7 +157,7 @@ def affineZeroLevelChart (p₀ p : {q : M // b q = 0}) :
   · exact (e.continuous.comp P.continuous).comp_continuousOn
       (Φ.contMDiffOn_invFun.continuousOn.comp continuous_subtype_val.continuousOn
         (fun q hq => hq))
-  · apply _root_.Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  · apply (_root_.Topology.IsInducing.continuousOn_iff (g := Subtype.val) ⟨rfl⟩).mpr
     exact Φ.contMDiffOn_toFun.continuousOn.comp
       (continuous_subtype_val.comp e.symm.continuous).continuousOn (fun z hz => hz)
 

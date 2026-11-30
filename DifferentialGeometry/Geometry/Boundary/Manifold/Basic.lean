@@ -134,7 +134,7 @@ theorem extChart_mem_frontier_of_mem_source
       ((chartAt H (x : M)).map_source hy) hI_int
   exact (disjoint_interior_frontier
       (s := ((chartAt H (x : M)).extend I).target)).le_bot
-    (show I (chartAt H (x : M) (y : M)) ∈ _ ∩ _ from ⟨h_target_int, hyEx⟩)
+    ⟨h_target_int, hyEx⟩
 
 theorem exists_inclH_chart_eq
     {x y : BoundaryManifold I M}
@@ -198,8 +198,7 @@ theorem boundaryChartInvFun_val_of_mem_target
     have h_int_range :=
       OpenPartialHomeomorph.interior_extend_target_subset_interior_range _ h_int
     exact (disjoint_interior_frontier (s := Set.range I)).le_bot
-      (show I (chartAt H (x : M) ((chartAt H (x : M)).symm (hI.inclH z))) ∈ _ ∩ _ from
-        ⟨h_int_range, h_image_in_frontier⟩)
+      ⟨h_int_range, h_image_in_frontier⟩
   have h_isBP : I.IsBoundaryPoint ((chartAt H (x : M)).symm (hI.inclH z)) :=
     h_iff.mpr hExtFrontier
   have h_in_boundary : (chartAt H (x : M)).symm (hI.inclH z) ∈ I.boundary M := h_isBP

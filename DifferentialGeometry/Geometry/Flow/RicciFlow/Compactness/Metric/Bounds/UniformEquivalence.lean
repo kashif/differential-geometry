@@ -68,6 +68,7 @@ theorem ricci_directional_quotient_interval_integrable_of_solution
       from by
       funext i; fin_cases i <;> rfl]
     simp [DifferentialGeometry.PDE.RicciFlow.SolutionOn.ricciAt]
+    rfl
   have hden : ContinuousOn (fun s : Real => (S.family.metric s).inner x v v) (Set.uIcc t0 t) := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hev :=

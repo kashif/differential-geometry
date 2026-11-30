@@ -144,7 +144,7 @@ theorem contMDiff_quotientAxisRadialFlow :
       exact ⟨(x, t), rfl⟩)
   have hswap : ContMDiff ((I).prod 𝓘(ℝ, ℝ)) ((𝓘(ℝ, ℝ)).prod I) ∞
       (fun z : HUpper (m + 1) × ℝ => (z.2, z.1)) := contMDiff_snd.prodMk contMDiff_fst
-  exact hq.contMDiff.comp ((contMDiff_axisRadialFlow ξ η hne ∞).comp hswap)
+  exact (hq.contMDiff.comp ((contMDiff_axisRadialFlow ξ η hne ∞).comp hswap) :)
 
 theorem contMDiffOn_quotientAxisDistance :
     letI : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=

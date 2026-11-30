@@ -33,7 +33,7 @@ theorem SmoothDiskExtension.exists_curvature_density
   have hc := ((contDiffOn_diskMapConformalCoefficient g hN hU).mono
     (Metric.ball_subset_closedBall.trans hDN)).continuousOn
   exact exists_smooth_nonneg_density
-    (hc.isOpen_inter_preimage Metric.isOpen_ball isOpen_Ioi) ⟨z, hz, hpos⟩
+    (hc.isOpen_inter_preimage Metric.isOpen_ball (isOpen_Ioi (a := (0 : ℝ)))) ⟨z, hz, hpos⟩
     (mul_pos (by norm_num) Real.pi_pos)
 
 

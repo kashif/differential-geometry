@@ -242,7 +242,7 @@ theorem area_variation_nonneg_of_family_WS (g : SmoothRiemannianMetric 𝓘(ℝ,
     change C + ∫ z in K, f (0, z) ≤ C + ∫ z in K, f (t, z)
     rw [← harea0]
     exact hle
-  exact integral_second_nonneg_of_isLocalMin_WS hK hTo hΩ₁ hsub hf h0T' C hlocmin
+  exact (integral_second_nonneg_of_isLocalMin_WS hK hTo hΩ₁ hsub hf h0T' C hlocmin :)
 
 open Riemannian.CovariantDerivativeAlong in
 /-- **G1 `area_variation_nonneg_WS`.**  Morrey attainer `u` 在光滑竞争者类

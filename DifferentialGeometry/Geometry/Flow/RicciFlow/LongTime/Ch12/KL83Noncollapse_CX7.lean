@@ -75,7 +75,7 @@ theorem dimH_gt_two_of_noncollapsed_CX7
   have hopenCover : closedBall q 3 ⊆ ⋃ j, ball (c j) (2 * r j) := by
     intro y hy
     obtain ⟨j, hj⟩ := mem_iUnion.mp (hcover hy)
-    exact mem_iUnion.mpr ⟨j, (hcU j y ⟨hj, hy⟩).trans_lt (by linarith [(hr j).1])⟩
+    exact mem_iUnion.mpr ⟨j, Metric.mem_ball.mpr ((hcU j y ⟨hj, hy⟩).trans_lt (by linarith [(hr j).1]))⟩
   obtain ⟨F, hF⟩ := (isCompact_closedBall q 3).elim_finite_subcover
     (fun j => ball (c j) (2 * r j)) (fun _ => isOpen_ball) hopenCover
   obtain ⟨ε, hε, hε1, hεr⟩ := finite_positive_error_CX7 F r (fun j => (hr j).1)

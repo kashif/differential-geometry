@@ -191,7 +191,8 @@ private theorem real_mem_seam_halfdisk {r s : ℝ} (hs : s ∈ Icc (-r) r) :
 private theorem seam_halfdisk_subset_buffer {r : ℝ} (hr : 0 < r) :
     closedHalfDisk 0 r ⊆ Metric.ball (0 : ℂ) (2 * r) := by
   intro z hz
-  exact lt_of_le_of_lt (show dist z (0 : ℂ) ≤ r from hz.2) (by linarith)
+  exact (show dist z (0 : ℂ) < 2 * r from
+    lt_of_le_of_lt (show dist z (0 : ℂ) ≤ r from hz.2) (by linarith))
 
 private theorem inner_cast_seam
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)

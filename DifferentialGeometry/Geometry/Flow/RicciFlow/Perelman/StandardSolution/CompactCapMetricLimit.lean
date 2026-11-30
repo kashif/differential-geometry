@@ -146,7 +146,7 @@ def compactCapPointedMaps {D : RealTimeInterval} (north : S3)
     change (0 : E3) ∈ Metric.ball 0 (compactCapApproximationRadius j + 1)
     have hr : 0 < compactCapApproximationRadius j + 1 := by linarith [compactCapApproximationRadius_large j, le_max_right transitionEnd 2]
     simpa only [Metric.mem_ball, dist_self] using hr
-  basepoint_map := fun _ => rfl
+  basepoint_map := fun j => compactDoubleCapPartialDiffeomorph_apply north _ _
 
 section Sequence
 variable {D : RealTimeInterval} (north : S3)

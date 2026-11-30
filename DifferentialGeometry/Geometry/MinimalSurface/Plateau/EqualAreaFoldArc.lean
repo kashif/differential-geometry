@@ -134,7 +134,7 @@ theorem IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
     have hdist : dist z (0 : ℂ) ≤ 1 / 8 + |x| := calc
       dist z 0 ≤ dist z (x : ℂ) + dist (x : ℂ) 0 := dist_triangle _ _ _
       _ ≤ 1 / 8 + |x| := add_le_add hz.2 (by simp [dist_zero_right])
-    exact lt_of_le_of_lt hdist (by linarith)
+    exact (show dist z 0 < 1 / 4 from lt_of_le_of_lt hdist (by linarith))
   have hsub : closedHalfDisk x (1 / 8) ⊆ closedHalfDisk 0 (1 / 4) :=
     fun _ hz => ⟨hz.1, Metric.ball_subset_closedBall (hsmallBall hz)⟩
   have hopenClosed : (openHalfDisk x (1 / 8) : Set ℂ) ⊆ closedHalfDisk x (1 / 8) :=

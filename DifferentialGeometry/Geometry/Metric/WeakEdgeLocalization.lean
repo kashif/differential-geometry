@@ -71,7 +71,7 @@ theorem weak_edge_quotient_alternative {P ρ : X → ℝ} {K Λ : NNReal}
     have hrholow : 3 / 4 * ρ p ≤ ρ x := by
       have hh := hρ.dist_le_mul x p
       rw [Real.dist_eq] at hh
-      have h1 := mul_le_mul_of_nonneg_left hx.le (NNReal.coe_nonneg Λ)
+      have h1 := mul_le_mul_of_nonneg_left (Metric.mem_ball.mp hx).le (NNReal.coe_nonneg Λ)
       have h2 := mul_le_mul_of_nonneg_right hLsmall (hpos p).le
       nlinarith [(abs_le.mp hh).1]
     have hd := infDist_le_infDist_add_dist (x := x) (y := p) (s := E)

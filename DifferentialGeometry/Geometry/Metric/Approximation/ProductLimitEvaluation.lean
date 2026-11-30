@@ -18,7 +18,7 @@ theorem KleinerLottApprox.productLimitApprox_factor_mem
     (hη : 0 < η) (hδ : δ < η / 24) (hK : K + η < δ⁻¹)
     (x : BallCarrier p K) :
     dist (φ.toFun x.val).snd b ≤ K + η := by
-  have hx : x.val ∈ ball p δ⁻¹ := x.property.trans_lt (by linarith)
+  have hx : x.val ∈ ball p δ⁻¹ := Metric.mem_ball.mpr (x.property.trans_lt (by linarith))
   have hr := (abs_le.mp (φ.radial_error x.val hx)).2
   have hs := WithLp.dist_snd_le (φ.toFun x.val) (WithLp.toLp 2 (a, b))
   change dist (φ.toFun x.val).snd b ≤ _ at hs

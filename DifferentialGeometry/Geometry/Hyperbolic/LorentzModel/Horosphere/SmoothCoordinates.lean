@@ -19,7 +19,7 @@ private theorem contMDiff_upper_coordinate (n : ℕ) (r : ℕ∞ω) (i : Fin n) 
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, ℝ) r
       (fun x : Hyperbolic.HUpper n => x.val (Sum.inl i)) := by
   have hc : ContDiff ℝ r (fun y : EuclideanSpace ℝ (Fin n) => y i) :=
-    (contDiff_apply ℝ ℝ i).comp
+    (contDiff_apply ℝ (fun _ => ℝ) i).comp
       (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)).contDiff
   exact hc.contMDiff.comp
     (Hyperboloid.contMDiff_space.comp (Hyperboloid.hUpperDiffeomorph n r).contMDiff)
@@ -99,7 +99,7 @@ private theorem contMDiff_ofCoords (m : ℕ) (r : ℕ∞ω) :
     (contDiff_norm_sq ℝ).contMDiff.comp contMDiff_fst
   have hc (i : Fin m) : ContMDiff I 𝓘(ℝ, ℝ) r
       (fun p : Horizontal m × P => p.1 i) :=
-    ((contDiff_apply ℝ ℝ i).comp
+    ((contDiff_apply ℝ (fun _ => ℝ) i).comp
       (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin m => ℝ)).contDiff).contMDiff.comp contMDiff_fst
   have hraw : ContMDiff I 𝓘(ℝ, Fin (m + 1) → ℝ) r
       (fun p : Horizontal m × P => fun j =>

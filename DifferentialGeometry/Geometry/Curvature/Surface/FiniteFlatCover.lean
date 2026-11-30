@@ -356,7 +356,7 @@ private theorem surjective_finite_localIsometry
     let V := c.source ∩ c ⁻¹' Metric.ball (c q) a
     have hVo : IsOpen V := (continuousOn_extChartAt q).isOpen_inter_preimage
       (isOpen_extChartAt_source q) Metric.isOpen_ball
-    have hqV : q ∈ V := ⟨mem_extChartAt_source q, Metric.mem_ball_self ha⟩
+    have hqV : q ∈ V := ⟨mem_extChartAt_source q, (Metric.mem_ball_self ha : c q ∈ Metric.ball (c q) a)⟩
     obtain ⟨y, hy, p, rfl⟩ := mem_closure_iff.mp hq V hVo hqV
     let γ : ℝ → Z := fun s => c.symm (c (f p) + s • (c q - c (f p)))
     have hcγ : ∀ s ∈ Icc (0 : ℝ) 1, c (f p) + s • (c q - c (f p)) ∈ c.target := by

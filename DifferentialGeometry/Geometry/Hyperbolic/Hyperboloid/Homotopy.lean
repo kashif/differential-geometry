@@ -29,9 +29,12 @@ variable {X : Type*} [TopologicalSpace X]
 
 def interpolationHomotopy (f g : C(X, Hyperboloid E)) : ContinuousMap.Homotopy f g where
   toFun p := interpolate p.1 (f p.2) (g p.2)
-  continuous_toFun := continuous_interpolate.comp
-    (continuous_fst.prodMk ((f.continuous.comp continuous_snd).prodMk
-      (g.continuous.comp continuous_snd)))
+  continuous_toFun := by
+    have h := continuous_interpolate.comp
+      ((continuous_fst (X := unitInterval) (Y := X)).prodMk
+        ((f.continuous.comp continuous_snd).prodMk
+          (g.continuous.comp continuous_snd)))
+    exact h
   map_zero_left x := interpolate_zero (f x) (g x)
   map_one_left x := interpolate_one (f x) (g x)
 

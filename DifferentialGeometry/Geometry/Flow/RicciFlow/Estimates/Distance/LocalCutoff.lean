@@ -254,7 +254,7 @@ theorem exists_distance_cutoff_lower_support_of_ricci_bound_on_ball
     grad_comp_mdiffAt (I := I) (S.base.metric t) hlin (hlin' (ρ t x)) hρspace hρgrad
   have hftime : DifferentiableWithinAt ℝ (fun s => φ s x) (Icc 0 T) t := by
     with_unfolding_all exact
-      (hvalue (u t x)).comp_differentiableWithinAt t hutime
+      (hvalue (u t x)).comp_differentiableWithinAt (f := fun s => u s x) t hutime
   have hfspace : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ t) y := by
     filter_upwards [huspace] with y hy
     exact (hvalue (u t y)).mdifferentiableAt.comp y hy
@@ -396,7 +396,7 @@ theorem exists_distance_cutoff_lower_support_of_ricci_le_on_ball
   have hugrad : MDiffAt (T% fun y : M => gradientFun (I := I) (S.base.metric t) (u t) y) x :=
     grad_comp_mdiffAt (I := I) (S.base.metric t) hlin (hlin' (ρ t x)) hρspace hρgrad
   have hftime : DifferentiableAt ℝ (fun s => φ s x) t := by
-    with_unfolding_all exact (hvalue (u t x)).comp t hutime
+    with_unfolding_all exact (hvalue (u t x)).comp (f := fun s => u s x) t hutime
   have hfspace : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ t) y := by
     filter_upwards [huspace] with y hy
     exact (hvalue (u t y)).mdifferentiableAt.comp y hy
@@ -438,7 +438,8 @@ theorem exists_distance_cutoff_lower_support_of_ricci_le_on_ball
   · have hd : deriv (fun s => φ s x) t =
         deriv Analysis.CutoffProfile.value (u t x) * (a * deriv (fun s => ρ s x) t) := by
       with_unfolding_all exact
-        ((hvalue (u t x)).hasDerivAt.comp t (hρtime.hasDerivAt.const_mul a)).deriv
+        (HasDerivAt.comp (h₂ := Analysis.CutoffProfile.value) (h := fun s => u s x) t
+          (hvalue (u t x)).hasDerivAt (hρtime.hasDerivAt.const_mul a)).deriv
     have hlap := laplacian_comp_of_eventually_differentiable (I := I)
       (LeviCivita (I := I) (S.base.metric t)) (S.base.metric t)
       (Filter.Eventually.of_forall hvalue) (hvalue' (u t x)) huspace hugrad

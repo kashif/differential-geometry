@@ -135,7 +135,7 @@ private theorem exists_parallel_transport_in_trivialization_on_Icc_of_lt
     have hval : ContMDiffOn ((𝓘(ℝ, ℝ).prod IP).prod 𝓘(ℝ, F)) 𝓘(ℝ, F) ∞
         (fun q : (ℝ × P) × F => B q.1.1 q.1.2 q.2) ((Icc a b ×ˢ univ) ×ˢ univ) :=
       (hB.comp (f := fun q : (ℝ × P) × F => q.1)
-      contMDiffOn_fst (fun _ hq => hq.1)).clm_apply contMDiffOn_snd
+      contMDiffOn_fst (fun _ (hq : _ ∈ (Icc a b ×ˢ univ) ×ˢ univ) => hq.1)).clm_apply contMDiffOn_snd
     have h := e.contMDiffOn_symm.comp (hbase.prodMk hval)
       (fun q hq => e.mem_target.mpr (heδ q.1.1 hq.1.1 q.1.2))
     apply h.congr
@@ -283,16 +283,22 @@ private theorem continuousOn_connectionForm_curve
       (mfderivWithin 𝓘(ℝ, ℝ) I γ J t ((NormedSpace.fromTangentSpace t).symm 1))) J := by
   have hγprod : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I 1
       (fun q : ℝ × ℝ => γ q.1) (J ×ˢ univ) :=
-    hγ.comp contMDiffOn_fst (fun _ hq => hq.1)
+    hγ.comp contMDiffOn_fst (fun _ (hq : _ ∈ J ×ˢ univ) => hq.1)
   have hvelocity := (hγprod.time_mfderivWithin (m := 0) (n := 1)
     (I := 𝓘(ℝ, ℝ)) (I' := I) (γ := fun t (_ : ℝ) => γ t) hJ (by simp)).continuousOn
   have hAprod : ContinuousOn (fun q : ℝ × ℝ => cov.connectionForm e (γ q.1)
       (mfderivWithin 𝓘(ℝ, ℝ) I γ J q.1
-        ((NormedSpace.fromTangentSpace q.1).symm 1))) (J ×ˢ univ) :=
-    ((cov.contMDiffOn_connectionForm hcov e).continuousOn).comp hvelocity
-      (fun q hq => he q.1 hq.1)
-  exact hAprod.comp (continuousOn_id.prodMk (continuousOn_const (c := (0 : ℝ))))
-    (fun _ ht => ⟨ht, mem_univ 0⟩)
+        ((NormedSpace.fromTangentSpace q.1).symm 1))) (J ×ˢ univ) := by
+    have h0 := (cov.contMDiffOn_connectionForm hcov e).continuousOn
+    have h1 := h0.comp hvelocity (fun q (hq : q ∈ J ×ˢ univ) => he q.1 hq.1)
+    refine h1.congr ?_
+    intro q hq
+    rfl
+  have h2 := hAprod.comp (continuousOn_id.prodMk (continuousOn_const (c := (0 : ℝ))))
+    (fun _ (ht : _ ∈ J) => ⟨ht, mem_univ 0⟩)
+  refine h2.congr ?_
+  intro t ht
+  rfl
 
 theorem exists_parallel_section_in_trivialization_on_Icc
     (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)
@@ -1019,7 +1025,7 @@ private theorem exists_differentiable_parallel_transport_on_interval
     obtain ⟨u, hu, husub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hKnhds
     have hdom : J =ᶠ[𝓝 t] Icc a b := by
       filter_upwards [hu] with s hs
-      exact propext ⟨fun hsJ => husub ⟨hs, hsJ⟩, fun hsK => hKsub hsK⟩
+      exact ⟨fun hsJ => husub ⟨hs, hsJ⟩, fun hsK => hKsub hsK⟩
     rw [cov.derivAlongWithin_congr_set hdom,
       cov.derivAlongWithin_congr heq (heq t htK)]
     exact hRpar v t htK

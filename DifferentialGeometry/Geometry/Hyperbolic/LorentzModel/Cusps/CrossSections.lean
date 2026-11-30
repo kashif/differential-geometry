@@ -123,7 +123,7 @@ theorem exists_frontier_on_ray (hn : 1 ≤ n)
     exact hs hsA
   obtain ⟨u, hu⟩ := nonempty_frontier_iff.mpr ⟨hA, hproper⟩
   have hc : Continuous (rayTo p ξ) :=
-    (continuous_rayTo ξ).comp (continuous_const.prodMk continuous_id)
+    (continuous_rayTo ξ).comp (f := fun t : ℝ => (p, t)) (continuous_const.prodMk continuous_id)
   exact ⟨u, hc.frontier_preimage_subset _ hu⟩
 
 def interiorHomeomorph (hn : 1 ≤ n) (g : PO n 1) : HUpper n ≃ₜ HUpper n := by

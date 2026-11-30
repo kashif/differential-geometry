@@ -99,7 +99,7 @@ theorem intervalIntegrable_lRegularizedLagrangian_squareReparametrization_iff
       IntervalIntegrable (lDensity S T gamma) volume (a ^ 2) (b ^ 2) := by
   have hChange := intervalIntegral.integrable_comp_mul_deriv_iff_of_deriv_nonneg
     (g := lDensity S T gamma) (f := fun s : ℝ => s ^ 2) (f' := fun s : ℝ => 2 * s)
-    (a := a) (b := b) (continuous_id.pow 2).continuousOn
+    (a := a) (b := b) (continuous_pow 2).continuousOn
     (by intro s _; simpa using hasDerivAt_pow 2 s)
     (by intro s hs; exact mul_nonneg (by norm_num) ((le_min ha hb).trans hs.1.le))
   have hEq (s : ℝ) (hs : s ∈ uIoc a b) :

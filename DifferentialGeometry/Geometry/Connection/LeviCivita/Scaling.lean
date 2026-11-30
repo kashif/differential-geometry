@@ -174,7 +174,7 @@ private theorem leviCivitaConnectionAt_scaleMetric
           (fun i : Fin (Module.finrank Real (TangentSpace I x)) =>
             koszulNablaField (I := I) g
               (tangentConstAt (I := I) x (B i)) Y x))
-  congr 1
+  refine congrArg LinearMap.toContinuousLinearMap ?_
   apply B.ext
   intro i
   simp [koszulNablaField_scaleMetric (I := I) c hc g]

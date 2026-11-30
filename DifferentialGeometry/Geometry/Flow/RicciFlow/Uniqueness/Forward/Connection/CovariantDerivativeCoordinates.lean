@@ -222,6 +222,7 @@ theorem nablaRicChartComp
     rw [MultilinearMap.map_update_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [MultilinearMap.map_update_smul]
+    simp only [RingHom.id_apply]
     rw [show
       (Ric x).toMultilinearMap
           (Function.update (fun r : Fin 2 => V r x) q

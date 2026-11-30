@@ -184,8 +184,8 @@ theorem exists_convex_container_R6A (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) 
     rw [hclosed.closure_eq] at hxcl
     have hnotint : x ∉ interior {x | ρ x ≤ -(η / 4)} := hx.2
     refine le_antisymm hxcl (not_lt.mp fun hlt => hnotint ?_)
-    exact interior_maximal (fun y hy => le_of_lt hy)
-      (isOpen_lt hρ.continuous continuous_const) hlt
+    exact interior_maximal (fun y (hy : y ∈ {x | ρ x < -(η / 4)}) => (le_of_lt hy : ρ y ≤ -(η / 4)))
+      (isOpen_lt hρ.continuous (continuous_const (y := -(η / 4)))) hlt
 
 /-- **R6a（design 合同形）**：与 `strictly_convex_container_MYD2`（`R06to08.lean:59`）的结论
 逐字相同；`S` 取预连通紧集，`K` 取 `{ρ ≤ −b}` 里含 `S` 的连通分量

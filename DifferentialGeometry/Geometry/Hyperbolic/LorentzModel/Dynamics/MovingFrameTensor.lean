@@ -145,7 +145,7 @@ theorem ae_finiteFrames :
   simpa only [ae_iff, finiteFrames, chartDomain, mem_ofPred_eq, not_not] using h
 
 theorem quasiMeasurePreserving_framePoint :
-    Measure.QuasiMeasurePreserving (fun g : IsometryGroup m => chartAction g 0) volume volume :=
+    QuasiMeasurePreserving (fun g : IsometryGroup m => chartAction g 0) volume volume :=
   measurePreserving_coords.quasiMeasurePreserving.comp
     (BoundaryMeasure.quasiMeasurePreserving_orbit _)
 

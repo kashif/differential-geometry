@@ -163,8 +163,8 @@ theorem lRegularizedAction_sqrt_sub_sq_le
     (fun r hr => mul_le_mul_of_nonneg_right (sqrt_add_sq_div_le hd ha hr.1) (by
       dsimp only [lRegularizedLagrangian]
       exact add_nonneg
-        (mul_nonneg (by norm_num) (metric_inner_self_nonneg _ _ _))
-        (mul_nonneg (by positivity) (hscalar r hr (alpha r)))))
+        (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) (metric_inner_self_nonneg _ _ _))
+        (mul_nonneg (by positivity : (0 : ℝ) ≤ 2 * r ^ 2) (hscalar r hr (alpha r)))))
   rw [intervalIntegral.integral_const_mul] at hint
   exact hint
 

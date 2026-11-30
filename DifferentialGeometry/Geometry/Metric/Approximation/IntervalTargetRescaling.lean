@@ -38,7 +38,7 @@ noncomputable def recenterRescaleInterval (hC : 0 ≤ C)
   have hin (x : X) (hx : c * dist x a < δ⁻¹) : x ∈ ball p s⁻¹ := by
     have hh : dist x a < δ⁻¹ / c := (lt_div_iff₀ hc).mpr (by nlinarith)
     have ht := dist_triangle x a p
-    change dist x p < _
+    rw [mem_ball]
     linarith
   have hscaled (x y : X) :
       dist (c * (f.toFun x).val) (c * (f.toFun y).val) = c * dist (f.toFun x) (f.toFun y) := by
@@ -145,7 +145,7 @@ theorem exists_recenterRescaleInterval_strict (hC : 0 ≤ C)
         g.toFun a = ⟨0, le_rfl, hL⟩ ∧ ∀ x, x ≠ a → (g.toFun x).val = values x := by
   have hs := f.error_pos
   have hi : 0 < δ⁻¹ / c := div_pos (inv_pos.mpr hδ) hc
-  have ha : a ∈ ball p s⁻¹ := by change dist a p < _; linarith
+  have ha : a ∈ ball p s⁻¹ := by rw [mem_ball]; linarith
   have hfa : (f.toFun a).val ≤ dist a p + s := by
     have h := (abs_le.mp (f.radial_error a ha)).2
     simp only [Subtype.dist_eq, Real.dist_eq, sub_zero,

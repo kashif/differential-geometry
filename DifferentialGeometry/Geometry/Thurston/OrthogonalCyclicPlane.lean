@@ -221,7 +221,8 @@ theorem exists_free_rotation_basis (G : SphericalSpaceFormGroup) (γ : G.group)
   have hnz : ‖z.val‖ = 1 := hon2.norm_eq_one 0
   have hna : ‖a.val‖ = 1 := hon2.norm_eq_one 1
   have hza : inner ℝ z.val a.val = 0 := hon2.inner_eq_zero (by decide : (0 : Fin 2) ≠ 1)
-  have hvw : inner ℝ v w = 0 := hon.inner_eq_zero (by decide : (0 : Fin 2) ≠ 1)
+  have hvw : inner ℝ v w = 0 := by
+    simpa using hon.inner_eq_zero (by decide : (0 : Fin 2) ≠ 1)
   have hvz : inner ℝ v z.val = 0 := K.inner_right_of_mem_orthogonal hvK z.property
   have hva : inner ℝ v a.val = 0 := K.inner_right_of_mem_orthogonal hvK a.property
   have hwz : inner ℝ w z.val = 0 := K.inner_right_of_mem_orthogonal hwK z.property

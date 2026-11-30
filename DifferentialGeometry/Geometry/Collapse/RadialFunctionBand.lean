@@ -137,7 +137,8 @@ theorem radialFunction_of_smoothing (g : SmoothRiemannianMetric I M) (hEnorm : I
   · obtain ⟨h1, h2⟩ := hband x hx
     exact ⟨by linarith, by linarith⟩
   · refine ⟨{x : M | 1 / 10 < dist x p ∧ dist x p < 10}, ?_, fun x hx => ?_, ?_, ?_⟩
-    · exact (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
+    · rw [Set.setOf_and]
+      exact (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
         (isOpen_lt (continuous_id.dist continuous_const) continuous_const)
     · obtain ⟨h1, h2⟩ := hband x hx
       exact ⟨by linarith, by linarith⟩

@@ -33,8 +33,8 @@ theorem exists_forall_isRampOn_Icc_of_continuousOn_deriv
   have hK : IsCompact ((univ : Set P) ×ˢ Icc (0 : ℝ) 1) :=
     isCompact_univ.prod isCompact_Icc
   obtain ⟨δ, hδ, hδT, hpositive⟩ :=
-    hK.exists_Icc_mapsTo_of_continuousOn haT isOpen_Ioi hdy
-      (fun q _ => hpos q.1 q.2)
+    hK.exists_Icc_mapsTo_of_continuousOn haT (isOpen_Ioi (a := (0 : ℝ))) hdy
+      (fun q _ => show _ ∈ Ioi (0 : ℝ) from hpos q.1 q.2)
   have hpositive_all : ∀ p x t, t ∈ Icc a (a + δ) →
       0 < deriv (fun z => (c p).y z t) x := by
     intro p x t ht
@@ -42,7 +42,7 @@ theorem exists_forall_isRampOn_Icc_of_continuousOn_deriv
       (c p).deriv_y_add_period t
     obtain ⟨y, hy, hxy⟩ := hper.exists_mem_Ioc (by norm_num : (0 : ℝ) < 1) x 0
     rw [hxy]
-    exact hpositive (p, y) ⟨mem_univ p, hy.1.le, by simpa using hy.2⟩ t ht
+    exact Set.mem_Ioi.mp (hpositive (p, y) ⟨mem_univ p, hy.1.le, by simpa using hy.2⟩ t ht)
   have himm : ∀ p, (c p).ImmersedOn (I := I) (Icc a (a + δ)) := by
     intro p x t ht hzero
     have hdyzero : deriv (fun z => (c p).y z t) x = 0 := congrArg Prod.snd hzero
@@ -66,8 +66,9 @@ theorem exists_isRampOn_Icc_of_smoothOn
   have hfamily : ContinuousOn
       (fun q : (Unit × ℝ) × ℝ => deriv (fun z => c.y z q.2) q.1.2)
       ((univ ×ˢ Icc (0 : ℝ) 1) ×ˢ Icc a T) :=
-    hdy.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd).continuousOn
-      (fun q hq => ⟨mem_univ q.1.2, hq.2⟩)
+    hdy.comp (f := fun q : (Unit × ℝ) × ℝ => (q.1.2, q.2))
+      ((continuous_snd.comp continuous_fst).prodMk continuous_snd).continuousOn
+      (fun q hq => ⟨mem_univ q.1.2, (Set.mem_prod.mp hq).2⟩)
   obtain ⟨δ, hδ, hδT, hpositive⟩ := exists_forall_isRampOn_Icc_of_continuousOn_deriv
     (fun _ : Unit => c) g hlambda haT (fun _ => hramp) hfamily
   exact ⟨δ, hδ, by linarith, hpositive ()⟩

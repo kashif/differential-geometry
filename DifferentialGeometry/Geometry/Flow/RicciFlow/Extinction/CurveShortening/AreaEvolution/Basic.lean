@@ -746,8 +746,8 @@ theorem continuousOn_scalarMinimum_of_isSolutionOn (S : SolutionOn (I := I) (M :
     (hS : IsSolutionOn (I := I) S) (hreg : Icc a b ⊆ D.regular) :
     ContinuousOn (scalarMinimum S.base) (Icc a b) := by
   have hj := scalar_joint (I := I) S hS
-  have hincl : ContinuousOn (fun p : Set.Icc a b × M => ((p.1 : ℝ), p.2)) univ := by
-    fun_prop
+  have hincl : ContinuousOn (fun p : Set.Icc a b × M => ((p.1 : ℝ), p.2)) univ :=
+    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
   have hmaps : MapsTo (fun p : Set.Icc a b × M => ((p.1 : ℝ), p.2))
       univ (D.regular ×ˢ (univ : Set M)) :=
     fun p _ => ⟨hreg p.1.2, mem_univ _⟩

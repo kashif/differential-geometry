@@ -43,7 +43,8 @@ private theorem coordinateBilinear_bounded (x : E) :
     Bornology.IsVonNBounded ℝ {v : E | coordinateBilinear x v v < 1} := by
   rw [NormedSpace.isVonNBounded_iff']
   refine ⟨Real.sqrt (1 + ‖x‖ ^ 2), fun v hv => ?_⟩
-  have h := lt_of_le_of_lt (coordinateBilinear_lower x v) hv
+  have h : ‖v‖ ^ 2 / (1 + ‖x‖ ^ 2) < 1 :=
+    lt_of_le_of_lt (coordinateBilinear_lower x v) (Set.mem_setOf.mp hv)
   have hs : ‖v‖ ^ 2 < 1 + ‖x‖ ^ 2 := by
     simpa only [one_mul] using (div_lt_iff₀ (show 0 < 1 + ‖x‖ ^ 2 by positivity)).mp h
   calc

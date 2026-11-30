@@ -933,7 +933,7 @@ theorem estimate [CompactSpace M] (B : BernsteinTower (I := I) G) :
           (fun p : Real × M =>
             (aBar + bBar * p.1) - Gfun (I := I) B m p.1 p.2)
           (DifferentialGeometry.Analysis.Parabolic.spacetimeSlab (M := M) B.T) := by
-        apply ContinuousOn.sub
+        apply ContinuousOn.fun_sub
         · exact (continuous_const.add (continuous_const.mul continuous_fst)).continuousOn
         · have heq : (fun p : Real × M => Gfun (I := I) B m p.1 p.2) =
               (fun p : Real × M =>

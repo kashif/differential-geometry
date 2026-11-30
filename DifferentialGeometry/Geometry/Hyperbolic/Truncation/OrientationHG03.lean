@@ -59,6 +59,7 @@ private def poSmulDiffeomorph_HG03 (c : PO 3 1) : HUpper 3 ≃ₘ⟮𝓡 3, 𝓡
   contMDiff_toFun := HyperbolicAction.contMDiff_po_smul 2 ∞ c
   contMDiff_invFun := HyperbolicAction.contMDiff_po_smul 2 ∞ c⁻¹
 
+set_option maxHeartbeats 400000 in
 /-- orientation 半：`H` 的 orientation 使每个 `a δ a⁻¹`（δ ∈ Γ，作用为水平仿射等距 `f`）的
 线性部分 det > 0。 -/
 theorem det_pos_of_orientation_HG03 (H : FiniteVolumeHyperbolicModel.{u})
@@ -115,7 +116,8 @@ theorem det_pos_of_orientation_HG03 (H : FiniteVolumeHyperbolicModel.{u})
   have hD : ∀ v, mfderiv 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q v =
       (mfderiv 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) q (T v)).comp Lin := by
     intro v
-    have hc := ((hq.mdifferentiable (by simp) (T v)).hasMFDerivAt).comp v (hT v)
+    have hc := HasMFDerivAt.comp (g := q) (f := T) v
+      ((hq.mdifferentiable (by simp) (T v)).hasMFDerivAt) (hT v)
     rw [hqTfun] at hc
     exact hc.mfderiv
   -- 拉回 orientation，并在连通的 `Horizontal 2 × ℝ` 上为常值

@@ -45,7 +45,7 @@ theorem fourPointComparison_of_embedded_256_buffer
     rw [hp] at hd
     exact hd.trans_lt hy
   have hlarge (y : Y) (hy : y ∈ ball p R) : f y ∈ ball o (4 * R) :=
-    (show dist (f y) o < R from hmem y hy).trans_le (by linarith)
+    (show dist (f y) o < 4 * R from (show dist (f y) o < R from hmem y hy).trans_le (by linarith))
   have himage : f '' ball p R = ball o R := by
     ext x
     constructor
@@ -54,9 +54,9 @@ theorem fourPointComparison_of_embedded_256_buffer
     · intro hx
       have hxrange : x ∈ range f := by
         rw [hrange]
-        exact (show dist x o < R from hx).trans_le (by linarith)
+        exact (show dist x o < 256 * R from (show dist x o < R from hx).trans_le (by linarith))
       obtain ⟨y, rfl⟩ := hxrange
-      have hyp := hdist y ((show dist (f y) o < R from hx).trans_le (by linarith)) p
+      have hyp := hdist y (show dist (f y) o < 4 * R from (show dist (f y) o < R from hx).trans_le (by linarith)) p
         (by rw [hp]; simpa only [mem_ball, dist_self] using (by positivity : 0 < 4 * R))
       rw [hp] at hyp
       exact ⟨y, by change dist y p < R; rw [← hyp]; exact hx, rfl⟩

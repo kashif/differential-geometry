@@ -191,7 +191,8 @@ private theorem edist_le_of_derivative_bound
   have hpath : Manifold.riemannianEDist 𝓘(ℝ, F) (f x) (f y) ≤
       ∫⁻ t, ‖mfderiv (𝓡∂ 1) 𝓘(ℝ, F) (γ.map hf.continuous) t 1‖ₑ := by
     rw [Manifold.riemannianEDist]
-    exact biInf_le _ hmap
+    exact iInf₂_le (f := fun (γ : Path (f x) (f y)) (_ : ContMDiff (𝓡∂ 1) 𝓘(ℝ, F) 1 γ) =>
+      ∫⁻ t, ‖mfderiv (𝓡∂ 1) 𝓘(ℝ, F) γ t 1‖ₑ) (γ.map hf.continuous) hmap
   refine hpath.trans ?_
   rw [← lintegral_const_mul' (ENNReal.ofReal C) _ ENNReal.ofReal_ne_top]
   apply lintegral_mono

@@ -48,8 +48,8 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
   have hmap : ContDiff ℝ ∞ (fun p : ℝ × E => (T - p.1, p.2)) :=
     (contDiff_const.sub contDiff_fst).prodMk contDiff_snd
   have hρ : ContDiffOn ℝ ∞ ρ Ω :=
-    (chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a).comp hmap.contDiffOn
-      (fun p hp => ⟨hreg p.1 hp.1, hp.2⟩)
+    ((chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a).comp hmap.contDiffOn
+      (fun p (hp : p ∈ Ω) => ⟨hreg p.1 hp.1, hp.2⟩) :)
   have hA (i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (A i j) Ω := by
     apply ContDiffOn.mul _ hρ
     apply (MetricFamilySmoothOn.chartInvGramOnE_contDiffOn hS.smoothMetric Subset.rfl a i j).comp hmap.contDiffOn

@@ -144,7 +144,7 @@ theorem forward_uniqueness_weighted_cutoff_energy_uniform_bound_on_Ioo
     have hm := integral_mono_of_nonneg
       (Filter.Eventually.of_forall fun x => mul_nonneg
         (normSq0S_nonneg (I := I) (g₁ t) x 1 _) (hw0 x))
-      ((hEi.const_mul (2 * A)).add (hqi.const_mul 2))
+      ((hEi.const_mul (2 * A)).fun_add (hqi.const_mul 2))
       (Filter.Eventually.of_forall hbound)
     change (∫ x, normSq0S (I := I) (g₁ t) x 1
       (differential1FormFun (I := I) ψ x) * w x ∂μ) ≤

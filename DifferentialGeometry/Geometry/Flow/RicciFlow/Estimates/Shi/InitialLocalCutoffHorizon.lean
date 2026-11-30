@@ -63,7 +63,7 @@ private theorem initial_laplacian_bound
         r (-1) (shiLocalClap (Module.finrank ℝ E) T R)
         (shiLocalCconn (Module.finrank ℝ E) T) (nablaRmSupWeight S) := by
   have hlap := initialDistanceFlowLaplacianBound_of_metric_regular (Ksec := -1) S hS p hT
-    hslab hreg hgram hu (show 0 < R/2 by positivity)
+    hslab hreg hgram (fun t ht y (hy : y ∈ {y : M | riemannianEDistOf (S.base.metric 0) p y ≤ ENNReal.ofReal R}) => hu t ht y hy) (show 0 < R/2 by positivity)
   intro r hr
   rw [← shiLocalClap_eq (Module.finrank ℝ E) T R (show Real.sqrt (-(-1:ℝ)) = 1 by norm_num),
     ← shiLocalCconn_eq (Module.finrank ℝ E) T]
@@ -162,7 +162,7 @@ private theorem initial_curvature_derivative_bound_of_unit_curvature_bounded_hor
       hClap hClapT hCconn hCconnT
     have he : shiLocalCutoffError (Module.finrank ℝ E) θ R Clapθ Cconnθ Hbθ k.val ≤ eps k :=
       shiLocalCutoffError_mono _ hR hθT hClapT hCconn hCconnT hHb0 hHbT k.val
-    exact ⟨cutoffMonoError fc he,hone,hsupp⟩
+    exact ⟨cutoffMonoError fc he, hone, fun x hx => hsupp hx⟩
   choose fc hone hsupp using hcut
   let Ω := fun k : ℕ => {x : X | riemannianEDistOf (S.base.metric 0) p x ≤
     ENNReal.ofReal (shiLocalRadius R k)}

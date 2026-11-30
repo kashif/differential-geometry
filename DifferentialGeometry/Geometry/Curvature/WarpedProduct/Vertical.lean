@@ -139,7 +139,7 @@ private theorem vertical_second_derivative
   have hQ := leviCivita_warpedProduct_vertical_vertical g h f hf hpos T p (U p.2)
   change C P p (A p) = _ at hP
   change C Q p (A p) = _ at hQ
-  erw [hP, hQ]
+  rw [hP, hQ]
   have hnorm : mvfderiv I f p.1 (G p.1) = g.inner p.1 (G p.1) (G p.1) :=
     (gradFun_metricDual_mvfderiv g f p.1 (G p.1)).symm
   have hc : a p * (mvfderiv I f p.1 (G p.1) / f p.1) =

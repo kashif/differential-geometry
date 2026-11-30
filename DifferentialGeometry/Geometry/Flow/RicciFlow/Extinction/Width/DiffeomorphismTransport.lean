@@ -327,7 +327,7 @@ theorem SmoothDisk.sectionalDensity_comp_diffeomorph [I.Boundaryless] [T2Space Q
     SmoothDisk.conformalFactor_comp_diffeomorph]
   by_cases hpos : 0 < u.conformalFactor g z
   · rw [ite_eq_left hpos, ite_eq_left hpos]
-    congr 1
+    refine congrArg (· * _) ?_
     rw [SmoothDisk.differential_comp_diffeomorph, SmoothDisk.differential_comp_diffeomorph]
     exact sectionalCurvature_pullbackMetricCross_comp g Φ (u.map z)
       (u.differential z 1) (u.differential z Complex.I)

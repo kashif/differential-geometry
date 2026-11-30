@@ -34,7 +34,7 @@ private theorem sum_mul_self_eq_sum_sq_eigenvalues
     Matrix.trace (A * A) = Matrix.trace ((U * D * star U) * (U * D * star U)) := by
       rw [← hspec]
     _ = Matrix.trace (U * (D * D) * star U) := by
-      congr 1
+      apply congrArg Matrix.trace
       simp only [mul_assoc]
       rw [← mul_assoc (star U) U, hU, one_mul]
     _ = Matrix.trace (D * D * (star U * U)) := by

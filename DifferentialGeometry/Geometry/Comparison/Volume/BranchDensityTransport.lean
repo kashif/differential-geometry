@@ -113,7 +113,9 @@ theorem hasDerivAt_paramDensity_radial_one
   have hev : ∀ᶠ t : ℝ in 𝓝 1, t • x ∈ B.hom.source :=
     (B.hom.open_source.preimage (by fun_prop)).mem_nhds (by
       simpa only [mem_preimage, one_smul] using hx)
-  filter_upwards [hev, isOpen_Ioi.mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with t ht hpos
+  filter_upwards [hev, (isOpen_Ioi (a := (0 : ℝ))).mem_nhds (Set.mem_Ioi.mpr (one_pos : (0 : ℝ) < 1))]
+    with t ht hpos
+  replace hpos : 0 < t := hpos
   rw [curveDensity_intrinsicJacobi_eq_paramDensity B x ht, abs_of_pos hpos]
   exact (mul_div_cancel_left₀ (paramDensity g B.hom (t • x)) (pow_ne_zero _ hpos.ne')).symm
 
@@ -142,7 +144,8 @@ theorem hasDerivAt_paramDensity_inv_sqrt_radial_one
   have hr : Real.sqrt (paramDensity g B.hom ((1 : ℝ) • x)) ≠ 0 := by
     rw [one_smul]
     exact Real.sqrt_ne_zero'.mpr hpos
-  have hsqrt := ((Real.hasDerivAt_sqrt hjs).comp 1 hd).inv hr
+  have hsqrt := (HasDerivAt.comp (h₂ := Real.sqrt)
+    (h := fun t : ℝ => paramDensity g B.hom (t • x)) 1 (Real.hasDerivAt_sqrt hjs) hd).inv hr
   apply hsqrt.congr_deriv
   simp only [Function.comp_apply, one_smul]
   have hr' : Real.sqrt (paramDensity g B.hom x) ≠ 0 := Real.sqrt_ne_zero'.mpr hpos
@@ -172,7 +175,8 @@ theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
   have hr : Real.sqrt (paramDensity g B.hom ((1 : ℝ) • x) /
       paramDensity g B.hom 0) ≠ 0 := by
     exact Real.sqrt_ne_zero'.mpr (by simpa only [one_smul] using hpos)
-  have hsqrt := ((Real.hasDerivAt_sqrt hjs).comp 1 hd).inv hr
+  have hsqrt := (HasDerivAt.comp (h₂ := Real.sqrt)
+    (h := fun t : ℝ => paramDensity g B.hom (t • x) / paramDensity g B.hom 0) 1 (Real.hasDerivAt_sqrt hjs) hd).inv hr
   apply hsqrt.congr_deriv
   simp only [Function.comp_apply, one_smul]
   have hr' : Real.sqrt (paramDensity g B.hom x / paramDensity g B.hom 0) ≠ 0 :=

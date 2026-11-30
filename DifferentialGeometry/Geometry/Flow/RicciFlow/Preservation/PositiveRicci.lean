@@ -1519,7 +1519,7 @@ private theorem actualRm04Contr_eq_canonical
         rm04OfRic3At (I := I) (M := M) g Ric
             (vec4 (I := I) (basis i) (basis k) (basis j) (basis l)) *
           Ric (vec2 (I := I) (basis k) (basis l)) := by
-        congr 1
+        apply congrArg Neg.neg
         refine Finset.sum_congr rfl fun k _ => ?_
         refine Finset.sum_congr rfl fun l _ => ?_
         exact congrArg

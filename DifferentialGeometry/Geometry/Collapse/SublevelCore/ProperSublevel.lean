@@ -143,8 +143,9 @@ theorem radialSublevel_structure (g : SmoothRiemannianMetric I M)
   have hK : IsCompact K := isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
   have hKann := radialBand_subset_annulus hclose he
   let O₀ : Set M := {x | 1 / 10 < dist p x ∧ dist p x < 10}
-  have hO₀ : IsOpen O₀ :=
-    (isOpen_lt continuous_const (continuous_const.dist continuous_id)).inter
+  have hO₀ : IsOpen O₀ := by
+    simp only [O₀, Set.setOf_and]
+    exact (isOpen_lt continuous_const (continuous_const.dist continuous_id)).inter
       (isOpen_lt (continuous_const.dist continuous_id) continuous_const)
   have hO₀W : O₀ ⊆ W := fun x hx => hCW x hx.1.le hx.2.le
   have hKW : K ⊆ W := hKann.trans hO₀W

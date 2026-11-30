@@ -100,10 +100,9 @@ theorem affineFree_dihedralThree_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3
     exact hqneg hflip
   have hkadd (x y : E3) : k.val (x + y) = K x + k.val y := k.val.map_vadd y x
   have hpoint : (a.val ^ 2) p = p := by
+    rw [pow_two]
     change v + k.val (v + k.val p) = p
-    rw [hkadd]
-    change v + (K v + (k.val ^ 2) p) = p
-    rw [hpow]
+    rw [hkadd, show k.val (k.val p) = (k.val ^ 2) p from by rw [pow_two]; rfl, hpow]
     change L u + (K (L u) + (u + p)) = p
     rw [hKLu]
     have he : L u + (L ^ 2) u = -u := by

@@ -75,10 +75,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 `hasDerivAt_geodesicFlow_chart`). -/
 def chartInner {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (x₀ : M) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner ((extChartAt I x₀).symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E)
-    (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y : E →L[ℝ] E)
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y : E →L[ℝ] E)
+  (id (g.inner ((extChartAt I x₀).symm y)) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+    (id (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y) : E →L[ℝ] E)
+    (id (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm y) : E →L[ℝ] E)
 
 omit [FiniteDimensional ℝ E] in
 /-- The metric read through a chart. -/

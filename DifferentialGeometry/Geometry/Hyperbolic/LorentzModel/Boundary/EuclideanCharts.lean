@@ -53,12 +53,14 @@ theorem continuous_embed : Continuous (embed : Horizontal m → BoundaryH (m + 1
   · refine Fin.lastCases ?_ (fun k => ?_) j
     · change Continuous (fun x : Horizontal m => (horo (fun i => x i)).val (Sum.inl (Fin.last m)))
       simp only [horo_val_last, normSq_horizontal]
-      exact ((continuous_norm.pow 2).sub continuous_const).div
-        ((continuous_norm.pow 2).add continuous_const) (fun x => by positivity)
+      exact Continuous.div (g := fun x : Horizontal m => ‖x‖ ^ 2 + 1)
+        ((continuous_norm.pow 2).fun_sub (continuous_const (y := (1 : ℝ))))
+        ((continuous_norm.pow 2).fun_add (continuous_const (y := (1 : ℝ)))) (fun x => by positivity)
     · change Continuous (fun x : Horizontal m => (horo (fun i => x i)).val (Sum.inl k.castSucc))
       simp only [horo_val_castSucc, normSq_horizontal]
-      exact (continuous_const.mul (EuclideanSpace.proj k).continuous).div
-        ((continuous_norm.pow 2).add continuous_const) (fun x => by positivity)
+      exact Continuous.div (g := fun x : Horizontal m => ‖x‖ ^ 2 + 1)
+        (continuous_const.fun_mul (EuclideanSpace.proj k).continuous)
+        ((continuous_norm.pow 2).fun_add (continuous_const (y := (1 : ℝ)))) (fun x => by positivity)
   · have hj : j = 0 := Subsingleton.elim _ _
     subst j
     change Continuous (fun x : Horizontal m => (horo (fun i => x i)).val (Sum.inr 0))

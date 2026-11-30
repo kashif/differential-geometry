@@ -24,12 +24,13 @@ theorem nullhomotopic_of_loopDegreeClass_eq_one_CPQ (γ : freeLoop Q)
   let q := γ 0
   let p := circleToPath (⟨γ, rfl⟩ : basedCircleLoop q)
   have hp : Path.Homotopic p (Path.refl q) := by
-    have h1 : loopDegreeClass γ 1 = Path.Homotopic.Quotient.mk p := by
+    have h1 : loopDegreeClass γ 1 = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) := by
       unfold loopDegreeClass
       rw [intLoop_one]
-    have h2 : (1 : FundamentalGroup Q q) = Path.Homotopic.Quotient.mk (Path.refl q) := rfl
+    have h2 : (1 : FundamentalGroup Q q) =
+        FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (Path.refl q)) := rfl
     rw [h1, h2] at h
-    exact Quotient.exact h
+    exact Quotient.exact (congrArg (fun a : FundamentalGroup Q q => a.asHom) h)
   obtain ⟨H⟩ := hp
   have hH : Continuous H.eval := Path.continuous_uncurry_iff.mp H.continuous
   have hc : Continuous (fun t => pathToCircle (H.eval t)) := continuous_pathToCircle.comp hH
@@ -59,6 +60,7 @@ theorem exists_disk_of_ker_CPQ {X A : Type*} [TopologicalSpace X] [TopologicalSp
     have h : loopDegreeClass (φ.comp loop) 1 =
         FundamentalGroup.map φ (loop 0) (loopDegreeClass loop 1) := by
       unfold loopDegreeClass
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk _ = Path.Homotopic.Quotient.mk _
       congr 1
     rw [h]

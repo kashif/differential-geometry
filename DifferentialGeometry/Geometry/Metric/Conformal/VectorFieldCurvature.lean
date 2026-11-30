@@ -425,7 +425,9 @@ theorem IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergenc
       rfl) x
   have hd : mvfderiv I (κ : M → Real) x (X x) =
       mvfderiv I (scalarCurv g) x (X x) / 2 := by
-    change mvfderiv I ((scalarCurv g) * fun _ => (2 : Real)⁻¹) x (X x) = _
+    have hκ : (κ : M → Real) = (scalarCurv g) * fun _ => (2 : Real)⁻¹ := by
+      funext y; exact div_eq_mul_inv _ _
+    rw [hκ]
     rw [_root_.mvfderiv_mul ((scalarCurv_contMDiff g).mdifferentiableAt (by simp))
       mdifferentiableAt_const, add_apply, smul_apply, smul_apply, mvfderiv_const]
     simp only [zero_apply, smul_eq_mul, mul_zero, zero_add, div_eq_mul_inv]

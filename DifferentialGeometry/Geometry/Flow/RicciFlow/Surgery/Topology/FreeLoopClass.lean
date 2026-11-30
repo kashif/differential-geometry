@@ -434,7 +434,8 @@ private lemma sf_map_surjective (u : ℝ) : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ sfM
     rw [sf_map_eq_sub (1 - δ) (by linarith) (by linarith), h0]
     nlinarith [h1, hone, le_abs_self u]
   have hcont : ContinuousOn sfMap (Icc δ (1 - δ)) := by
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun t : ℝ => 2 * t - 1) (g := fun t : ℝ => t * (1 - t))
+      (by fun_prop) (by fun_prop) ?_
     intro t ht
     have ht0 : 0 < t := lt_of_lt_of_le hδpos ht.1
     have ht1 : t < 1 := lt_of_le_of_lt ht.2 (by linarith)

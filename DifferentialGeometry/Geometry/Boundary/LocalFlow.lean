@@ -108,7 +108,7 @@ theorem exists_inward_localFlow
         simpa only [c, extChartAt_source] using hy.1)
     have hmap : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, E × ℝ) ∞
         (fun z : M × ℝ ↦ (c z.1, z.2)) (V ×ˢ Ico 0 ε) :=
-      (hc.comp contMDiffOn_fst (fun z hz ↦ hz.1)).prodMk_space contMDiffOn_snd
+      (hc.comp contMDiffOn_fst (fun z (hz : z ∈ V ×ˢ Ico 0 ε) ↦ hz.1)).prodMk_space contMDiffOn_snd
     exact (contMDiffOn_extChartAt_symm x.1).comp
       (hΨ.contMDiffOn.comp hmap (fun z hz ↦ ⟨hz.1.2, by
         exact ⟨by linarith [hz.2.1], hz.2.2⟩⟩))

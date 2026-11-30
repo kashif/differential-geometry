@@ -845,16 +845,12 @@ theorem sum_index_form_bound_by_curvature_hypothesis
       (fun t : ℝ => Real.sin (Real.pi * t / L) ^ 2)
       = (fun t : ℝ => (fun x : ℝ => Real.sin x ^ 2) ((Real.pi / L) * t)) := by
     funext t
-    congr 1
-    congr 1
-    field_simp
+    rw [show Real.pi / L * t = Real.pi * t / L by ring]
   have h_cosSq_fun :
       (fun t : ℝ => Real.cos (Real.pi * t / L) ^ 2)
       = (fun t : ℝ => (fun x : ℝ => Real.cos x ^ 2) ((Real.pi / L) * t)) := by
     funext t
-    congr 1
-    congr 1
-    field_simp
+    rw [show Real.pi / L * t = Real.pi * t / L by ring]
   have h_intsinSq : ∫ t in (0 : ℝ)..L, Real.sin (Real.pi * t / L) ^ 2 = L / 2 := by
     rw [h_sinSq_fun,
         intervalIntegral.integral_comp_mul_left (fun x => Real.sin x ^ 2) h_pi_div_L_ne]

@@ -489,7 +489,7 @@ theorem mvfderiv_apply_mlieBracket
         fderiv ℝ (fun y => fderiv ℝ ftilde y (Ychart y)) (φ x) (Xchart (φ x)) -
           fderiv ℝ (fun y => fderiv ℝ ftilde y (Xchart y)) (φ x) (Ychart (φ x)) :=
     VectorField.fderiv_apply_lieBracket_of_isSymmSndFDerivAt hftilde_cda hsymm
-      hYchart_diff hXchart_diff
+      hXchart_diff hYchart_diff
   have hf_mdiff : MDiffAt f x := hf.mdifferentiableAt (by simp)
   have hsub_X :
       tangentSpaceModelContinuousLinearEquiv (I := I) x (X x) = Xchart (φ x) :=

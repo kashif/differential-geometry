@@ -587,7 +587,7 @@ theorem embedDeriv_mlieBracket
   rw [← hV_y₀, ← hW_y₀]
   exact VectorField.fderivWithin_apply_lieBracket hg_smooth
     (by rw [minSmoothness_of_isRCLikeNormedField]; norm_cast)
-    huniq hy₀_closure hy₀s hW_diff hV_diff
+    huniq hy₀_closure hy₀s hV_diff hW_diff
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 theorem embed_bracket_closed

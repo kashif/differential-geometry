@@ -406,7 +406,7 @@ private theorem metric1_pair_cont
       (db p d i l + db p i d l - db p l d i)
   have hgamma (d i k : Idx) :
       ContinuousAt (fun p ↦ gamma p d i k) ((t, t), x₀) := by
-    exact continuousAt_const.mul (tendsto_finsetSum _ fun l _ ↦
+    exact continuousAt_const.mul (tendsto_finsetSum (Finset.univ : Finset Idx) fun l _ ↦
       (hGinv k l).mul (((hdb d i l).add (hdb i d l)).sub (hdb l d i)))
   let rhs : (Real × Real) × M → Idx → Idx → Idx → Real :=
     fun p d i j ↦
@@ -415,9 +415,9 @@ private theorem metric1_pair_cont
         ∑ k : Idx, gamma p d j k * (mv p i k - mb p i k)
   have hrhs (d i j : Idx) : ContinuousAt (fun p ↦ rhs p d i j) ((t, t), x₀) := by
     exact ((hdv d i j).sub (hdb d i j)).sub
-      (tendsto_finsetSum _ fun k _ ↦
+      (tendsto_finsetSum (Finset.univ : Finset Idx) fun k _ ↦
         (hgamma d i k).mul ((hmVar k j).sub (hmBase k j))) |>.sub
-      (tendsto_finsetSum _ fun k _ ↦
+      (tendsto_finsetSum (Finset.univ : Finset Idx) fun k _ ↦
         (hgamma d j k).mul ((hmVar i k).sub (hmBase i k)))
   apply derivNorm_pair_cont (I := I) g_fam hG ht x₀ 1
   intro slots

@@ -128,7 +128,9 @@ theorem hasDerivAt_normalChartDensity_radial_one
       change ‖(1 : ℝ) • x‖ < expMapC2Radius g p
       simpa only [one_smul] using hx)
   have heq : curveDensity g γ V =ᶠ[𝓝 1] fun t : ℝ => t ^ Module.finrank ℝ E * d t := by
-    filter_upwards [hev, isOpen_Ioi.mem_nhds (zero_lt_one : (0 : ℝ) < 1)] with t ht hpos
+    filter_upwards [hev, (isOpen_Ioi (a := (0 : ℝ))).mem_nhds (Set.mem_Ioi.mpr (one_pos : (0 : ℝ) < 1))]
+      with t ht hpos
+    replace hpos : 0 < t := hpos
     rw [curveDensity_intrinsicJacobi_eq_normalChartDensity g hEnorm p x ht, abs_of_pos hpos]
   have hc := hasDerivAt_curveDensity_intrinsicJacobi B
     (u := (show TangentSpace I p from x)) hB
@@ -170,7 +172,8 @@ theorem hasDerivAt_normalJacobian_inv_sqrt_radial_one
   have hr : Real.sqrt (normalJacobian g p ((1 : ℝ) • x)) ≠ 0 := by
     rw [one_smul]
     exact Real.sqrt_ne_zero'.mpr hjpos
-  have hd := ((Real.hasDerivAt_sqrt hjs).comp 1 hj).inv hr
+  have hd := (HasDerivAt.comp (h₂ := Real.sqrt)
+    (h := fun t : ℝ => normalJacobian g p (t • x)) 1 (Real.hasDerivAt_sqrt hjs) hj).inv hr
   apply hd.congr_deriv
   simp only [Function.comp_apply, one_smul]
   have hr' : Real.sqrt (normalJacobian g p x) ≠ 0 := Real.sqrt_ne_zero'.mpr hjpos

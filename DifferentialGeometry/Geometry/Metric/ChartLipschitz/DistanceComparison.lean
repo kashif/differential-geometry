@@ -135,7 +135,7 @@ theorem exists_ball_lipschitzOnWith_euclideanChartExpression
     rw [show φ (χ z) = A.symm z from φ.right_inv (hball hz).1, A.apply_symm_apply]
   have hUopen : IsOpen U :=
     isOpen_extChartAt_preimage' p (Metric.isOpen_ball.preimage A.continuous)
-  have hpU : p ∈ U := ⟨mem_extChartAt_source p, Metric.mem_ball_self hr⟩
+  have hpU : p ∈ U := ⟨mem_extChartAt_source p, show A (φ p) ∈ B from Metric.mem_ball_self hr⟩
   refine ⟨r, hr, K ^ 2 * L, hUopen, hpU, ?_, ?_, ?_⟩
   · intro z hz
     have hzV := (hball hz).2

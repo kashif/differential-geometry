@@ -463,7 +463,9 @@ theorem exists_homeomorph_of_boundary_graphs_of_card_le
       have h := hmatch ξ ((θ ξ).symm p.1)
       have hpoint : θ ξ ((θ ξ).symm p.1) = p.1 := (θ ξ).apply_symm_apply p.1
       rw [hpoint] at h
-      convert h using 1 <;> first | rfl | simp only [add_zero]
+      convert h using 1
+      · simp only [add_zero]
+      · rfl
   let κ : K ≃ₜ W := χ.homeomorphOfImageSubsetSource hsource rfl
   have hκ (x : K) : (κ x : QΛ) = χ x := rfl
   have hκsymm (y : W) : (κ.symm y : QΓ) = χ.symm y := rfl

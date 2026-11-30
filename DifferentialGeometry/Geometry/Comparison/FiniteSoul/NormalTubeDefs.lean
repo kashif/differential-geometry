@@ -204,8 +204,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 def slicePullbackFinite {n k : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner (c.symm y) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I c.symm y : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I c.symm y : E →L[ℝ] E)
+  (id (g.inner (c.symm y)) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
+    (id (mfderiv 𝓘(ℝ, E) I c.symm y) : E →L[ℝ] E) (id (mfderiv 𝓘(ℝ, E) I c.symm y) : E →L[ℝ] E)
 
 omit [FiniteDimensional ℝ E] in
 theorem slicePullbackFinite_apply {n k : ℕ∞ω}

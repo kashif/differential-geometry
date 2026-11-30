@@ -114,7 +114,7 @@ theorem exists_shortInterpolation_chart_dist
   set W' : Set (E × E) := W₁ ∩ q ⁻¹' Iio (ρ ^ 2) with hW'
   have hW'o : IsOpen W' := (hqc.mono inter_subset_left).isOpen_inter_preimage hW₁o isOpen_Iio
   have hw₀' : ((a₀, a₀) : E × E) ∈ W' := by
-    refine ⟨⟨hw₀, mem_ball_self (by positivity)⟩, ?_⟩
+    refine ⟨⟨hw₀, mem_ball_self (show (0 : ℝ) < ε₀ / 2 by positivity)⟩, ?_⟩
     change q (a₀, a₀) < ρ ^ 2
     rw [hq0]
     positivity

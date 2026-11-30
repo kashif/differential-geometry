@@ -343,8 +343,8 @@ theorem exists_graph_band_subset_horosphereGraphChart [CompactSpace C]
     rintro ⟨s, t⟩ ⟨_, ht⟩
     have he : t = 0 := le_antisymm ht.2 ht.1
     subst t
-    change (s, f s + 0) ∈ (D.horosphereGraphChart hΓ ξ).source
-    rw [add_zero]
+    rw [Homeomorph.transOpenPartialHomeomorph_source, Set.mem_preimage,
+      show H (s, 0) = (s, f s) from Prod.ext rfl (add_zero _)]
     exact hgraph s
   obtain ⟨a, b, ha, hb, hsource, _⟩ :=
     DifferentialGeometry.Topology.Compactness.exists_larger_product_chart_band T

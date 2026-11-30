@@ -282,7 +282,7 @@ theorem sphereGraphParametrization_image_eq_openHemisphere {v : E3} (hv : ‖v�
       nlinarith [norm_nonneg y]
     have hsqrt : Real.sqrt (1 - ‖y‖ ^ 2) = ⟪(x : E3), v⟫ := by
       have h1 : 1 - ‖y‖ ^ 2 = ⟪(x : E3), v⟫ ^ 2 := by linarith [hsq]
-      rw [h1, Real.sqrt_sq hx.le]
+      rw [h1, Real.sqrt_sq (show (0 : ℝ) ≤ ⟪(x : E3), v⟫ from hx.le)]
     refine ⟨y, mem_ball_zero_iff.mpr hlt, ?_⟩
     refine Subtype.ext ?_
     rw [coe_sphereGraphParametrization hv R (mem_ball_zero_iff.mpr hlt), sphereGraphMap, hRy, hsqrt]

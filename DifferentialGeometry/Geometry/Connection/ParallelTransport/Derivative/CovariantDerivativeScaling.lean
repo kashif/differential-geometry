@@ -111,10 +111,8 @@ theorem covDerivAlong_scale
     (gamma : Real → M) (V : ∀ t, TangentSpace I (gamma t)) (t : Real) :
     covDerivAlong (I := I) (scaleMetric (I := I) c hc g) gamma V t =
       covDerivAlong (I := I) g gamma V t := by
-  rw [covDerivAlong_def, covDerivAlong_def]
-  congr 1
-  rw [chartCovDerivAlong_def, chartCovDerivAlong_def]
-  rw [chartChristoffelContraction_scale (I := I) c hc g]
+  rw [covDerivAlong_def, covDerivAlong_def, chartCovDerivAlong_def, chartCovDerivAlong_def,
+    chartChristoffelContraction_scale (I := I) c hc g]
 
 
 open DifferentialGeometry.Tensor.Coordinates

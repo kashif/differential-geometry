@@ -50,8 +50,9 @@ theorem torus_halfProduct_volume_eq (Hc : HyperbolicCusp) (x : Torus) {z₁ r : 
     Geometry.Riemannian.continuous_riemannianEDist Hc.torusMetric x
   have hDcont : Continuous D := ENNReal.continuousOn_toReal.comp_continuous hcont hne
   let S : Set (Torus × ℝ) := {p | 0 ≤ p.2 ∧ (p.2 - z₁) ^ 2 + D p.1 ^ 2 < r ^ 2}
-  have hS : MeasurableSet S :=
-    (measurableSet_le measurable_const measurable_snd).inter
+  have hS : MeasurableSet S := by
+    simp only [S, Set.setOf_and]
+    exact (measurableSet_le measurable_const measurable_snd).inter
       (measurableSet_lt (((measurable_snd.sub_const z₁).pow_const 2).add
         ((hDcont.measurable.comp measurable_fst).pow_const 2)) measurable_const)
   let B : ℝ → ℝ≥0∞ := fun y => ballVolume Hc.torusMetric x (Real.sqrt (r ^ 2 - y ^ 2))

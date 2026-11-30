@@ -106,9 +106,9 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
   set E1 : Set W.Carrier := e.toFun '' {q : CuspHalfSpace | q.2.val 0 < 45} with hE1
   set E2 : Set W.Carrier := e.toFun '' {q : CuspHalfSpace | q.2.val 0 < 98} with hE2
   have hE1d : {q : CuspHalfSpace | q.2.val 0 < 45} ⊆ cuspDomain := fun q hq =>
-    hdom (by unfold cuspDepth; norm_num) (le_of_lt hq)
+    hdom (b := 45) (by unfold cuspDepth; norm_num) (le_of_lt hq)
   have hE2d : {q : CuspHalfSpace | q.2.val 0 < 98} ⊆ cuspDomain := fun q hq =>
-    hdom (by unfold cuspDepth; norm_num) (le_of_lt hq)
+    hdom (b := 98) (by unfold cuspDepth; norm_num) (le_of_lt hq)
   set G : W.Carrier → ℝ := fun y =>
     if y ∈ E1 then F y else if y ∈ E2 then collarLevelBlend η y else 100 with hG
   -- values of `G` on the collar
@@ -129,7 +129,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     intro y hy
     have hn : y ∉ E1 := fun h => by
       obtain ⟨q, hq, rfl⟩ := h
-      exact hy ⟨q, lt_trans (show q.2.val 0 < 45 from hq) (by norm_num), rfl⟩
+      exact hy ⟨q, lt_trans (show q.2.val 0 < 45 from hq) (by norm_num : (45 : ℝ) < 98), rfl⟩
     simp [hG, hn, hy]
   -- `F ≤ 90` below height `50`
   have hFlow : ∀ p ∈ cuspDomain, p.2.val 0 < 50 → F (e.toFun p) ≤ 90 := by
@@ -153,7 +153,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
   set E50 : Set W.Carrier := e.toFun '' {q : CuspHalfSpace | q.2.val 0 < 50} with hE50
   have hE50o : IsOpen E50 := e.isOpen_image_height_lt (by unfold cuspDepth; norm_num)
   have hE50d : {q : CuspHalfSpace | q.2.val 0 < 50} ⊆ cuspDomain := fun q hq =>
-    hdom (by unfold cuspDepth; norm_num) (le_of_lt hq)
+    hdom (b := 50) (by unfold cuspDepth; norm_num) (le_of_lt hq)
   have hL1 : ∀ y ∈ E50, G y = F y := by
     rintro y ⟨p, hp, rfl⟩
     have hp' : p.2.val 0 < 50 := hp
@@ -168,6 +168,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     hdom (by unfold cuspDepth; norm_num) (le_of_lt hq.2)
   have hR2o : IsOpen R2 := by
     refine e.isOpen_image_of_pos ?_ hR2d fun q hq => lt_trans (by norm_num) hq.1
+    rw [Set.setOf_and]
     exact (isOpen_lt continuous_const continuous_cusp_height).inter
       (isOpen_lt continuous_cusp_height continuous_const)
   have hL2 : ∀ y ∈ R2, G y = collarLevelBlend η y := by
@@ -228,6 +229,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     · have hO : IsOpen (e.toFun '' {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 50}) := by
         refine e.isOpen_image_of_pos ?_ (fun q hq => hdom (by unfold cuspDepth; norm_num)
           (le_of_lt hq.2)) fun q hq => lt_trans (by norm_num) hq.1
+        rw [Set.setOf_and]
         exact (isOpen_lt continuous_const continuous_cusp_height).inter
           (isOpen_lt continuous_cusp_height continuous_const)
       refine Filter.eventuallyEq_of_mem (hO.mem_nhds ⟨p, ⟨by linarith, h⟩, rfl⟩) ?_

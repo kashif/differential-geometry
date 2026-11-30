@@ -134,7 +134,7 @@ theorem edgeInterp_surjective_pair {u₀ w : M → ℝ × ℝ} {x : M}
       rw [abs_mul]
       exact mul_le_mul b12 b21 (abs_nonneg _) (by norm_num)
     have h2 := (abs_le.mp h1).2
-    nlinarith
+    linarith [mul_le_mul b11 b22 (by linarith) (by linarith)]
   intro v
   change ℝ × ℝ at v
   set D := a11 * a22 - a12 * a21 with hD

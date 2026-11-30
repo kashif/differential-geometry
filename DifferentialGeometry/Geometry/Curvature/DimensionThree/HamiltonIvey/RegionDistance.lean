@@ -147,7 +147,10 @@ theorem hamiltonIveyRegion_approx
         (Set.Icc 0 T ×ˢ Set.Ici 0) := by
       intro τ hτ
       exact ⟨hτ, hXge⟩
-    exact hfull.comp hmap hsub
+    have h := hfull.comp hmap hsub
+    refine h.congr ?_
+    intro τ hτ
+    rfl
   let C₀ : ℝ := 9
   have hεC : 0 < ε / C₀ := by positivity
   have hc0 := hBslice.continuousWithinAt hτ₀

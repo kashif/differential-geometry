@@ -42,7 +42,8 @@ private theorem exists_neighborhood_in_radial_sector (s₀ : ℝ) {η : ℝ} (h�
     filter_upwards [h] with z hz
     simpa only [Metric.mem_ball, Real.dist_eq] using hz
   have hnearNorm : ∀ᶠ z in 𝓝 p, (1 / 2 : ℝ) < ‖z‖ :=
-    continuous_norm.continuousAt.preimage_mem_nhds (Ioi_mem_nhds (by rw [hp]; norm_num))
+    continuous_norm.continuousAt.preimage_mem_nhds
+      (Ioi_mem_nhds (show (1 / 2 : ℝ) < ‖p‖ by rw [hp]; norm_num))
   obtain ⟨V, hVsub, hV, hpV⟩ := mem_nhds_iff.mp (hnearθ.and hnearNorm)
   refine ⟨V, hV, hpV, ?_⟩
   intro z hz
@@ -147,6 +148,7 @@ private theorem seam_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
   simpa only [ContinuousLinearMap.comp_apply] using!
     congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
+set_option maxHeartbeats 400000 in
 /-- One scaled Cayley chart places the literal corrected inner sheet and the
 unchanged original outer sheet in a common regular half-disk. The same selected
 phase point and disk diffeomorphism are retained. Only a genuine preserved
@@ -272,7 +274,7 @@ theorem exists_regular_replacement_seam_chart
   have hinverse {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
       e.symm (χ z) = c (α • z) := e.toPartialEquiv.left_inv (hbuffer hz).1.2
   have hψvalue {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
-      ψ z = D (c (α • z)) := congrArg D (hinverse hz)
+      ψ z = D (c (α • z)) := (congrArg D (hinverse hz) :)
   have hHtwo : closedHalfDisk 0 (1 / 4) ⊆ Metric.closedBall (0 : ℂ) 2 :=
     fun _ hz => Metric.closedBall_subset_closedBall (by norm_num) hz.2
   have hHO : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=
@@ -370,9 +372,11 @@ theorem exists_regular_replacement_seam_chart
   · change e (c (α • (0 : ℂ))) = e p
     rw [smul_zero, Complex.diskBoundaryChart_zero]
   · intro z hz
-    exact hχsource (Metric.closedBall_subset_closedBall (by norm_num) hz)
+    exact hχsource (show z ∈ Metric.closedBall (0 : ℂ) 2 from
+      Metric.closedBall_subset_closedBall (by norm_num) hz)
   · rintro _ ⟨z, hz, rfl⟩
-    exact hNin (hbuffer (Metric.closedBall_subset_closedBall (by norm_num) hz)).2.1
+    exact hNin (hbuffer (show z ∈ Metric.closedBall (0 : ℂ) 2 from
+      Metric.closedBall_subset_closedBall (by norm_num) hz)).2.1
   · change ψ 0 = (diskBoundary (t₀ : loopCircle) : ℂ)
     rw [hψvalue hzero, smul_zero, Complex.diskBoundaryChart_zero]
     exact hDpoint

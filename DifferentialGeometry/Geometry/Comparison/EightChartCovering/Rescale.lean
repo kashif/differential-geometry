@@ -57,7 +57,7 @@ theorem exists_closedBall_net_of_positive_curvature_scale_and_chart
     simp only [ψ, dist_smul₀, Real.norm_eq_abs, abs_of_pos hc]
   have hq' : q ∈ @ball X m'.toPseudoMetricSpace o (c * R / 2) := by
     change c * dist q o < c * R / 2
-    have h := mul_lt_mul_of_pos_left hq hc
+    have h := mul_lt_mul_of_pos_left (show dist q o < R / 2 from hq) hc
     linarith
   obtain ⟨T, hcard, hT, hnet⟩ :=
     @exists_closedBall_net_of_intrinsic_8_comparison_and_chart X m' hcomplete

@@ -65,7 +65,8 @@ theorem exists_lRegularizedAction_const_lt_at_regular_time
     Filter.mem_of_superset (D.regular_isOpen.mem_nhds hs) D.regular_subset
   have hnear : {t : ℝ | t ∈ D.regular ∧ S.scalar t p < S.scalar s p + 1} ∈ 𝓝 s :=
     Filter.inter_mem (D.regular_isOpen.mem_nhds hs)
-      ((hsc.continuousAt hcar).eventually (Iio_mem_nhds (by linarith)))
+      ((hsc.continuousAt hcar).eventually
+        (Iio_mem_nhds (show S.scalar s p < S.scalar s p + 1 by linarith)))
   obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp hnear
   let C := S.scalar s p + 1
   have hpos : 0 < μ * r ^ 2 := mul_pos hμ (sq_pos_of_pos hr)
@@ -158,8 +159,9 @@ theorem exists_lRegularizedAction_const_lt_compact_barrier
   have hsmall : {b : ℝ | (4 * C / 3 + 4 * B / 3) * b ^ 4 < μ * r ^ 2 ∧
       (4 * C / 3) * b ^ 2 < 6} ∈ 𝓝 0 :=
     Filter.inter_mem
-      (hpoly.eventually (Iio_mem_nhds (by simpa only [zero_pow (by norm_num : 4 ≠ 0), mul_zero] using hpos)))
-      (hpoly'.eventually (Iio_mem_nhds (by norm_num)))
+      (hpoly.eventually (Iio_mem_nhds (show (4 * C / 3 + 4 * B / 3) * (0 : ℝ) ^ 4 < μ * r ^ 2 by
+        simpa only [zero_pow (by norm_num : 4 ≠ 0), mul_zero] using hpos)))
+      (hpoly'.eventually (Iio_mem_nhds (show (4 * C / 3) * (0 : ℝ) ^ 2 < 6 by norm_num)))
   obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp hsmall
   let δ := min bmax (ε / 2)
   have hδ : 0 < δ := lt_min hbmax (half_pos hε)

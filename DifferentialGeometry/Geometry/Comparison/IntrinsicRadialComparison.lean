@@ -39,10 +39,10 @@ theorem radial_point_on_side_of_intrinsic_256_buffer
     modelSideNegCurvature κ (dist q u) (dist q z)
       (comparisonAngleNegCurvature κ (dist q x) (dist q z) (dist x z)) ≤ dist u z := by
   exact point_on_side_of_intrinsic_256_buffer hcurves o hκ hR hlocal
-    ((show dist q o < R / 2 from hq).trans_le (by linarith))
+    (show dist q o < 2 * R from (show dist q o < R / 2 from hq).trans_le (by linarith))
     (mem_two_ball_of_radial_between hq hx hparts)
-    ((show dist x o ≤ R from hx).trans_lt (by linarith))
-    ((show dist z o ≤ R from hz).trans_lt (by linarith)) hparts
+    (show dist x o < 2 * R from (show dist x o ≤ R from hx).trans_lt (by linarith))
+    (show dist z o < 2 * R from (show dist z o ≤ R from hz).trans_lt (by linarith)) hparts
 
 theorem independent_radial_monotonicity_of_intrinsic_256_buffer
     {q : X} {A B : ℝ} {γ β : ℝ → X} (hq : q ∈ ball o (R / 2))
@@ -57,7 +57,7 @@ theorem independent_radial_monotonicity_of_intrinsic_256_buffer
       (fun s t => comparisonAngleNegCurvature κ s t (dist (γ s) (β t))) :=
   comparisonAngleNegCurvature_antitone_on_segments hκ
     (fourPointComparison_ambient_two_ball_of_intrinsic_256_buffer hcurves o hκ hR hlocal)
-    ((show dist q o < R / 2 from hq).trans_le (by linarith))
+    (show dist q o < 2 * R from (show dist q o < R / 2 from hq).trans_le (by linarith))
     hγrad hβrad hγmin hβmin
     (radial_germ_mem_two_ball hq hγend hγrad hγmin)
     (radial_germ_mem_two_ball hq hβend hβrad hβmin)

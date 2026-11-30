@@ -479,7 +479,7 @@ theorem fiberHamiltonIveyRegion_mem_iff_forall_support_le
       have hsup' : fiberHamiltonIveySupport basisAt K τ x νT =
           4 * hamiltonIveyConvexMatrixRegionSupportEuclidean K τ w' := by
         rw [fiberHamiltonIveySupport_eq basisAt K τ x hνTalg]
-        congr 1
+        apply congrArg (fun t => 4 * t)
         rw [fiberOperatorTensor_curvatureOperatorMatrix g (basisAt x)
           (fun i j => by simpa [OrthonormalBasisAt, delta3] using horth0 x i j) (euclideanMatrixSymmetrization_isSymm w)]
       have hmain := hle νT hνTN

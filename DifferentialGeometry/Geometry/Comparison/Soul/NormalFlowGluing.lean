@@ -202,7 +202,9 @@ private theorem radial_gluing_diffeomorph
     rw [hwL, add_sub_cancel_left, hnw] at hradw
     rw [hradw, ← hradius w hwS, hwL]
   let U : Set M := {q | 0 < d q ∧ d q < ε}
-  have hU : IsOpen U := (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
+  have hU : IsOpen U := by
+    simp only [U, Set.setOf_and]
+    exact (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
   have hds : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ d U := by
     intro q hq
     have hqT : q ∈ Φ.target := by rw [htarget]; exact hq.2

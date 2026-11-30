@@ -183,7 +183,7 @@ theorem continuousOn_connectionVariationSpeed_pairing
     intro i j s hs
     have hslice : ContMDiffAt 𝓘(Real, Real) (𝓘(Real, Real).prod I) ∞
         (fun r : Real => (r, x)) s := contMDiffAt_id.prodMk contMDiffAt_const
-    have hcomp := (coordInvSmoothAt (I := I) S hS x ⟨s, hreg hs⟩ x hxmem i j).comp s hslice
+    have hcomp := (coordInvSmoothAt (I := I) S hS x ⟨s, hreg hs⟩ x hxmem i j).comp (f := fun r : Real => (r, x)) s hslice
     exact hcomp.continuousAt.continuousWithinAt
   have htower : ∀ slots : Fin (4 + 1) → CoordinateIdx (𝕜 := Real) E,
       ContinuousOn (fun s : Real =>
@@ -283,8 +283,8 @@ theorem continuousOn_connectionVariationSpeed_pairing
       (koszulRicciCovector (I := I) (nablaRicci (I := I) S s x) u w)
       (coordinateFrameAtToBasis (I := I) x j)
   refine ContinuousOn.congr ?_ hmain
-  refine continuousOn_finsetSum _ fun i _ => ContinuousOn.mul ?_ continuousOn_const
-  exact continuousOn_finsetSum _ fun j _ => (hinvcont i j).mul (hkoscont j)
+  refine continuousOn_finsetSum _ fun i _ => ContinuousOn.fun_mul ?_ continuousOn_const
+  exact continuousOn_finsetSum _ fun j _ => (hinvcont i j).fun_mul (hkoscont j)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem intervalIntegrable_sqrt_nablaRmNormSq
@@ -302,7 +302,7 @@ theorem intervalIntegrable_sqrt_nablaRmNormSq
   refine ContinuousOn.intervalIntegrable ?_
   rw [Set.uIcc_of_le ht.1.le]
   exact (continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular (I := I) hS 1
-    (fun s hs => hreg ⟨hs.1, hs.2.trans ht.2⟩) y).sqrt
+    (fun s hs => by exact hreg ⟨hs.1, hs.2.trans ht.2⟩) y).sqrt
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialConnectionDifferenceBound_of_solution_regular_window
@@ -362,7 +362,7 @@ theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
         (Set.Icc 0 t) := by
     intro t ht y
     exact continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular (I := I) hS 1
-      (fun s hs => hreg ⟨hs.1, hs.2.trans ht.2⟩) y
+      (fun s hs => by exact hreg ⟨hs.1, hs.2.trans ht.2⟩) y
   exact initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight (I := I) S hS hT
     (hreg.trans (RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset)
     (fun s hs => hreg ⟨hs.1.le, hs.2⟩) hcurv hr₁ hCconn

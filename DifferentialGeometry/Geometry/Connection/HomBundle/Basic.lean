@@ -127,9 +127,9 @@ private theorem Psi_add_right
   have hY_T : MDiffAt (T% fun y => Y y) x := hY
   have hY'_T : MDiffAt (T% fun y => Y' y) x := hY'
   simp only [Psi]
-  rw [h_add_fun, cov_V.isCovariantDerivativeOn.add hτY hτY']
+  rw [h_add_fun, cov_V.isCovariantDerivativeOn.add hτY hτY' (hx := Set.mem_univ x)]
   rw [show (Y + Y' : Π x : M, U x) = (fun x => Y x) + (fun x => Y' x) from rfl,
-      cov_U.isCovariantDerivativeOn.add hY_T hY'_T]
+      cov_U.isCovariantDerivativeOn.add hY_T hY'_T (hx := Set.mem_univ x)]
   simp only [add_apply, ContinuousLinearMap.map_add]
   abel
 
@@ -154,9 +154,9 @@ private theorem Psi_smul_right
   have hY_T : MDiffAt (T% fun y => Y y) x := hY
   simp only [Psi]
   rw [h_fun]
-  rw [cov_V.isCovariantDerivativeOn.leibniz hτY hf]
+  rw [cov_V.isCovariantDerivativeOn.leibniz hτY hf (hx := Set.mem_univ x)]
   rw [show (f • Y : Π x : M, U x) = f • (fun x => Y x) from rfl,
-      cov_U.isCovariantDerivativeOn.leibniz hY_T hf]
+      cov_U.isCovariantDerivativeOn.leibniz hY_T hf (hx := Set.mem_univ x)]
   simp only [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.map_add,
     ContinuousLinearMap.map_smul]
@@ -327,7 +327,7 @@ private theorem homBundleCovariantDerivativeFun_isCovOn
     have hτ₂Y : MDiffAtV I M F V (fun y => τ₂ y (Y y)) x :=
       mdiffAt_apply I M E_U U F V hτ₂' hY_diff
     simp only [Psi]
-    rw [h_funeq, cov_V.isCovariantDerivativeOn.add hτ₁Y hτ₂Y]
+    rw [h_funeq, cov_V.isCovariantDerivativeOn.add hτ₁Y hτ₂Y (hx := Set.mem_univ x)]
     simp only [add_apply, Pi.add_apply]
     abel
   leibniz := by
@@ -357,7 +357,7 @@ private theorem homBundleCovariantDerivativeFun_isCovOn
       mdiffAt_apply I M E_U U F V hτ' hY_diff
     simp only [Psi]
     rw [h_funeq]
-    rw [cov_V.isCovariantDerivativeOn.leibniz hτY hg]
+    rw [cov_V.isCovariantDerivativeOn.leibniz hτY hg (hx := Set.mem_univ x)]
     have hgτ_apply : (g • τ) x = g x • τ x := rfl
     rw [hgτ_apply]
     simp only [add_apply, smul_apply,

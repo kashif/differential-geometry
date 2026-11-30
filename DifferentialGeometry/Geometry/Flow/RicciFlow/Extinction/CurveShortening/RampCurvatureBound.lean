@@ -148,7 +148,7 @@ private theorem quotient_deriv_le_at_max
     hsu hwindow hc 1 zero_lt_one
   have hslice : ContDiff ℝ ∞
       (fun y => c.regularizedCurvature B.family.metric lambda 1 y t) :=
-    contDiffOn_univ.mp (hreg.comp (contDiff_id.prodMk contDiff_const).contDiffOn
+    contDiffOn_univ.mp (hreg.comp (f := fun y : ℝ => (y, t)) (contDiff_id.prodMk contDiff_const).contDiffOn
       (fun y _ => ⟨mem_univ y, ht'⟩))
   have htime : DifferentiableAt ℝ
       (fun τ => c.regularizedCurvature B.family.metric lambda 1 x τ) t :=

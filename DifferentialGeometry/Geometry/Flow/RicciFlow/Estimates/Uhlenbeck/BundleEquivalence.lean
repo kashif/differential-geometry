@@ -229,8 +229,8 @@ theorem exists_uhlenbeck_tangent_bundle_isometry_family_of_pos_finrank
     have hraw := hPhiDeriv (r - s) hq x v
     have hshift : HasDerivWithinAt (fun q : Real => q - s) 1 (Ici s) r :=
       ((hasDerivAt_id r).sub_const s).hasDerivWithinAt
-    have hcomp := hraw.scomp r hshift
-      (fun q hq => sub_nonneg.mpr hq)
+    have hcomp := HasDerivWithinAt.scomp (h := fun q : Real => q - s) r hraw hshift
+      (fun q (hq : q ∈ Ici s) => show q - s ∈ Ici (0 : ℝ) from Set.mem_Ici.mpr (sub_nonneg.mpr hq))
     simpa only [Phi, Function.comp_def, one_smul, sub_add_cancel] using hcomp
 
 omit [SigmaCompactSpace M] in

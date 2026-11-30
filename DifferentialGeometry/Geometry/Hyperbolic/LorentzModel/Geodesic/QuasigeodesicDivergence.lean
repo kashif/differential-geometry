@@ -430,7 +430,7 @@ theorem eq_geodFromTo_of_onSegment {x y w : HUpper n} (hd : x ≠ y)
             (Real.arcosh_cosh hpos).symm
         _ = Real.arcosh 1 := by rw [h1]
         _ = 0 := by simp [Real.arcosh]
-    exact dist_eq_zero.mp (dist_comm w _ ▸ h2)
+    exact dist_eq_zero.mp h2
   exact hwt.trans (congrArg (geodFromTo x y hd) hta)
 
 theorem onSegment_symm {x y w : HUpper n} (h : OnSegment x y w) : OnSegment y x w := by
@@ -442,11 +442,11 @@ noncomputable def paramNet (A B : ℝ) : Finset ℝ :=
   (Finset.Icc (Int.ceil A) (Int.floor B)).image (fun m : ℤ => (m : ℝ)) ∪ {A, B}
 
 theorem left_mem_paramNet {A B : ℝ} : A ∈ paramNet A B := by
-  change A ∈ _ ∪ {A, B}
+  change A ∈ (_ : Finset ℝ) ∪ {A, B}
   exact Finset.mem_union_right _ (Finset.mem_insert_self A {B})
 
 theorem right_mem_paramNet {A B : ℝ} : B ∈ paramNet A B := by
-  change B ∈ _ ∪ {A, B}
+  change B ∈ (_ : Finset ℝ) ∪ {A, B}
   exact Finset.mem_union_right _ (Finset.mem_insert_of_mem (Finset.mem_singleton_self B))
 
 theorem intCast_mem_paramNet {A B : ℝ} {m : ℤ}

@@ -26,7 +26,8 @@ def positiveSlice (r : ℝ) (hr : 0 < r) : C(V₂, positiveDepth) where
 def modelSlice (r₀ r : ℝ) : C(V₂, Hyperboloid E₃) where
   toFun z := Horospherical.shiftedModel r₀ ![r, z 0, z 1]
   continuous_toFun :=
-    (Horospherical.contMDiff_shiftedModel r₀).continuous.comp (by fun_prop)
+    ((Horospherical.contMDiff_shiftedModel r₀).continuous.comp
+      (f := fun z : V₂ => (![r, z 0, z 1] : V₃)) (by fun_prop) :)
 
 theorem modelSlice_injective (r₀ r : ℝ) : Function.Injective (modelSlice r₀ r) :=
   Horospherical.shiftedModel_slice_injective r₀ r

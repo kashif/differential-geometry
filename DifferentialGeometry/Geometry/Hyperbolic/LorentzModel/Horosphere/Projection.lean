@@ -79,7 +79,8 @@ def retract (ξ : BoundaryH n) (c : ℝ) (p : HUpper n) : HUpper n :=
   rayTo p ξ (busemann ξ p - c)
 
 theorem continuous_retract (ξ : BoundaryH n) (c : ℝ) : Continuous (retract ξ c) :=
-  (continuous_rayTo ξ).comp (continuous_id.prodMk ((continuous_busemann ξ).sub continuous_const))
+  ((continuous_rayTo ξ).comp (f := fun p : HUpper n => (p, busemann ξ p - c))
+    (continuous_id.prodMk ((continuous_busemann ξ).sub continuous_const)) :)
 
 theorem retract_mem_horosphere (ξ : BoundaryH n) (c : ℝ) (p : HUpper n) :
     retract ξ c p ∈ horosphere ξ c := by

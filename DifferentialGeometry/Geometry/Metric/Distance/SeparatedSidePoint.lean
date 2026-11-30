@@ -55,7 +55,7 @@ theorem exists_mem_riemannianEDistOf_eq_of_ball_diff_subset (g : SmoothRiemannia
       exact ha
     · have htend : Tendsto φ (𝓝[>] s₀) (𝓝 (φ s₀)) :=
         ((hφ s₀ hs₀I).mono_of_mem_nhdsWithin
-          (mem_nhdsWithin.mpr ⟨Iio 1, isOpen_Iio, h1, fun s hs =>
+          (mem_nhdsWithin.mpr ⟨Iio 1, isOpen_Iio, h1, fun s (hs : s ∈ Iio 1 ∩ Ioi s₀) =>
             ⟨hs₀I.1.trans hs.2.le, hs.1.le⟩⟩)).tendsto
       refine ge_of_tendsto htend ?_
       filter_upwards [Ioo_mem_nhdsGT h1] with s hs

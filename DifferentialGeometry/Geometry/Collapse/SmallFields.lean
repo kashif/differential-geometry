@@ -135,7 +135,7 @@ omit [IsManifold I3 ∞ M] [TopologicalSpace N] [ChartedSpace E3 N] in
 def smallModel_sublevel_homeomorph (f : S.Carrier → ℝ) (t : ℝ) :
     {x : S.Carrier // f x ≤ t} ≃ₜ {x : M // smallModel_backFunction S f x ≤ t} := by
   apply (S.diffeo.toHomeomorph.image {x : S.Carrier | f x ≤ t}).trans
-  apply Homeomorph.setCongr
+  refine Homeomorph.setCongr (t := {x : M | smallModel_backFunction S f x ≤ t}) ?_
   ext x
   simp only [mem_image, mem_ofPred_eq]
   constructor

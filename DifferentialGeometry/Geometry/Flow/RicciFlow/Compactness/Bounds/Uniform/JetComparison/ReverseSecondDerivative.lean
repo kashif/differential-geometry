@@ -43,7 +43,7 @@ private theorem iterCov_one_eq
     iterCov (I := I) g₁ r T 1 =
       iterCov (I := I) g₂ r T 1 + diffStep (I := I) g₁ g₂ r T := by
   rw [iterCov_telescoping (I := I) g₁ g₂ r T 1]
-  congr 1
+  refine congrArg (_ + ·) ?_
   change telescAccum (I := I) g₁ g₂ r T 1 = diffStep (I := I) g₁ g₂ r T
   simp only [telescAccum]
   rw [covStep_zero, zero_add]

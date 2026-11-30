@@ -203,7 +203,8 @@ private theorem intrinsicPoleCap
       normalChartDensity (I := I) g p (t • ue) < M₀ := by
     have hbnd : ∀ᶠ w in 𝓝 (0 : E),
         normalChartDensity (I := I) g p w < M₀ :=
-      hcontAt (Iio_mem_nhds (by rw [hM₀_def]; exact lt_add_one _))
+      hcontAt (Iio_mem_nhds (show normalChartDensity (I := I) g p 0 < M₀ by
+        rw [hM₀_def]; exact lt_add_one _))
     exact htend.eventually hbnd
   have hcurveEq : ∀ᶠ t in 𝓝[>] (0 : Real),
       curveDensity (I := I) g (intrinsicGeodesic (I := I) g hEnorm p u)

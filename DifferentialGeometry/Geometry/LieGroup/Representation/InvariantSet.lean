@@ -39,7 +39,7 @@ theorem mvfderiv_one_mem_posTangentConeAt (ρ : ContRepresentation ℝ G W)
         (c + (0 : ℝ) • v) := by
       rw [zero_smul, add_zero]
       exact hF
-    exact hF'.comp_hasDerivAt 0 hline
+    exact hF'.comp_hasDerivAt (f := fun t : ℝ => c + t • v) 0 hline
   have hzero : γ 0 = w := by
     change ρ ((extChartAt I (1 : G)).symm (c + (0 : ℝ) • v)) w = w
     rw [zero_smul, add_zero]

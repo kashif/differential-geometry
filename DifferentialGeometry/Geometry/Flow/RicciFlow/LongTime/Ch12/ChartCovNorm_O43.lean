@@ -61,14 +61,16 @@ theorem chartFiberNorm_equiv_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : S
         ((extChartAt I c).target ×ˢ univ) :=
       ((continuousOn_extChartAt_symm c).comp continuousOn_fst
         (fun z (hz : z ∈ (extChartAt I c).target ×ˢ univ) => hz.1)).prodMk continuousOn_snd
-    refine e.continuousOn_symm.comp h1 ?_
-    intro z (hz : z ∈ (extChartAt I c).target ×ˢ univ)
-    exact ⟨hbase z.1 hz.1, mem_univ _⟩
+    have hcomp := e.continuousOn_symm.comp h1
+      (fun (z : E × Tensor0SModel s ℝ E) (hz : z ∈ (extChartAt I c).target ×ˢ univ) =>
+        ⟨hbase z.1 hz.1, mem_univ _⟩)
+    exact hcomp
   let f : E × Tensor0SModel s ℝ E → ℝ := fun z =>
     tensor0SFiberNorm g ((extChartAt I c).symm z.1) s (e.symm ((extChartAt I c).symm z.1) z.2)
-  have hf : ContinuousOn f ((extChartAt I c).target ×ˢ univ) :=
-    Real.continuous_sqrt.comp_continuousOn
+  have hf : ContinuousOn f ((extChartAt I c).target ×ˢ univ) := by
+    have h := Real.continuous_sqrt.comp_continuousOn
       ((normSq0S_total_cont (I := I) (s := s) g).comp_continuousOn hmap)
+    exact h
   have hS : IsCompact (K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1) :=
     hK.prod (isCompact_sphere 0 1)
   have hSsub : K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1 ⊆ (extChartAt I c).target ×ˢ univ :=

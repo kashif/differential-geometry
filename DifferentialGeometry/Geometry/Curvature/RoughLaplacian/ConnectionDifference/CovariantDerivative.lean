@@ -108,6 +108,7 @@ def connectionDifferencePairing (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
               Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true,
               smul_apply, map_smul]
             rw [tensor0SOne_apply_smul (I := I) x om]
+            rfl
       cont := by
         have hpair : Continuous (fun YZ : Fin 2 → TangentSpace I x => (YZ 0, YZ 1)) :=
           (continuous_apply 0).prodMk (continuous_apply 1)

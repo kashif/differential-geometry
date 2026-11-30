@@ -25,9 +25,11 @@ theorem isEmbedding_of_scaled_cone_distance
     apply continuous_iff_continuousAt.mpr
     intro x
     apply tendsto_iff_dist_tendsto_zero.mpr
+    have hc1 := continuous_coneDistance.comp
+      ((continuous_subtype_val (p := (· ∈ D))).prodMk
+        (continuous_const (X := D) (y := (x : ℝ × Y))))
     have hc : Continuous (fun y : D => lambda * coneDistance (y : ℝ × Y) (x : ℝ × Y)) :=
-      continuous_const.mul (continuous_coneDistance.comp
-        (continuous_subtype_val.prodMk continuous_const))
+      continuous_const.mul hc1
     simpa only [hmetric, hself, mul_zero] using hc.tendsto x
   have hinj : Function.Injective F := by
     intro x y hxy
@@ -46,10 +48,12 @@ theorem isEmbedding_of_scaled_cone_distance
   have hback (z : range F) : F (e.symm z) = (z : T) :=
     congrArg Subtype.val (e.apply_symm_apply z)
   have hinv : Continuous inv := by
+    have hk1 := continuous_coneDistance.comp
+      ((hP.comp (continuous_fst (X := B) (Y := B))).prodMk
+        (hP.comp (continuous_snd (X := B) (Y := B))))
     apply Topology.continuous_of_compact_separating_kernel
       (fun z : B × B => lambda * coneDistance (P z.1) (P z.2))
-      (continuous_const.mul (continuous_coneDistance.comp
-        ((hP.comp continuous_fst).prodMk (hP.comp continuous_snd))))
+      (continuous_const.mul hk1)
       ?_ inv ?_
     · intro x y h
       have hz := (mul_eq_zero.mp h).resolve_left hlambda.ne'

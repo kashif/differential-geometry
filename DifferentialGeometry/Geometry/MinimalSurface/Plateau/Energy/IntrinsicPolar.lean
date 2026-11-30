@@ -67,7 +67,8 @@ theorem riemannianCurveSpeed_sq_comp_circleMap_le
   have hc : HasDerivAt (fun s => circleMap b ρ (2 * Real.pi * s - Real.pi))
       ((2 * Real.pi) • (circleMap 0 ρ (2 * Real.pi * t - Real.pi) * Complex.I)) t := by
     simpa only [Function.comp_def] using
-      (hasDerivAt_circleMap b ρ (2 * Real.pi * t - Real.pi)).scomp t hθ
+      HasDerivAt.scomp (g₁ := circleMap b ρ) (h := fun s : ℝ => 2 * Real.pi * s - Real.pi) t
+        (hasDerivAt_circleMap b ρ (2 * Real.pi * t - Real.pi)) hθ
   have hnorm : ‖deriv (fun s => circleMap b ρ (2 * Real.pi * s - Real.pi)) t‖ ^ 2 =
       (2 * Real.pi * ρ) ^ 2 := by
     rw [hc.deriv]
@@ -181,7 +182,8 @@ theorem integrableOn_and_integral_circle_speed_sq_le_disk_energy
     have hcircle : HasDerivAt (fun s => circleMap 0 ρ (2 * Real.pi * s - Real.pi))
         ((2 * Real.pi) • (circleMap 0 ρ (2 * Real.pi * t - Real.pi) * Complex.I)) t := by
       simpa only [Function.comp_def] using
-        (hasDerivAt_circleMap 0 ρ (2 * Real.pi * t - Real.pi)).scomp t hθ
+        HasDerivAt.scomp (g₁ := circleMap 0 ρ) (h := fun s : ℝ => 2 * Real.pi * s - Real.pi) t
+          (hasDerivAt_circleMap 0 ρ (2 * Real.pi * t - Real.pi)) hθ
     have hchain := riemannianCurveSpeed_comp g
       (v := fun s => circleMap 0 ρ (2 * Real.pi * s - Real.pi)) (t := t) ht hcircle.differentiableAt
     change q ρ t = Q (ρ, t)

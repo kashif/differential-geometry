@@ -96,8 +96,8 @@ theorem exists_closedGeodesic_tube [CompleteSpace M]
     · rintro ⟨q, hq, rfl⟩
       obtain ⟨t, ht, h, rfl⟩ := NormalLineBundle.exists_mk_eq σ q
       have hh : |h| < ε := by
-        change NormalLineBundle.fiberAbs σ _ < ε at hq
-        rwa [NormalLineBundle.fiberAbs_mk] at hq
+        rw [Set.mem_setOf_eq, NormalLineBundle.fiberAbs_mk] at hq
+        exact hq
       refine ⟨(ℓ * t, h), ⟨⟨mul_nonneg hℓ.le ht.1, by nlinarith [ht.2]⟩, abs_lt.mp hh⟩, ?_⟩
       exact (hFexp t h).symm
   · intro z hz

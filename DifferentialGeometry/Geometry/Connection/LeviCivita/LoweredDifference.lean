@@ -48,7 +48,7 @@ def metricLoweredConnectionDifferenceCovector (g₀ g₁ : SmoothRiemannianMetri
         fin_cases i <;>
           simp only [Fin.reduceFinMk, Fin.isValue, Function.update_self, ne_eq,
             Function.update_of_ne, h01, h02, h10, h12, h20, h21, not_false_eq_true,
-            map_smul, smul_apply]
+            map_smul, smul_apply, RingHom.id_apply]
       cont := by
         have hconn : Continuous (fun m : Fin 3 → TangentSpace I x =>
             PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) :=

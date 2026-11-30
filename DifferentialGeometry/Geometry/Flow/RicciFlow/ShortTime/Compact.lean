@@ -111,7 +111,7 @@ private theorem exists_compact_ricci_flow_from_time
       (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd
     exact hjoint.comp hmap.contMDiffOn (fun p hp => ⟨htranslate p.1 hp.1, hp.2⟩)
   · intro t ht x v w
-    have h := (hpde (t + -s) (htranslate t ht) x v w).comp t
+    have h := (hpde (t + -s) (htranslate t ht) x v w).comp (h := fun r : ℝ => r + -s) t
       ((hasDerivAt_id t).add_const (-s)).hasDerivWithinAt
       (show Set.MapsTo (fun r : ℝ => r + -s) (Ici s) (Ici 0) from
         fun r hr => by change 0 ≤ r + -s; change s ≤ r at hr; linarith)

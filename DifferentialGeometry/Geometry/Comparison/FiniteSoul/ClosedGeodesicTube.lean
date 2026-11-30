@@ -455,8 +455,8 @@ theorem exists_closedGeodesic_normalLineBundle_tube
     intro q hq
     obtain ⟨t, -, h, rfl⟩ := NormalLineBundle.exists_mk_eq σ q
     have hq' : |h| < ε := by
-      change NormalLineBundle.fiberAbs σ _ < ε at hq
-      rwa [NormalLineBundle.fiberAbs_mk] at hq
+      rw [hTε, Set.mem_setOf_eq, NormalLineBundle.fiberAbs_mk] at hq
+      exact hq
     obtain ⟨q', hq'T, hFq', hfq'⟩ := hrepr _ ((hbound t h).trans_lt hq')
     have hqq := hTinj hq'T hq hFq'
     rw [← hqq, hFq', hfq']

@@ -131,7 +131,8 @@ theorem field_smoothOn_invSpeed [T2Space M] {J : Set ℝ} (g : ℝ → SmoothRie
   have hs : ContDiffAt ℝ ∞ (fun x => c.speed g lambda x t) x := by
     change ContDiffAt ℝ ∞
       (fun x => Real.sqrt (c.inner g lambda x t (c.X x t) (c.X x t))) x
-    exact (Real.contDiffAt_sqrt (ne_of_gt hpos)).comp x (contMDiffAt_iff_contDiffAt.mp hinner)
+    exact ContDiffAt.comp (g := Real.sqrt) x (Real.contDiffAt_sqrt (ne_of_gt hpos))
+      (contMDiffAt_iff_contDiffAt.mp hinner)
   exact contMDiffAt_iff_contDiffAt.mpr (hs.inv (ne_of_gt (Real.sqrt_pos.2 hpos)))
 
 omit [CompleteSpace E] in

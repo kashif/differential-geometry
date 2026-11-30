@@ -67,7 +67,10 @@ theorem leastSpanningArea_metric_upper
   have hb := leastSpanningArea_postcompose_le g h id (metric_upper_lipschitz g h hc hgh) γ
   have heq : postcomposeLipschitzContractibleLoop g h id (metric_upper_lipschitz g h hc hgh) γ = δ := by
     apply Subtype.ext
-    exact htrace
+    rw [← htrace]
+    apply Subtype.ext
+    ext θ
+    simp [postcomposeLipschitzContractibleLoop, ContractibleLoop.postcompose_apply]
   rw [heq] at hb
   change leastSpanningArea h δ ≤ (Real.sqrt c) ^ 2 * leastSpanningArea g γ at hb
   simpa only [Real.sq_sqrt hc.le] using hb

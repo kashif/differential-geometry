@@ -1145,8 +1145,8 @@ private lemma gram_quad_low
       simp [hf, dotProduct, Matrix.mulVec]
     rw [hfe]
     exact continuous_finsetSum _ fun i _ =>
-      (continuous_apply i).mul (continuous_finsetSum _ fun j _ =>
-        continuous_const.mul (continuous_apply j))
+      (continuous_apply i).fun_mul (continuous_finsetSum _ fun j _ =>
+        continuous_const.fun_mul (continuous_apply j))
   have hg0cont : Continuous fun ξ : Fin (Module.finrank Real E) → Real => ξ ⬝ᵥ ξ := by
     have hge : (fun ξ : Fin (Module.finrank Real E) → Real => ξ ⬝ᵥ ξ)
         = fun ξ => ∑ i, ξ i * ξ i := by

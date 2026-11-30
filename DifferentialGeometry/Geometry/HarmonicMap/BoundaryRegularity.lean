@@ -56,8 +56,10 @@ theorem exists_contMDiffOn_halfDisk_of_orthogonal_coordinates
   have hXmap : MapsTo X K Φ.source := fun z hz =>
     Φ.toOpenPartialHomeomorph.map_target (hmap hz)
   have hX : ContinuousOn X K := Φ.contMDiffOn_invFun.continuousOn.comp hU hmap
-  have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const Complex.continuous_im)
+  have hSO : IsOpen S := by
+    simp only [S, Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
+      (isOpen_lt continuous_const Complex.continuous_im)
   have hSiK : S ⊆ K := fun z hz => ⟨hz.1.le, hz.2.le⟩
   have hXi : ContDiffOn ℝ ∞ X S :=
     (Φ.contMDiffOn_invFun.comp hUi (fun z hz => hmap (hSiK hz))).contDiffOn
@@ -87,8 +89,10 @@ theorem exists_contMDiffOn_halfDisk_of_orthogonal_coordinates
   have hKrK : Kr ⊆ K := fun z hz => ⟨hz.1.trans hrR.le, hz.2⟩
   have hSrKr : Sr ⊆ Kr := fun z hz => ⟨hz.1.le, hz.2.le⟩
   have hSrS : Sr ⊆ S := fun z hz => ⟨hz.1.trans hrR, hz.2⟩
-  have hSrO : IsOpen Sr := (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const Complex.continuous_im)
+  have hSrO : IsOpen Sr := by
+    simp only [Sr, Set.setOf_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
+      (isOpen_lt continuous_const Complex.continuous_im)
   have hXL : MapsTo X Kr L := fun z hz => Metric.ball_subset_closedBall (hXr hz)
   have hXΩ : MapsTo X Kr Ω := fun z hz => hLΩ (hXL hz)
   have hU2 : ContMDiffOn 𝓘(ℝ, ℂ) I 2 U Sr :=

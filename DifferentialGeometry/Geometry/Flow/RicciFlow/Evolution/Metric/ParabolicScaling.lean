@@ -26,7 +26,7 @@ theorem ricciSharp_scaleMetric (Q : ℝ) (hQ : 0 < Q)
   have hRic (v w : TangentSpace I x) :
       ricciTensor (scaleMetric Q hQ g) x v w = ricciTensor g x v w := by
     rw [ricciTensor_apply, ricciTensor_apply]
-    congr 1
+    apply congrArg
     ext z
     simp only [ricciEndo_apply, LeviCivita, lcConn_scaleMetric]
   ext v
@@ -66,7 +66,8 @@ theorem metricTimeDerivWithin_parabolic_of_mapsTo
       first | rfl | simp only [one_div]
   have hd : HasDerivWithinAt (fun u => c • A (t₀ + u / Q))
       (c • (Q⁻¹ • derivWithin A J (t₀ + s / Q))) K s :=
-    (hA.hasDerivWithinAt.scomp s htime.hasDerivWithinAt hmaps).const_smul c
+    (HasDerivWithinAt.scomp (g₁ := A) (h := fun u => t₀ + u / Q) s hA.hasDerivWithinAt
+      htime.hasDerivWithinAt hmaps).const_smul c
   have hd' : derivWithin (fun u => c • A (t₀ + u / Q)) K s =
       (c * Q⁻¹) • derivWithin A J (t₀ + s / Q) := by
     have heq := hd.derivWithin hK

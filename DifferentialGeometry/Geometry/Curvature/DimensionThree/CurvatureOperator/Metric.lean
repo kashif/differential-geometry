@@ -391,7 +391,7 @@ theorem inner0S_algebraic_eq_four_mul_operatorInner
         tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
           (basis i) (basis j) (basis k) (basis l) from by
         simp only [tensor0SComponent_apply, tensor04StandardAt_apply]
-        congr 1
+        apply congrArg
         funext a
         fin_cases a <;> simp [slots4, vec4]]
     rw [show tensor0SComponent (I := I) (B : Tensor04At (I := I) (M := M) x)
@@ -399,7 +399,7 @@ theorem inner0S_algebraic_eq_four_mul_operatorInner
         tensor04StandardAt (I := I) (M := M) (B : Tensor04At (I := I) (M := M) x)
           (basis i) (basis j) (basis k) (basis l) from by
         simp only [tensor0SComponent_apply, tensor04StandardAt_apply]
-        congr 1
+        apply congrArg
         funext a
         fin_cases a <;> simp [slots4, vec4]]
   rw [hX]

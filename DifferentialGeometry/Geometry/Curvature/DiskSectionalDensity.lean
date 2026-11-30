@@ -27,6 +27,7 @@ def diskMapSectionalDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxHeartbeats 80000 in
 theorem contDiffOn_diskMapCurvatureNumerator
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) :

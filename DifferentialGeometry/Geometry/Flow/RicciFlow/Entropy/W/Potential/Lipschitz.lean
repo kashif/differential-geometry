@@ -25,7 +25,7 @@ theorem locallyLipschitzOn_perelmanDensity
     (ht : LocallyLipschitzOn s t) (hf : LocallyLipschitzOn s f)
     (hpos : ∀ x ∈ s, 0 < t x) (n : ℕ) :
     LocallyLipschitzOn s (fun x => perelmanDensity n (t x) f x) :=
-  (locallyLipschitzOn_density_core n).comp (ht.prodMk hf) (fun x hx => ⟨hpos x hx, mem_univ _⟩)
+  ((locallyLipschitzOn_density_core n).comp (ht.prodMk hf) (fun x hx => ⟨hpos x hx, mem_univ _⟩) :)
 
 theorem locallyLipschitzOn_perelmanDensity_in_chart_of_spacetime_bounds
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

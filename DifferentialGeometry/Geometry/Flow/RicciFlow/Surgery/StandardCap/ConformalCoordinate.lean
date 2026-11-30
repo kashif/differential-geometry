@@ -21,7 +21,7 @@ private theorem contDiffOn_inv_warpingFunction :
 private theorem intervalIntegrable_inv_warpingFunction {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     IntervalIntegrable (fun r => (warpingFunction r)⁻¹) volume a b :=
   (contDiffOn_inv_warpingFunction.continuousOn.mono
-    (fun _ ht => (lt_min ha hb).trans_le ht.1)).intervalIntegrable
+    (fun (_ : ℝ) (ht : _ ∈ uIcc a b) => (lt_min ha hb).trans_le ht.1)).intervalIntegrable
 
 theorem hasDerivAt_conformalCoordinate {r : ℝ} (hr : 0 < r) :
     HasDerivAt conformalCoordinate (Real.sqrt 2 / warpingFunction r) r := by
@@ -72,7 +72,8 @@ theorem conformalCoordinate_cylindrical {r : ℝ} (hr : transitionEnd ≤ r) :
 private theorem conformalCoordinate_le_log {r : ℝ} (hr : 0 < r) (hrL : r ≤ transitionEnd) :
     conformalCoordinate r ≤ Real.sqrt 2 * (Real.log r - Real.log transitionEnd) := by
   have hi : IntervalIntegrable (fun t : ℝ => t⁻¹) volume r transitionEnd :=
-    (continuousOn_inv₀.mono (fun t ht => ne_of_gt ((lt_min hr transitionEnd_pos).trans_le ht.1))).intervalIntegrable
+    (continuousOn_inv₀.mono (fun (t : ℝ) (ht : t ∈ uIcc r transitionEnd) =>
+      ne_of_gt ((lt_min hr transitionEnd_pos).trans_le ht.1))).intervalIntegrable
   have hle : (∫ t in r..transitionEnd, t⁻¹) ≤ ∫ t in r..transitionEnd, (warpingFunction t)⁻¹ := by
     apply intervalIntegral.integral_mono_on hrL hi
       (intervalIntegrable_inv_warpingFunction hr transitionEnd_pos)
@@ -172,6 +173,7 @@ theorem strictMono_conformalRadius : StrictMono conformalRadius := by
   intro hge
   have h := strictMonoOn_conformalCoordinate.monotoneOn
     (conformalRadius_pos y) (conformalRadius_pos x) hge
+  change conformalCoordinate (conformalRadius y) ≤ conformalCoordinate (conformalRadius x) at h
   rw [conformalCoordinate_conformalRadius, conformalCoordinate_conformalRadius] at h
   exact (not_le.mpr hxy) h
 

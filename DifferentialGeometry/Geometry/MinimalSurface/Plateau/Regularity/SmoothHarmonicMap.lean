@@ -761,10 +761,13 @@ theorem diskMapTension_representative_eq_zero_of_minimizing_sequence
       EqOn (Laplacian.laplacian (fun x => Z x k)) (Fk k) (Metric.ball x₀ R) := by
     have hk : ContDiffOn ℝ 2 (fun x => Z x k) (Metric.ball x₀ R) :=
       (contDiff_piLp_apply (p := 2) (i := k)).comp_contDiffOn hZ2
-    exact laplacian_eq_of_contDiffOn_of_hasWeakDiv Metric.isOpen_ball hk (hFk k)
+    exact laplacian_eq_of_contDiffOn_of_hasWeakDiv
+      (G := fun x => WithLp.toLp 2 (fun j => fderiv ℝ (fun y => Z y k) x (EuclideanSpace.single j 1)))
+      Metric.isOpen_ball hk (hFk k)
       (fun j => ((hk.continuousOn_fderiv_of_isOpen Metric.isOpen_ball (by norm_num)).clm_apply
         continuousOn_const).locallyIntegrableOn Metric.isOpen_ball.measurableSet)
-      (fun j => hasWeakPartialDeriv_of_contDiffOn Metric.isOpen_ball (hk.of_le (by norm_num)) j)
+      (fun j => hasWeakPartialDeriv_of_contDiffOn (f := fun x => Z x k) Metric.isOpen_ball
+        (hk.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ 2)) j)
       (hdiv k)
   have hU2 : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 W ζ :=
     (hW.contMDiffAt (Metric.isOpen_ball.mem_nhds hζ)).of_le (by norm_cast)

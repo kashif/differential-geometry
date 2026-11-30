@@ -107,7 +107,7 @@ lemma chartGramMatrix_adjugate_entry_contMDiffOn
   rw [hexp2]
   refine contMDiffOn_finsetSum (fun σ _ => ?_)
   refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
-  refine contMDiffOn_finsetProd (fun k _ => ?_)
+  refine contMDiffOn_finsetProd (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (fun k _ => ?_)
   by_cases hσk : σ k = j
   · have heq : (fun x : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).updateRow j
         (Pi.single i (1 : ℝ)) (σ k) k) =
@@ -160,6 +160,10 @@ lemma chartInvGramMatrix_entry_contMDiffOn
     have hsmooth_inv : ContDiffAt ℝ ∞ (fun y : ℝ => y⁻¹)
         (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det := contDiffAt_inv _ hdet_ne
     have h_at := hdet_smooth x hx
+    change ContMDiffWithinAt I 𝓘(ℝ) ∞
+      ((fun y : ℝ => y⁻¹) ∘ fun z : M =>
+        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α z).det)
+      (trivializationAt E (TangentSpace I) α).baseSet x
     exact hsmooth_inv.contMDiffAt.comp_contMDiffWithinAt x h_at
   · exact chartGramMatrix_adjugate_entry_contMDiffOn (I := I) g α i j
 

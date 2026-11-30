@@ -188,8 +188,9 @@ private theorem smooth_graph_lift_classical_facts
     (uniqueDiffOn_Icc hT) hfirst
   have hsecondSwap : ContinuousOn (fun p : ℝ × ℝ => deriv (deriv (G p.1)) p.2)
       (Icc 0 T ×ˢ univ) :=
-    hsecond.continuousOn.comp (continuous_snd.prodMk continuous_fst).continuousOn
-      (fun _ hp => ⟨hp.2, hp.1⟩)
+    hsecond.continuousOn.comp (f := fun p : ℝ × ℝ => (p.2, p.1))
+      (continuous_snd.prodMk continuous_fst).continuousOn
+      (fun _ hp => ⟨(Set.mem_prod.mp hp).2, (Set.mem_prod.mp hp).1⟩)
   refine ⟨hG, hslice, hsecondSwap, ?_, ?_⟩
   · intro t x
     change f ((x + 1 : ℝ) : AddCircle (1 : ℝ)) t = f (x : AddCircle (1 : ℝ)) t

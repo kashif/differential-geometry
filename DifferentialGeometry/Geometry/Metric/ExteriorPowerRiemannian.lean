@@ -49,7 +49,8 @@ private theorem contMDiffAt_inner_map_exteriorPower_symmL (k : ℕ)
     apply ContMDiffAt.sum
     intro σ _
     apply contMDiffAt_const.mul
-    exact ContMDiffAt.prod fun i _ => (hsec (a i)).inner_bundle (hsec (b (σ i)))
+    exact ContMDiffAt.prod (t := (Finset.univ : Finset (Fin k)))
+      fun i _ => (hsec (a i)).inner_bundle (hsec (b (σ i)))
   have hu : u ∈ Submodule.span ℝ (Set.range (exteriorPower.ιMulti ℝ k (M := F))) := by
     rw [exteriorPower.ιMulti_span]
     trivial

@@ -907,7 +907,7 @@ theorem lInner_parts
   · intro tau htau
     exact lInner_deriv S hS T gamma V W tau (ht tau htau)
       (hgamma tau htau) (hV tau htau) (hW tau htau)
-  · exact (continuousOn_const.div continuousOn_id.sqrt (fun tau htau =>
+  · exact (continuousOn_const.div continuousOn_id.sqrt (fun tau (htau : tau ∈ Set.uIcc a b) =>
       ne_of_gt (Real.sqrt_pos.2 (lt_of_lt_of_le hpos htau.1)))).intervalIntegrable
   · exact hPint
 

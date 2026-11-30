@@ -39,7 +39,7 @@ def enlargeIntervalTarget (hC : 0 ≤ C)
       have ht := dist_triangle (f.toFun x) y₀ (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C)
       rw [hy₀, dist_comm (f.toFun x) y₀] at ht
       linarith
-    have hxin : x ∈ ball p (4 * s)⁻¹ := by change dist x p < _; linarith
+    have hxin : x ∈ ball p (4 * s)⁻¹ := by rw [mem_ball]; linarith
     have hdiff : dist y.val (min y.val C) ≤ s := by
       rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hy₀y)]
       by_cases h : y.val ≤ C

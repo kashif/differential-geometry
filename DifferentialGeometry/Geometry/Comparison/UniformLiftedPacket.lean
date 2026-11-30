@@ -63,8 +63,12 @@ theorem PairedComparisonPacket.eventually_uniform_lift
   refine ⟨y, c ∘ Sum.inl, c ∘ Sum.inr, hy, hcn, ?_, ?_, hp,
     isClosed_closedBall.isComplete, ?_⟩
   · rintro e (⟨i, rfl⟩ | ⟨i, rfl⟩)
-    · exact lt_of_le_of_lt (z (some (Sum.inl i))).property (by linarith)
-    · exact lt_of_le_of_lt (z (some (Sum.inr i))).property (by linarith)
+    · exact (show dist ((z (some (Sum.inl i)) : Z n)) (p n) < M + 3 from
+        lt_of_le_of_lt (show dist ((z (some (Sum.inl i)) : Z n)) (p n) ≤ M + 2 from
+          (z (some (Sum.inl i))).property) (by linarith))
+    · exact (show dist ((z (some (Sum.inr i)) : Z n)) (p n) < M + 3 from
+        lt_of_le_of_lt (show dist ((z (some (Sum.inr i)) : Z n)) (p n) ≤ M + 2 from
+          (z (some (Sum.inr i))).property) (by linarith))
   · intro w hw
     have ht := dist_triangle w y (p n)
     have hw' := mem_ball.mp hw

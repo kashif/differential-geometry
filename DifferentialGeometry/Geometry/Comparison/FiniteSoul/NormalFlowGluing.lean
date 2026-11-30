@@ -219,7 +219,10 @@ theorem exists_radial_gluing_diffeomorph_ofOrder {n : ℕ∞ω}
     rw [hflow]
     exact hdn w hwpos
   let U : Set M := {q | 0 < d q ∧ d q < ε}
-  have hU : IsOpen U := (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
+  have hU : IsOpen U := by
+    change IsOpen {q | 0 < d q ∧ d q < ε}
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
   have hds : ContMDiffOn I 𝓘(ℝ, ℝ) n d U := by
     intro q hq
     have hqT : q ∈ Φ.target := by rw [htarget]; exact hq.2

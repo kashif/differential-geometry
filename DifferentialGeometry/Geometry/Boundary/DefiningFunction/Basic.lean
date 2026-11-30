@@ -181,7 +181,7 @@ theorem levelSetOutwardNormal_contMDiffAt
   have hcoeff := hsqrt.inv₀ (Real.sqrt_pos.mpr hpos).ne'
   have hscaled := hcoeff.smul_section hgrad
   apply hscaled.congr_of_eventuallyEq
-  filter_upwards [hnorm.continuousAt.eventually (isOpen_Ioi.mem_nhds hpos)] with y hy
+  filter_upwards [hnorm.continuousAt.eventually (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hpos))] with y hy
   congr 1
   exact levelSetOutwardNormal_eq (I := I) g f y hy
 

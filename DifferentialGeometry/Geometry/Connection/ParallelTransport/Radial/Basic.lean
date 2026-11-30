@@ -524,7 +524,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma radialCurve_domain_isOpen (g : SmoothRiemannianMetric I M) (p : M)
     (v : TangentSpace I p) :
     IsOpen {s : ℝ | ‖s • (v : E)‖ < expMapC2Radius (I := I) g p} :=
-  (isOpen_Iio.preimage (continuous_norm.comp (continuous_id.smul continuous_const)))
+  ((isOpen_Iio (a := expMapC2Radius (I := I) g p)).preimage
+    (continuous_norm.comp (continuous_id.smul (continuous_const (y := (v : E))))))
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem radialParallelTransportData (g : SmoothRiemannianMetric I M) (p : M)
@@ -1818,7 +1819,8 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
       exact (hdOn (x₀, sec 0) hmem).differentiableAt (hopen.mem_nhds hmem)
     have hxy : DifferentiableAt ℝ (fun t : ℝ => (xcrv t, sec t)) 0 :=
       (hx'.differentiableAt.prodMk (hODE_at0.differentiableAt))
-    have hc := hHd.comp 0 hxy
+    have hc := DifferentiableAt.comp (g := fun z : E × E => chartChristoffelContraction (I := I) g p v z.2 z.1)
+      (f := fun t : ℝ => (xcrv t, sec t)) 0 hHd hxy
     change DifferentiableAt ℝ
       (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 at hc
     exact hc
@@ -1844,7 +1846,9 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
       exact (hdOn (x₀, (0, sec 0)) hmem).differentiableAt (hopen.mem_nhds hmem)
     have hxyu : DifferentiableAt ℝ (fun t : ℝ => (xcrv t, (u t, sec t))) 0 :=
       (hx'.differentiableAt.prodMk (hu'.differentiableAt.prodMk (hODE_at0.differentiableAt)))
-    have hc := hHd.comp 0 hxyu
+    have hc := DifferentiableAt.comp
+      (g := fun z : E × E × E => chartChristoffelContraction (I := I) g p z.2.1 z.2.2 z.1)
+      (f := fun t : ℝ => (xcrv t, (u t, sec t))) 0 hHd hxyu
     change DifferentiableAt ℝ
       (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0 at hc
     exact hc
@@ -2005,7 +2009,7 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
         (chartCurve (I := I) p γ t)) 0 =
       deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v + chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 :=
     hfun_eq.deriv_eq
-  rwa [hderiv_eq]
+  exact hderiv_eq.trans hfinal
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
   [T2Space (TangentBundle I M)] in
@@ -2539,7 +2543,7 @@ private lemma radialTransportODE_contDiffOn (g : SmoothRiemannianMetric I M) (p 
       intro q hq
       rcases hq with ⟨ht, hx, _⟩
       exact ⟨ht, hx⟩
-    exact h2'.comp (hπ.contDiffOn) hmap
+    exact (h2'.comp (hπ.contDiffOn) hmap :)
   have hw_proj : ContDiffOn ℝ ∞ (fun q : ℝ × E × E => q.2.2) U := by
     have hsnd : ContDiff ℝ ∞ (Prod.snd : ℝ × (E × E) → E × E) :=
       contDiff_snd (𝕜 := ℝ) (E := ℝ) (F := E × E)

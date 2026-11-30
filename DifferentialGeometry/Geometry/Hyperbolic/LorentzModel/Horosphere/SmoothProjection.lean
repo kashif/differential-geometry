@@ -60,7 +60,7 @@ theorem contMDiff_rayTo (ξ : BoundaryH n) (r : ℕ∞ω) :
 theorem contMDiff_retract (ξ : BoundaryH n) (c : ℝ) (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) r (retract ξ c) :=
-  (contMDiff_rayTo ξ r).comp
+  (contMDiff_rayTo ξ r).comp (f := fun p : HUpper n => (p, busemann ξ p - c))
     (contMDiff_id.prodMk ((Busemann.contMDiff_busemann ξ r).sub contMDiff_const))
 
 end DifferentialGeometry.HorosphereProjection
@@ -80,7 +80,7 @@ theorem mfderiv_busemann_ne_zero (ξ : BoundaryH n) (p : HUpper n) :
   let c : ℝ → HUpper n := fun t => rayTo p ξ t
   have hp : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun t : ℝ => (p, t)) := contMDiff_const.prodMk contMDiff_id
-  have hc : ContMDiff 𝓘(ℝ, ℝ) I ∞ c := (contMDiff_rayTo ξ ∞).comp hp
+  have hc : ContMDiff 𝓘(ℝ, ℝ) I ∞ c := (contMDiff_rayTo ξ ∞).comp (f := fun t : ℝ => (p, t)) hp
   have hc0 : c 0 = p := AsymptoticRays.rayTo_zero p ξ
   have he : busemann ξ ∘ c = fun t : ℝ => busemann ξ p - t :=
     funext fun t => busemann_rayTo p ξ t

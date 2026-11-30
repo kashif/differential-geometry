@@ -93,7 +93,7 @@ theorem contMDiff_spectralProjNearOne {n : ℕ∞ω} {A P : S → F →L[ℝ] F}
     calc ‖A s - P s₀‖ = ‖(A s - P s) + (P s - P s₀)‖ := by rw [sub_add_sub_cancel]
       _ ≤ ‖A s - P s‖ + ‖P s - P s₀‖ := norm_add_le _ _
       _ ≤ 1 / 4 := by linarith
-  have hs₀ : s₀ ∈ U := mem_ball_self (by norm_num)
+  have hs₀ : s₀ ∈ U := show P s₀ ∈ ball (P s₀) (1 / 8) from mem_ball_self (by norm_num)
   have hgA := (hg (A s₀) (hmaps hs₀)).comp_contMDiffWithinAt (hA s₀).contMDiffWithinAt hmaps
   exact hgA.contMDiffAt hUn
 

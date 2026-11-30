@@ -455,7 +455,7 @@ theorem exists_smooth_outward_field_at_infinity
           exact (hXu u hu hup).trans (by norm_num))
       have hnorm : ∀ᶠ y in 𝓝 q, g.inner y (W y) (W y) < 4 :=
         (continuous_soul_inner (I := I) g W.contMDiff.continuous W.contMDiff.continuous).continuousAt
-          (gt_mem_nhds (by rw [hWq, hX]; norm_num))
+          |>.eventually_lt_const (by beta_reduce; rw [hWq, hX]; norm_num)
       have houter : ∀ᶠ y in 𝓝 q, R₀ < dist p y :=
         (continuous_const.dist continuous_id).continuousAt (lt_mem_nhds hfar)
       refine ⟨_, hneg.and (hnorm.and houter), W, W.contMDiff.contMDiffOn, ?_⟩

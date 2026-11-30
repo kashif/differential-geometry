@@ -142,7 +142,7 @@ theorem exists_slice_image_ofOrder [CompleteSpace E] [FiniteDimensional ℝ E]
   have hW : IsOpen W := (hU.prod isOpen_univ).preimage e.symm.continuous
   have haW : j a ∈ W := by change e.symm (j a) ∈ U ×ˢ univ; rw [hej]; exact ⟨ha, mem_univ _⟩
   have haug : ContDiffOn ℝ k aug (U ×ˢ (univ : Set Q)) :=
-    (hf.comp contDiffOn_fst fun _ hz => hz.1).add
+    (hf.comp contDiffOn_fst fun _ (hz : _ ∈ U ×ˢ (univ : Set Q)) => hz.1).add
       (Q.subtypeL.contDiff.comp contDiff_snd).contDiffOn
   have hH : ContDiffOn ℝ k H W :=
     haug.comp e.symm.contDiff.contDiffOn (fun _ hy => hy)
@@ -314,7 +314,7 @@ theorem IsEmbeddedSliceOfOrder.exists_ball_affine_subset [FiniteDimensional ℝ 
   have hGfd : HasFDerivAt G T 0 :=
     HasFDerivAt.comp (0 : L') πc.hasFDerivAt (hfd.sub_const x)
   have hstrict : HasStrictFDerivAt G (e : L' →L[ℝ] L) 0 := by
-    have h := hGC.hasStrictFDerivAt hk
+    have h := hGC.hasStrictFDerivAt_fderiv hk
     rwa [hGfd.fderiv, ← hecoe] at h
   have hmapnhds : Filter.map G (𝓝 0) = 𝓝 (G 0) := hstrict.map_nhds_eq_of_equiv
   have hG0 : G 0 = 0 := by

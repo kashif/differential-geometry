@@ -694,7 +694,7 @@ theorem measurableSet_normalPolarDomain
     ({z : Metric.sphere (0 : E) 1 × ℝ | 0 < z.2} ∩
       {z | normalFrame (I := I) (E := E) g x (z.2 • (z.1 : E)) ∈
         SegmentInt (I := I) g hEnorm x})
-  refine (measurableSet_Ioi.preimage measurable_snd).inter
+  refine ((measurableSet_Ioi (a := (0 : ℝ))).preimage measurable_snd).inter
     ((measurableSet_segmentInt (I := I) g hEnorm x).preimage ?_)
   exact (normalFrame (I := I) (E := E) g x).continuous.measurable.comp
     (measurable_snd.smul (measurable_subtype_coe.comp measurable_fst))
@@ -780,7 +780,7 @@ theorem measurableSet_normalPolarRayDomain
     (u : Metric.sphere (0 : E) 1) :
     MeasurableSet (normalPolarRayDomain (I := I) g hEnorm x u) := by
   rw [normalPolarRayDomain]
-  refine measurableSet_Ioi.inter
+  refine (measurableSet_Ioi (a := (0 : ℝ))).inter
     ((measurableSet_segmentInt (I := I) g hEnorm x).preimage ?_)
   exact (normalFrame (I := I) (E := E) g x).continuous.measurable.comp
     (measurable_smul_const (u : E))

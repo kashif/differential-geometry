@@ -42,7 +42,7 @@ private theorem shifted_parabolic_operator {D : RealTimeInterval}
   rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq,
     hd'.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t htc),
     (hF x).hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hTf) (t + η) htη)]
-  congr 1
+  rw [sub_right_inj]
   simp only [heatOperatorWithDrift, laplacianAt, driftTerm, flowG,
     SolutionOn.timeShift, SolutionFamily.timeShift, SolutionFamily.connection,
     add_neg_cancel_right, map_zero, zero_apply, add_zero]

@@ -45,6 +45,7 @@ private def invJetGrid
           ((iteratedCovGrad (I := I) g 0 2 (e m) T).toSection x)
 
 
+set_option maxHeartbeats 800000 in
 theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)

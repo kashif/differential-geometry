@@ -129,7 +129,7 @@ theorem CuspEmbedding.exists_localized_height (e : CuspEmbedding W g K δ X) {η
   have hloc_low : ∀ y ∈ L, η' =ᶠ[𝓝 y] fun _ => (-1 : ℝ) := by
     rintro y ⟨p, hp, rfl⟩
     have hN : IsOpen (e.toFun '' {p : CuspHalfSpace | p.2.val 0 < 41 / 20}) := by
-      refine e.isOpen_image ?_ fun q hq => hdom (by norm_num [cuspDepth]) hq.le
+      refine e.isOpen_image ?_ fun q hq => hdom (b := 41 / 20) (by norm_num [cuspDepth]) hq.le
       change IsOpen ((fun p : CuspHalfSpace => p.2.val 0) ⁻¹' Iio (41 / 20))
       exact isOpen_Iio.preimage (by fun_prop)
     have hp2 : p.2.val 0 ≤ 2 := hp
@@ -138,7 +138,7 @@ theorem CuspEmbedding.exists_localized_height (e : CuspEmbedding W g K δ X) {η
       linarith
     filter_upwards [hN.mem_nhds ⟨p, hp41, rfl⟩] with y hy
     obtain ⟨q, hq, rfl⟩ := hy
-    have hqd : q ∈ cuspDomain := hdom (by norm_num [cuspDepth]) hq.le
+    have hqd : q ∈ cuspDomain := hdom (b := 41 / 20) (by norm_num [cuspDepth]) hq.le
     rcases le_or_gt (q.2.val 0) 2 with h | h
     · exact hvL (fun h' => by linarith [((hmemO hqd).mp h').1]) ⟨q, h, rfl⟩
     · have hq41 : q.2.val 0 < 41 / 20 := hq

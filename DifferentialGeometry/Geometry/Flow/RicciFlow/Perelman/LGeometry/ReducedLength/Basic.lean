@@ -746,7 +746,9 @@ theorem lCost_hasDeriv
     rw [hp0]
     exact hJoint.hasMFDerivAt
   have hbranch : HasDerivAt (fun r : Real ↦ A (p r)) (L v) tau := by
-    have hcomp := hJointP.hasFDerivAt.comp tau hpM.hasFDerivAt
+    have hcomp := HasFDerivAt.comp (g := A) (f := p) tau
+      (show HasFDerivAt A (L : E × Real →L[Real] Real) (p tau) from hJointP.hasFDerivAt)
+      (show HasFDerivAt p (_ : Real →L[Real] E × Real) tau from hpM.hasFDerivAt)
     have hraw := hcomp.hasDerivAt
     change HasDerivAt (A ∘ p) (L v) tau
     exact hraw

@@ -316,7 +316,7 @@ theorem isOpen_curveShorteningChartDomain
   have hσ := (contDiffAt_chartGramBilin_eval hg β hq.1 hq.2.1).continuousAt
   have ht := (D.regular_isOpen.preimage continuous_fst).mem_nhds hq.1
   have hz := (isOpen_interior.preimage (continuous_fst.comp continuous_snd)).mem_nhds hq.2.1
-  have hp := hσ.preimage_mem_nhds (isOpen_Ioi.mem_nhds hq.2.2)
+  have hp := hσ.preimage_mem_nhds (isOpen_Ioi.mem_nhds (show _ ∈ Set.Ioi (0 : ℝ) from hq.2.2))
   exact Filter.mem_of_superset (Filter.inter_mem ht (Filter.inter_mem hz hp))
     (fun _ h => h)
 
@@ -610,7 +610,7 @@ theorem isOpen_curveShorteningChartFirstJetDomain
   have ht := (D.regular_isOpen.preimage continuous_fst).mem_nhds hq.1
   have hz := (isOpen_interior.preimage (continuous_fst.comp continuous_snd)).mem_nhds hq.2.1
   have hp := (contDiffAt_chartSpeedSq hg β hq.1 hq.2.1).continuousAt.preimage_mem_nhds
-    (isOpen_Ioi.mem_nhds hq.2.2)
+    (isOpen_Ioi.mem_nhds (show _ ∈ Set.Ioi (0 : ℝ) from hq.2.2))
   exact Filter.mem_of_superset (Filter.inter_mem ht (Filter.inter_mem hz hp)) (fun _ h => h)
 
 theorem contDiffOn_curveShorteningChartDiffusionCoefficient

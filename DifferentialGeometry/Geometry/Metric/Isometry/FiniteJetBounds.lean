@@ -1,4 +1,5 @@
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+import Batteries.Tactic.OpenPrivate
 
 set_option autoImplicit false
 

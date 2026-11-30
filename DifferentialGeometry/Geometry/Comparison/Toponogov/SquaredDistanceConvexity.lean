@@ -188,9 +188,8 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
       (f := fun z : ℝ => riemannianEDist I p (gamma z))
     simpa only [Function.comp_def, riemannianEDist_comm] using
       ((continuous_riemannianEDist_to (I := I) p).comp hgamma.continuous).continuousAt
-  apply convexOn_of_approx_lower_support
-    (f := fun t => t ^ 2 - (riemannianEDist I p (gamma t)).toReal ^ 2) hD
-    ((continuous_id.pow 2).sub (hdistCont.pow 2)).continuousOn
+  apply convexOn_of_approx_lower_support hD
+    ((continuous_id.pow 2).fun_sub (hdistCont.pow 2)).continuousOn
   intro x _ epsilon hepsilon
   by_cases hpx : p = gamma x
   · refine ⟨fun t => 2 * x * t - x ^ 2, by fun_prop, ?_, ?_, ?_⟩

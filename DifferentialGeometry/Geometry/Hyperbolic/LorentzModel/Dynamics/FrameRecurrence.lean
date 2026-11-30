@@ -35,8 +35,8 @@ theorem quasiMeasurePreserving_projection (Γ : Subgroup (IsometryGroup m))
     (ν : Measure (FrameQuotient Γ))
     (hn : ∀ U : Set (FrameQuotient Γ), MeasurableSet U →
       (ν U = 0 ↔ volume (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ ⁻¹' U) = 0)) :
-    Measure.QuasiMeasurePreserving (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) volume ν := by
-  refine ⟨DifferentialGeometry.HomogeneousSpaceMeasure.measurable_projection Γ,
+    QuasiMeasurePreserving (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ) volume ν := by
+  refine ⟨(DifferentialGeometry.HomogeneousSpaceMeasure.measurable_projection Γ).aemeasurable,
     Measure.AbsolutelyContinuous.mk fun U hU hzero => ?_⟩
   rw [Measure.map_apply (DifferentialGeometry.HomogeneousSpaceMeasure.measurable_projection Γ) hU]
   exact (hn U hU).mp hzero

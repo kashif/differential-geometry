@@ -92,19 +92,21 @@ theorem coarse_border_of_lipschitz_scale {Δ τ b' s' : ℝ} {Λ : NNReal} {ρ :
     have hcoarse : ∀ x ∈ ball p (191 * Δ), ∀ y ∈ ball p (191 * Δ),
         |(F.stripMap G x).snd - (F.stripMap G y).snd| ≤ dist x y + (b + s) := by
       intro x hx y hy
-      have hx' : x ∈ ball p (200 * Δ) := (show dist x p < 191 * Δ from hx).trans (by linarith)
-      have hy' : y ∈ ball p (200 * Δ) := (show dist y p < 191 * Δ from hy).trans (by linarith)
+      have hx' : x ∈ ball p (200 * Δ) :=
+        mem_ball.mpr ((show dist x p < 191 * Δ from hx).trans (by linarith))
+      have hy' : y ∈ ball p (200 * Δ) :=
+        mem_ball.mpr ((show dist y p < 191 * Δ from hy).trans (by linarith))
       have hcoord := WithLp.dist_snd_le (F.stripMap G x) (F.stripMap G y)
       rw [Real.dist_eq] at hcoord
       have hdist := (abs_le.mp (hQdist x hx' y hy')).2
       linarith only [hcoord, hdist]
     have hheight := le_on_closure_of_coarse_bound isOpen_ball hweak hcoarse
-      ⟨ha.1, (show dist a p < 190 * Δ from ha.2).trans (by linarith)⟩
+      ⟨ha.1, mem_ball.mpr ((show dist a p < 190 * Δ from ha.2).trans (by linarith))⟩
     exact hheight.trans (by linarith only [hτΔ, hs'error, hss', hbs])
   · intro t ht
     obtain ⟨a, ha, haw, hQa⟩ := F.exists_weak_edge_strip_border_lift hρ hρpos hρp hΔ hC G
       hb' hs' hsmallb' hsmalls' hscale hend hb'domain hsb' hss' hbs hbb' hlength t ht
-    exact ⟨a, ⟨haw, ha.trans (by linarith)⟩,
+    exact ⟨a, ⟨haw, mem_ball.mpr (ha.trans (by linarith))⟩,
       hQa.trans (by linarith only [hτΔ, hs'error, hss', hbs])⟩
 
 end GC.MetricGeometry.KleinerLottApprox

@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel
 import DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Batteries.Tactic.OpenPrivate
 
 open private sublevelCoordinates sublevelCoordinates_spec sublevelChart sublevelChart_apply
   from DifferentialGeometry.Topology.Manifold.RegularLevel.Sublevel

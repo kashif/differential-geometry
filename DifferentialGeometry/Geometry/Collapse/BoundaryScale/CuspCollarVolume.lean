@@ -57,7 +57,7 @@ theorem cusp_measure_le_torusArea_mul (Hc : HyperbolicCusp) {S : Set (Torus × �
         exact ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.mpr (by linarith [hq.2.2.out]))
     _ = μ₀ T := by rw [setLIntegral_const, one_mul]
     _ ≤ riemannianVolumeMeasure torusModel Torus Hc.torusMetric univ *
-          volume (Ioo a b ∩ Ici 0) := Measure.prod_prod_le _ _
+          volume (Ioo a b ∩ Ici 0) := (Measure.prod_prod _ _).le
     _ ≤ riemannianVolumeMeasure torusModel Torus Hc.torusMetric univ * ENNReal.ofReal (b - a) := by
         gcongr
         exact (measure_mono inter_subset_left).trans (Real.volume_Ioo).le

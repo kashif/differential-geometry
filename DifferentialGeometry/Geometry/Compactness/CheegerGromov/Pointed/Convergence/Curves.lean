@@ -189,7 +189,10 @@ theorem PointedRiemannianConvergenceMaps.exists_curve_subseq_limit
     have ht0 : 0 ≤ t := ht.1
     have htrho : t < rho := ht.2
     let C : ℝ≥0 := ⟨(rho + 1) / (t + 1), by positivity⟩
-    have hC : 1 < C := (one_lt_div (by linarith : 0 < t + 1)).mpr (by linarith)
+    have hC : 1 < C := by
+      rw [← NNReal.coe_lt_coe]
+      show (1 : ℝ) < (rho + 1) / (t + 1)
+      exact (one_lt_div (by linarith : 0 < t + 1)).mpr (by linarith)
     have heq : (C : ℝ) * (t + 1) = rho + 1 := div_mul_cancel₀ _ (by linarith)
     have hCt : (C : ℝ) * t < rho := by
       have hCr : 1 < (C : ℝ) := hC

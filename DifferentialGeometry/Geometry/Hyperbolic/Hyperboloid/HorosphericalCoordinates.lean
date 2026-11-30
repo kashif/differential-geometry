@@ -69,7 +69,7 @@ private theorem horosphericalCoordinate_point (u : U) :
 
 private theorem contDiff_euclideanCoordinate (i : Fin 3) :
     ContDiff ℝ ∞ (fun u : E₃ => u i) :=
-  (contDiff_apply ℝ ℝ i).comp
+  (contDiff_apply ℝ (fun _ : Fin 3 => ℝ) i).comp
     (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).contDiff
 
 private theorem contMDiff_horosphericalCoordinate :

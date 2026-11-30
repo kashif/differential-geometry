@@ -1,3 +1,4 @@
+import Batteries.Tactic.OpenPrivate
 import DifferentialGeometry.Geometry.Connection.ConnectionForm.CurvatureOperator
 
 set_option autoImplicit false

@@ -38,7 +38,8 @@ theorem tsupport_edge_chart_cutoff_subset {p : X} {Δ δ C : ℝ} {Λ : NNReal}
   change edgeCoordinateProfile (η y / Δ) * edgeHeightProfile (P y.val / (Δ * ρ y.val)) ≠ 0 at hy
   have hyD : y.val ∈ ball p (100 * Δ) := y.property
   have hy200 : y.val ∈ ball p (200 * Δ) :=
-    (show dist y.val p < 100 * Δ from hyD).trans (by linarith)
+    (show dist y.val p < 200 * Δ from
+      (show dist y.val p < 100 * Δ from hyD).trans (by linarith))
   have hηlo : -9 < η y / Δ := by
     by_contra! hh
     exact hy (by rw [show edgeCoordinateProfile (η y / Δ) = 0 from
@@ -57,7 +58,7 @@ theorem tsupport_edge_chart_cutoff_subset {p : X} {Δ δ C : ℝ} {Λ : NNReal}
   have hscale : ρ y.val ≤ 101 / 100 := by
     have hh := hρ.dist_le_mul y.val p
     rw [Real.dist_eq, hρp] at hh
-    have h1 := mul_le_mul_of_nonneg_left hyD.le (NNReal.coe_nonneg Λ)
+    have h1 := mul_le_mul_of_nonneg_left (show dist y.val p < 100 * Δ from hyD).le (NNReal.coe_nonneg Λ)
     nlinarith [(abs_le.mp hh).2]
   have hnear : infDist y.val E < 46 * Δ / 5 := by
     have hh := (abs_le.mp (hP y.val hyD)).1
@@ -71,7 +72,7 @@ theorem tsupport_edge_chart_cutoff_subset {p : X} {Δ δ C : ℝ} {Λ : NNReal}
     change dist y.val p < 100 * Δ at hyD
     linarith
   have hz200 : z ∈ ball p (200 * Δ) :=
-    (show dist z p < 120 * Δ from hz120).trans (by linarith)
+    (show dist z p < 200 * Δ from (show dist z p < 120 * Δ from hz120).trans (by linarith))
   obtain ⟨W, hWz, hWheight, hWdist⟩ := hweak z hzE hz120
   have hheightz := padded_strip_height_lt_of_half_plane_model hΔ0 hδ hδsmall hC Q W hQp hWz
     hQdist hcover hWheight hWdist hz120

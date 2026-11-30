@@ -244,7 +244,7 @@ theorem exists_complete_geodesic_at_velocity
     intro t
     rcases lt_trichotomy t 0 with hlt | heq | hgt
     · have hΓΓb : Γ =ᶠ[nhds t] Γb := by
-        refine Filter.eventually_of_mem (isOpen_Iio.mem_nhds hlt) ?_
+        refine Filter.eventually_of_mem (isOpen_Iio.mem_nhds (Set.mem_Iio.mpr hlt)) ?_
         intro s hs; rw [hΓ_def]; simp only [ite_eq_left (Set.mem_Iio.mp hs)]
       refine HasGeodesicEquationAt.congr_of_eventuallyEq_at (γ' := Γb) ?_ hΓΓb ?_
       · rw [hΓ_def]; simp only [ite_eq_left hlt]
@@ -254,7 +254,7 @@ theorem exists_complete_geodesic_at_velocity
         hΓ_nhds_η.eq_of_nhds hΓ_nhds_η ?_
       exact hη_geo 0 h0_mem_seed
     · have hΓΓf : Γ =ᶠ[nhds t] Γf := by
-        refine Filter.eventually_of_mem (isOpen_Ioi.mem_nhds hgt) ?_
+        refine Filter.eventually_of_mem (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hgt)) ?_
         intro s hs; rw [hΓ_def]; simp only [ite_eq_right (not_lt.mpr (le_of_lt (Set.mem_Ioi.mp hs)))]
       refine HasGeodesicEquationAt.congr_of_eventuallyEq_at (γ' := Γf) ?_ hΓΓf ?_
       · rw [hΓ_def]; simp only [ite_eq_right (not_lt.mpr hgt.le)]

@@ -70,7 +70,8 @@ theorem chartInverseMetric_contDiffOn (x₀ : M) (i j : Fin (Module.finrank ℝ 
   have hm : ContDiffOn ℝ ∞ (fun p : ℝ × E => (Matrix.of (jet2 (chartGramPi (g p.1) x₀) p.2).1)⁻¹ i j)
       (J ×ˢ interior (extChartAt I x₀).target) := by
     intro p hp
-    exact (contDiffAt_jetInvGram (gramJet2_det_ne g p.1 x₀ p.2 hp.2) i j).comp_contDiffWithinAt p
+    exact (contDiffAt_jetInvGram (gramJet2_det_ne g p.1 x₀ p.2 hp.2) i j).comp_contDiffWithinAt
+      (f := fun p : ℝ × E => jet2 (chartGramPi (g p.1) x₀) p.2) p
       (gramJet2_full g J hJ hgram x₀ p hp)
   exact hm.congr (fun p _ => (jet2_chartGram_invGram (g p.1) x₀ p.2 i j).symm)
 
@@ -101,7 +102,8 @@ theorem chartRiemann_contDiffOn (x₀ : M) (i j k l : Fin (Module.finrank ℝ E)
       (J ×ˢ interior (extChartAt I x₀).target) := by
     intro p hp
     exact (contDiffAt_jetRiemann (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-      (gramJet2_det_ne g p.1 x₀ p.2 hp.2) i j k l).comp_contDiffWithinAt p
+      (gramJet2_det_ne g p.1 x₀ p.2 hp.2) i j k l).comp_contDiffWithinAt
+      (f := fun p : ℝ × E => jet2 (chartGramPi (g p.1) x₀) p.2) p
       (gramJet2_full g J hJ hgram x₀ p hp)
   apply hm.congr
   intro p hp

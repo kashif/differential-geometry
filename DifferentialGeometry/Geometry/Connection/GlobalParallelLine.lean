@@ -338,7 +338,7 @@ theorem ContMDiffVectorSubbundle.exists_global_parallel_unit_section_of_rank_eq_
     rcases hcases x hxU with hx | hx
     · have hax : a x = 1 := by simp [a, hx, hsunit x hxU]
       have hpos : {y : M | 0 < a y} ∈ 𝓝 x :=
-        (isOpen_Ioi.preimage ha).mem_nhds (by simp [hax])
+        ((isOpen_Ioi (a := (0 : ℝ))).preimage ha).mem_nhds (by simp [hax])
       obtain ⟨V, hVsub, hVopen, hxV⟩ := mem_nhds_iff.mp hpos
       let W := V ∩ U
       refine ⟨W, s, hVopen.inter hUopen, ⟨hxV, hxU⟩, ?_, ?_⟩
@@ -354,7 +354,7 @@ theorem ContMDiffVectorSubbundle.exists_global_parallel_unit_section_of_rank_eq_
     · let t : Cₛ^∞⟮I; E, TangentSpace I⟯ := -s
       have hax : a x = -1 := by simp [a, hx, hsunit x hxU]
       have hneg : {y : M | a y < 0} ∈ 𝓝 x :=
-        (isOpen_Iio.preimage ha).mem_nhds (by simp [hax])
+        ((isOpen_Iio (a := (0 : ℝ))).preimage ha).mem_nhds (by simp [hax])
       obtain ⟨V, hVsub, hVopen, hxV⟩ := mem_nhds_iff.mp hneg
       let W := V ∩ U
       refine ⟨W, t, hVopen.inter hUopen, ⟨hxV, hxU⟩, ?_, ?_⟩

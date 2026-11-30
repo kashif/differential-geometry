@@ -469,6 +469,7 @@ theorem IsMorreyDisk.paired_subdisk_areas_eq
       (fun z hz => (hboundary z hz).symm))
     (paired_subdisk_area_le_of_morrey hu hUext e₁ e₂ hsrc₁ hsrc₂ hinside₁ hinside₂ hboundary)
 
+set_option maxHeartbeats 1000000 in
 /-- Global C¹ paired source disks need smooth coordinates only near the marked
 matched boundary point. Smooth local charts are obtained from the supplied
 open-neighborhood regularity and the already invertible C¹ chart derivatives.

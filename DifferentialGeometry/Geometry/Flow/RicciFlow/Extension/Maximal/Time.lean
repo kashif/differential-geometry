@@ -205,7 +205,7 @@ theorem extends_of_rmBounded
       (hasDerivWithinAt_id t (Set.Ici t_star)).sub_const t_star
     have hmapsφ : Set.MapsTo (fun s : ℝ => s - t_star) (Set.Ici t_star) (Set.Ici 0) :=
       fun s hs => by simp only [Set.mem_Ici] at hs ⊢; linarith
-    have hchain := hd.comp t hφ hmapsφ
+    have hchain := hd.comp (h := fun s : ℝ => s - t_star) t hφ hmapsφ
     change HasDerivWithinAt
       ((fun u : ℝ => (rr u).inner x v w) ∘ fun s : ℝ => s - t_star)
       ((-2 : ℝ) * ricciTensor (I := I) (rr (t - t_star)) x v w)

@@ -123,8 +123,8 @@ private theorem derivValueDifferentiable :
 private theorem shiftedCutoffProfile_hasDerivAt (r₁ kk s : Real) :
     HasDerivAt (shiftedCutoffProfile r₁ kk)
       (deriv CutoffProfile.value (1 + (s - r₁) * kk) * kk) s :=
-  (valueDifferentiable (1 + (s - r₁) * kk)).hasDerivAt.comp s
-    (affineDeriv r₁ kk s)
+  HasDerivAt.comp (h₂ := CutoffProfile.value) (h := fun q : Real => 1 + (q - r₁) * kk) s
+    (valueDifferentiable (1 + (s - r₁) * kk)).hasDerivAt (affineDeriv r₁ kk s)
 
 private theorem shiftedCutoffProfile_differentiable (r₁ kk : Real) :
     Differentiable Real (shiftedCutoffProfile r₁ kk) := fun s =>
@@ -140,8 +140,8 @@ private theorem shiftedCutoffProfile_hasDerivAt2 (r₁ kk s : Real) :
       (deriv (deriv CutoffProfile.value) (1 + (s - r₁) * kk) * kk * kk) s := by
   rw [shiftedCutoffProfile_deriv]
   exact
-    ((derivValueDifferentiable (1 + (s - r₁) * kk)).hasDerivAt.comp s
-      (affineDeriv r₁ kk s)).mul_const kk
+    (HasDerivAt.comp (h₂ := deriv CutoffProfile.value) (h := fun q : Real => 1 + (q - r₁) * kk) s
+      (derivValueDifferentiable (1 + (s - r₁) * kk)).hasDerivAt (affineDeriv r₁ kk s)).mul_const kk
 
 private theorem shiftedCutoffProfile_deriv2 (r₁ kk s : Real) :
     deriv (deriv (shiftedCutoffProfile r₁ kk)) s =

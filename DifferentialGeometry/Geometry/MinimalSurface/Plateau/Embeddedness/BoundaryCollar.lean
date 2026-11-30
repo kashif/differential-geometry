@@ -256,7 +256,12 @@ theorem IsMorreyDisk.exists_regular_concentric_restrictions [T3Space M]
       apply hQr
       exact (congrArg (fun L : ℂ →L[ℝ] E => L v) hder).trans
         (hvw.trans (congrArg (fun L : ℂ →L[ℝ] E => L w) hder).symm)
-    rw [htrace', mfderiv_comp t hUdiff hβdiff]
+    change (id (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s : ℝ => diskTrace d (s : loopCircle)) t) :
+      ℝ →L[ℝ] E) 1 ≠ 0
+    have hm : (id (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s : ℝ => diskTrace d (s : loopCircle)) t) :
+        ℝ →L[ℝ] E) = (id (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (diskExtension q ∘ β) t) : ℝ →L[ℝ] E) := by
+      rw [htrace']
+    rw [hm, mfderiv_comp t hUdiff hβdiff]
     intro hzero
     apply hβnonzero
     apply hUr

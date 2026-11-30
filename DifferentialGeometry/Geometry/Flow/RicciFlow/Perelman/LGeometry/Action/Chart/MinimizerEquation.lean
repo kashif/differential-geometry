@@ -113,7 +113,7 @@ theorem lChartAction_minimizer_acceleration_eq
   have hu' : HasDerivAt u.toFun (q r) (a + r - a) := by
     simpa only [har] using hu
   have huShift : HasDerivAt (fun s => u.toFun (s - a)) (q r) (a + r) := by
-    have h := hu'.scomp (a + r) hshift
+    have h := HasDerivAt.scomp (g₁ := u.toFun) (h := fun s : Real => s - a) (a + r) hu' hshift
     rw [one_smul] at h
     exact h.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
   have hq' : HasDerivAt q
@@ -121,7 +121,7 @@ theorem lChartAction_minimizer_acceleration_eq
     simpa only [har] using hq
   have hqShift : HasDerivAt (fun s => q (s - a))
       (lPhaseField S T p (a + r) (u.toFun r, q r)).2 (a + r) := by
-    have h := hq'.scomp (a + r) hshift
+    have h := HasDerivAt.scomp (g₁ := q) (h := fun s : Real => s - a) (a + r) hq' hshift
     rw [one_smul] at h
     exact h.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
   have hz : HasDerivAt z (lPhaseField S T p (a + r) (z (a + r)))
@@ -306,7 +306,7 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
   have hu' : HasDerivAt u.toFun (q r) (a + r - a) := by
     simpa only [har] using hu
   have huShift : HasDerivAt (fun s => u.toFun (s - a)) (q r) (a + r) := by
-    have h := hu'.scomp (a + r) hshift
+    have h := HasDerivAt.scomp (g₁ := u.toFun) (h := fun s : Real => s - a) (a + r) hu' hshift
     rw [one_smul] at h
     exact h.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
   have hq' : HasDerivAt q
@@ -314,7 +314,7 @@ theorem lChartAction_minimizer_acceleration_eq_of_spatial_derivatives
     simpa only [har] using hq
   have hqShift : HasDerivAt (fun s => q (s - a))
       (lPhaseField S T p (a + r) (u.toFun r, q r)).2 (a + r) := by
-    have h := hq'.scomp (a + r) hshift
+    have h := HasDerivAt.scomp (g₁ := q) (h := fun s : Real => s - a) (a + r) hq' hshift
     rw [one_smul] at h
     exact h.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
   have hz : HasDerivAt z (lPhaseField S T p (a + r) (z (a + r)))

@@ -89,8 +89,7 @@ theorem exists_local_leftInverse_curve {n : ℕ∞} (hn : 1 ≤ n) {γ : ℝ →
   have hhcd : ∀ τ ∈ O', ContDiffAt ℝ n h τ := fun τ hτ =>
     (hhO' τ hτ).contDiffAt (hO'o.mem_nhds hτ)
   have hstrict : HasStrictDerivAt h 1 0 := by
-    have := (hhcd 0 h0O').hasStrictDerivAt hn0
-    rwa [hhder0.deriv] at this
+    exact (hhcd 0 h0O').hasStrictDerivAt hhder0 hn0
   have hstrictF : HasStrictFDerivAt h
       ((ContinuousLinearEquiv.refl ℝ ℝ : ℝ ≃L[ℝ] ℝ) : ℝ →L[ℝ] ℝ) 0 := by
     have h1 := hstrict.hasStrictFDerivAt

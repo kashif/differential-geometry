@@ -20,12 +20,11 @@ noncomputable def mapTargetBallIsometry (f : KleinerLottApprox p q ε)
   have hε := f.error_pos
   have hδ0 : 0 < δ := by linarith
   have hin (x : X) (hx : x ∈ ball p δ⁻¹) : x ∈ ball p ε⁻¹ := by
-    change dist x p < _ at hx ⊢
+    rw [mem_ball] at hx ⊢
     linarith
   have hchartin (x : X) (hx : x ∈ ball p δ⁻¹) : f.toFun x ∈ ball q R := by
     have hr := (abs_le.mp (f.radial_error x (hin x hx))).2
-    change dist x p < _ at hx
-    change dist (f.toFun x) q < _
+    rw [mem_ball] at hx ⊢
     linarith
   let F : X → Z := fun x => if hx : f.toFun x ∈ ball q R then (e ⟨f.toFun x, hx⟩).val else z
   have hF (x : X) (hx : f.toFun x ∈ ball q R) : F x = (e ⟨f.toFun x, hx⟩).val := by
@@ -41,7 +40,7 @@ noncomputable def mapTargetBallIsometry (f : KleinerLottApprox p q ε)
     rw [hF x (hchartin x hx), hF y (hchartin y hy), ← Subtype.dist_eq, e.dist_eq]
     exact (f.distortion x (hin x hx) y (hin y hy)).trans (by linarith)
   · intro y hy
-    have hyR : y ∈ ball z R := by change dist y z < _; linarith
+    have hyR : y ∈ ball z R := by rw [mem_ball]; linarith
     let y₀ := e.symm ⟨y, hyR⟩
     have hy₀ : dist y₀.val q = dist y z := by
       rw [← hedist y₀]
@@ -50,7 +49,7 @@ noncomputable def mapTargetBallIsometry (f : KleinerLottApprox p q ε)
     have hr := (abs_le.mp (f.radial_error x hx)).1
     have ht := dist_triangle (f.toFun x) y₀.val q
     rw [dist_comm (f.toFun x) y₀.val, hy₀] at ht
-    have hxin : x ∈ ball p δ⁻¹ := by change dist x p < _; linarith
+    have hxin : x ∈ ball p δ⁻¹ := by rw [mem_ball]; linarith
     have hxR := hchartin x hxin
     have htarget : dist y (F x) < 2 * ε := by
       rw [hF x hxR]

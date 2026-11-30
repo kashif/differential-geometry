@@ -745,7 +745,8 @@ private lemma conjGalerkinSubseq_mode_rhs_bounds
         (fun r => (scalarGalerkinPert (I := I) (M := M) S T r (U N r)).coeff j)
         (Icc (0 : Real) tau) :=
       (coeffCLM (I := I) (M := M) (g := q) (r := 0) (s := 0)
-        (σ := (0 : Real)) j).continuous.comp_continuousOn hPcont
+        (σ := (0 : Real)) j).continuous.comp_continuousOn
+        (f := fun r => scalarGalerkinPert (I := I) (M := M) S T r (U N r)) hPcont
     have hdiag : ContinuousOn
         (fun r => -TensorEigenIdx.lambda (I := I) (M := M) j * V N r j)
         (Icc (0 : Real) tau) := continuousOn_const.mul hVcont
@@ -782,6 +783,7 @@ private lemma conjGalerkinSubseq_mode_rhs_bounds
   exact ⟨Real.sqrt B0, Kpert * Real.sqrt B2, Real.sqrt_nonneg _,
     mul_nonneg hKpert_nonneg (Real.sqrt_nonneg _), hRcont, hRbound⟩
 
+set_option maxHeartbeats 800000 in
 theorem galerkinLim_mode_ftc
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}

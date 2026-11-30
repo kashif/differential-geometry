@@ -299,10 +299,11 @@ theorem exists_lPhaseFlow_union (S : SolutionOn (I := I) (M := M) D)
         ⟨h, hq2⟩).symm
     · exact ite_eq_right h
   have hG : ContDiffOn ℝ ∞ (fun q : (ℝ × (E × E)) × ℝ => Ψ₂ (a q.1, q.2)) (W ×ˢ L₂) :=
-    hΨ₂sm.comp ((ha.comp contDiffOn_fst fun q hq => hq.1.1).prodMk contDiffOn_snd)
-      fun q hq => ⟨hq.1.2, hq.2⟩
+    hΨ₂sm.comp ((ha.comp contDiffOn_fst fun q (hq : q ∈ W ×ˢ L₂) => hq.1.1).prodMk contDiffOn_snd)
+      fun q (hq : q ∈ W ×ˢ L₂) => ⟨hq.1.2, hq.2⟩
   have hA : ContDiffOn ℝ ∞ Ψ (W ×ˢ L₁) :=
-    (hΨ₁sm.mono (prod_mono (fun p hp => hp.1) subset_rfl)).congr fun q hq => h1 q hq.2
+    (hΨ₁sm.mono (prod_mono (fun p (hp : p ∈ W) => hp.1) subset_rfl)).congr
+      fun q (hq : q ∈ W ×ˢ L₁) => h1 q hq.2
   have hB : ContDiffOn ℝ ∞ Ψ (W ×ˢ L₂) := hG.congr fun q hq => h2 q hq.1 hq.2
   refine ⟨hWo, Ψ, ?_, ?_⟩
   · intro q hq

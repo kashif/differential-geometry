@@ -53,9 +53,9 @@ theorem radial_contraction_of_chosen_metric_segments
     rwa [htR] at h
   · intro x y
     have h := dist_radial_points_lower_including_zero_arms hcomp
-      ((show dist q o < R / 2 from hq).trans_le (by linarith))
-      ((show dist (x : X) o ≤ R from x.property).trans_lt (by linarith))
-      ((show dist (y : X) o ≤ R from y.property).trans_lt (by linarith))
+      (show dist q o < 2 * R from (show dist q o < R / 2 from hq).trans_le (by linarith))
+      (show dist (x : X) o < 2 * R from (show dist (x : X) o ≤ R from x.property).trans_lt (by linarith))
+      (show dist (y : X) o < 2 * R from (show dist (y : X) o ≤ R from y.property).trans_lt (by linarith))
       (hmem x) (hmem y) (by positivity : 0 < 2 * R) (hrad x).le (hrad y).le
       ⟨ht0, ht1⟩ (hqu x) (hux x) (hqu y) (hux y)
     rwa [htR] at h

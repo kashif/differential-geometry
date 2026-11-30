@@ -87,8 +87,9 @@ def flowHomeomorph (t : ℝ) : Tangent m ≃ₜ Tangent m where
   invFun := flow (-t)
   left_inv v := by rw [← flow_add, add_neg_cancel, flow_zero]
   right_inv v := by rw [← flow_add, neg_add_cancel, flow_zero]
-  continuous_toFun := continuous_flow.comp (continuous_const.prodMk continuous_id)
-  continuous_invFun := continuous_flow.comp (continuous_const.prodMk continuous_id)
+  continuous_toFun := continuous_flow.comp (f := fun v => (t, v)) (continuous_const.prodMk continuous_id)
+  continuous_invFun :=
+    continuous_flow.comp (f := fun v => (-t, v)) (continuous_const.prodMk continuous_id)
 
 abbrev GeodesicQuotient (Γ : Subgroup (IsometryGroup m)) :=
   MulAction.orbitRel.Quotient Γ (Tangent m)
@@ -143,8 +144,10 @@ def quotientFlowHomeomorph (Γ : Subgroup (IsometryGroup m)) (t : ℝ) :
   invFun := quotientFlow Γ (-t)
   left_inv q := by rw [← quotientFlow_add, add_neg_cancel, quotientFlow_zero]
   right_inv q := by rw [← quotientFlow_add, neg_add_cancel, quotientFlow_zero]
-  continuous_toFun := (continuous_quotientFlow Γ).comp (continuous_const.prodMk continuous_id)
-  continuous_invFun := (continuous_quotientFlow Γ).comp (continuous_const.prodMk continuous_id)
+  continuous_toFun :=
+    (continuous_quotientFlow Γ).comp (f := fun q => (t, q)) (continuous_const.prodMk continuous_id)
+  continuous_invFun :=
+    (continuous_quotientFlow Γ).comp (f := fun q => (-t, q)) (continuous_const.prodMk continuous_id)
 
 @[instance_reducible]
 def realAction (Γ : Subgroup (IsometryGroup m)) :

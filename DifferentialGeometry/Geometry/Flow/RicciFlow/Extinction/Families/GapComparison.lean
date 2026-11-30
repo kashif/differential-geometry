@@ -140,7 +140,6 @@ private theorem missing_time_Ico_eq_Icc (intervals : Finset (ℝ × ℝ)) (a b :
       · exact False.elim (ht ⟨uv, huv, heq.symm⟩)
     · rintro ⟨uv, huv, htu, htv⟩
       exact ⟨uv, huv, htu, htv.le⟩
-  apply propext
   change (t ∈ Icc a b ∧ ¬ (∃ uv ∈ intervals, t ∈ Ico uv.1 uv.2)) ↔
     (t ∈ Icc a b ∧ ¬ (∃ uv ∈ intervals, t ∈ Icc uv.1 uv.2))
   rw [hgood]

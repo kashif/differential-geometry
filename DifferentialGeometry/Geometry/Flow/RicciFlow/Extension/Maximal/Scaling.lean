@@ -45,16 +45,15 @@ def FlowTo.scale {g₀ : SmoothRiemannianMetric I M} {T : ℝ}
       HasDerivWithinAt (fun s : ℝ => (g s).inner x v w)
         (-2 * ricciTensor (g t) x v w) (Ici 0) t := by
     intro t ht x v w
-    have hd := (F.pde (t / c) (hmaps ht) x v w).comp t
+    have hd := (F.pde (t / c) (hmaps ht) x v w).comp (h := fun s : ℝ => s / c) t
       ((hasDerivAt_id t).div_const c).hasDerivWithinAt
-      (fun r hr => div_nonneg hr hc.le)
+      (fun r (hr : r ∈ Ici (0 : ℝ)) => show r / c ∈ Ici (0 : ℝ) from div_nonneg hr hc.le)
     have hh := hd.const_mul c
     have heq : c * (-2 * ricciTensor (F.S.base.metric (t / c)) x v w * (1 / c)) =
         -2 * ricciTensor (F.S.base.metric (t / c)) x v w := by field_simp
     convert! hh using 1
     simp only [g, scaleMetric_inner, ricciTensor_scaleMetric,
       Function.comp_def, id_eq, SolutionOn.family_metric, heq]
-    rfl
   let S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 (c * T) hT) :=
     { base := { metric := g } }
   refine ⟨hT, S, solutionOn_of_joint hT g hjoint hpde, ?_, hjoint, hpde⟩

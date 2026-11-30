@@ -17,12 +17,12 @@ def recenterRescale (f : KleinerLottApprox p q ε) (a : X) (hc : 0 < c)
   have hε := f.error_pos
   have hδ0 : 0 < δ := lt_of_lt_of_le (by positivity) hbudget
   have hi : 0 < δ⁻¹ / c := div_pos (inv_pos.mpr hδ0) hc
-  have ha : a ∈ ball p ε⁻¹ := by change dist a p < _; linarith
+  have ha : a ∈ ball p ε⁻¹ := by rw [mem_ball]; linarith
   have hfa := (abs_le.mp (f.radial_error a ha)).2
   have hin (x : X) (hx : c * dist x a < δ⁻¹) : x ∈ ball p ε⁻¹ := by
     have hh : dist x a < δ⁻¹ / c := (lt_div_iff₀ hc).mpr (by nlinarith)
     have ht := dist_triangle x a p
-    change dist x p < _
+    rw [mem_ball]
     linarith
   have hdist (x y : X) (hx : c * dist x a < δ⁻¹) (hy : c * dist y a < δ⁻¹) :
       |c * dist (f.toFun x) (f.toFun y) - c * dist x y| ≤ δ := by

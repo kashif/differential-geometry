@@ -110,7 +110,8 @@ theorem chart_covDerivAlong_mfderiv_line [I.Boundaryless]
         (fun t : ℝ => fderiv ℝ ((extChartAt I b) ∘ U) (z + t • v) w) 0 := by
       have hd : DifferentiableAt ℝ (fun q => fderiv ℝ ((extChartAt I b) ∘ U) q w)
           (z + (0 : ℝ) • v) := by simpa using hD
-      exact hd.comp 0 (hline.differentiableAt (by simp))
+      have h := hd.comp (f := fun t : ℝ => z + t • v) 0 (hline.differentiableAt (by simp))
+      exact h
     exact hh.congr_of_eventuallyEq hrep'
   have hβ : γ 0 ∈ (chartAt H a).source := by rw [hγ0]; exact hsrc z hz
   have hb : γ 0 ∈ (trivializationAt E (TangentSpace I) a).baseSet := by

@@ -171,7 +171,7 @@ theorem exists_diskEDist_eq_NK
       Real.norm_of_nonneg hs.1, norm_one]
     nlinarith [norm_nonneg z₀, hs.2, hs.1]
   have hSsub : Metric.closedBall (0 : ℂ) ρ' ⊆ Metric.ball (0 : ℂ) 1 := fun w hw =>
-    lt_of_le_of_lt (by simpa using hw) hρ'lt
+    mem_ball_zero_iff.mpr (lt_of_le_of_lt (by simpa using hw) hρ'lt)
   have hmem : ∀ s ∈ Icc (0 : ℝ) s₁, zs s ∈ Metric.closedBall (0 : ℂ) ρ' := fun s hs => by
     simpa using hznorm s hs
   have hz0mem : z₀ ∈ Metric.closedBall (0 : ℂ) ρ' := by

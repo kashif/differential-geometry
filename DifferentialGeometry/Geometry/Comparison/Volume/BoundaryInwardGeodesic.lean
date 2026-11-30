@@ -45,7 +45,7 @@ theorem eventually_model_interior_of_inward_derivative (b : hI.boundaryE) (v : E
     convert hρdiff.hasFDerivAt.comp_hasDerivAt 0 hder using 1
     rw [hγ, hvc, hdρ]
   have hslope : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t⁻¹ * ρ (γ t) := by
-    have hs := hρder.tendsto_slope_zero_right (isOpen_Ioi.mem_nhds hc)
+    have hs := hρder.tendsto_slope_zero_right ((isOpen_Ioi (a := (0 : ℝ))).mem_nhds hc)
     change ∀ᶠ t in 𝓝[>] (0 : ℝ),
       0 < t⁻¹ • ((ρ ∘ γ) (0 + t) - (ρ ∘ γ) 0) at hs
     simpa only [Function.comp_apply, hγ, hρzero, zero_add, sub_zero, smul_eq_mul] using hs

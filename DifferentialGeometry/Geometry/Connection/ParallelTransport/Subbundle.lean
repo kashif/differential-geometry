@@ -154,9 +154,7 @@ theorem ContMDiffVectorSubbundle.covariantDerivative_eq_zero_on_of_unit_of_rank_
     exact hs_unit (eta 0) (hetaU 0)
   have hinnerPositive : ∀ᶠ t in nhds (0 : ℝ),
       0 < g.inner (eta t) (s (eta t)) (V t) := by
-    apply hinnerDeriv.continuousAt.preimage_mem_nhds
-    rw [hinner0]
-    exact Ioi_mem_nhds (by norm_num)
+    exact continuousAt_const.eventually_lt hinnerDeriv.continuousAt (by rw [hinner0]; norm_num)
   have hinnerPositiveWithin : ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ici 0),
       0 < g.inner (eta t) (s (eta t)) (V t) :=
     hinnerPositive.filter_mono nhdsWithin_le_nhds

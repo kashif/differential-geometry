@@ -145,7 +145,7 @@ theorem eventually_horosphereGraphChart_symm_rayTo_neg_half (p : HUpper n)
         (Quotient.mk (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ)) p)).1,
         Busemann.busemann ξ.val p + t / 2) := by
   have hc : Continuous (fun t : ℝ => AsymptoticRays.rayTo p ξ.val (-t / 2)) :=
-    (HorosphereProjection.continuous_rayTo ξ.val).comp
+    (HorosphereProjection.continuous_rayTo ξ.val).comp (f := fun t : ℝ => (p, -t / 2))
       (continuous_const.prodMk (continuous_id.neg.div_const 2))
   have hzero : AsymptoticRays.rayTo p ξ.val (-(0 : ℝ) / 2) = p := by
     rw [neg_zero, zero_div, AsymptoticRays.rayTo_zero]

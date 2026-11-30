@@ -89,8 +89,9 @@ theorem exists_radial_outward_field_patch
   let d : M → ℝ := fun q => Metric.infDist q S
   let U : Set M := {q | 0 < d q ∧ d q < r}
   let G : (q : M) → TangentSpace I q := gradientFun g d
-  have hU : IsOpen U :=
-    (isOpen_lt continuous_const (Metric.continuous_infDist_pt S)).inter
+  have hU : IsOpen U := by
+    simp only [U, d, Set.setOf_and]
+    exact (isOpen_lt continuous_const (Metric.continuous_infDist_pt S)).inter
       (isOpen_lt (Metric.continuous_infDist_pt S) continuous_const)
   obtain ⟨hGsmooth, hG⟩ := infDist_gradient_smooth_outward_on g hEnorm hS hSne
     hU hd (fun _ hq => hq.1)

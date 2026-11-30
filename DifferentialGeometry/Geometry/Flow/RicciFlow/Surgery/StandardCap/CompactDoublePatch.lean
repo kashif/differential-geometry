@@ -31,8 +31,11 @@ private theorem patch_cover (north : S3) (R : ℝ) (p : S3) :
   classical
   by_cases hp : p ∈ compactDoubleCapMap north R '' Metric.closedBall 0 (R - 1)
   · obtain ⟨x, hx, rfl⟩ := hp
-    exact Or.inl ⟨x, (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hx).trans_lt
-      (by linarith))), rfl⟩
+    refine Or.inl ?_
+    change _ ∈ (compactDoubleCapPartialDiffeomorph north R).target
+    rw [compactDoubleCapPartialDiffeomorph_target]
+    exact ⟨x, (Metric.mem_ball.mpr ((Metric.mem_closedBall.mp hx).trans_lt
+      (show R - 1 < R + 1 by linarith))), rfl⟩
   · exact Or.inr hp
 
 private def patchChartMetric (north : S3) (R : ℝ)
@@ -78,10 +81,13 @@ private theorem patch_overlap (north : S3) (R : ℝ)
     (v w : TangentSpace (𝓡 3) p) :
     (patchChartMetric north R g).inner ⟨p, hp⟩ v w =
       ((compactDoubleMetric north R hR).restrictOpen (exteriorOpen north R)).inner ⟨p, hq⟩ v w := by
-  obtain ⟨x, hx, rfl⟩ := hp
+  have hp' : p ∈ compactDoubleCapMap north R '' Metric.ball 0 (R + 1) := by
+    rw [← compactDoubleCapPartialDiffeomorph_target]; exact hp
+  obtain ⟨x, hx, rfl⟩ := hp'
   have hn : R - 1 ≤ ‖x‖ := by
     by_contra! hn
-    exact hq ⟨x, by simpa using hn.le, rfl⟩
+    exact hq (show _ ∈ compactDoubleCapMap north R '' Metric.closedBall 0 (R - 1) from
+      ⟨x, by simpa using hn.le, rfl⟩)
   obtain ⟨a, ha⟩ := ((compactDoubleCapChart north R).mfderivToContinuousLinearEquiv (by simp) x).surjective v
   obtain ⟨b, hb⟩ := ((compactDoubleCapChart north R).mfderivToContinuousLinearEquiv (by simp) x).surjective w
   change mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x a = v at ha
@@ -89,7 +95,7 @@ private theorem patch_overlap (north : S3) (R : ℝ)
   rw [capChart_mfderiv] at ha hb
   dsimp only [TangentSpace] at ha hb ⊢
   erw [← ha, ← hb]
-  exact (patchChartMetric_pullback north R g x ⟨x, hx, rfl⟩ a b).trans
+  exact (patchChartMetric_pullback north R g x hp a b).trans
     ((hend x hn a b).trans (compactDoubleMetric_cap_pullback north R hR x hx a b).symm)
 
 private def patchUnionChart (north : S3) (R : ℝ) :
@@ -129,12 +135,16 @@ theorem compactDoublePatchedMetric_cap_pullback (north : S3) (R : ℝ)
     (compactDoublePatchedMetric north R hR g hend).inner (compactDoubleCapMap north R x)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x w) = g.inner x v w := by
+  have hmem : compactDoubleCapMap north R x ∈ patchOpen north R := by
+    change _ ∈ (compactDoubleCapPartialDiffeomorph north R).target
+    rw [compactDoubleCapPartialDiffeomorph_target]
+    exact ⟨x, hx, rfl⟩
   unfold compactDoublePatchedMetric
   rw [Diffeomorph.pullbackMetricCross_inner, patchUnionChart_mfderiv]
   exact (DifferentialGeometry.Geometry.Metric.glueMetric_inner_left (patchOpen north R) (exteriorOpen north R)
     (patchChartMetric north R g) ((compactDoubleMetric north R hR).restrictOpen (exteriorOpen north R))
-    (patch_overlap north R hR g hend) ⟨compactDoubleCapMap north R x, ⟨x, hx, rfl⟩⟩ _ _).trans
-      (patchChartMetric_pullback north R g x ⟨x, hx, rfl⟩ v w)
+    (patch_overlap north R hR g hend) ⟨compactDoubleCapMap north R x, hmem⟩ _ _).trans
+      (patchChartMetric_pullback north R g x hmem v w)
 
 theorem compactDoublePatchedMetric_inner_exterior (north : S3) (R : ℝ)
     (hR : max transitionEnd 2 + 2 ≤ R) (g : SmoothRiemannianMetric (𝓡 3) E3)

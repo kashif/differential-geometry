@@ -304,7 +304,7 @@ private theorem not_constant_boundaryChart [T2Space M]
     ((Complex.norm_diskBoundaryChart_lt_one_iff _ hp hz₀source).mpr hz₀im)
   have hzeroAcomp : ∀ᶠ z in 𝓝 z₀, mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) A (ψ z) = 0 := by
     filter_upwards [isOpen_ball.mem_nhds hz₀,
-      (isOpen_lt continuous_const Complex.continuous_im).mem_nhds hz₀im] with z hz hi
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) Complex.continuous_im).mem_nhds hz₀im] with z hz hi
     have hzR := hρsub hz
     have hdU : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z = 0 :=
       (chartComplexGradient_eq_zero_iff_mfderiv_eq_zero

@@ -125,8 +125,12 @@ theorem eventually_core_isotopies_of_point_distance_core
   let W : Set N := {x | 7 / 8 < dist (n : N) x ∧ dist (n : N) x < 9 / 8}
   let O : Set N := {x | 3 / 4 < dist (n : N) x ∧ dist (n : N) x < 5 / 4}
   have hdc : Continuous (fun x : N => dist (n : N) x) := continuous_const.dist continuous_id
-  have hW : IsOpen W := (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
-  have hO : IsOpen O := (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
+  have hW : IsOpen W := by
+    simp only [W, Set.setOf_and]
+    exact (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
+  have hO : IsOpen O := by
+    simp only [O, Set.setOf_and]
+    exact (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
   have hclW : closure W ⊆ {x | 7 / 8 ≤ dist (n : N) x ∧ dist (n : N) x ≤ 9 / 8} :=
     closure_minimal (fun x hx => ⟨hx.1.le, hx.2.le⟩)
       ((isClosed_le continuous_const hdc).inter (isClosed_le hdc continuous_const))

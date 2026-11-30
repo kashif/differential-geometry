@@ -286,7 +286,7 @@ theorem edgeProfile_core_clauses {F ρ : M → ℝ} {A O : Set M} {p : M} {Δ μ
     linarith [(abs_le.mp h1).1]
   refine ⟨fun x hx hxd => ?_, fun s hs x => ?_, fun s hs x => ?_, fun x hx hη => ?_⟩
   · have hx100 : x ∈ ball p (100 * Δ) :=
-      (show dist x p < 20 * Δ from hx).trans (by linarith)
+      show dist x p < 100 * Δ from (show dist x p < 20 * Δ from hx).trans (by linarith)
     by_cases hc : c * Δ ≤ infDist x A
     · have hFx := hFO.contMDiffAt (hO.mem_nhds (hcollar x hx hc hxd))
       have hρx := hρs.contMDiffAt (isOpen_ball.mem_nhds hx100)

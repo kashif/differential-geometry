@@ -139,7 +139,7 @@ theorem NearlyCuspidalBoundary.vertical_propagate (B : NearlyCuspidalBoundary W 
     linarith [(abs_lt.mp h).2]
   have hU'sub : ∀ s, x s ∈ U' → x s ∈ ej.toFun '' {q : CuspHalfSpace | q.2.val 0 < 97} := by
     rintro s ⟨q, hq, hqx⟩
-    exact ⟨q, lt_trans (show q.2.val 0 < 193 / 2 from hq) (by norm_num), hqx⟩
+    exact ⟨q, lt_trans (show q.2.val 0 < 193 / 2 from hq) (by norm_num : (193 / 2 : ℝ) < 97), hqx⟩
   -- no exit through the level `z_j = 96.5`
   set T : Set ℝ := Icc s₁ (975 / 10) ∩ x ⁻¹' U'ᶜ with hT
   have hTc : IsClosed T := (ContinuousOn.preimage_isClosed_of_isClosed
@@ -309,7 +309,8 @@ theorem NearlyCuspidalBoundary.overlap_levels (B : NearlyCuspidalBoundary W g K 
         (by linarith) (by linarith) hpj (by linarith) (hy₀.trans (by rw [← cusp_eq_lift])) H
         ⟨haH, hH2⟩
       have hq' : q.2.val 0 < 193 / 2 := hq
-      have hqd : q ∈ cuspDomain := lt_trans hq' (by unfold cuspDepth; norm_num)
+      have hqd : q ∈ cuspDomain :=
+        (show q.2.val 0 < cuspDepth from lt_trans hq' (by unfold cuspDepth; norm_num))
       -- the `j`-height of `q` is not small
       have hqlow : 239 / 100 ≤ q.2.val 0 := by
         have hxq : (B.collar i).toFun (t₀, halfSpaceOneLift H) =

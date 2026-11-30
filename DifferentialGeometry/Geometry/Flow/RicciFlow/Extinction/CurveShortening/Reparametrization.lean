@@ -27,7 +27,7 @@ def CircleReparametrization.ofContMDiffOn {J : Set ℝ}
     have hp : ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
         (fun p : ℝ × ℝ => (p.2, (p.1 : AddCircle (1 : ℝ)))) :=
       contDiff_snd.contMDiff.prodMk (AddCircle.contMDiff_coe.comp contDiff_fst.contMDiff)
-    exact hF.comp hp.contMDiffOn (fun p hp => ⟨hp.2, mem_univ _⟩) (x, t)
+    exact hF.comp hp.contMDiffOn (fun p hp => ⟨(Set.mem_prod.mp hp).2, mem_univ _⟩) (x, t)
       ⟨mem_univ _, ht⟩
   smooth_inverse := by
     intro x t ht
@@ -35,7 +35,7 @@ def CircleReparametrization.ofContMDiffOn {J : Set ℝ}
     have hp : ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
         (fun p : ℝ × ℝ => (p.2, (p.1 : AddCircle (1 : ℝ)))) :=
       contDiff_snd.contMDiff.prodMk (AddCircle.contMDiff_coe.comp contDiff_fst.contMDiff)
-    exact hG.comp hp.contMDiffOn (fun p hp => ⟨hp.2, mem_univ _⟩) (x, t)
+    exact hG.comp hp.contMDiffOn (fun p hp => ⟨(Set.mem_prod.mp hp).2, mem_univ _⟩) (x, t)
       ⟨mem_univ _, ht⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

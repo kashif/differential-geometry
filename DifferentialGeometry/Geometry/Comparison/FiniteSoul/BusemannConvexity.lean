@@ -36,7 +36,9 @@ theorem convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq {c : ℝ≥0 → X} (hc
   let F : ℝ≥0 → ℝ → ℝ := fun s t =>
     (1 / 2 * (s : ℝ)⁻¹) * (a * t ^ 2 - dist (c s) (σ t) ^ 2 + (s : ℝ) ^ 2)
   have hF (s : ℝ≥0) : ConvexOn ℝ D (F s) :=
-    ((hσ s).add_const ((s : ℝ) ^ 2)).smul (by positivity)
+    ConvexOn.smul (c := 1 / 2 * (s : ℝ)⁻¹)
+      (f := fun t => a * t ^ 2 - dist (c s) (σ t) ^ 2 + (s : ℝ) ^ 2) (by positivity)
+      ((hσ s).add_const ((s : ℝ) ^ 2))
   have hlim (t : ℝ) : Tendsto (fun s => F s t) atTop (𝓝 (busemann c (σ t))) := by
     have hB := tendsto_busemannApprox hc (σ t)
     have hinv : Tendsto (fun s : ℝ≥0 => (s : ℝ)⁻¹) atTop (𝓝 0) :=

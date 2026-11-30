@@ -132,6 +132,6 @@ theorem contDiffAt_lRegularizedAction_lRegularizedCurve_sqrt
     S hS T x (Real.sqrt_pos.mpr htau) hb
   have hpair : ContDiffAt ℝ ∞ (fun q : E × ℝ => (q.1, Real.sqrt q.2)) (Z, tau) :=
     contDiffAt_fst.prodMk ((Real.contDiffAt_sqrt htau.ne').comp (Z, tau) contDiffAt_snd)
-  exact hA.comp (Z, tau) hpair
+  exact hA.comp (f := fun q : E × ℝ => (q.1, Real.sqrt q.2)) (Z, tau) hpair
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman

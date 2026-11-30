@@ -587,7 +587,8 @@ theorem metricVariation_parabolic
         (parabolicInterval D τ R hτ).carrier D.carrier := by
     intro s hs
     exact hs
-  have hcomp := hOld.comp (x := (t : Real)) htime hmaps
+  have hcomp := HasDerivWithinAt.comp (h := fun s : Real => parabolicTime τ R s)
+    (t : Real) hOld htime hmaps
   have hscaled := hcomp.const_mul R
   simpa [MetricVariationEquationOn,
     DifferentialGeometry.PDE.RicciFlow.MetricVariationEquationOn,

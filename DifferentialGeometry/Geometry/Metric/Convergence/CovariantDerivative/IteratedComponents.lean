@@ -518,11 +518,11 @@ theorem iterCovCompU_contMDiffOn {r : ℕ} {u : Set M} (hu : IsOpen u)
     · intro z hz
       exact (contMDiffAt_mvfderiv_apply hu hz (ih (Fin.tail n))
         (hframe (n 0))).contMDiffWithinAt
-    · refine contMDiffOn_finsetSum _ _ fun j _ => ?_
-      refine contMDiffOn_finsetSum _ _ fun c _ => ?_
+    · refine contMDiffOn_finsetSum (I := I) (Finset.univ : Finset (Fin (r + a))) _ fun j _ => ?_
+      refine contMDiffOn_finsetSum (I := I) (Finset.univ : Finset Idx) _ fun c _ => ?_
       exact (hchr (n 0) (Fin.tail n (Fin.castSucc j)) c).mul
         (ih (Function.update (Fin.tail n) (Fin.castSucc j) c))
-    · refine contMDiffOn_finsetSum _ _ fun c _ => ?_
+    · refine contMDiffOn_finsetSum (I := I) (Finset.univ : Finset Idx) _ fun c _ => ?_
       exact (hchr (n 0) c (Fin.tail n (Fin.last (r + a)))).mul
         (ih (Function.update (Fin.tail n) (Fin.last (r + a)) c))
 

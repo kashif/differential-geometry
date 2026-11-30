@@ -91,11 +91,9 @@ theorem differentiableOn_diskMobius_R5 {a : ℂ} (ha : ‖a‖ < 1) (c : ℂ) :
   intro z hz
   have hz' : ‖z‖ ≤ 1 := (mem_ball_zero_iff.mp hz).le
   apply DifferentiableAt.differentiableWithinAt
-  unfold diskMobius_R5
-  apply DifferentiableAt.div
-  · fun_prop
-  · fun_prop
-  · exact one_sub_conj_mul_ne_zero_R5 ha hz'
+  exact (((differentiableAt_const c).mul (differentiableAt_id.sub (differentiableAt_const a))).div
+    ((differentiableAt_const 1).sub ((differentiableAt_const (conj a)).mul differentiableAt_id))
+    (one_sub_conj_mul_ne_zero_R5 ha hz'))
 
 /-- 固定 0 的盘自同构是旋转：`ψ` 在 `D°` 全纯、双射、`ψ 0 = 0` ⇒ `ψ = c · id`，`‖c‖ = 1`。 -/
 theorem eq_const_mul_of_bijOn_ball_of_map_zero_R5 {ψ : ℂ → ℂ}

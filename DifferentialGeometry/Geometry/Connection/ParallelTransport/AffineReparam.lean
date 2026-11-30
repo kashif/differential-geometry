@@ -66,17 +66,10 @@ theorem curveVelocity_comp_affine
   have ha_one : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) a t (1 : ℝ) = c := by
     rw [mfderiv_eq_fderiv]
     have hfd : HasFDerivAt a (c • (1 : ℝ →L[ℝ] ℝ)) t := by
-      have hadd : HasFDerivAt a
-          ((c • (1 : ℝ →L[ℝ] ℝ)) + (0 : ℝ →L[ℝ] ℝ)) t := by
-        change HasFDerivAt (fun s : ℝ => c * s + d)
-          ((c • (1 : ℝ →L[ℝ] ℝ)) + (0 : ℝ →L[ℝ] ℝ)) t
-        refine HasFDerivAt.add ?_ (hasFDerivAt_const (x := t) d)
-        refine ((c • (1 : ℝ →L[ℝ] ℝ)).hasFDerivAt
-          (x := t)).congr_of_eventuallyEq ?_
-        filter_upwards with s
-        simp only [smul_apply, one_apply_eq_self, smul_eq_mul]
-      rw [add_zero] at hadd
-      exact hadd
+      have h1 : HasFDerivAt (fun s : ℝ => c * s) (c • ContinuousLinearMap.id ℝ ℝ) t := by
+        rw [show (fun s : ℝ => c * s) = c • id by funext s; simp [smul_eq_mul]]
+        exact (hasFDerivAt_id (𝕜 := ℝ) t).const_smul c
+      exact h1.add_const d
     rw [hfd.fderiv]
     change c • ((1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) = c
     rw [one_apply_eq_self, smul_eq_mul, mul_one]

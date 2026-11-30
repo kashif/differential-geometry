@@ -44,7 +44,7 @@ theorem tendsto_terminalAngleDeficit_div_exp :
       (𝓝[>] 0) (𝓝 1) := by
   have hc : ContinuousOn terminalGermCoefficient (Icc 0 (1 / 2)) :=
     contDiffOn_terminalGermCoefficient.continuousOn.mono (fun _ hs =>
-      hs.2.trans_lt (by norm_num))
+      Set.mem_Iio.mpr (hs.2.trans_lt (by norm_num)))
   have h := DifferentialGeometry.Analysis.tendsto_integral_mul_expNegInvGlue_div
     (b := 1) (δ := 1 / 2) (by norm_num) (by norm_num) hc
     (terminalGermCoefficient_pos 0).ne'

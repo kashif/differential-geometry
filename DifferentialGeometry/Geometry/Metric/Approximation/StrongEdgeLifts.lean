@@ -31,7 +31,7 @@ private theorem exists_endpoint_lift_data {X : Type*} [MetricSpace X]
     constructor
     · exact (le_div_iff₀ (hρpos a)).mpr (by linarith only [hhi])
     · exact (div_le_iff₀ (hρpos a)).mpr (by linarith only [hlo])
-  have hca := hcompat a (ha.trans (by linarith only [hΔpos]))
+  have hca := hcompat a (mem_ball.mpr (ha.trans (by linarith only [hΔpos])))
   have htri := dist_triangle (V a) (H.toFun a).snd z
   have hv : (V a).val ≤ dist (V a) z := by
     rw [Subtype.dist_eq, Real.dist_eq, hz, sub_zero]

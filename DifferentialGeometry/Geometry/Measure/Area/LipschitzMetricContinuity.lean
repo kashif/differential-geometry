@@ -31,6 +31,7 @@ def metricTransferLipschitzLoop (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 omit [Nonempty M] [PreconnectedSpace M] in
 theorem metricTransferLipschitzLoop_val (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : (metricTransferLipschitzLoop g h γ).val = γ.val := by
+  unfold metricTransferLipschitzLoop postcomposeLipschitzContractibleLoop
   apply Subtype.ext
   rfl
 

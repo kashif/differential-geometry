@@ -101,8 +101,9 @@ theorem exists_smooth_unit_infDist_gradient_tube
           Riemannian.Exponential.intrinsicGeodesic g hEnorm q u (Metric.infDist q S) ∈ S →
           g.inner q (gradientFun g (fun x => Metric.infDist x S) q) u = -1 := by
   obtain ⟨ε, hε, _, hd⟩ := exists_smooth_infDist_tube g hEnorm hsec hSne hScomp hconv hB
-  have hU : IsOpen {q : M | 0 < Metric.infDist q S ∧ Metric.infDist q S < ε} :=
-    (isOpen_lt continuous_const (Metric.continuous_infDist_pt S)).inter
+  have hU : IsOpen {q : M | 0 < Metric.infDist q S ∧ Metric.infDist q S < ε} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const (Metric.continuous_infDist_pt S)).inter
       (isOpen_lt (Metric.continuous_infDist_pt S) continuous_const)
   obtain ⟨hgrad, hout⟩ := infDist_gradient_smooth_outward_on g hEnorm hScomp hSne hU hd
     (fun _ hq => hq.1)

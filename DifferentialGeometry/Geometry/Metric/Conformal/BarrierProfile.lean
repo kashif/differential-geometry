@@ -148,7 +148,7 @@ theorem barrier_strictMonoOn {a : ℝ} (ha : 0 < a) :
 theorem barrier_le_zero_iff {a : ℝ} (ha : 0 < a) {r : ℝ} (hr : r < a) :
     barrier a r ≤ 0 ↔ r ≤ 0 := by
   have hz : barrier a 0 = 0 := barrier_eq_self ha (by positivity)
-  simpa only [hz] using (barrier_strictMonoOn ha).le_iff_le hr ha
+  simpa only [hz] using (barrier_strictMonoOn ha).le_iff_le (Set.mem_Iio.mpr hr) (Set.mem_Iio.mpr ha)
 
 section Geometry
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

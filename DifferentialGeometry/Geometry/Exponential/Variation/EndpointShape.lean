@@ -963,7 +963,7 @@ theorem branchHess_jacobi
           g.inner p (u + (0 : Real) • w₁)
             (u + (0 : Real) • w₁) := by
       simpa only [zero_smul, add_zero] using hu_pos
-    exact hsq_cont.continuousAt (isOpen_Ioi.mem_nhds hpos0)
+    exact hsq_cont.continuousAt (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hpos0))
   have hgrad_ev :
       (fun s => gradientFun (I := I) g
         (branchRadius (I := I) g B) (η s)) =ᶠ[𝓝 (0 : Real)]

@@ -288,6 +288,7 @@ theorem tangent_collision_arcs_F4A {E : Type*} [NormedAddCommGroup E] [NormedSpa
   choose δm hδm hδmsub using hK
   obtain ⟨δ, hδ0, hδle⟩ := exists_pos_le_finite_F4A δm hδm
   have hnhd₁ : {z' | z' ∈ e₁.source ∧ e₁ z' ∈ V ∩ ball y₀ δ} ∈ 𝓝 a := by
+    rw [Set.setOf_and, Set.setOf_mem_eq]
     refine Filter.inter_mem (e₁.open_source.mem_nhds hae₁) ?_
     have hcont : ContinuousAt e₁ a := e₁.continuousAt hae₁
     refine hcont.preimage_mem_nhds ?_

@@ -121,7 +121,7 @@ theorem exists_unitNormalCover_tube_data [NeZero (Module.finrank ℝ E)]
       change ((sec w s : unitNormalCover g S) : TangentBundle I M) =
         (⟨(s : M), ν w s⟩ : TangentBundle I M)
       rw [hsec_eq w s hs]
-    exact (Topology.IsInducing.subtypeVal.continuousOn_iff).mpr h2
+    exact (Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff (f := sec w)).mpr h2
   -- the sheets are open
   have hsheet_iff : ∀ w (z : unitNormalCover g S), (z.1.proj ∈ O w ∧
       0 < g.inner z.1.proj z.1.snd (ν w z.1.proj)) → sec w (p z) = z := by

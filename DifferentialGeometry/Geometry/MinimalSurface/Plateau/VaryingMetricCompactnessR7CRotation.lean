@@ -106,7 +106,7 @@ theorem rotated_local_quasi_min_R7C (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) 
       rw [hζ', hζ, rotation_exp_neg_cancel_R7C] at hiso
       rw [hζ']
       linarith
-    rw [hwout _ hd, rotatedDiskMap_apply]
+    rw [hwout ⟨rotation ζ' (z : ℂ), _⟩ hd, rotatedDiskMap_apply]
     congr 1
     apply Subtype.ext
     exact rotation_exp_cancel_neg_R7C d z

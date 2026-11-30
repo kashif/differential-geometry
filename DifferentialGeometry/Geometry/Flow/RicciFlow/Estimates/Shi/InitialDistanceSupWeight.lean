@@ -357,7 +357,7 @@ theorem continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular
   have hmaps : Set.MapsTo (fun s : Real => (s, x)) A
       ((RealTimeInterval.closedOpen alpha omega halphaomega).regular ×ˢ
         (Set.univ : Set M)) := fun s hs => ⟨hsub hs, trivial⟩
-  exact hjoint.comp (continuous_id.prodMk continuous_const).continuousOn hmaps
+  exact hjoint.comp (f := fun s : Real => (s, x)) (continuous_id.prodMk continuous_const).continuousOn hmaps
 
 section CutoffProduction
 

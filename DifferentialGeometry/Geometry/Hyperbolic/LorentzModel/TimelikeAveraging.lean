@@ -19,8 +19,9 @@ variable {n : ℕ}
 def timelikeCone : Set (LorVec n) :=
   {v | 0 < tc v ∧ lorB v v < 0}
 
-theorem isOpen_timelikeCone : IsOpen (timelikeCone (n := n)) :=
-  (isOpen_lt continuous_const (continuous_apply (Sum.inr 0))).inter
+theorem isOpen_timelikeCone : IsOpen (timelikeCone (n := n)) := by
+  rw [timelikeCone, Set.setOf_and]
+  exact (isOpen_lt continuous_const (continuous_apply (Sum.inr 0))).inter
     (isOpen_lt HyperbolicGeometry.continuous_lorB_self continuous_const)
 
 def normalize (v : LorVec n) (hv : v ∈ timelikeCone) : HUpper n where

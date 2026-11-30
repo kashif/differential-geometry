@@ -216,7 +216,6 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
     measure_eq_zero_iff_ae_notMem.mp (MeasureTheory.Measure.addHaar_sphere volume (0 : ℂ) 1)
   have hsets : Metric.closedBall (0 : ℂ) 1 =ᵐ[volume] Metric.ball (0 : ℂ) 1 := by
     filter_upwards [hnosphere] with z hz
-    apply propext
     constructor
     · intro hzclosed
       exact lt_of_le_of_ne hzclosed hz

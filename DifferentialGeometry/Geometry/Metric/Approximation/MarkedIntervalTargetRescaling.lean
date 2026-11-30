@@ -33,7 +33,7 @@ noncomputable def recenterRescaleMarkedInterval (f : KleinerLottApprox p q ε)
   have hin (x : X) (hx : c * dist x a < δ⁻¹) : x ∈ ball p ε⁻¹ := by
     have hh : dist x a < δ⁻¹ / c := (lt_div_iff₀ hc).mpr (by nlinarith)
     have ht := dist_triangle x a p
-    change dist x p < _
+    rw [mem_ball]
     linarith
   have ha : a ∈ ball p ε⁻¹ := hin a (by simpa using inv_pos.mpr hδ)
   have hF (x : X) :

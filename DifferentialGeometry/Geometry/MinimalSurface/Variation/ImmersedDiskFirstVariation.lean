@@ -87,17 +87,17 @@ private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_immersion
     ((hJ t₀).mono hDs).integrableOn_compact hB
   have hco (v w : ℂ) : ContinuousOn (fun z =>
       (G t₀).inner (U z) (diskMapPartial U z v) (diskMapPartial U z w)) B :=
-    (contDiffOn_metricFamilyDiskPairing hG D.regular_isOpen Subset.rfl hs hU v w).continuousOn.comp
-      (continuous_const.prodMk continuous_id).continuousOn
-      (fun z hz => ⟨mem_of_mem_nhds ht₀, hDs hz⟩)
+    ((contDiffOn_metricFamilyDiskPairing hG D.regular_isOpen Subset.rfl hs hU v w).continuousOn.comp
+      ((continuous_const (y := t₀)).prodMk continuous_id).continuousOn
+      (fun z (hz : z ∈ B) => ⟨mem_of_mem_nhds ht₀, hDs hz⟩) :)
   have hcd (v w : ℂ) : ContinuousOn (fun z => deriv (fun r =>
       (G r).inner (U z) (diskMapPartial U z v) (diskMapPartial U z w)) t₀) B :=
     (contDiffOn_diskMapMetricPairing_deriv hG ht₀ hs hU v w).continuousOn.mono hDs
   have hder : ContinuousOn (diskMapGramMetricVariationDensity G t₀ U) B := by
-    apply ((((hco Complex.I Complex.I).mul (hcd 1 1)).add
-      ((hco 1 1).mul (hcd Complex.I Complex.I))).sub
-      ((continuousOn_const.mul (hco 1 Complex.I)).mul (hcd 1 Complex.I))).div
-      (continuousOn_const.mul ((hJ t₀).mono hDs))
+    apply ((((hco Complex.I Complex.I).fun_mul (hcd 1 1)).fun_add
+      ((hco 1 1).fun_mul (hcd Complex.I Complex.I))).fun_sub
+      (((continuousOn_const (c := (2 : ℝ))).fun_mul (hco 1 Complex.I)).fun_mul (hcd 1 Complex.I))).div
+      ((continuousOn_const (c := (2 : ℝ))).fun_mul ((hJ t₀).mono hDs))
     intro z hz
     exact mul_ne_zero (by norm_num) (riemannianAreaDensity_pos_of_injective_mfderiv
       (G t₀) (hi z hz)).ne'

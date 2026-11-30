@@ -152,10 +152,10 @@ theorem ell_dist_bounds_FXC1 (Λ : TorusPeriods_FXC1) (pt : E3) (q q' : Tor_FXC1
     rw [norm_sub_rev] at hy'
     exact (norm_planeL_le_FXC1 _).trans_lt hy'
   have hmy : y ∈ ellDom_FXC1 Λ pt := by
-    change ‖planeL_FXC1 (y - pt)‖ < _
+    change ‖planeL_FXC1 (y - pt)‖ < planePeriod_FXC1 Λ / 2
     linarith
   have hmy' : y' ∈ ellDom_FXC1 Λ pt := by
-    change ‖planeL_FXC1 (y' - pt)‖ < _
+    change ‖planeL_FXC1 (y' - pt)‖ < planePeriod_FXC1 Λ / 2
     linarith
   rw [ell_torPi_FXC1 Λ hmy, ell_torPi_FXC1 Λ hmy', ← map_sub,
     show y - pt - (y' - pt) = y - y' by abel]

@@ -23,7 +23,8 @@ private theorem nearby_of_model_border_lifts {X Y : Type*} [MetricSpace X] [Metr
     rw [← one_div]
     apply (lt_div_iff₀ hepos).mpr
     nlinarith only [hprod]
-  have hzsource : z ∈ ball p e⁻¹ := (show dist z p < 10 * Δ from hz).trans (by linarith)
+  have hzsource : z ∈ ball p e⁻¹ :=
+    (show dist z p < e⁻¹ from (show dist z p < 10 * Δ from hz).trans (by linarith))
   have ht : |(H.toFun z).fst| ≤ 12 * Δ := by
     have hd := (abs_le.mp (H.radial_error z hzsource)).2
     have hf := WithLp.dist_fst_le (H.toFun z) (WithLp.toLp 2 ((0 : ℝ), o))

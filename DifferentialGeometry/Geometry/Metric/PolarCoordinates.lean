@@ -138,7 +138,7 @@ def euclideanPolarDiffeomorph [Nontrivial E] :
   right_inv' := fun x hx => by
     rw [polarInverse_of_ne_zero hx]
     exact polarBack_right ⟨x, hx⟩
-  open_source := isOpen_Ioi.preimage continuous_snd
+  open_source := isOpen_lt continuous_const continuous_snd
   open_target := isOpen_compl_singleton
   contMDiffOn_toFun := (euclideanPolarMap_smooth (n := n)).contMDiffOn
   contMDiffOn_invFun := by

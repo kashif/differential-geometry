@@ -387,8 +387,8 @@ theorem exists_endpoint_action_branch_of_minimal
       have hpair : ContMDiff 𝓘(Real, Real)
           (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
           (fun s : Real ↦ (p.1, s)) := contMDiff_const.prodMk contMDiff_id
-      exact (halpha.comp hpair.contMDiffOn (fun s hs ↦
-        ⟨hpVK.1, hsegC ⟨ha0.le.trans hs.1, hs.2⟩⟩)).of_le (by norm_num)
+      exact (halpha.comp hpair.contMDiffOn (fun s hs ↦ by
+        exact ⟨hpVK.1, hsegC ⟨ha0.le.trans hs.1, hs.2⟩⟩)).of_le (by norm_num)
     have hnode : gamma a = delta a := by
       change gamma a = alpha (p.1, a)
       rw [hstart p.1 hpVK.1]

@@ -45,7 +45,7 @@ theorem exists_local_fourPointComparison_image
   refine ⟨f '' (Ω ∩ ball p r), hf.isOpenMap _ (hΩ.inter isOpen_ball), ?_,
     ⟨p, ⟨hp, by simpa only [mem_ball, dist_self] using hr⟩, rfl⟩⟩
   apply (fourPointComparison_image_iff_of_dist_eq
-    (fun a ha b hb => hdist a ha.2 b hb.2)).mpr
+    (fun a (ha : a ∈ Ω ∩ ball p r) b (hb : b ∈ Ω ∩ ball p r) => hdist a ha.2 b hb.2)).mpr
   exact hcomp.mono inter_subset_left
 
 theorem germComparisonAngle_comp_of_eventually_dist_eq

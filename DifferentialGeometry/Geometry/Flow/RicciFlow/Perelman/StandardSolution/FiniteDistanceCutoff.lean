@@ -144,7 +144,7 @@ private theorem profile_of_scaled_support
       DifferentialGeometry.Analysis.CutoffProfile.contDiff.of_le (WithTop.coe_le_coe.mpr le_top)
     exact (hC2.deriv' (n := 1)).differentiable (by simp) (u t x)
   have hphi_time : DifferentiableWithinAt ℝ (fun s => phi s x) (Icc 0 T) t := by
-    exact (hvalue (u t x)).comp_differentiableWithinAt t hu_time
+    exact (hvalue (u t x)).comp_differentiableWithinAt (f := fun s => u s x) t hu_time
   have hphi_space : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (phi t) y := by
     filter_upwards [hu_space] with y hy
     exact (hvalue (u t y)).mdifferentiableAt.comp y hy

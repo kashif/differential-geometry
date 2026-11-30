@@ -217,7 +217,9 @@ private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D
   have hv := joint_continuousOn_speed B hwindow c hc
   have hq := CurveMap.q_continuousOn B hsu hwindow c hc
   have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral
-    hv (hq.neg.mul hv) (fun x τ hτ => hsp x τ hτ)
+    (F := fun x τ => c.speed B.family.metric x τ)
+    (G := fun x τ => -c.q B.family x τ * c.speed B.family.metric x τ)
+    hv (hq.fun_neg.fun_mul hv) (fun x τ hτ => hsp x τ hτ)
   have hfun : c.length B.family.metric =
       fun τ : ℝ => ∫ x in (0 : ℝ)..1, c.speed B.family.metric x τ := by
     funext τ
@@ -797,7 +799,8 @@ theorem weighted_regularized_total_curvature_derivWithin_le
       ((hPw x hx).derivWithin (m := 0) (by norm_num)).continuousAt.continuousWithinAt)
   have hGs : ContinuousOn (fun x => G x t) (uIcc p q) := by
     rw [uIcc_of_le hpq]
-    exact hGc.comp (continuousOn_id.prodMk continuousOn_const) (fun x hx => ⟨hx, ht⟩)
+    exact hGc.comp (f := fun x => (x, t)) (continuousOn_id.prodMk continuousOn_const)
+      (fun x hx => ⟨hx, ht⟩)
   calc
     (∫ x in p..q, G x t) ≤ ∫ x in p..q,
         f x + w x * deriv (fun y => P y * deriv h y) x := by

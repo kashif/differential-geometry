@@ -111,9 +111,10 @@ theorem axial_weighted_total_curvature_le (B : RicciBackground (I := I) (M := M)
       (le_abs_self (c.ds B.family.metric lambda (c.ds B.family.metric lambda φ) y τ))).trans ?_
     exact hh
   have hJnn := CutoffProfile.derivBound_nonneg
-  exact c.weighted_total_curvature_le_of_initial_and_sqrt_cutoff_bound B lambda hlambda hJ hc has hsu hub
+  have key := c.weighted_total_curvature_le_of_initial_and_sqrt_cutoff_bound B lambda hlambda hJ hc has hsu hub
     hinterval hL₀ hΘ₀ hpq hqp ht hsmall hφc hφtc hφt hφxx (fun τ _ y _ => hφrange τ y) hφboundary
     (by positivity) (by positivity) hcut
+  exact key
 
 theorem axial_arcTotalCurvature_le (B : RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)

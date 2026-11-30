@@ -1550,7 +1550,7 @@ theorem galerkinLim_slice_pos
       (Ioo (0 : Real) tau' ×ˢ (Set.univ : Set M)) := by
     intro x _hx
     exact ⟨ht, Set.mem_univ x⟩
-  exact contMDiffOn_univ.mp (htop.comp harg hmaps)
+  exact contMDiffOn_univ.mp (htop.comp (f := fun x : M => (t, x)) harg hmaps)
 
 theorem galerkinLim_pde
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

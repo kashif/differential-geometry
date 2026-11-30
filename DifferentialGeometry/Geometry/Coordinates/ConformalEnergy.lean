@@ -42,8 +42,9 @@ private theorem exists_compact_coordinateMetric_bounds (g : SmoothRiemannianMetr
     hc (fun x hx v hv => coordinateMetric_pos g Φ (hKs hx) hv)
   have hcq : ContinuousOn (fun p : E × E => pullbackMetricCoefficients g Φ p.1 p.2 p.2)
       (K ×ˢ Metric.closedBall (0 : E) 1) :=
-    ((hc.comp continuousOn_fst (fun _ hp => hp.1)).clm_apply continuousOn_snd).clm_apply
-      continuousOn_snd
+    ((hc.comp continuousOn_fst
+      (fun (_ : E × E) (hp : _ ∈ K ×ˢ Metric.closedBall (0 : E) 1) => hp.1)).clm_apply
+      continuousOn_snd).clm_apply continuousOn_snd
   obtain ⟨C, hC⟩ := (hK.prod (isCompact_closedBall (0 : E) 1)).exists_bound_of_continuousOn hcq
   refine ⟨m, max m C, hm, le_max_left _ _, fun x hx v => ⟨hml x hx v, ?_⟩⟩
   by_cases hv : v = 0

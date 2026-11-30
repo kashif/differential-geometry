@@ -1090,7 +1090,7 @@ theorem ricci_norm_curvature_reaction_in_frame_eq_basis
       DifferentialGeometry.Geometry.Curvature.rm04CompAt_apply,
       hbasis i, hbasis k, hbasis j, hbasis l]
   unfold ricciNormCurvatureReactionInFrame reactAt
-  congr 1
+  apply congrArg Neg.neg
   unfold curvRicciRicciInFrame curvRicAt
   simp_rw [hraised, hRmAt]
 

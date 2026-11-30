@@ -63,7 +63,7 @@ private lemma chartGramMatrix_adjugate_entry_contMDiffOn
   rw [hexp2]
   refine contMDiffOn_finsetSum (fun σ _ => ?_)
   refine ContMDiffOn.mul (contMDiffOn_const) ?_
-  refine contMDiffOn_finsetProd (fun k _ => ?_)
+  refine contMDiffOn_finsetProd (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (fun k _ => ?_)
   by_cases hσkj : σ k = j
   · have heq :
         (fun b : M =>

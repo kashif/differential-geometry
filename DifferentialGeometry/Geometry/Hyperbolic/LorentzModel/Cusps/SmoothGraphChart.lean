@@ -74,7 +74,7 @@ def horosphereHeightDiffeomorph : QP ≃ₘ⟮I, J⟯ S × ℝ := by
       ring
   · have hs : ContMDiff J J ∞ (fun z : S × ℝ => (z.1, D.level ξ - z.2)) :=
       contMDiff_fst.prodMk (contMDiff_const.sub contMDiff_snd)
-    exact e.symm.contMDiff.comp hs
+    exact e.symm.contMDiff.comp (f := fun z : S × ℝ => (z.1, D.level ξ - z.2)) hs
 
 theorem horosphereHeightDiffeomorph_toHomeomorph :
     (D.horosphereHeightDiffeomorph ξ).toHomeomorph = E := rfl

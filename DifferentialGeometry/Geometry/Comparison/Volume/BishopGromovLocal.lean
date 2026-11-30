@@ -250,10 +250,10 @@ theorem modelRadialVolume_cross_of_ricciBoundedBelowOn
                   Set.indicator_of_mem hrt,
                   Set.indicator_of_mem hrS]
               · rw [Set.indicator_of_notMem
-                    (fun h => hrt ((hball r).mp h.2)),
+                    (fun (h : r.1 • u.1 ∈ T ∩ Metric.ball (0 : E) t) => hrt ((hball r).mp h.2)),
                   Set.indicator_of_notMem hrt]
             · rw [Set.indicator_of_notMem
-                  (fun h => hrS (hseg.mpr h.1))]
+                  (fun (h : r.1 • u.1 ∈ T ∩ Metric.ball (0 : E) t) => hrS (hseg.mpr h.1))]
               by_cases hrt : r ∈
                   Set.Iio (⟨t, ht⟩ : Set.Ioi (0 : ℝ))
               · rw [Set.indicator_of_mem hrt,

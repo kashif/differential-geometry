@@ -28,14 +28,15 @@ namespace GC.LongTime.Ch12
 universe u
 
 def cuspInterior_C4 : Opens CuspHalfSpace :=
-  ⟨{p | 0 < p.2.val 0 ∧ p.2.val 0 < 100},
-    (isOpen_lt continuous_const ((EuclideanSpace.proj 0).continuous.comp
+  ⟨{p | 0 < p.2.val 0 ∧ p.2.val 0 < 100}, by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const ((EuclideanSpace.proj 0).continuous.comp
       (continuous_subtype_val.comp continuous_snd))).inter
-    (isOpen_lt ((EuclideanSpace.proj 0).continuous.comp
-      (continuous_subtype_val.comp continuous_snd)) continuous_const)⟩
+      (isOpen_lt ((EuclideanSpace.proj 0).continuous.comp
+        (continuous_subtype_val.comp continuous_snd)) continuous_const)⟩
 
 theorem cuspInterior_subset_C4 {p : CuspHalfSpace} (hp : p ∈ cuspInterior_C4) :
-    p ∈ cuspDomain := hp.2
+    p ∈ cuspDomain := (show 0 < p.2.val 0 ∧ p.2.val 0 < 100 from hp).2
 
 instance sigmaCompact_halfSpace_C4 : SigmaCompactSpace (EuclideanHalfSpace 1) :=
   _root_.EuclideanHalfSpace.sigmaCompactSpace 1
@@ -87,7 +88,8 @@ theorem isLocalDiffeomorph_cuspInterior_C4 :
     IsLocalDiffeomorph halfCollarModel (𝓡 3) ∞ (cuspInteriorMap_C4 T i) := fun x =>
   isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv
     (contMDiff_cuspInteriorMap_C4 T i)
-    ((halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val).mpr (halfCollar_interior_C4 x.2.1))
+    ((halfCollarModel.isInteriorPoint_iff_isInteriorPoint_val).mpr (halfCollar_interior_C4
+      (show 0 < (x : CuspHalfSpace).2.val 0 ∧ (x : CuspHalfSpace).2.val 0 < 100 from x.2).1))
     (finrank_cusp_C4) (cuspInteriorMap_immersion_C4 T i x)
 
 /-- The cusp map restricted to the open interior collar is a diffeomorphism onto an open set. -/

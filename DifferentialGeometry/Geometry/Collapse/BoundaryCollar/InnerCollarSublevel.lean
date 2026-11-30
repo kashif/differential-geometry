@@ -631,7 +631,7 @@ theorem CuspEmbedding.exists_innerCollar_height (e : CuspEmbedding W g K δ X) (
     hρs₀, hρc, hηz, hρV, hηV, hηreg, hηb⟩ := e.exists_innerCollar_data hK hε
   have hOo : IsOpen (e.toFun '' {p : CuspHalfSpace | p.2.val 0 < 98}) := by
     refine e.isOpen_image ?_ fun p hp =>
-      cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) (le_of_lt hp)
+      cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) (le_of_lt hp)
     change IsOpen ((fun p : CuspHalfSpace => p.2.val 0) ⁻¹' Iio 98)
     exact isOpen_Iio.preimage (by fun_prop)
   have hO : ∀ p : CuspHalfSpace, p.2.val 0 < 98 →

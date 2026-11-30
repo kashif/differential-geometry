@@ -49,8 +49,9 @@ def bcFun_LTP1 (p : Torus × ℝ) : H.Carrier :=
 
 def bcSource_LTP1 : Set (Torus × ℝ) := {p | -1 < p.2 ∧ p.2 < 1}
 
-theorem isOpen_bcSource_LTP1 : IsOpen bcSource_LTP1 :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+theorem isOpen_bcSource_LTP1 : IsOpen bcSource_LTP1 := by
+  rw [bcSource_LTP1, Set.setOf_and]
+  exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
 
 theorem collar_mem_source_LTP1 {p : Torus × ℝ} (hp : -1 < p.2) :
     (p.1, hpt_LTP1 (-p.2)) ∈ (T.boundary.collar q).source := by

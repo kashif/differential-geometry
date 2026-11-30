@@ -426,7 +426,8 @@ private lemma sp_oc_surj (u : ℝ) : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ openCubeCo
     rw [sp_oc_eq_sub (1 - δ) (by linarith) (by linarith), h0]
     nlinarith [h1, hone, le_abs_self u]
   have hcont : ContinuousOn openCubeCoordinate (Icc δ (1 - δ)) := by
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
+    refine ContinuousOn.div (f := fun t : ℝ => 2 * t - 1) (g := fun t : ℝ => t * (1 - t))
+      (by fun_prop) (by fun_prop) ?_
     intro t ht
     have ht0 : 0 < t := lt_of_lt_of_le hδpos ht.1
     have ht1 : t < 1 := lt_of_le_of_lt ht.2 (by linarith)
@@ -1411,7 +1412,7 @@ private lemma differentiableAt_cubeCoordinate (x : EuclideanSpace ℝ (Fin 2))
   have hc := (hasDerivAt_openCubeCoordinate (x i) hz ho).differentiableAt
   have hp : DifferentiableAt ℝ (fun x : EuclideanSpace ℝ (Fin 2) => x i) x :=
     (PiLp.proj (𝕜 := ℝ) (β := fun _ : Fin 2 => ℝ) (p := 2) (i := i)).differentiableAt
-  exact hc.comp x hp
+  exact DifferentiableAt.comp (g := openCubeCoordinate) (f := fun x => x i) x hc hp
 
 private lemma differentiableAt_orientedSphereTwoInterior (x : EuclideanSpace ℝ (Fin 2))
     (hx : ∀ i : Fin 2, x i ∈ Ioo (0 : ℝ) 1) :
@@ -1463,7 +1464,8 @@ private lemma deriv_oriented_two_zero_zero (x : EuclideanSpace ℝ (Fin 2))
         (openCubeCoordinate (x 0 + 0)) := by fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 0 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 0) hz0 ho0
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 0 + t))) 0 hc hg
     rw [hcomp]
     rw [add_zero, deriv_c0_left, deriv_oc_shift (x 0) hz0 ho0]
   simpa only [Function.comp_def] using hmain
@@ -1493,7 +1495,9 @@ private lemma deriv_oriented_two_one_zero (x : EuclideanSpace ℝ (Fin 2))
         (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2)) (openCubeCoordinate (x 1 + 0)) := by
       fun_prop (disch := positivity)
     have hg := differentiableAt_oc_shift (x 1) hz1 ho1
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * openCubeCoordinate (x 0) /
+        (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 hc hg
     rw [hcomp]
     rw [add_zero, deriv_c0_right, deriv_oc_shift (x 1) hz1 ho1]
   simpa only [Function.comp_def] using hmain
@@ -1523,7 +1527,9 @@ private lemma deriv_oriented_two_one_one (x : EuclideanSpace ℝ (Fin 2))
         (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2)) (openCubeCoordinate (x 1 + 0)) := by
       fun_prop (disch := positivity)
     have hg := differentiableAt_oc_shift (x 1) hz1 ho1
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => -2 * s /
+        (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 hc hg
     rw [hcomp]
     rw [add_zero, deriv_c1_right, deriv_oc_shift (x 1) hz1 ho1]
   simpa only [Function.comp_def] using hmain
@@ -1553,7 +1559,9 @@ private lemma deriv_oriented_two_one_two (x : EuclideanSpace ℝ (Fin 2))
         (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2)) (openCubeCoordinate (x 1 + 0)) := by
       fun_prop (disch := positivity)
     have hg := differentiableAt_oc_shift (x 1) hz1 ho1
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => (openCubeCoordinate (x 0) ^ 2 + s ^ 2 - 1) /
+        (1 + openCubeCoordinate (x 0) ^ 2 + s ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 hc hg
     rw [hcomp]
     rw [add_zero, deriv_c2_right, deriv_oc_shift (x 1) hz1 ho1]
   simpa only [Function.comp_def] using hmain
@@ -1583,7 +1591,9 @@ private lemma deriv_oriented_two_zero_one (x : EuclideanSpace ℝ (Fin 2))
         (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2)) (openCubeCoordinate (x 0 + 0)) := by
       fun_prop (disch := positivity)
     have hg := differentiableAt_oc_shift (x 0) hz0 ho0
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => -2 * openCubeCoordinate (x 1) /
+        (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 0 + t))) 0 hc hg
     rw [hcomp]
     rw [add_zero, deriv_c1_left, deriv_oc_shift (x 0) hz0 ho0]
   simpa only [Function.comp_def] using hmain
@@ -1613,7 +1623,9 @@ private lemma deriv_oriented_two_zero_two (x : EuclideanSpace ℝ (Fin 2))
         (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2)) (openCubeCoordinate (x 0 + 0)) := by
       fun_prop (disch := positivity)
     have hg := differentiableAt_oc_shift (x 0) hz0 ho0
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 1) ^ 2 - 1) /
+        (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 0 + t))) 0 hc hg
     rw [hcomp]
     rw [add_zero, deriv_c2_left, deriv_oc_shift (x 0) hz0 ho0]
   simpa only [Function.comp_def] using hmain
@@ -1818,7 +1830,8 @@ private lemma sp_deriv_three_00 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 0 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 0) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 0 + t))) 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_lin_div (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)), deriv_oc_shift (x 0) hzk hok]
     try ring
@@ -1842,7 +1855,8 @@ private lemma sp_deriv_three_01 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 0 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 0) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * openCubeCoordinate (x 1) / (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 0 + t))) 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 1)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)), deriv_oc_shift (x 0) hzk hok]
     try ring
@@ -1866,7 +1880,8 @@ private lemma sp_deriv_three_02 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 0 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 0) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * openCubeCoordinate (x 2) / (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 0 + t))) 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)), deriv_oc_shift (x 0) hzk hok]
     try ring
@@ -1890,7 +1905,8 @@ private lemma sp_deriv_three_03 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 0 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 0) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 1) ^ 2 + openCubeCoordinate (x 2) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 0 + t))) 0 hc hg
     rw [hcomp, add_zero]
     rw [sp_deriv_quad_div (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)), deriv_oc_shift (x 0) hzk hok]
     try ring
@@ -1917,7 +1933,8 @@ private lemma sp_deriv_three_10 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 1 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 1) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 hc hg
     rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 0)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
@@ -1945,7 +1962,8 @@ private lemma sp_deriv_three_11 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 1 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 1) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 hc hg
     rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_lin_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
@@ -1973,7 +1991,8 @@ private lemma sp_deriv_three_12 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 1 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 1) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * openCubeCoordinate (x 2) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 hc hg
     rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 2)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
@@ -2001,7 +2020,8 @@ private lemma sp_deriv_three_13 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 1 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 1) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 2) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 1 + t))) 0 hc hg
     rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_quad_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 2)) (openCubeCoordinate (x 1)), deriv_oc_shift (x 1) hzk hok]
@@ -2029,7 +2049,8 @@ private lemma sp_deriv_three_20 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 2 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 2) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * openCubeCoordinate (x 0) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 hc hg
     rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 0)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
@@ -2057,7 +2078,8 @@ private lemma sp_deriv_three_21 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 2 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 2) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * openCubeCoordinate (x 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 hc hg
     rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_const_div (2 * openCubeCoordinate (x 1)) (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
@@ -2085,7 +2107,8 @@ private lemma sp_deriv_three_22 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 2 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 2) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => 2 * s / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 hc hg
     rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_lin_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
@@ -2113,7 +2136,8 @@ private lemma sp_deriv_three_23 (x : ThreeSpace) (hx : ∀ i : Fin 3, x i ∈ Io
       fun_prop (disch := positivity)
     have hg : DifferentiableAt ℝ (fun t : ℝ => openCubeCoordinate (x 2 + t)) 0 := by
       simpa only [add_zero] using differentiableAt_oc_shift (x 2) hzk hok
-    have hcomp := deriv_comp 0 hc hg
+    have hcomp := deriv_comp (h₂ := (fun s : ℝ => (s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2 - 1) / (1 + s ^ 2 + openCubeCoordinate (x 0) ^ 2 + openCubeCoordinate (x 1) ^ 2)))
+      (h := (fun t : ℝ => openCubeCoordinate (x 2 + t))) 0 hc hg
     rw [hcom]
     rw [hcomp, add_zero]
     rw [sp_deriv_quad_div (openCubeCoordinate (x 0)) (openCubeCoordinate (x 1)) (openCubeCoordinate (x 2)), deriv_oc_shift (x 2) hzk hok]
@@ -2271,7 +2295,7 @@ private lemma differentiableAt_cubeCoordinate_three (x : ThreeSpace)
   have hc := (hasDerivAt_openCubeCoordinate (x i) hz ho).differentiableAt
   have hp : DifferentiableAt ℝ (fun x : ThreeSpace => x i) x :=
     (PiLp.proj (𝕜 := ℝ) (β := fun _ : Fin 3 => ℝ) (p := 2) (i := i)).differentiableAt
-  exact hc.comp x hp
+  exact DifferentiableAt.comp (g := openCubeCoordinate) (f := fun x => x i) x hc hp
 
 private lemma differentiableAt_orientedSphereThreeInterior (x : ThreeSpace)
     (hx : ∀ i : Fin 3, x i ∈ Ioo (0 : ℝ) 1) :

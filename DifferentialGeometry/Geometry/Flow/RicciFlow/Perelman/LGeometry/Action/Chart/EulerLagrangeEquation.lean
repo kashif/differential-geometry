@@ -211,12 +211,12 @@ private theorem lGramPair_shift
   have hU : HasDerivAt U (Q (a + r)) (a + r) := by
     dsimp only [U, Q]
     rw [har]
-    have h := hu'.scomp (a + r) hshift
+    have h := HasDerivAt.scomp (g₁ := u) (h := fun s : Real => s - a) (a + r) hu' hshift
     rw [one_smul] at h
     exact h.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
   have hQ : HasDerivAt Q q' (a + r) := by
     dsimp only [Q]
-    have h := hq'.scomp (a + r) hshift
+    have h := HasDerivAt.scomp (g₁ := q) (h := fun s : Real => s - a) (a + r) hq' hshift
     rw [one_smul] at h
     exact h.congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
   have habs := lGramPair_deriv (I := I) S hS T p U Q (a + r) q' z

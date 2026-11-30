@@ -108,8 +108,8 @@ theorem exists_transferLog_domain_CX3 :
     intro z hz
     obtain ⟨p, hp⟩ := mem_iUnion.mp hz
     refine ⟨V p, hV p, hp, ?_⟩
-    exact ((B p).inv_contMDiffOn.mono (fun y hy => (hagree p y hy.2).2)).congr
-      (fun y hy => (hagree p y hy.2).1)
+    exact ((B p).inv_contMDiffOn.mono (fun y (hy : y ∈ (⋃ q, V q) ∩ V p) => (hagree p y hy.2).2)).congr
+      (fun y (hy : y ∈ (⋃ q, V q) ∩ V p) => (hagree p y hy.2).1)
   · intro z hz w hexp hlen
     obtain ⟨p, hp⟩ := mem_iUnion.mp hz
     have hfin : Manifold.riemannianEDist I z.1 z.2 ≠ ⊤ :=

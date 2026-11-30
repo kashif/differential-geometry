@@ -1609,7 +1609,7 @@ theorem estimate_cutoff_at
       t ^ m * B.w m t x ≤ (towerConst B.c B.α m) ^ 2 * B.K ^ 2 := by
   revert hgrad
   induction m using Nat.strong_induction_on with
-  | h m IH =>
+  | ind m IH =>
     intro hgrad
     rcases Nat.eq_zero_or_pos m with hm0 | hmpos
     · subst hm0
@@ -1770,7 +1770,8 @@ theorem estimate_cutoff_at
         have hFcont : ContinuousOn (fun p : Real × M ↦ F p.1 p.2)
             (Set.Icc 0 B.T ×ˢ cut.support n) := by
           simpa only [F] using
-            (GfunCut_cont (I := I) B cut m n).mono (fun p hp ↦ ⟨hp.1, Set.mem_univ _⟩)
+            (GfunCut_cont (I := I) B cut m n).mono
+              (fun p (hp : p ∈ Set.Icc 0 B.T ×ˢ cut.support n) ↦ ⟨hp.1, Set.mem_univ _⟩)
         have hinit : ∀ y : M, F 0 y ≤ aBar := by
           intro y
           have h0mem : (0 : Real) ∈ Set.Icc 0 B.T :=
@@ -2001,7 +2002,7 @@ theorem estimate_barrier_at
       t ^ m * B.w m t x ≤ (towerConst B.c B.α m) ^ 2 * B.K ^ 2 := by
   revert hgrad
   induction m using Nat.strong_induction_on with
-  | h m IH =>
+  | ind m IH =>
     intro hgrad
     rcases Nat.eq_zero_or_pos m with hm0 | hmpos
     · subst hm0

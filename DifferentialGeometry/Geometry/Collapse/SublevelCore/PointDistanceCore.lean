@@ -142,8 +142,9 @@ theorem point_distance_core_isotopy
     have h1 : 3 / 4 < dist p q := by linarith [hq'.1]
     have h2 : dist p q < 5 / 4 := by linarith [hq'.2]
     let L : Set M := Wζ ∩ {x | 3 / 4 < dist p x ∧ dist p x < 5 / 4}
-    have hL : IsOpen L :=
-      hWζ.inter ((isOpen_lt continuous_const (continuous_const.dist continuous_id)).inter
+    have hL : IsOpen L := by
+      simp only [L, Set.setOf_and]
+      exact hWζ.inter ((isOpen_lt continuous_const (continuous_const.dist continuous_id)).inter
         (isOpen_lt (continuous_const.dist continuous_id) continuous_const))
     have hqL : q ∈ L := ⟨hcollarW q h1 h2, h1, h2⟩
     refine ⟨L, hL, hqL, fun x => ζ x - 1, (hζW.mono inter_subset_left).sub contMDiffOn_const,

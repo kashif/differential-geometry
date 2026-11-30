@@ -79,10 +79,10 @@ theorem fundamentalGroup_map_homeomorph_injective (e : X ≃ₜ Y) (x : X) :
   rw [hc]
   intro a b hab
   have h2 : FundamentalGroup.map (ContinuousMap.id X) x = MonoidHom.id _ := by
-    ext p
-    simp only [FundamentalGroup.map]
+    ext1 p
+    obtain ⟨p, rfl⟩ : ∃ q, p = FundamentalGroup.fromPath q := ⟨p.toPath, rfl⟩
     induction p using Quotient.inductionOn with
-    | h q => exact congrArg Quotient.mk'' (Path.map_id q)
+    | h q => exact CategoryTheory.End.ext (congrArg Quotient.mk'' (Path.map_id q))
   rw [h2] at hab
   exact hab
 

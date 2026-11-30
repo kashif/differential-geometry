@@ -30,7 +30,9 @@ private abbrev CylinderModelSpace := SphereModelSpace × ℝ
 private def unitCylinderInner (p : SpatialNeckCylinder) :
     TangentSpace SpatialNeckCylinderModel p →L[ℝ]
       TangentSpace SpatialNeckCylinderModel p →L[ℝ] ℝ :=
-  ((roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner p.1).bilinearComp
+  let gS : SphereModelSpace →L[ℝ] SphereModelSpace →L[ℝ] ℝ :=
+    (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner p.1
+  gS.bilinearComp
       (ContinuousLinearMap.fst ℝ SphereModelSpace ℝ)
       (ContinuousLinearMap.fst ℝ SphereModelSpace ℝ) +
     (ContinuousLinearMap.mul ℝ ℝ).bilinearComp

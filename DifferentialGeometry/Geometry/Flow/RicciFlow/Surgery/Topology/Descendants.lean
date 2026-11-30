@@ -125,7 +125,7 @@ theorem childCore_nonempty (c : ConnectedComponents Q.Carrier) : Nonempty (E.Chi
 
 theorem childCore_compact (c : ConnectedComponents Q.Carrier) : CompactSpace (E.ChildCore c) := by
   let := E.core_compact
-  apply isCompact_iff_compactSpace.mp
+  apply (isCompact_iff_compactSpace (s := {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c})).mp
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
   have he : {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c} =
       connectedComponent x := by
@@ -138,7 +138,7 @@ theorem childCore_compact (c : ConnectedComponents Q.Carrier) : CompactSpace (E.
 
 
 theorem childCore_connected (c : ConnectedComponents Q.Carrier) : ConnectedSpace (E.ChildCore c) := by
-  apply isConnected_iff_connectedSpace.mp
+  apply (isConnected_iff_connectedSpace (s := {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c})).mp
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
   have he : {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c} =
       connectedComponent x := by

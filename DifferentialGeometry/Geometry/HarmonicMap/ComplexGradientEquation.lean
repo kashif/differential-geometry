@@ -191,9 +191,7 @@ theorem chartComplexGradient_dbar_eq
     simp only [chartComplexGradientCoefficient, hgrad, neg_mul, Finset.sum_mul]
     change (∑ j, -(∑ i, (G i j : ℂ) * conj (⟨a i / 2, -b i / 2⟩ : ℂ) *
       (⟨a j / 2, -b j / 2⟩ : ℂ))) = _
-    rw [Finset.sum_neg_distrib]
-    congr 1
-    exact Finset.sum_comm
+    rw [Finset.sum_neg_distrib, Finset.sum_comm]
   rw [hrhs, hsum]
   simp only [Complex.ofReal_neg, neg_div]
 

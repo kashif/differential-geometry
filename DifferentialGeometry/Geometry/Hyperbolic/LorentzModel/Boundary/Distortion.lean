@@ -112,7 +112,7 @@ theorem distortion_zero (D β : ℝ) {α : ℝ} (hα : 0 < α) : distortion D α
 
 theorem continuousAt_distortion_zero (D β : ℝ) {α : ℝ} (hα : 0 < α) :
     ContinuousAt (distortion D α β) 0 := by
-  apply ContinuousAt.mul
+  apply ContinuousAt.fun_mul
   · exact continuousAt_const.mul (Real.continuousAt_rpow_const 0 α (Or.inr hα.le))
   · have hbase : Tendsto (fun t : ℝ => 2 + t) (nhds 0) (nhds 2) := by
       simpa only [add_zero, id_eq] using

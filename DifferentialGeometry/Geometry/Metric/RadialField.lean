@@ -48,9 +48,11 @@ theorem contDiffAt_radialBilinearField {a : ℝ → ℝ} {x : E}
   have hn : ContDiffAt ℝ n (fun y : E => ‖y‖) x := contDiffAt_norm ℝ hx
   have he : ContDiffAt ℝ n (NormedSpace.normalize : E → E) x :=
     (hn.inv (norm_ne_zero_iff.mpr hx)).smul contDiffAt_id
+  have ha' := ha.comp x hn
   have hc : ContDiffAt ℝ n (fun y : E => (a ‖y‖ / ‖y‖) ^ 2) x :=
-    ((ha.comp x hn).div hn (norm_ne_zero_iff.mpr hx)).pow 2
-  exact contDiff_radialBilinearForm.contDiffAt.comp x (he.prodMk hc)
+    (ha'.div hn (norm_ne_zero_iff.mpr hx)).pow 2
+  have h := contDiff_radialBilinearForm.contDiffAt.comp x (he.prodMk hc)
+  exact h
 
 theorem contDiffOn_radialBilinearField {a : ℝ → ℝ}
     (ha : ContDiffOn ℝ n a (Ioi 0)) :

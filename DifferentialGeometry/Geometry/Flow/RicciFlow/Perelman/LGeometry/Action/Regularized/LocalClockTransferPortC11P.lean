@@ -203,7 +203,8 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
       exact hVθ.comp (f := fun z : ℝ × (ℝ × M) => (θ z.1 z.2.1, z.2.2)) (x := (v, p))
         hm.continuousAt
     have hder : Continuous (fun z : ℝ × (ℝ × M) => θ' z.1 z.2.1) :=
-      hθ'cont.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd))
+      hθ'cont.comp (f := fun z : ℝ × (ℝ × M) => (z.1, z.2.1))
+        (continuous_fst.prodMk (continuous_fst.comp continuous_snd))
     have hsub := hleft.sub (hder.continuousAt.mul hright)
     refine hsub.eventually (p := fun y : ℝ => y < η) ?_
     apply Iio_mem_nhds

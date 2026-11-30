@@ -21,7 +21,7 @@ private theorem contMDiff_upper_val (r : ℕ∞ω) :
   cases i with
   | inl j =>
       have hc : ContDiff ℝ r (fun v : EuclideanSpace ℝ (Fin n) => v j) :=
-        (contDiff_apply ℝ ℝ j).comp
+        (contDiff_apply ℝ (fun _ => ℝ) j).comp
           (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ)).contDiff
       exact hc.contMDiff.comp
         (Hyperboloid.contMDiff_space.comp (Hyperboloid.hUpperDiffeomorph n r).contMDiff)

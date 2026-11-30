@@ -25,7 +25,9 @@ private local instance spatialTopologySphereConnected : ConnectedSpace SpatialNe
 private def spatialNeckLineHomeomorph (epsilon : ℝ) (hepsilon : 0 < epsilon) :
     SpatialNeckCylinder ≃ₜ spatialNeckBuffer epsilon :=
   (bicollarLineHomeomorph (A := SpatialNeckSphere) (epsilon⁻¹ + 1) (by positivity)).trans
-    (Homeomorph.setCongr (by
+    (Homeomorph.setCongr
+      (s := {p : SpatialNeckCylinder | -(epsilon⁻¹ + 1) < p.2 ∧ p.2 < epsilon⁻¹ + 1})
+      (t := (spatialNeckBuffer epsilon : Set SpatialNeckCylinder)) (by
       ext x
       change (-(epsilon⁻¹ + 1) < x.2 ∧ x.2 < epsilon⁻¹ + 1) ↔
         (-epsilon⁻¹ - 1 < x.2 ∧ x.2 < epsilon⁻¹ + 1)

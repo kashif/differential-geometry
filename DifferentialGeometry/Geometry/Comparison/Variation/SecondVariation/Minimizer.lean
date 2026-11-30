@@ -338,7 +338,8 @@ theorem exists_expVar_field
           ((1 : ℝ →L[ℝ] ℝ).smulRight (Vc t))) := by
       have hcomp0 : HasMFDerivAt 𝓘(ℝ, E) I expFun ((fun s : ℝ => η s • Vc t) 0)
           (ContinuousLinearMap.id ℝ E) := by rw [hinner0]; exact hexp_mfd
-      exact hcomp0.comp 0 hinner_mfd
+      have h := hcomp0.comp 0 hinner_mfd
+      exact h
     have hmfderiv := hcomp.mfderiv
     change mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => F (η s, t)) 0 (1 : ℝ) = V t
     have hfeq : (fun s : ℝ => F (η s, t)) = (fun s : ℝ => expFun (η s • Vc t)) := by
@@ -572,7 +573,8 @@ theorem exists_variation_realising_field
           ((1 : ℝ →L[ℝ] ℝ).smulRight (Vc t))) := by
       have hcomp0 : HasMFDerivAt 𝓘(ℝ, E) I expFun ((fun s : ℝ => η s • Vc t) 0)
           (ContinuousLinearMap.id ℝ E) := by rw [hinner0]; exact hexp_mfd
-      exact hcomp0.comp 0 hinner_mfd
+      have h := hcomp0.comp 0 hinner_mfd
+      exact h
     have hmfderiv := hcomp.mfderiv
     change mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => F (η s, t)) 0 (1 : ℝ) = V t
     have hfeq : (fun s : ℝ => F (η s, t)) = (fun s : ℝ => expFun (η s • Vc t)) := by

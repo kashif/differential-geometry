@@ -147,6 +147,7 @@ private theorem paired_fold_sheet_regular
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by simp)).injective
 
 
+set_option maxHeartbeats 1000000 in
 /-- On the same Morrey minimizer, the genuine paired source disks cannot be
 transverse at their matched marked point if the original disk derivative is
 injective at just those two source points. The full C¹ paired disks and their

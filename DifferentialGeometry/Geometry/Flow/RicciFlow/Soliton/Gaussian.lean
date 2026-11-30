@@ -94,7 +94,8 @@ theorem canonicalMetric_gaussian
   have heq := isOpen_Iio.is_const_of_deriv_eq_zero
     (convex_Iio (1 : Real)).isPreconnected
     (fun s hs => (hderiv s hs).differentiableAt.differentiableWithinAt)
-    (fun s hs => (hderiv s hs).deriv) htOne (show (0 : Real) < 1 by norm_num)
+    (fun s hs => (hderiv s hs).deriv) (show t ∈ Iio (1 : Real) from htOne)
+    (show (0 : Real) ∈ Iio (1 : Real) from by norm_num)
   rw [canonicalMetricFamily_eq _ _ _ _ _ ht, canonicalMetricFamily_zero] at heq
   exact heq
 
@@ -153,7 +154,7 @@ theorem canonicalPotential_gaussian
     (convex_Iio (1 : Real)).isPreconnected
     (fun s hs => (hderiv s hs).differentiableAt.differentiableWithinAt)
     (fun s hs => (hderiv s hs).deriv)
-    (sub_pos.mp hpos) (show (0 : Real) < 1 by norm_num)
+    (show t ∈ Iio (1 : Real) from sub_pos.mp hpos) (show (0 : Real) ∈ Iio (1 : Real) from by norm_num)
   have hvalue : (1 - t) *
       canonicalPotential (euclideanMetric (E := E)) gaussianPotential 1
         euclideanMetric_complete gradientRicciSoliton_gaussian t x =

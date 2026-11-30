@@ -111,7 +111,7 @@ theorem exists_contDiffOn_sq_dist_chart
   have hc1 : ∀ᶠ z in 𝓝 w₀, z ∈ Ψ.target := Ψ.open_target.mem_nhds hw₀tgt
   have hc2 : ∀ᶠ z in 𝓝 w₀, Ψ.symm z ∈ U₀ :=
     (Ψ.continuousAt_symm hw₀tgt).preimage_mem_nhds (by rw [hΨw₀]; exact hU₀.mem_nhds hz₀U)
-  have hc3 : ∀ᶠ z in 𝓝 w₀, z ∈ ball w₀ (ε₀ / 2) := ball_mem_nhds w₀ (by positivity)
+  have hc3 : ∀ᶠ z in 𝓝 w₀, z ∈ ball w₀ (ε₀ / 2) := ball_mem_nhds w₀ (show (0 : ℝ) < ε₀ / 2 by positivity)
   have hc4 : ∀ᶠ z in 𝓝 w₀, Qf z < ρN ^ 2 :=
     hQc.continuousAt.eventually (gt_mem_nhds (by rw [hQw₀]; positivity))
   have hc5 : ∀ᶠ z in 𝓝 w₀, ContDiffAt ℝ 2 Qf z := hQc.eventually (by decide)

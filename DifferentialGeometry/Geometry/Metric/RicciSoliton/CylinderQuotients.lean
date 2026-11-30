@@ -649,11 +649,12 @@ theorem cylinderAntipodalQuotientHomeomorph_symm_apply
       cylinderAntipodalQuotientMap (x, s) :=
   rfl
 
+set_option synthInstance.maxHeartbeats 100000 in
 theorem noncompactSpace_orbitRelQuotient_of_roundThreeCylinderShrinkerPotential_invariant
     {Gamma : Type*} [Group Gamma]
     [MulAction Gamma
       (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real)]
-    (hpotential : ∀ (gamma : Gamma) x,
+    (hpotential : ∀ (gamma : Gamma) (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real),
       roundThreeCylinderShrinkerPotential (gamma • x) =
         roundThreeCylinderShrinkerPotential x) :
     NoncompactSpace (MulAction.orbitRel.Quotient Gamma

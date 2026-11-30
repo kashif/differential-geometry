@@ -210,7 +210,7 @@ theorem contDiffOn_lRegularizedAction_joint
     contDiffOn_lRegularizedLagrangian_family_two S hS T hVopen hKopen halpha
       (fun q hq ↦ hreg q.2 hq.2)
   have hG : ContDiffOn Real 2 G Ω := by
-    have hcomp := hlag.comp hQ.contDiffOn (fun _ hq ↦ hq)
+    have hcomp := hlag.comp hQ.contDiffOn (fun _ (hq : _ ∈ Ω) ↦ hq)
     have hlen : ContDiff Real 2
         (fun q : (P × Real) × Real ↦ q.1.2 - a) :=
       (contDiff_snd.comp contDiff_fst).sub contDiff_const
