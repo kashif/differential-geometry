@@ -107,7 +107,7 @@ theorem laplacian_family_contMDiffOn [SigmaCompactSpace M] {D : RealTimeInterval
       (continuousAt_snd.eventually (extChartAt_source_mem_nhds (I := I) α)).filter_mono
         inf_le_left] with r hr hsrc
     have hsrc' : r.2 ∈ (chartAt H α).source := by
-      rwa [extChartAt_source (I := I) α] at hsrc
+      rw [← extChartAt_source (I := I) α]; exact hsrc
     simp only [Function.comp_apply]
     rw [laplacian_levi_eq (g r.1) (hus r.1 hr.1) r.2,
       voss_weyl_laplacian_formula_pointwise (g r.1) α (hus r.1 hr.1) hsrc',
