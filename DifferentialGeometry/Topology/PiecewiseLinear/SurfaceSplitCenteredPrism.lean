@@ -156,7 +156,7 @@ private theorem IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_sid
     change IsPLSphere 2 (K.space ×ˢ {a, b} ∪ J ×ˢ Icc a b)
     rw [← hboundary]
     exact isPLSphere_boundaryComplex_space_of_isPLBall T hT
-  have hJK : J ⊆ K.space := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJK : J ⊆ K.space := (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hAS : A ⊆ S := union_subset
     (fun _ hx => Or.inl ⟨hx.1, Or.inl hx.2⟩) subset_union_right
   have hdiff : S \ A = (K.space \ J) ×ˢ {b} := by

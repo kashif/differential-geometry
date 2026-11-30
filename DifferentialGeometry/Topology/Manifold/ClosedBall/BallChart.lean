@@ -37,7 +37,8 @@ private theorem closedCellInsertion_contMDiffAt {x : EuN} (hx : ‖x‖ < 1) :
     ((isSmoothEmbedding_closedCell_inclusion m).isImmersion.isImmersionAt
       (closedCellInsertion x))).mpr
   refine ⟨?_, hi.contMDiffAt_iff.mpr contMDiffAt_id⟩
-  exact _root_.Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (continuousAt_id.congr hi.symm)
+  exact (⟨rfl⟩ : _root_.Topology.IsInducing (Subtype.val : {x : EuN // ‖x‖ ≤ 1} → EuN)).continuousAt_iff.mpr
+    (continuousAt_id.congr hi.symm)
 
 private theorem closedCellInsertion_injective_mfderiv {x : EuN} (hx : ‖x‖ < 1) :
     Function.Injective (mfderiv (𝓡 (m + 1)) (𝓡∂ (m + 1)) closedCellInsertion x) := by

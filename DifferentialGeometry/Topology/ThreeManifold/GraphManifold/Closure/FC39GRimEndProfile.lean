@@ -53,7 +53,7 @@ theorem exists_endProfile_GRIM {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
       lt_of_lt_of_le hs.2 (min_le_left ε₁ δ)⟩)
   -- the local homeomorphism
   have hstrict : HasStrictDerivAt q (deriv q 0) 0 :=
-    (hcd 0 h0).hasStrictDerivAt (by simp)
+    (hcd 0 h0).hasStrictDerivAt_deriv (by simp)
   let F₀ := (hstrict.hasStrictFDerivAt_equiv hd.ne').toOpenPartialHomeomorph q
   let F := F₀.restrOpen (Ioo (-σ) σ) isOpen_Ioo
   have hF0src : (0 : ℝ) ∈ F.source :=

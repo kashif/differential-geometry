@@ -67,10 +67,11 @@ theorem actualCoverPath_coherent (i : ι) (x y : V i)
 
 include hpair in
 theorem actualCoverPath_overlap (i j : ι) (x y : ↥(V i ∩ V j)) :
-    (actualCoverPath V x₀ i ⟨x.val, x.property.1⟩ ≫
-      Groupoid.inv (actualCoverPath V x₀ j ⟨x.val, x.property.2⟩) : FundamentalGroup X x₀) =
-    (actualCoverPath V x₀ i ⟨y.val, y.property.1⟩ ≫
-      Groupoid.inv (actualCoverPath V x₀ j ⟨y.val, y.property.2⟩) : FundamentalGroup X x₀) := by
+    (⟨actualCoverPath V x₀ i ⟨x.val, x.property.1⟩ ≫
+      Groupoid.inv (actualCoverPath V x₀ j ⟨x.val, x.property.2⟩)⟩ : FundamentalGroup X x₀) =
+    (⟨actualCoverPath V x₀ i ⟨y.val, y.property.1⟩ ≫
+      Groupoid.inv (actualCoverPath V x₀ j ⟨y.val, y.property.2⟩)⟩ : FundamentalGroup X x₀) := by
+  apply CategoryTheory.End.ext
   obtain ⟨W, hW, hsub⟩ := hpair i j ⟨x.val, x.property⟩
   let : SimplyConnectedSpace W := hW
   have hVi : V i ⊆ W := fun _ hx => hsub (Or.inl hx)

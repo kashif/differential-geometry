@@ -73,7 +73,7 @@ theorem contMDiff_connectingCylinder_interior :
     apply (ContMDiff.subtypeVal_comp_iff connectingCylinderDomain _).mp
     exact contMDiff_fst.prodMk
       ((contMDiff_subtype_val (I := 𝓘(ℝ, ℝ)) (U := U)).comp contMDiff_snd)
-  exact (isLocalDiffeomorph_connectingCylinderOpen c d a).contMDiff.comp hphi
+  exact ((isLocalDiffeomorph_connectingCylinderOpen c d a).contMDiff.comp hphi :)
 
 variable {P : Type*} [TopologicalSpace P]
 

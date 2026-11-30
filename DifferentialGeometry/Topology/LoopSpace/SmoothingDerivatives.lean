@@ -44,18 +44,23 @@ theorem deriv_smoothPeriodic (φ : ContDiffBump (0 : ℝ)) (γ : freeLoop F)
   have hdm : AEStronglyMeasurable (fun t => φ.normed volume t • deriv f (x - t)) :=
     (φ.continuous_normed.smul (hdf.comp (continuous_const.sub continuous_id))).aestronglyMeasurable
   have hb : ∀ᵐ t : ℝ, ∀ y ∈ (Set.univ : Set ℝ),
-      ‖φ.normed volume t • deriv f (y - t)‖ ≤ φ.normed volume t * ‖dγ‖ := by
-    filter_upwards [] with t y _
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (φ.nonneg_normed t)]
-    exact mul_le_mul_of_nonneg_left (hbound (y - t)) (φ.nonneg_normed t)
+      ‖φ.normed volume t • deriv f (y - t)‖ ≤ φ.normed volume t * ‖dγ‖ :=
+    Eventually.of_forall fun t y _ => by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (φ.nonneg_normed t)]
+      exact mul_le_mul_of_nonneg_left (hbound (y - t)) (φ.nonneg_normed t)
   have hd : ∀ᵐ t : ℝ, ∀ y ∈ (Set.univ : Set ℝ),
       HasDerivAt (fun y => φ.normed volume t • f (y - t))
-        (φ.normed volume t • deriv f (y - t)) y := by
-    filter_upwards [] with t y _
-    apply HasDerivAt.const_smul
-    simpa only [one_smul, f, Function.comp_def, id_eq] using ((hγ.differentiable one_ne_zero (y - t)).hasDerivAt.scomp y
-      ((hasDerivAt_id y).sub_const t))
+        (φ.normed volume t • deriv f (y - t)) y :=
+    Eventually.of_forall fun t y _ => by
+      have hf' : HasDerivAt f (deriv f (y - t)) (y - t) :=
+        (hγ.differentiable one_ne_zero (y - t)).hasDerivAt
+      have hsub : HasDerivAt (fun z : ℝ => z - t) 1 y := (hasDerivAt_id' y).sub_const t
+      have hcomp : HasDerivAt (fun z : ℝ => f (z - t)) (deriv f (y - t)) y := by
+        simpa only [one_smul, Function.comp_def] using hf'.scomp y hsub
+      exact hcomp.const_smul (φ.normed volume t)
   have h := (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (F := fun y t => φ.normed volume t • f (y - t))
+    (F' := fun y t => φ.normed volume t • deriv f (y - t))
     (Filter.univ_mem : (Set.univ : Set ℝ) ∈ 𝓝 x) hm hi hdm hb
     (φ.integrable_normed.mul_const ‖dγ‖) hd).2.deriv
   change deriv (fun y => ∫ t, φ.normed volume t • f (y - t)) x =

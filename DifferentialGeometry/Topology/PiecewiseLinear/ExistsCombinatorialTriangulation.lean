@@ -35,8 +35,8 @@ theorem mem_nhdsWithin_image_of_homeomorph_sphere_prod
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
   let e : H ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [H, Module.finrank_prod])
-  let _ : ChartedSpace H M := inferInstanceAs
-    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M)
+  let _ : ChartedSpace H M :=
+    (inferInstance : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M)
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) H := e.symm.toHomeomorph.chartedSpace
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) M :=
     ChartedSpace.comp (EuclideanSpace ℝ (Fin 2)) H M
@@ -73,8 +73,8 @@ theorem exists_ball_chart_of_homeomorph_sphere_prod
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
   let e : H ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [H, Module.finrank_prod])
-  let _ : ChartedSpace H M := inferInstanceAs
-    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M)
+  let _ : ChartedSpace H M :=
+    (inferInstance : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M)
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) H := e.symm.toHomeomorph.chartedSpace
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) M :=
     ChartedSpace.comp (EuclideanSpace ℝ (Fin 2)) H M
@@ -196,7 +196,8 @@ theorem subset_or_subset_of_hinge (K : Geometry.SimplicialComplex ℝ E)
   have hc0 : Continuous fun p : EuclideanSpace ℝ (Fin 2) => p 0 := by fun_prop
   have hc1 : Continuous fun p : EuclideanSpace ℝ (Fin 2) => p 1 := by fun_prop
   have hO : IsOpen O :=
-    (isOpen_lt continuous_const hc0).inter (isOpen_lt (hc0.add hc1.abs) continuous_const)
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) hc0).inter
+      (isOpen_lt (hc0.add hc1.abs) (continuous_const (y := (1 : ℝ))))
   let g : EuclideanSpace ℝ (Fin 2) → E := fun p =>
     (1 - p 0 - |p 1|) • a + p 0 • b + max (p 1) 0 • c₁ + max (-p 1) 0 • c₂
   have hgc : Continuous g := by fun_prop
@@ -357,7 +358,7 @@ theorem biUnion_convexHull_superset_mem_nhdsWithin
     {y : E} (hy : y ∈ openSimplex t) :
     (⋃ σ ∈ {σ ∈ K.faces | t ⊆ σ}, convexHull ℝ (σ : Set E)) ∈ 𝓝[K.space] y := by
   set B := ⋃ σ ∈ {σ ∈ K.faces | ¬ t ⊆ σ}, convexHull ℝ (σ : Set E)
-  have hB : IsClosed B := ((Set.toFinite K.faces).subset fun _ h => h.1).isClosed_biUnion
+  have hB : IsClosed B := ((Set.toFinite K.faces).subset fun _ (h : _ ∈ {σ ∈ K.faces | ¬ t ⊆ σ}) => h.1).isClosed_biUnion
     fun σ _ => (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hyB : y ∉ B := by
     intro hyB
@@ -596,7 +597,8 @@ theorem edgeGraph_geometricLink_connected_of_homeomorph (K : Geometry.Simplicial
   let Z (P : E → Prop) : Set E :=
     ⋃ σ ∈ {σ ∈ K.faces | v ∈ σ ∧ ∀ x ∈ σ, x ≠ v → P x}, convexHull ℝ (σ : Set E)
   have hclosed (P : E → Prop) : IsClosed (Z P) :=
-    ((Set.toFinite K.faces).subset fun _ h => h.1).isClosed_biUnion
+    ((Set.toFinite K.faces).subset fun _ (h : _ ∈ {σ ∈ K.faces | v ∈ σ ∧ ∀ x ∈ σ, x ≠ v → P x}) =>
+      h.1).isClosed_biUnion
       fun σ _ => (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hlinkv : ∀ σ ∈ K.faces, v ∈ σ → ∀ x ∈ σ, x ≠ v → ({x} : Finset E) ∈ Lk.faces := by
     intro σ hσ hvσ x hx hxv

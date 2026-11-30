@@ -974,6 +974,16 @@ theorem continuous_posPart {n k : ℕ} (hk : k ≤ n) :
     continuous_pi (fun j => continuous_apply (posIdx hk j))
   exact (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin (n - k) => ℝ)).comp hpi
 
+@[fun_prop]
+theorem contDiff_negPart_ofLp {n k : ℕ} (hk : k ≤ n) {m : WithTop ℕ∞} (i : Fin k) :
+    ContDiff ℝ m (fun y : MorseModel n => (negPart hk y).ofLp i) :=
+  contDiff_apply ℝ (fun _ => ℝ) (negIdx hk i)
+
+@[fun_prop]
+theorem contDiff_posPart_ofLp {n k : ℕ} (hk : k ≤ n) {m : WithTop ℕ∞} (j : Fin (n - k)) :
+    ContDiff ℝ m (fun y : MorseModel n => (posPart hk y).ofLp j) :=
+  contDiff_apply ℝ (fun _ => ℝ) (posIdx hk j)
+
 theorem continuous_recombine {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
       recombine hk p.1 p.2) := by
@@ -1127,7 +1137,8 @@ instance closedCellCompactSpace (k : ℕ) : CompactSpace (ClosedCell k) := by
             fun x : ClosedCell k => (x : EuclideanSpace ℝ (Fin k)) := by
           funext x
           rfl
-        exact (Topology.IsInducing.subtypeVal.continuous_iff).2 (by
+        refine continuous_induced_rng.2 ?_
+        exact (by
           change Continuous (fun x : ClosedCell k =>
             ((f x : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1) : EuclideanSpace ℝ (Fin k)))
           rw [hcomp]
@@ -1138,7 +1149,8 @@ instance closedCellCompactSpace (k : ℕ) : CompactSpace (ClosedCell k) := by
             fun y : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 => (y : EuclideanSpace ℝ (Fin k)) := by
           funext y
           rfl
-        exact (Topology.IsInducing.subtypeVal.continuous_iff).2 (by
+        refine continuous_induced_rng.2 ?_
+        exact (by
           change Continuous (fun y : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 =>
             ((g y : ClosedCell k) : EuclideanSpace ℝ (Fin k)))
           rw [hcomp]
@@ -1154,7 +1166,8 @@ theorem continuous_cellAttachmentMap {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (h�
       fun y => spineMap hk y.1 := by
     funext y
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  refine continuous_induced_rng.2 ?_
+  exact
     (h.congr fun y => (congrFun hcomp y).symm)
 
 theorem continuous_cellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤ ε) :
@@ -1164,7 +1177,8 @@ theorem continuous_cellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε : �
       fun z : lowerUnion hk c ε => (z : MorseModel n) := by
     funext z
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  refine continuous_induced_rng.2 ?_
+  exact
     ((continuous_subtype_val : Continuous (fun z : lowerUnion hk c ε => (z : MorseModel n))).congr
       fun z => (congrFun hcomp z).symm)
 
@@ -1181,7 +1195,8 @@ theorem continuous_cellRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c ε : 
       fun p => cellRetractionStep hk (p.1 : ℝ) p.2.1 := by
     funext p
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  refine continuous_induced_rng.2 ?_
+  exact
     (h.congr fun p => (congrFun hcomp p).symm)
 
 theorem continuous_cellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) :
@@ -1197,7 +1212,8 @@ theorem continuous_cellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) 
       fun p => cellRetractionStep hk (p.1 : ℝ) p.2.1 := by
     funext p
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  refine continuous_induced_rng.2 ?_
+  exact
     (h.congr fun p => (congrFun hcomp p).symm)
 
 private noncomputable def cellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε) :
@@ -5374,7 +5390,8 @@ theorem continuous_ballCellAttachmentMap {n k : ℕ} (hk : k ≤ n) (c ε R : �
       fun y => spineMap hk y.1 := by
     funext y
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  refine continuous_induced_rng.2 ?_
+  exact
     (h.congr fun y => (congrFun hcomp y).symm)
 
 theorem continuous_ballCellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε)
@@ -5384,7 +5401,8 @@ theorem continuous_ballCellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε 
       fun z : ballLowerUnion hk c ε R => (z : MorseModel n) := by
     funext z
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  refine continuous_induced_rng.2 ?_
+  exact
     ((continuous_subtype_val : Continuous (fun z : ballLowerUnion hk c ε R => (z : MorseModel n))).congr
       fun z => (congrFun hcomp z).symm)
 
@@ -5401,7 +5419,8 @@ theorem continuous_ballCellRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c �
       fun p => cellRetractionStep hk (p.1 : ℝ) p.2.1 := by
     funext p
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  refine continuous_induced_rng.2 ?_
+  exact
     (h.congr fun p => (congrFun hcomp p).symm)
 
 theorem continuous_ballCellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ)
@@ -5417,7 +5436,8 @@ theorem continuous_ballCellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε R :
       fun p => cellRetractionStep hk (p.1 : ℝ) p.2.1 := by
     funext p
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  refine continuous_induced_rng.2 ?_
+  exact
     (h.congr fun p => (congrFun hcomp p).symm)
 
 private noncomputable def ballCellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε) :
@@ -5483,7 +5503,9 @@ def ballAttachMap {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε) (hR
 noncomputable def ballCellAdjunctionHomeo {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε)
     (hR : Real.sqrt (2 * ε) ≤ R) :
     CellAdjunctionSpace k (ballAttachMap hk c ε R (le_of_lt hε) hR) ≃ₜ ballLowerUnion hk c ε R := by
-  refine cellAdjunctionHomeomorphUnionImage (n := k) (φ := ballAttachMap hk c ε R (le_of_lt hε) hR)
+  refine cellAdjunctionHomeomorphUnionImage (n := k)
+    (X₀ := {y : MorseModel n | y ∈ sublevel (morseNormalForm hk c) (c - ε) ∧ morseNorm n y ≤ R})
+    (φ := ballAttachMap hk c ε R (le_of_lt hε) hR)
     (c := fun x : ClosedCell k => cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)))
     ?hφ ?hc ?hcont ?hinterior ?hclosed
   · intro b
@@ -10278,7 +10300,7 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
   have hq : ContDiffOn ℝ (⊤ : ℕ∞)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
         modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2)) (S ∩ S_pos) :=
-    (contDiffOn_modelRoundCapQ_closed hε hθ hδ hδr hθr).comp hpair_pos hmaps
+    ((contDiffOn_modelRoundCapQ_closed hε hθ hδ hδr hθr).comp hpair_pos hmaps :)
   have hqpos : ∀ p ∈ S ∩ S_pos, modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2) ≠ 0 := by
     intro p hp
     have ha0 : 0 ≤ ‖p.1‖ ^ 2 := sq_nonneg _
@@ -10382,11 +10404,13 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
     rw [hposEq]
   have hSpos_open : IsOpen S_pos := by
     dsimp [S_pos]
-    exact IsOpen.preimage (continuous_norm.comp continuous_snd) isOpen_Ioi
+    exact IsOpen.preimage (continuous_norm.comp continuous_snd) (isOpen_Ioi (a := (0 : ℝ)))
   have hSflat_open : IsOpen S_flat := by
     dsimp [S_flat]
-    exact (IsOpen.preimage (continuous_norm.comp continuous_snd |>.pow 2) isOpen_Iio).inter
-      (IsOpen.preimage (continuous_norm.comp continuous_snd |>.pow 2) isOpen_Iio)
+    have hc : Continuous fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+        ‖p.2‖ ^ 2 := by fun_prop
+    exact (IsOpen.preimage hc (isOpen_Iio (a := 1 - δ / r ^ 2))).inter
+      (IsOpen.preimage hc (isOpen_Iio (a := 1 - θ / r ^ 2)))
   intro p hp
   by_cases hv : p.2 = 0
   · have hpflat : p ∈ S ∩ S_flat := by

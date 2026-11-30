@@ -61,8 +61,8 @@ theorem euclideanLocalDegree_mpullback_partialDiffeomorph {n : ℕ∞ω}
   have hiG : IsolatingRadius G x R := ⟨hR, hG, fun z hz =>
     ⟨fun he => by by_contra hne; exact hGz z hz hne he, fun he => he ▸ hG0⟩⟩
   have he : euclideanLocalDegree P x ⟨R, hiP⟩ = euclideanLocalDegree G x ⟨R, hiG⟩ := by
-    erw [euclideanLocalDegree_eq_sphereDegree _ hiP ⟨R, hR, le_rfl⟩,
-      euclideanLocalDegree_eq_sphereDegree _ hiG ⟨R, hR, le_rfl⟩]
+    rw [euclideanLocalDegree_eq_sphereDegree (f := P) ⟨R, hiP⟩ hiP ⟨R, hR, le_rfl⟩,
+      euclideanLocalDegree_eq_sphereDegree (f := G) ⟨R, hiG⟩ hiG ⟨R, hR, le_rfl⟩]
     exact euclideanSphereDegree_eq_of_homotopy (hH ⟨R, hR, le_rfl⟩).some
   calc
     _ = euclideanLocalDegree G x ⟨R, hiG⟩ := he

@@ -44,27 +44,28 @@ attribute [local instance] uliftGroupoid
 section Anchored
 variable {C : Type u} [Groupoid.{u} C] {H : Type u} [Group H]
 
-theorem map_comp_end {c₀ : C} (h : End c₀ →* H) (x y : c₀ ⟶ c₀) : h (x ≫ y) = h y * h x :=
-  h.map_mul y x
+theorem map_comp_end {c₀ : C} (h : End c₀ →* H) (x y : c₀ ⟶ c₀) :
+    h ⟨x ≫ y⟩ = h ⟨y⟩ * h ⟨x⟩ :=
+  h.map_mul ⟨y⟩ ⟨x⟩
 
-theorem map_id_end {c₀ : C} (h : End c₀ →* H) : h (𝟙 c₀) = 1 :=
+theorem map_id_end {c₀ : C} (h : End c₀ →* H) : h ⟨𝟙 c₀⟩ = 1 :=
   h.map_one
 
 def anchoredFunctor (c₀ : C) (τ : ∀ c, c₀ ⟶ c) (h : End c₀ →* H) (κ : C → H) :
     C ⥤ ULift.{u} (SingleObj H) where
   obj _ := ⟨SingleObj.star H⟩
-  map {a b} p := (κ b * h (τ a ≫ p ≫ Groupoid.inv (τ b)) * (κ a)⁻¹ : H)
+  map {a b} p := (κ b * h ⟨τ a ≫ p ≫ Groupoid.inv (τ b)⟩ * (κ a)⁻¹ : H)
   map_id a := by
     have h1 : τ a ≫ 𝟙 a ≫ Groupoid.inv (τ a) = 𝟙 c₀ := by simp
-    change κ a * h (τ a ≫ 𝟙 a ≫ Groupoid.inv (τ a)) * (κ a)⁻¹ = (1 : H)
+    change κ a * h ⟨τ a ≫ 𝟙 a ≫ Groupoid.inv (τ a)⟩ * (κ a)⁻¹ = (1 : H)
     rw [h1, map_id_end, mul_one, mul_inv_cancel]
   map_comp {a b c} p q := by
     have hm : τ a ≫ (p ≫ q) ≫ Groupoid.inv (τ c) =
         (τ a ≫ p ≫ Groupoid.inv (τ b)) ≫ (τ b ≫ q ≫ Groupoid.inv (τ c)) := by
       simp
-    change κ c * h (τ a ≫ (p ≫ q) ≫ Groupoid.inv (τ c)) * (κ a)⁻¹ =
-      (κ c * h (τ b ≫ q ≫ Groupoid.inv (τ c)) * (κ b)⁻¹) *
-        (κ b * h (τ a ≫ p ≫ Groupoid.inv (τ b)) * (κ a)⁻¹)
+    change κ c * h ⟨τ a ≫ (p ≫ q) ≫ Groupoid.inv (τ c)⟩ * (κ a)⁻¹ =
+      (κ c * h ⟨τ b ≫ q ≫ Groupoid.inv (τ c)⟩ * (κ b)⁻¹) *
+        (κ b * h ⟨τ a ≫ p ≫ Groupoid.inv (τ b)⟩ * (κ a)⁻¹)
     rw [hm, map_comp_end]
     group
 
@@ -112,13 +113,14 @@ theorem groupoidInv_comp_groupoidInv_cancel {a b c d : C} (γ : a ⟶ b) (δ : c
     (k : b ⟶ d) : Groupoid.inv (γ ≫ Groupoid.inv δ) ≫ γ ≫ k = δ ≫ k := by
   simp
 
-def endOf {x : C} (f : x ⟶ x) : End x := f
+def endOf {x : C} (f : x ⟶ x) : End x := ⟨f⟩
 
 theorem twist_conj {x y z : C} (ka kb : x ⟶ x) (A : x ⟶ y) (P : y ⟶ z) (B : x ⟶ z) :
     endOf kb * endOf (A ≫ P ≫ Groupoid.inv B) * (endOf ka)⁻¹ =
-      (Groupoid.inv ka ≫ A) ≫ P ≫ Groupoid.inv (Groupoid.inv kb ≫ B) := by
+      endOf ((Groupoid.inv ka ≫ A) ≫ P ≫ Groupoid.inv (Groupoid.inv kb ≫ B)) := by
+  apply CategoryTheory.End.ext
   change Groupoid.inv ka ≫ (A ≫ P ≫ Groupoid.inv B) ≫ kb = _
-  simp
+  simp [endOf]
 
 theorem map_groupoidInv {D : Type*} [Groupoid D] (F : C ⥤ D) {a b : C} (f : a ⟶ b) :
     F.map (Groupoid.inv f) = Groupoid.inv (F.map f) := by
@@ -130,14 +132,16 @@ theorem map_conj_three {D : Type*} [Groupoid D] (F : C ⥤ D) {a b c d : C} (f :
   simp
 
 def conjHom {a b : C} (γ : a ⟶ b) : End b →* End a where
-  toFun x := γ ≫ x ≫ Groupoid.inv γ
+  toFun x := ⟨γ ≫ x.asHom ≫ Groupoid.inv γ⟩
   map_one' := by
+    apply CategoryTheory.End.ext
     simp [End.one_def]
   map_mul' x y := by
+    apply CategoryTheory.End.ext
     simp [End.mul_def]
 
 theorem conjHom_apply {a b : C} (γ : a ⟶ b) (x : End b) :
-    conjHom γ x = γ ≫ x ≫ Groupoid.inv γ :=
+    conjHom γ x = ⟨γ ≫ x.asHom ≫ Groupoid.inv γ⟩ :=
   rfl
 
 theorem conjHom_injective {a b : C} (γ : a ⟶ b) : Function.Injective (conjHom γ) := by

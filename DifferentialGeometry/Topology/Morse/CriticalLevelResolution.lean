@@ -443,10 +443,12 @@ theorem exists_ambient_isotopy_critical_value_shift
         chartHessianAt (fun y => (e ((extChartAt I x).symm y)).2) (extChartAt I x x) := by
     by_cases hxp : x = p
     · subst x
-      exact chartHessianAt_eq_of_eventuallyEq_add_const BoundarylessManifold.isInteriorPoint hpgerm'
+      exact chartHessianAt_eq_of_eventuallyEq_add_const (f := fun y => (e y).2)
+        (g := fun y => (Φ 1 (e y)).2) BoundarylessManifold.isInteriorPoint hpgerm'
     · have hgerm0 : (fun y => (Φ 1 (e y)).2) =ᶠ[𝓝 x] (fun y => (e y).2 + 0) := by
         simpa only [add_zero] using hother' x hx hxp
-      exact chartHessianAt_eq_of_eventuallyEq_add_const BoundarylessManifold.isInteriorPoint hgerm0
+      exact chartHessianAt_eq_of_eventuallyEq_add_const (f := fun y => (e y).2)
+        (g := fun y => (Φ 1 (e y)).2) BoundarylessManifold.isInteriorPoint hgerm0
   refine ⟨hgc, Φ, ?_, ?_, ?_, ?_, ?_, hcritical', hhessian, hpgerm', hother',
     A '' K, hK.image A.contMDiff.continuous, ?_, ?_⟩
   · exact A.contMDiff.contDiff.comp

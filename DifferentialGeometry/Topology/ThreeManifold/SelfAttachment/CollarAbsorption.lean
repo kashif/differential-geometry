@@ -821,7 +821,7 @@ private theorem exists_stretchedLowerCollar_core (p : DirectBandHomeomorphDomain
     rw [hband, hcore]
     exact seam_eq c d hdisj a (false, p.1)
   · have hgt : 1 < collarStretch t := by rw [ht]; exact lt_of_le_of_ne p.2.property.1 (Ne.symm hp)
-    rw [stretchedLowerCollar_of_gt c d hdisj a _ hgt]
+    rw [stretchedLowerCollar_of_gt c d hdisj a (p.1, t) hgt]
     apply congrArg (coreInclusion c d hdisj a)
     apply Subtype.ext
     exact congrArg (fun r => c.chart (r • p.1.val)) ht
@@ -851,7 +851,7 @@ private theorem exists_stretchedUpperCollar_core (p : DirectBandHomeomorphDomain
       coreInclusion c d hdisj a (c.secondBoundaryMap d hdisj (a (a.symm p.1))) at hs
     simpa only [a.apply_symm_apply] using hs
   · have hgt : 1 < collarStretch t := by rw [ht]; exact lt_of_le_of_ne p.2.property.1 (Ne.symm hp)
-    rw [stretchedUpperCollar_of_gt c d hdisj a _ hgt]
+    rw [stretchedUpperCollar_of_gt c d hdisj a (p.1, t) hgt]
     apply congrArg (coreInclusion c d hdisj a)
     apply Subtype.ext
     exact congrArg (fun r => d.chart (r • p.1.val)) ht

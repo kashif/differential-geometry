@@ -511,9 +511,9 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     · exact contMDiffOn_straightenBlend hrA (δ j)
         (((hMs j).of_le (by exact_mod_cast le_top)).mono fun x (hx : rA x < δ') =>
           (lt_trans hx hδ'aA : rA x < aA)) hgδ'
-    · refine ((hMs j).mono fun x (hx : rA x < δ j / 3) => ?_).congr
+    · refine ((hMs j).mono fun x (hx : x ∈ {x | rA x < δ j / 3}) => ?_).congr
         fun x (hx : rA x < δ j / 3) => straightenBlend_eq_model (hδpos j) hx.le
-      exact (lt_trans hx (lt_trans (by linarith [hδpos j]) (lt_trans (hδlt j) hδ'aA)) :
+      exact (lt_trans (show rA x < δ j / 3 from hx) (lt_trans (by linarith [hδpos j]) (lt_trans (hδlt j) hδ'aA)) :
         rA x < aA)
   have hfX : ∀ j x, rA x < δ' → f j x = cB (ret (straightenBlend rA (δ j) (M j) g x).1,
       projIcc 0 aB (Fact.out : (0 : ℝ) < aB).le (straightenBlend rA (δ j) (M j) g x).2) :=

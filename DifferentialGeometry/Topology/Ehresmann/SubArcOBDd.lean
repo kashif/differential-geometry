@@ -43,7 +43,7 @@ def subArc_OBDd (γ : SmoothEmbeddedBaseArc_EFE Bs) (s e : ℝ) (hs : 0 ≤ s) (
     have h2 : HasDerivWithinAt γ.toFun (derivWithin γ.toFun (Icc (0 : ℝ) 1)
         (s + (e - s) * u)) (Icc (0 : ℝ) 1) (s + (e - s) * u) :=
       ((γ.smooth.differentiableOn (by simp)) _ hI).hasDerivWithinAt
-    have hd := h2.scomp u h1 hmaps
+    have hd := HasDerivWithinAt.scomp (g₁ := γ.toFun) (h := fun v : ℝ => s + (e - s) * v) u h2 h1 hmaps
     have hd' : derivWithin (fun u => γ.toFun (s + (e - s) * u)) (Icc (0 : ℝ) 1) u =
         (e - s) • derivWithin γ.toFun (Icc (0 : ℝ) 1) (s + (e - s) * u) :=
       hd.derivWithin (uniqueDiffOn_Icc zero_lt_one u hu)

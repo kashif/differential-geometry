@@ -99,7 +99,7 @@ private theorem exists_circle_embedding_regular_level_fin_two
     · rintro ⟨hx, hf⟩
       exact ⟨⟨⟨x, hx⟩, hf⟩, mem_univ _, rfl⟩
   have hind : Topology.IsInducing (fun x : L => x.val.val) :=
-    Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal
+    Topology.IsInducing.comp (g := Subtype.val) (f := Subtype.val) ⟨rfl⟩ ⟨rfl⟩
   let : CompactSpace L := isCompact_univ_iff.mp (hind.isCompact_iff.mpr (himage ▸ hc))
   let : PreconnectedSpace L :=
     preconnectedSpace_iff_univ.mpr (hind.isPreconnected_image.mp (himage ▸ hconn.isPreconnected))

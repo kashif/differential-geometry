@@ -697,8 +697,8 @@ theorem seam_interiorLeft_eventuallyEq (x : qL c d aD hLq) (w : csModel)
   have hnhds1 : (fun z : c.toBallChart.interior => c.toBallChart.chart.symm (z : M.Carrier)) ⁻¹'
       {y : csModel | 1 < ‖y‖ ∧ ‖y‖ < 3 / 2} ∈ 𝓝 (gL c d aD hLq x) := by
     apply hcont.preimage_mem_nhds
-    refine ((isOpen_lt continuous_const continuous_norm).inter
-      (isOpen_lt continuous_norm continuous_const)).mem_nhds ⟨?_, ?_⟩
+    refine ((isOpen_lt (continuous_const (y := (1 : ℝ))) continuous_norm).inter
+      (isOpen_lt continuous_norm (continuous_const (y := (3 / 2 : ℝ))))).mem_nhds ⟨?_, ?_⟩
     · rw [hu, chart_symm_chart_apply c w hwsrc]; exact h1w
     · rw [hu, chart_symm_chart_apply c w hwsrc]; exact h2w
   have hnhds2 : {z : c.toBallChart.interior | (z : M.Carrier) ∈ c.toBallChart.chart.target}
@@ -1103,7 +1103,7 @@ theorem seam_interiorRight_eventuallyEq (x : qR c d aD hRq) (y : csModel)
         𝓝 (d.toBallChart.chart.symm
           ((gR c d aD hRq x : d.toBallChart.interior) : N.Carrier)) := by
       rw [hsymm]
-      exact (isOpen_seamShell.inter (isOpen_lt continuous_const continuous_norm)).mem_nhds
+      exact (isOpen_seamShell.inter (isOpen_lt (continuous_const (y := (1 : ℝ))) continuous_norm)).mem_nhds
         ⟨hy, h1y⟩
     refine hcont.preimage_mem_nhds (Filter.mem_of_superset hbase ?_)
     intro y' hy'

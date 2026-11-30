@@ -91,7 +91,9 @@ theorem isManifold {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n X] :
     range_id, preimage_id_eq, inter_univ, Function.id_comp, Function.comp_id] at hT' ⊢
   have hmain : ContDiffOn ℝ n (L ∘ (c.symm ≫ₕ c') ∘ L.symm) (L.symm ⁻¹' (c.symm ≫ₕ c').source) :=
     L.contDiff.comp_contDiffOn (hT'.comp L.symm.contDiff.contDiffOn (fun _ hy => hy))
-  exact (hmain.mono (fun y hy => ⟨hy.1.2, hy.2.1⟩)).congr (fun y _ => rfl)
+  refine (hmain.mono ?_).congr (fun y _ => rfl)
+  intro y hy
+  exact ⟨hy.1.2, hy.2.1⟩
 
 variable {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n X]
 
@@ -109,7 +111,7 @@ theorem contMDiff_toBase :
       (chartAt F x).source := by
     refine h3.comp (h2.comp_contMDiffOn h1) ?_
     intro y hy
-    change c.symm.source (L.symm (L (c y)))
+    change L.symm (L (c y)) ∈ c.symm.source
     rw [L.symm_apply_apply]
     exact c.map_source hy.1
   have hx : x ∈ (chartAt F x).source := mem_chart_source F x

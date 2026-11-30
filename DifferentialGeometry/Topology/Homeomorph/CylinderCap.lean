@@ -72,8 +72,7 @@ theorem exists_cylinderCap_flattening_of_pos [ProperSpace E]
     have hh := hδmin.trans_le (min_le_right _ _)
     nlinarith
   let f : E → ℝ := fun x => a * max 0 (1 - ‖x‖ ^ 2)
-  have hf : Continuous f := continuous_const.mul
-    (continuous_const.max (continuous_const.sub (continuous_norm.pow 2)))
+  have hf : Continuous f := by fun_prop
   have hf_bounds (x : E) : 0 ≤ f x ∧ f x ≤ a := by
     refine ⟨mul_nonneg ha.le (le_max_left _ _), ?_⟩
     have hh : max 0 (1 - ‖x‖ ^ 2) ≤ 1 := max_le (by norm_num) (by nlinarith [sq_nonneg ‖x‖])

@@ -783,29 +783,13 @@ theorem morseReducedFamily_separating (a : MorseModel (n + 1) → MorseModel (n 
     intro v
     have hmain : (QuadraticMap.associated (R := ℝ) ((morseReducedFamily (clmBilin a) 0).toQuadraticMap)) u v =
         morseReducedFamily (clmBilin a) 0 u v := by
-      rw [QuadraticMap.associated_apply]
-      have hq : (morseReducedFamily (clmBilin a) 0) (u + v) (u + v) -
-          (morseReducedFamily (clmBilin a) 0) u u -
-          (morseReducedFamily (clmBilin a) 0) v v =
-          2 * (morseReducedFamily (clmBilin a) 0) u v := by
-        have hsym' : ∀ x y, (morseReducedFamily (clmBilin a) 0) x y =
-            (morseReducedFamily (clmBilin a) 0) y x :=
-          morseReducedFamily_sym (clmBilin a) (by
-            intro x y z
-            simpa [clmBilin] using hsym x y z) 0
-        simp [map_add, hsym']
-        ring_nf
-      have hinv : (⅟(2 : ℝ) : ℝ) * (2 * (morseReducedFamily (clmBilin a) 0) u v) =
-          morseReducedFamily (clmBilin a) 0 u v := by
-        norm_num
-        ring
-      simpa [hq, hinv, smul_eq_mul] using (show (⅟(2 : ℝ) : ℝ) *
-        ((morseReducedFamily (clmBilin a) 0) (u + v) (u + v) -
-          (morseReducedFamily (clmBilin a) 0) u u -
-          (morseReducedFamily (clmBilin a) 0) v v) =
-        morseReducedFamily (clmBilin a) 0 u v by
-          rw [hq]
-          exact hinv)
+      have hsym' : ∀ x y, (morseReducedFamily (clmBilin a) 0) x y =
+          (morseReducedFamily (clmBilin a) 0) y x :=
+        morseReducedFamily_sym (clmBilin a) (by
+          intro x y z
+          simpa [clmBilin] using hsym x y z) 0
+      rw [QuadraticMap.associated_toQuadraticMap, hsym' v u, ← two_smul ℝ, invOf_smul_eq_iff,
+        two_smul, two_smul]
     have hu'' : (QuadraticMap.associated (R := ℝ) ((morseReducedFamily (clmBilin a) 0).toQuadraticMap)) u v = 0 :=
       hu v
     rwa [hmain] at hu''
@@ -879,12 +863,11 @@ theorem morseReducedFamily_separating (a : MorseModel (n + 1) → MorseModel (n 
     intro z
     have hz : (QuadraticMap.associated (R := ℝ) ((clmBilin a 0).toQuadraticMap)) w z =
         (clmBilin a 0) w z := by
-      rw [QuadraticMap.associated_apply]
       have hsym0 : ∀ x y, (clmBilin a 0) x y = (clmBilin a 0) y x := by
         intro x y
         simpa [clmBilin] using hsym 0 x y
-      simp [map_add, hsym0]
-      ring_nf
+      rw [QuadraticMap.associated_toQuadraticMap, hsym0 z w, ← two_smul ℝ, invOf_smul_eq_iff,
+        two_smul, two_smul]
     rw [hz]
     exact hfull z
   have htailw : morseTail w = morseTail (morseCons (0 : ℝ) u) := by
@@ -1179,13 +1162,14 @@ theorem contDiffAt_morseSectionCompletion {n : ℕ} (f : MorseModel (n + 1) → 
     exact contDiffAt_morseSectionB f hf hcrit φ hφ hsrc hcontσ
   have hsqrt : ContDiffAt ℝ 1 (fun x => Real.sqrt (2 * |morseSectionB f φ x|)) 0 := by
     have habs : ContDiffAt ℝ 1 (fun x : MorseModel (n + 1) => |morseSectionB f φ x|) 0 :=
-      ContDiffAt.comp 0 (contDiffAt_abs hB0) hB
+      ContDiffAt.comp (g := fun x : ℝ => |x|) (f := fun x => morseSectionB f φ x) 0 (contDiffAt_abs hB0) hB
     have hBcont : ContDiffAt ℝ 1 (fun x : MorseModel (n + 1) => 2 * |morseSectionB f φ x|) 0 :=
       ContDiffAt.mul (contDiffAt_const : ContDiffAt ℝ 1 (fun _ : MorseModel (n + 1) => (2 : ℝ)) 0) habs
     have hne : (2 * |morseSectionB f φ 0|) ≠ 0 := by
       have : |morseSectionB f φ 0| ≠ 0 := abs_ne_zero.mpr hB0
       positivity
-    exact (Real.contDiffAt_sqrt hne).comp 0 hBcont
+    exact ContDiffAt.comp (g := Real.sqrt) (f := fun x => 2 * |morseSectionB f φ x|) 0
+      (Real.contDiffAt_sqrt hne) hBcont
   have hhead : ContDiffAt ℝ 1 (fun x : MorseModel (n + 1) => morseHead x) 0 := by
     simpa [morseHead, morseHeadProj] using
       ((morseHeadProj.contDiff.contDiffAt : ContDiffAt ℝ ⊤ (fun x => morseHeadProj x) 0).of_le
@@ -1322,7 +1306,7 @@ theorem contDiffAt_morseSectionCompletion_smooth {n : ℕ} (f : MorseModel (n + 
       (fun x => Real.sqrt (2 * |morseSectionB f φ x|)) 0 := by
     have habs : ContDiffAt ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
         (fun x : MorseModel (n + 1) => |morseSectionB f φ x|) 0 :=
-      ContDiffAt.comp 0 (contDiffAt_abs hB0) hB
+      ContDiffAt.comp (g := fun x : ℝ => |x|) (f := fun x => morseSectionB f φ x) 0 (contDiffAt_abs hB0) hB
     have hBcont : ContDiffAt ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
         (fun x : MorseModel (n + 1) => 2 * |morseSectionB f φ x|) 0 :=
       ContDiffAt.mul (contDiffAt_const : ContDiffAt ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
@@ -1539,14 +1523,15 @@ theorem hasFDerivAt_morseSectionCompletion {n : ℕ} (f : MorseModel (n + 1) →
   have hsqrt' : HasFDerivAt (fun x : MorseModel (n + 1) => Real.sqrt (2 * |morseSectionB f φ x|))
       (fderiv ℝ (fun x : MorseModel (n + 1) => Real.sqrt (2 * |morseSectionB f φ x|)) 0) 0 := by
     have habs : ContDiffAt ℝ 1 (fun x : MorseModel (n + 1) => |morseSectionB f φ x|) 0 :=
-      ContDiffAt.comp 0 (contDiffAt_abs hB0) hBcont
+      ContDiffAt.comp (g := fun x : ℝ => |x|) (f := fun x => morseSectionB f φ x) 0 (contDiffAt_abs hB0) hBcont
     have hBcont' : ContDiffAt ℝ 1 (fun x : MorseModel (n + 1) => 2 * |morseSectionB f φ x|) 0 :=
       ContDiffAt.mul (contDiffAt_const : ContDiffAt ℝ 1 (fun _ : MorseModel (n + 1) => (2 : ℝ)) 0) habs
     have hne : (2 * |morseSectionB f φ 0|) ≠ 0 := by
       have : |morseSectionB f φ 0| ≠ 0 := abs_ne_zero.mpr hB0
       positivity
     have hsqrtc : ContDiffAt ℝ 1 (fun x : MorseModel (n + 1) => Real.sqrt (2 * |morseSectionB f φ x|)) 0 :=
-      (Real.contDiffAt_sqrt hne).comp 0 hBcont'
+      ContDiffAt.comp (g := Real.sqrt) (f := fun x => 2 * |morseSectionB f φ x|) 0
+        (Real.contDiffAt_sqrt hne) hBcont'
     exact (hsqrtc.differentiableAt (by decide : (1 : WithTop ℕ∞) ≠ 0)).hasFDerivAt
   have hg0 : morseHead (0 : MorseModel (n + 1)) - morseCriticalSection φ (morseTail (0 : MorseModel (n + 1))) = 0 := by
     have htail0 : morseTail (0 : MorseModel (n + 1)) = 0 := by
@@ -3056,7 +3041,7 @@ theorem morse_lemma_diagonal_succ_smooth (n : ℕ)
         rw [hs]
         simp
       exact Filter.mem_of_superset
-        (hBΘcont.preimage_mem_nhds (isOpen_Ioi.mem_nhds hcpos)) hsub
+        (hBΘcont.preimage_mem_nhds (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hcpos))) hsub
   have hN_Θsource : Θ.source ∈ nhds (0 : MorseModel (n + 1)) := IsOpen.mem_nhds Θ.open_source hΘsource0
   have hN_U : {y : MorseModel (n + 1) | ψ (morseTail y) ∈ U} ∈ nhds (0 : MorseModel (n + 1)) := by
     have htailc : ContinuousAt (fun y : MorseModel (n + 1) => morseTail y) (0 : MorseModel (n + 1)) := by
@@ -3651,7 +3636,7 @@ theorem morse_lemma_diagonal_succ (n : ℕ)
         rw [hs]
         simp
       exact Filter.mem_of_superset
-        (hBΘcont.preimage_mem_nhds (isOpen_Ioi.mem_nhds hcpos)) hsub
+        (hBΘcont.preimage_mem_nhds (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hcpos))) hsub
   have hN_Θsource : Θ.source ∈ nhds (0 : MorseModel (n + 1)) := IsOpen.mem_nhds Θ.open_source hΘsource0
   have hN_U : {y : MorseModel (n + 1) | ψ (morseTail y) ∈ U} ∈ nhds (0 : MorseModel (n + 1)) := by
     have htailc : ContinuousAt (fun y : MorseModel (n + 1) => morseTail y) (0 : MorseModel (n + 1)) := by

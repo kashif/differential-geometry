@@ -54,7 +54,7 @@ theorem exists_supported_diffeomorph_apply_eq_of_mem_nhds
     exact hqnot (heq ▸ hq)
   let V := e.source ∩ e ⁻¹' Metric.ball (e x) R
   have hV : IsOpen V := e.isOpen_inter_preimage Metric.isOpen_ball
-  have hxV : x ∈ V := ⟨hxsrc, Metric.mem_ball_self hR⟩
+  have hxV : x ∈ V := ⟨hxsrc, (Metric.mem_ball_self hR : e x ∈ Metric.ball (e x) R)⟩
   have hVU : V ⊆ U := by
     intro y hy
     have hmem := (hRsub (Metric.ball_subset_closedBall hy.2)).2
@@ -64,7 +64,7 @@ theorem exists_supported_diffeomorph_apply_eq_of_mem_nhds
   intro z hz
   obtain ⟨D, hmove, hfix⟩ := DifferentialGeometry.Analysis.exists_compact_diffeomorph_translate_on_closedBall
     (e x) (e z) (r := 0) (R := R) le_rfl (by
-      have h := Metric.mem_ball.mp hz.2
+      have h := Metric.mem_ball.mp (show e z ∈ Metric.ball (e x) R from hz.2)
       simpa only [zero_add, dist_eq_norm] using h)
   have hD : D (e x) = e z := by
     simpa using hmove (e x) (Metric.mem_closedBall_self le_rfl)

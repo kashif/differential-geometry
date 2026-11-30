@@ -26,7 +26,7 @@ theorem BufferedChart.exists_recenter (b : BufferedChart M n) {x : M}
       outer_subset := by
         intro y hy
         exact (hball (closedBall_subset_ball (by linarith : δ / 2 < δ) hy)).1.1 }
-  refine ⟨c, rfl, ⟨hx.1, mem_ball_self c.inner_pos⟩, ?_⟩
+  refine ⟨c, rfl, ⟨hx.1, (mem_ball_self c.inner_pos : c.center ∈ ball c.center c.innerRadius)⟩, ?_⟩
   intro y hy
   have hyW := hball (ball_subset_ball (by dsimp [c]; linarith : c.innerRadius ≤ δ) hy.2)
   refine ⟨⟨hy.1, hyW.2⟩, ?_⟩

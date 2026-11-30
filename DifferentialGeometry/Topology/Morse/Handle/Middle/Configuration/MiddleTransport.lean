@@ -365,7 +365,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       obtain ⟨hmemL, hJeq⟩ := hCORE y' _ τ (by rw [hu, norm_zero]; nlinarith only [hrmp, hε]) hv
         (by rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hu,
           norm_zero]; nlinarith only [hgy, hεε']) (hLf w hw0) hτ'
-      refine ⟨⟨hw0, image_mono (fun z (hz : morseNorm n z < D.rm p hp) => lt_of_lt_of_le hz hRp)
+      refine ⟨⟨hw0, image_mono (fun z (hz : z ∈ {z | morseNorm n z < D.rm p hp}) => show morseNorm n z < _ from lt_of_lt_of_le hz hRp)
         hmemL⟩, ?_⟩
       rw [hJeq]
       simp [ModelField.scaledNegativePart, hu]
@@ -1010,7 +1010,7 @@ theorem rightSphere_eq_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, 
         have hsK : E.flow s w ∈ d.χ '' K := hIcc (left_mem_Icc.2 hs.2)
         obtain ⟨δ', hδ', hδO⟩ := E.exists_Icc_flow_mem_open (E.isOpen_modelBall p hp) (hKO hsK)
         refine mem_nhdsLT_iff_exists_Ico_subset.2
-          ⟨max (s - δ') (-T), max_lt (by linarith) hs.1, fun s' hs' => ?_⟩
+          ⟨max (s - δ') (-T), max_lt (by linarith : s - δ' < s) hs.1, fun s' hs' => ?_⟩
         change E.flow s' w ∈ d.χ '' K
         have hss' : s' ≤ s := hs'.2.le
         have hODE : ∀ u ∈ Icc s' s, E.flow u w ∈ O := fun u hu =>

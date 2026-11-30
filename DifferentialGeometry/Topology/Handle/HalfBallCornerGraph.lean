@@ -78,12 +78,12 @@ private theorem exists_halfBallShearCornerCoordinates_deriv :
       0 < halfBallShearCornerDenom p.1 p.2 ∧
       0 < (halfBallShearCornerDeriv p.1 p.2).1 ∧
       (halfBallShearCornerDeriv p.1 p.2).2 < 0 := by
-    have h1 := (hd.continuousAt (x := (1, 0))).eventually (isOpen_Ioi.mem_nhds
+    have h1 := (hd.continuousAt (x := (1, 0))).eventually ((isOpen_Ioi (a := (0 : ℝ))).mem_nhds
       (show 0 < halfBallShearCornerDenom 1 0 by norm_num [halfBallShearCornerDenom]))
-    have h2 := continuousAt_halfBallShearCornerDeriv.fst.eventually (isOpen_Ioi.mem_nhds
+    have h2 := continuousAt_halfBallShearCornerDeriv.fst.eventually ((isOpen_Ioi (a := (0 : ℝ))).mem_nhds
       (show 0 < (halfBallShearCornerDeriv 1 0).1 by
         norm_num [halfBallShearCornerDeriv, halfBallShearCornerDenom, halfBallShearCornerDenomDeriv]))
-    have h3 := continuousAt_halfBallShearCornerDeriv.snd.eventually (isOpen_Iio.mem_nhds
+    have h3 := continuousAt_halfBallShearCornerDeriv.snd.eventually ((isOpen_Iio (a := (0 : ℝ))).mem_nhds
       (show (halfBallShearCornerDeriv 1 0).2 < 0 by
         norm_num [halfBallShearCornerDeriv, halfBallShearCornerDenom, halfBallShearCornerDenomDeriv,
           halfBallShearRadiusSq]))
@@ -130,7 +130,10 @@ theorem roundedHalfBallShearCorner_eq_zero_iff {ε : ℝ} (hε : ε ≠ 0) (s t 
 private theorem contDiffOn_roundedHalfBallShearCorner (ε : ℝ) :
     ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => roundedHalfBallShearCorner ε p.1 p.2)
       {p | halfBallShearCornerDenom p.1 p.2 ≠ 0} := by
-  exact (Real.smoothMax.contDiff ε).comp_contDiffOn
+  exact ContDiff.comp_contDiffOn (g := fun q : ℝ × ℝ => Real.smoothMax ε q.1 q.2)
+    (f := fun p : ℝ × ℝ => (-(halfBallShearCornerCoordinates p.1 p.2).1,
+      (halfBallShearCornerCoordinates p.1 p.2).2))
+    (Real.smoothMax.contDiff ε)
     (contDiffOn_halfBallShearCornerCoordinates.fst.neg.prodMk
       contDiffOn_halfBallShearCornerCoordinates.snd)
 
@@ -211,8 +214,9 @@ theorem exists_roundedHalfBallShearCorner_graph :
   let δ := -M (1, b) / 2
   have hδ : 0 < δ := by dsimp [δ]; linarith
   have hevent : ∀ᶠ s in 𝓝 (1 : ℝ), 0 < M (s, a) ∧ M (s, b) < -δ := by
-    exact ((hcont a ha).eventually (isOpen_Ioi.mem_nhds hMa)).and
-      ((hcont b hb).eventually (isOpen_Iio.mem_nhds (show M (1, b) < -δ by dsimp [δ]; linarith)))
+    exact ((hcont a ha).eventually ((isOpen_Ioi (a := (0 : ℝ))).mem_nhds hMa)).and
+      ((hcont b hb).eventually ((isOpen_Iio (a := -δ)).mem_nhds
+        (show M (1, b) < -δ by dsimp [δ]; linarith)))
   obtain ⟨ρ, hρ, hρball⟩ := Metric.eventually_nhds_iff.mp hevent
   let R := min ρ r / 2
   have hR : 0 < R := by dsimp [R]; positivity

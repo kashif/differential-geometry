@@ -196,7 +196,8 @@ theorem exists_smooth_arc_attaching_ends
   have hreadshift : ContDiff ℝ ∞ (fun t : ℝ => read₁ (t + 1)) :=
     hread₁.comp (contDiff_id.add contDiff_const)
   have hreadshiftder : deriv (fun t : ℝ => read₁ (t + 1)) 0 = deriv read₁ 1 := by
-    have hd := ((hread₁.differentiable (by simp)) ((0 : ℝ) + 1)).hasDerivAt.comp (0 : ℝ)
+    have hd := HasDerivAt.comp (h₂ := read₁) (h := fun t : ℝ => id t + 1) (0 : ℝ)
+      ((hread₁.differentiable (by simp)) ((0 : ℝ) + 1)).hasDerivAt
       ((hasDerivAt_id (0 : ℝ)).add_const 1)
     simpa only [Function.comp_def, id_eq, zero_add, mul_one] using hd.deriv
   obtain ⟨D, hD⟩ := exists_diffeomorph_realizing_scalar_germ hreadshift
@@ -317,11 +318,11 @@ theorem exists_smooth_arc_attaching_ends
           · exact (hMR ⟨hy0.le, hy1⟩ ⟨hx1.le, hx.2⟩ hxy.symm).symm
           · exact hGR ⟨hx1.le, hx.2⟩ ⟨hy1.le, hy.2⟩ hxy
   have hleftimage : g '' Icc u 0 = α₀ '' Icc a b := by
-    rw [image_congr (fun t ht => hgL t ht.2), ← image_image,
+    rw [image_congr (fun t (ht : t ∈ Icc u 0) => hgL t ht.2), ← image_image,
       D₀.continuous.continuousOn.image_Icc_of_monotoneOn hu.le (hm₀.monotone.monotoneOn _),
       huD, hDb₀]
   have hrightimage : g '' Icc 1 v = α₁ '' Icc a b := by
-    rw [image_congr (fun t ht => hgR t ht.1), ← image_image,
+    rw [image_congr (fun t (ht : t ∈ Icc 1 v) => hgR t ht.1), ← image_image,
       D₁.continuous.continuousOn.image_Icc_of_antitoneOn hv.le (hm₁.antitone.antitoneOn _),
       hvD, hDb₁]
   refine ⟨g, u, v, hu, hv, hg, hgreg, hi, by rw [hgL u hu.le, huD],

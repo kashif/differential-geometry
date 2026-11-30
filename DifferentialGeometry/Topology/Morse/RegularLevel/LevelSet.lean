@@ -928,7 +928,7 @@ theorem convex_morseHalfSpace (m : ℕ) :
 
 theorem isOpen_morseHalfSpace_interior (m : ℕ) :
     IsOpen ({x : MorseModel (m + 1) | 0 < x (Fin.last m)}) := by
-  exact isOpen_Ioi.preimage (continuous_apply (Fin.last m))
+  exact (isOpen_Ioi (a := (0 : ℝ))).preimage (continuous_apply (A := fun _ => ℝ) (Fin.last m))
 
 theorem interior_morseHalfSpace_nonempty (m : ℕ) :
     (interior ({x : MorseModel (m + 1) | 0 ≤ x (Fin.last m)} : Set (MorseModel (m + 1)))).Nonempty := by
@@ -4941,7 +4941,7 @@ theorem contMDiff_sublevelInclusion_model {m : ℕ} (g : MorseModel (m + 1) → 
         have hsymm1 : (c.symm (⟨z, hzmem⟩ : MorseHalfSpace m) : SublevelSpace g a).1 =
             morseHalfSpaceShift (-c') (((⟨z, hzmem⟩ : MorseHalfSpace m) : MorseModel (m + 1))) := by
           exact congrArg Subtype.val (sublevelInteriorChart_symm_value g a x
-            (lt_of_le_of_ne (show g x.1 ≤ a from x.2) hx) hg hztgt0)
+            (lt_of_le_of_ne (show g x.1 ≤ a from x.2) hx) hg (z := ⟨z, hzmem⟩) hztgt0)
         have hsymmz : (extChartAt (morseModelWithCornersHalfSpace m) x).symm z =
             c.symm (⟨z, hzmem⟩ : MorseHalfSpace m) := by
           change (hcs.chartAt x).symm ((morseModelWithCornersHalfSpace m).symm z) =

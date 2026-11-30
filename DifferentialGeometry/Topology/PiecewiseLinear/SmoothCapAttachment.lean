@@ -589,8 +589,8 @@ theorem isSmoothHandleStage_adjunction_of_radialCollar
     rw [hfun]
     exact hθs.contMDiffAt (hV.mem_nhds hmV)
   have hshellopen : IsOpen {w : EuclideanSpace ℝ (Fin 3) | 1 < ‖w‖ ∧ ‖w‖ < 1 + a} :=
-    (isOpen_lt continuous_const continuous_norm).inter
-      (isOpen_lt continuous_norm continuous_const)
+    (isOpen_lt (continuous_const (y := (1 : ℝ))) continuous_norm).inter
+      (isOpen_lt continuous_norm (continuous_const (y := 1 + a)))
   have hbwd : ∀ v ∈ κ.target, κ.symm v ∈ adjunctionLower ψ '' (Mc : Set M) →
       Θ v ∈ Mc ∧ κ.symm v = adjunctionLower ψ (Θ v) ∧
         ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡∂ 3) ∞ Θ v := by

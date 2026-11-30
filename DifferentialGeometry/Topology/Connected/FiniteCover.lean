@@ -38,6 +38,6 @@ theorem isClosed_sdiff_connectedComponentIn_of_finite_closed_cover
       obtain ⟨i, hi, hpC⟩ := mem_iUnion₂.mp hp
       exact ⟨hsub i hi.1 hpC, fun h => Set.disjoint_left.mp (hdis i hi) hpC h⟩
   rw [heq]
-  exact (ht.subset fun _ hi => hi.1).isClosed_biUnion fun i hi => hclosed i hi.1
+  exact (ht.subset fun (_ : ι) (hi : _ ∈ d) => hi.1).isClosed_biUnion fun i hi => hclosed i hi.1
 
 end DifferentialGeometry.Topology

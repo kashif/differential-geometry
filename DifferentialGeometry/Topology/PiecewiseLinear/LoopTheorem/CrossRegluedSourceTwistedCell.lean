@@ -115,10 +115,10 @@ theorem twistedStripCell_reversing_endpoints :
   have h := (twistedStripMap_eq_iff (by norm_num) (by norm_num)).mp heq
   norm_num at h
 
-def twistedSideLift : Set ((ℝ × ℝ) × ℝ) :=
+noncomputable def twistedSideLift : Set ((ℝ × ℝ) × ℝ) :=
   (univ ×ˢ Icc (-3 / 4 : ℝ) (3 / 4)) ×ˢ Icc (0 : ℝ) 1
 
-def twistedStripSide : Set halfTurnQuotient := halfTurnProjection '' twistedSideLift
+noncomputable def twistedStripSide : Set halfTurnQuotient := halfTurnProjection '' twistedSideLift
 
 private theorem halfTurnTranslation_mapsTo_side (n : ℤ) :
     MapsTo (halfTurnTranslation n) twistedSideLift twistedSideLift := by

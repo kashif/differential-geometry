@@ -54,8 +54,9 @@ theorem isPLHomeomorphOn_triangle_coordinate_projection :
 theorem stdCenter_mem_interior_coordinate_triangle :
     ((stdCenter 1) 1, (stdCenter 1) 2) ∈
       interior {z : ℝ × ℝ | 0 ≤ z.1 ∧ 0 ≤ z.2 ∧ z.1 + z.2 ≤ 1} := by
-  have hO : IsOpen {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ z.1 + z.2 < 1} :=
-    (isOpen_lt continuous_const continuous_fst).inter
+  have hO : IsOpen {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ z.1 + z.2 < 1} := by
+    rw [Set.setOf_and, Set.setOf_and]
+    exact (isOpen_lt continuous_const continuous_fst).inter
       ((isOpen_lt continuous_const continuous_snd).inter
         (isOpen_lt (continuous_fst.add continuous_snd) continuous_const))
   have hsub : {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ z.1 + z.2 < 1} ⊆

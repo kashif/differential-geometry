@@ -5,6 +5,7 @@ Authors: Yuan Liao
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
 import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+import Mathlib.Combinatorics.SimpleGraph.Hasse
 
 open Set
 

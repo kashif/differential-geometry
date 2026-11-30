@@ -13,6 +13,8 @@ open CategoryTheory Set
 
 universe u v
 
+noncomputable section
+
 namespace DifferentialGeometry.Topology.VanKampen
 
 abbrev FundamentalGroupoidOn (Y : Type u) [TopologicalSpace Y] (A : Set Y) :=

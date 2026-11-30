@@ -12,8 +12,8 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private abbrev ShellCircle := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
-private abbrev ShellModel := (ShellCircle × ShellCircle) × Set.Icc (0 : ℝ) 1
+private noncomputable abbrev ShellCircle := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
+private noncomputable abbrev ShellModel := (ShellCircle × ShellCircle) × Set.Icc (0 : ℝ) 1
 
 private theorem frontier_eq_inter_closure_diff
     {S₁ S₂ : Set (EuclideanSpace ℝ (Fin 3))}
@@ -52,7 +52,7 @@ private theorem solidTorus_union_shell
   · intro x hx
     obtain hx | hx := hx
     · exact interior_subset (hsub hx)
-    · exact closure_minimal (fun y hy => hy.1) hS₂ hx
+    · exact closure_minimal Set.diff_subset hS₂ hx
 
 open Classical in
 private theorem shell_projection_eq_self_on_frontier

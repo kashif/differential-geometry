@@ -58,8 +58,9 @@ theorem continuous_collarInner : Continuous (collarInner (m := m)) := by
   apply Continuous.subtype_mk
   have hd : Continuous fun x : Disk (m + 1) =>
       2 / max 1 (2 * ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖) :=
-    continuous_const.div (continuous_const.max (continuous_const.mul
-      continuous_subtype_val.norm)) fun x => (lt_of_lt_of_le one_pos (le_max_left _ _)).ne'
+    (continuous_const (y := (2 : ℝ))).div ((continuous_const (y := (1 : ℝ))).max
+      ((continuous_const (y := (2 : ℝ))).fun_mul continuous_subtype_val.norm))
+      fun x => (lt_of_lt_of_le one_pos (le_max_left _ _)).ne'
   exact hd.smul continuous_subtype_val
 
 theorem collarInner_coe_of_le {x : Disk (m + 1)} (hx : ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 / 2) :

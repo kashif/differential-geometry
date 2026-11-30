@@ -32,16 +32,14 @@ theorem IsPLOn.union_of_isClosed {f : M → N} {s t : Set M} (hs : IsPLOn n m f 
   by_cases hxs : x ∈ s
   · by_cases hxt : x ∈ t
     · exact IsPLWithinAt.union (hs x hxs) (ht x hxt)
-    · have hset : (fun y => y ∈ s) =ᶠ[𝓝 x] (fun y => y ∈ s ∪ t) := by
+    · have hset : s =ᶠ[𝓝 x] s ∪ t := by
         filter_upwards [htc.isOpen_compl.mem_nhds hxt] with y hy
-        apply propext
         exact ⟨Or.inl, fun h => h.resolve_right hy⟩
       exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp
         (hs x hxs)
   · have hxt : x ∈ t := hx.resolve_left hxs
-    have hset : (fun y => y ∈ t) =ᶠ[𝓝 x] (fun y => y ∈ s ∪ t) := by
+    have hset : t =ᶠ[𝓝 x] s ∪ t := by
       filter_upwards [hsc.isOpen_compl.mem_nhds hxs] with y hy
-      apply propext
       exact ⟨Or.inr, fun h => h.resolve_left hy⟩
     exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp
       (ht x hxt)
@@ -72,10 +70,8 @@ theorem isPLOn_union_iUnion_of_locallyFinite {ι : Type*} {f : M → N} {s : Set
       exact Or.inr (mem_iUnion₂.mpr
         ⟨i, hfin.mem_toFinset.mpr ⟨x, hxi, mem_of_mem_nhds hU⟩, hxi⟩)
   have hbase := IsPLOn.union_biUnion_finset hs hsc hS hSc hfin.toFinset x hxu
-  have hset : (fun z => z ∈ s ∪ ⋃ i ∈ hfin.toFinset, S i) =ᶠ[𝓝 x]
-      (fun z => z ∈ s ∪ ⋃ i, S i) := by
+  have hset : (s ∪ ⋃ i ∈ hfin.toFinset, S i) =ᶠ[𝓝 x] (s ∪ ⋃ i, S i) := by
     filter_upwards [hU] with z hz
-    apply propext
     constructor
     · rintro (h | h)
       · exact Or.inl h

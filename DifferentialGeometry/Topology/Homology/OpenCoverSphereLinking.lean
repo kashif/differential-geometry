@@ -95,7 +95,7 @@ private theorem hemisphereLastCoordinate_eq_zero_of_mem_frontier (n : ℕ)
   have hle : hemisphereLastCoordinate n p ≤ 0 := by
     by_contra h
     have hlt : 0 < hemisphereLastCoordinate n p := not_le.mp h
-    have hopen : IsOpen {x | 0 < hemisphereLastCoordinate n x} := isOpen_Ioi.preimage hc
+    have hopen : IsOpen {x | 0 < hemisphereLastCoordinate n x} := (isOpen_Ioi (a := (0 : ℝ))).preimage hc
     have hsub : {x | 0 < hemisphereLastCoordinate n x} ⊆
         {x | 0 ≤ hemisphereLastCoordinate n x} := fun x hx => le_of_lt (by simpa using hx)
     exact hp.2 (mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (hopen.mem_nhds hlt) hsub))

@@ -220,9 +220,11 @@ theorem IsCommonWallSystem.exists_wallChart_sides {Q : Geometry.SimplicialComple
       (⋃ w' ∈ {w' | w' ∈ wallSystemWalls Q ∧ y ∉ wallSystemCell ρ w'}, wallSystemCell ρ w') ∪
       wallSystemSkeleton Q ρ
   have hBad : IsClosed Bad := by
-    refine ((Set.Finite.isClosed_biUnion (hsys.finiteFaces.subset fun c hc => hc.1.1)
+    refine ((Set.Finite.isClosed_biUnion (hsys.finiteFaces.subset
+        fun c (hc : c ∈ {c | c ∈ wallSystemCells Q ∧ y ∉ wallSystemCell ρ c}) => hc.1.1)
       fun c _ => isClosed_wallSystemCell hsys.continuous c).union
-      (Set.Finite.isClosed_biUnion (hsys.finiteFaces.subset fun c hc => hc.1.1)
+      (Set.Finite.isClosed_biUnion (hsys.finiteFaces.subset
+        fun c (hc : c ∈ {w' | w' ∈ wallSystemWalls Q ∧ y ∉ wallSystemCell ρ w'}) => hc.1.1)
       fun c _ => isClosed_wallSystemCell hsys.continuous c)).union ?_
     exact isClosed_wallSystemSkeleton hsys.finiteFaces hsys.continuous
   let U : Set M := (ec i).source ∩ Badᶜ

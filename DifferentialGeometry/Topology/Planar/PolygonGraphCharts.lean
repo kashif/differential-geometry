@@ -71,10 +71,10 @@ theorem TriangleMesh.one_edge_free_central_neighborhood
     M.eraseTriangle_support_inter_triangleCarrier_of_oneEdgeFree T k hfree
   have hN : IsOpen N :=
     (isOpen_interior.inter
-      (isOpen_lt continuous_const (b.coord 2).continuous_of_finiteDimensional)).union
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) (b.coord 2).continuous_of_finiteDimensional)).union
       (hB.isOpen_compl.inter
-        ((isOpen_lt continuous_const (b.coord 0).continuous_of_finiteDimensional).inter
-          (isOpen_lt continuous_const (b.coord 1).continuous_of_finiteDimensional)))
+        ((isOpen_lt (continuous_const (y := (0 : ℝ))) (b.coord 0).continuous_of_finiteDimensional).inter
+          (isOpen_lt (continuous_const (y := (0 : ℝ))) (b.coord 1).continuous_of_finiteDimensional)))
   have hcover : C \ {b 0, b 1} ⊆ N := by
     rintro p ⟨hpC, hpends⟩
     have hpcoord : ∀ i, 0 ≤ b.coord i p := by
@@ -260,7 +260,7 @@ private theorem exists_affine_triangle_ray_separator
     by_contra! hnonneg
     let U : Set Plane := Metric.ball (b 0) r ∩ {p | 0 < b.coord 0 p}
     have hU : IsOpen U := Metric.isOpen_ball.inter
-      (isOpen_lt continuous_const (b.coord 0).continuous_of_finiteDimensional)
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) (b.coord 0).continuous_of_finiteDimensional)
     have hzero : (0 : ℝ) ∈ (AffineMap.lineMap (b 0) v) ⁻¹' U := by
       change AffineMap.lineMap (b 0) v 0 ∈ U
       rw [AffineMap.lineMap_apply_zero]
@@ -840,7 +840,7 @@ private theorem one_edge_free_transverse_survivor_sides
   · intro hppos hpB
     let U := Metric.ball (b 0) r ∩ {q | 0 < b.coord 1 q}
     have hU : IsOpen U := Metric.isOpen_ball.inter
-      (isOpen_lt continuous_const (b.coord 1).continuous_of_finiteDimensional)
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) (b.coord 1).continuous_of_finiteDimensional)
     have hpClosure := mem_closure_inter_pos_of_affine_zero f (b 1) hf1 hU
       (show p ∈ U from ⟨hpball, hppos⟩) hfp
     have hsub : U ∩ {q | 0 < f q} ⊆ Bᶜ := by
@@ -1812,7 +1812,8 @@ private theorem matched_endpoint_defining_functions_overlap
   have hβ (i : Fin 3) : ContDiff ℝ ∞ (b.coord i) :=
     (⟨b.coord i, (b.coord i).continuous_of_finiteDimensional⟩ : Plane →ᴬ[ℝ] ℝ).contDiff
   have hμ : ContDiff ℝ ∞ (fun p => Real.smoothMax ε (f p) 0) :=
-    (Real.smoothMax.contDiff ε).comp (hf.prodMk contDiff_const)
+    ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε q.1 q.2) (f := fun p => (f p, (0 : ℝ)))
+      (Real.smoothMax.contDiff ε) (hf.prodMk contDiff_const)
   have hg : ContDiff ℝ ∞ (fun p => s * (f p - Real.smoothMax ε (f p) 0)) :=
     contDiff_const.mul (hf.sub hμ)
   refine ⟨hg.sub (hβ 2), contDiff_const.mul ((hg.add (hμ.div_const _)).sub (hβ 2)),
@@ -2057,7 +2058,8 @@ private theorem matched_endpoint_interpolation_fderiv_ne_zero
       t * (f (b 2) / f (b 1) * (s * (f q - Real.smoothMax ε (f q) 0) +
         Real.smoothMax ε (f q) 0 / f (b 2) - b.coord 2 q))) p ≠ 0 := by
   have hμ : ContDiff ℝ ∞ (fun x : ℝ => Real.smoothMax ε x 0) :=
-    (Real.smoothMax.contDiff ε).comp (contDiff_id.prodMk contDiff_const)
+    ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε q.1 q.2) (f := fun x : ℝ => (x, (0 : ℝ)))
+      (Real.smoothMax.contDiff ε) (contDiff_id.prodMk contDiff_const)
   have hA : ContDiff ℝ ∞ (fun x : ℝ => s * (x - Real.smoothMax ε x 0)) :=
     contDiff_const.mul (contDiff_id.sub hμ)
   exact affine_graph_interpolation_fderiv_ne_zero b f hf₀ hf₁.ne' hA
@@ -3005,7 +3007,7 @@ private theorem mesh_erase_triangle_sides_of_not_mem
     exact or_iff_left hq
   have hs : M.toPlaneComplex.support =ᶠ[𝓝 p] (M.eraseTriangle T.1).toPlaneComplex.support := by
     filter_upwards [hclosed.isOpen_compl.mem_nhds hp] with q hq
-    exact propext (heq q hq)
+    exact heq q hq
   refine ⟨heq p hp, hs.mem_interior_iff, ?_⟩
   rw [M.toPlaneComplex.isCompact_support.isClosed.frontier_eq,
     (M.eraseTriangle T.1).toPlaneComplex.isCompact_support.isClosed.frontier_eq]
@@ -3514,7 +3516,7 @@ private theorem exists_local_affine_graph_side_choice
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp (c.isOpenMap O hO) (c a) ha
   let U := c ⁻¹' ball (c a) r
   have hU : IsOpen U := isOpen_ball.preimage c.continuous
-  have haU : a ∈ U := mem_ball_self hr
+  have haU : a ∈ U := (mem_ball_self hr : c a ∈ ball (c a) r)
   have hUO : U ⊆ O := fun p hp => c.injective.mem_set_image.mp (hball hp)
   let q : Plane → ℝ := fun p => (e p) 1 - g ((e p) 0)
   have hpos : IsPreconnected (U ∩ {p | 0 < q p}) := by
@@ -3947,7 +3949,7 @@ private theorem PrePolygon.two_edge_free_apex_neighborhood
     P.exists_prePolygon_closed_region_erase_triangle_of_two_edge_free M hfrontier T k hfree
   change B ∩ C = segment ℝ (b 0) (b 1) at hattach
   have hU : IsOpen U := hB.isOpen_compl.inter
-    (isOpen_lt continuous_const (b.coord 2).continuous_of_finiteDimensional)
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) (b.coord 2).continuous_of_finiteDimensional)
   have hcover : C ∩ {p | 0 < b.coord 2 p} ⊆ U := by
     rintro p ⟨hpC, hp2⟩
     refine ⟨?_, hp2⟩
@@ -4086,8 +4088,8 @@ theorem PrePolygon.two_edge_free_central_neighborhood
     rw [← htriangle, b.interior_convexHull]
   have hN : IsOpen N :=
     (isOpen_interior.inter
-      ((isOpen_lt continuous_const (b.coord 0).continuous_of_finiteDimensional).inter
-        (isOpen_lt continuous_const (b.coord 1).continuous_of_finiteDimensional))).union hU
+      ((isOpen_lt (continuous_const (y := (0 : ℝ))) (b.coord 0).continuous_of_finiteDimensional).inter
+        (isOpen_lt (continuous_const (y := (0 : ℝ))) (b.coord 1).continuous_of_finiteDimensional))).union hU
   have hcover : C \ {b 0, b 1} ⊆ N := by
     rintro p ⟨hpC, hpends⟩
     by_cases hp₂ : 0 < b.coord 2 p

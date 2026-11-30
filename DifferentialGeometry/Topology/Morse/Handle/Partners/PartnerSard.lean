@@ -601,7 +601,7 @@ theorem meetsRightOnce_transfer {f₁ : M → ℝ} {a₁ b₁ : ℝ} {crit₁ : 
     have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
     rw [hneg, norm_zero] at hsq
     have hR1pos : 0 ≤ (D₁.chart p hp₁).R := (D₁.chart p hp₁).R_pos.le
-    refine lt_of_pow_lt_pow_left₀ 2 hR1pos ?_
+    refine lt_of_pow_lt_pow_left₀ 2 hR1pos (show morseNorm n y ^ 2 < (D₁.chart p hp₁).R ^ 2 from ?_)
     rw [hsq]
     nlinarith
   · rw [hfun, hzero₀, map_zero]

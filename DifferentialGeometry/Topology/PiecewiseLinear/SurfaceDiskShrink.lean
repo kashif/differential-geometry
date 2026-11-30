@@ -146,7 +146,7 @@ theorem exists_isotopy_shrink_closedBall_embedding
         continuous_const.sub (continuous_const.mul (hM'c.comp continuous_snd))
       have hQc : Continuous Q :=
         continuous_const.sub (continuous_const.mul ((hM'c.comp continuous_snd).max
-          ((continuous_const.max (continuous_const.min continuous_fst)).mul
+          ((continuous_const.max (continuous_const.min continuous_fst)).fun_mul
             ((hβc u).comp continuous_snd))))
       obtain ⟨σ, hσc, hσci, hσeq⟩ := exists_radialBandPush_family ha hPc hQc hP hQ
       set C : Set Plane := closedBall u (δ / 2) with hCdef

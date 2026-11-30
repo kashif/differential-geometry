@@ -62,7 +62,7 @@ theorem exists_good_gradientLike [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       rcases Nat.lt_or_ge (D.chart p hp).k 2 with hk | hk
       · have hkp : (D.chart p hp).k = 1 := by have := hk1 p hp; omega
         exact hA3 p hp q hq hkp hkq hfp _ ⟨y, hy, rfl⟩ t ht
-          (image_mono (fun z (hz : morseNorm n z < _) => hz.trans (hsz p hp).2.2.2) hmem)
+          (image_mono (fun z (hz : z ∈ {z | morseNorm n z < (D.chart p hp).r₀}) => show morseNorm n z < _ from hz.trans (hsz p hp).2.2.2) hmem)
       · have := hkidx q hq p hp (by omega)
         linarith
     have hT : 0 ≤ f ((D.chart q hq).χ y) - a := by linarith [hwS.1]
@@ -295,6 +295,7 @@ theorem exists_ascending_rightPt [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
   have hm' : m ≤ 2 := by exact_mod_cast hm
   omega
 
+set_option maxHeartbeats 400000 in
 theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {p : M} (hp : p ∈ crit)
     (hkp : (D.chart p hp).k = 1) {ε c₂ : ℝ} (hε : 0 < ε)
@@ -423,8 +424,8 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
   · intro s _
     have hd' : HasDerivAt (fun s => Y (s * s₀))
         ((Real.sinh (s * s₀) * s₀) • y₀ + (r * (Real.cosh (s * s₀) * s₀)) • E) s := by
-      have h1 := ((Real.hasDerivAt_cosh (s * s₀)).comp s (hm s)).smul_const y₀
-      have h2 := (((Real.hasDerivAt_sinh (s * s₀)).comp s (hm s)).const_mul r).smul_const E
+      have h1 := ((Real.hasDerivAt_cosh (s * s₀)).comp (h := fun s => s * s₀) s (hm s)).smul_const y₀
+      have h2 := (((Real.hasDerivAt_sinh (s * s₀)).comp (h := fun s => s * s₀) s (hm s)).const_mul r).smul_const E
       exact h1.add h2
     rw [hd'.deriv]
     intro h0
@@ -448,8 +449,8 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
         abs_of_pos (Real.cosh_pos _), smul_smul, ← hr2]
       congr 1
       ring
-    have hg := ((((Real.hasDerivAt_cosh (0 * s₀)).comp 0 (hm 0)).mul
-      ((Real.hasDerivAt_sinh (0 * s₀)).comp 0 (hm 0))).const_mul (2 * ε)).smul_const e
+    have hg := ((((Real.hasDerivAt_cosh (0 * s₀)).comp (h := fun s => s * s₀) 0 (hm 0)).mul
+      ((Real.hasDerivAt_sinh (0 * s₀)).comp (h := fun s => s * s₀) 0 (hm 0))).const_mul (2 * ε)).smul_const e
     simp only [zero_mul, Real.sinh_zero, Real.cosh_zero] at hg
     refine ⟨(2 * ε * s₀) • e, ?_, ?_⟩
     · rw [hJ]
@@ -1142,7 +1143,8 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
       (tendsto_order.1 hd).2 0 hneg
     have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
         slope (fun s => f (D.flow s ((D.chart p hp).χ (y 0)))) 0 t < 0 :=
-      h1.filter_mono (nhdsWithin_mono _ fun t (ht : 0 < t) => ht.ne')
+      h1.filter_mono (nhdsWithin_mono (0 : ℝ)
+        fun t (ht : t ∈ Ioi (0 : ℝ)) => show t ∈ ({0}ᶜ : Set ℝ) from (show 0 < t from ht).ne')
     obtain ⟨s, hs, hs0⟩ := (h2.and self_mem_nhdsWithin).exists
     have hs0' : (0 : ℝ) < s := hs0
     rw [slope_def_field, sub_zero, GradientLikeStrip.flow_zero] at hs

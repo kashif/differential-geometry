@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 import DifferentialGeometry.Topology.Diffeomorph.Collar
+import Batteries.Tactic.OpenPrivate
 
 set_option autoImplicit false
 noncomputable section

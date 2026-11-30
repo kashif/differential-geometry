@@ -12,9 +12,9 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def bandPos : Set (ℝ × ℝ) := Icc (15 / 16 : ℝ) (17 / 16) ×ˢ Icc (0 : ℝ) 1
+private noncomputable def bandPos : Set (ℝ × ℝ) := Icc (15 / 16 : ℝ) (17 / 16) ×ˢ Icc (0 : ℝ) 1
 
-private def bandNeg : Set (ℝ × ℝ) := Icc (-1 / 16 : ℝ) (1 / 16) ×ˢ Icc (0 : ℝ) 1
+private noncomputable def bandNeg : Set (ℝ × ℝ) := Icc (-1 / 16 : ℝ) (1 / 16) ×ˢ Icc (0 : ℝ) 1
 
 private noncomputable def bandAffinePos : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ) :=
   ((8 : ℝ) • (LinearMap.fst ℝ ℝ ℝ).toAffineMap - AffineMap.const ℝ _ (13 / 2)).prod
@@ -45,7 +45,7 @@ private theorem isPLHomeomorphOn_bandAffinePos :
     refine ⟨((s + 13 / 2) / 8, 1 - t),
       ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩,
         ⟨by linarith [ht.2], by linarith [ht.1]⟩⟩, ?_⟩
-    ext <;> dsimp [bandAffinePos] <;> ring
+    ext <;> simp [bandAffinePos] <;> ring
 
 private theorem isPLHomeomorphOn_bandAffineNeg :
     IsPLHomeomorphOn (⇑bandAffineNeg) bandNeg seamRectNeg := by
@@ -66,7 +66,7 @@ private theorem isPLHomeomorphOn_bandAffineNeg :
   · rintro ⟨s, t⟩ ⟨hs, ht⟩
     refine ⟨((s - 7 / 2) / 8, t),
       ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, ht⟩, ?_⟩
-    (ext <;> dsimp [bandAffineNeg]); ring
+    ext <;> simp [bandAffineNeg] <;> ring
 
 private noncomputable def sheetPos : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
   seamSheetPos ∘ ⇑bandAffinePos
@@ -195,7 +195,7 @@ private theorem coord_neg {x : EuclideanSpace ℝ (Fin 2)}
   have h := mem_image_seamWitnessPlane.mp hx
   exact ite_eq_right (by linarith [h.1.2])
 
-private def faceRect : Set (ℝ × ℝ) :=
+private noncomputable def faceRect : Set (ℝ × ℝ) :=
   (Icc (-1 / 4 : ℝ) (-1 / 16) ×ˢ Icc (0 : ℝ) 1) ∪
     (Icc (1 / 16 : ℝ) (15 / 16) ×ˢ Icc (0 : ℝ) 1) ∪
       (Icc (17 / 16 : ℝ) (5 / 4) ×ˢ Icc (0 : ℝ) 1)

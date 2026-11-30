@@ -102,7 +102,8 @@ private theorem cylinderRoundChart_open : Topology.IsOpenEmbedding cylinderRound
   let h : Schoenflies.Plane ≃ₜ ℝ × ℝ :=
     (EuclideanSpace.equiv (Fin 2) ℝ).toHomeomorph.trans
       (Homeomorph.finTwoArrow : (Fin 2 → ℝ) ≃ₜ ℝ × ℝ)
-  exact (hg.prodMap (Homeomorph.refl ℝ).isOpenEmbedding).comp h.isOpenEmbedding
+  exact Topology.IsOpenEmbedding.comp (g := Prod.map g id) (f := h)
+    (hg.prodMap (Homeomorph.refl ℝ).isOpenEmbedding) h.isOpenEmbedding
 
 def cylinderRoundDisk : Set (Circle × ℝ) := cylinderRoundChart '' closedBall 0 1
 

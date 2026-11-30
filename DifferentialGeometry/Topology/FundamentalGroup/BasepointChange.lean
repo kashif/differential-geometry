@@ -16,11 +16,12 @@ namespace DifferentialGeometry.Topology
 noncomputable def fundamentalGroupChangeBasepoint
     {X : Type u} [TopologicalSpace X] {z m : X} (β : Path z m) :
     FundamentalGroup X m ≃* FundamentalGroup X z where
-  toFun g := (Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
-    (Path.Homotopic.Quotient.symm ⟦β⟧)
-  invFun h := (Path.Homotopic.Quotient.trans
-    (Path.Homotopic.Quotient.symm ⟦β⟧) h).trans ⟦β⟧
+  toFun g := .of ((Path.Homotopic.Quotient.trans ⟦β⟧ g.asHom).trans
+    (Path.Homotopic.Quotient.symm ⟦β⟧))
+  invFun h := .of ((Path.Homotopic.Quotient.trans
+    (Path.Homotopic.Quotient.symm ⟦β⟧) h.asHom).trans ⟦β⟧)
   left_inv g := by
+    ext
     simp only [Path.Homotopic.Quotient.mk''_eq_mk,
       Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
       Path.Homotopic.Quotient.trans_refl]
@@ -28,6 +29,7 @@ noncomputable def fundamentalGroupChangeBasepoint
     simp only [Path.Homotopic.Quotient.symm_trans,
       Path.Homotopic.Quotient.refl_trans]
   right_inv h := by
+    ext
     simp only [Path.Homotopic.Quotient.mk''_eq_mk,
       Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
       Path.Homotopic.Quotient.trans_refl]
@@ -35,12 +37,13 @@ noncomputable def fundamentalGroupChangeBasepoint
     simp only [Path.Homotopic.Quotient.trans_symm,
       Path.Homotopic.Quotient.refl_trans]
   map_mul' g h := by
+    ext
     simp only [FundamentalGroup.mul_def]
     simp only [Path.Homotopic.Quotient.mk''_eq_mk,
       Path.Homotopic.Quotient.trans_assoc]
     apply congrArg (Path.Homotopic.Quotient.trans
       (⟦β⟧ : Path.Homotopic.Quotient z m))
-    apply congrArg (Path.Homotopic.Quotient.trans h)
+    apply congrArg (Path.Homotopic.Quotient.trans h.asHom)
     symm
     rw [← Path.Homotopic.Quotient.trans_assoc]
     simp only [Path.Homotopic.Quotient.symm_trans,
@@ -50,15 +53,15 @@ theorem fundamentalGroupChangeBasepoint_apply
     {X : Type u} [TopologicalSpace X] {z m : X} (β : Path z m)
     (g : FundamentalGroup X m) :
     fundamentalGroupChangeBasepoint β g =
-      (Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
-        (Path.Homotopic.Quotient.symm ⟦β⟧) := by
+      .of ((Path.Homotopic.Quotient.trans ⟦β⟧ g.asHom).trans
+        (Path.Homotopic.Quotient.symm ⟦β⟧)) := by
   rfl
 
 noncomputable def connectorLoop
     {X : Type u} [TopologicalSpace X] {z m : X} (β β' : Path z m) :
     FundamentalGroup X z :=
-  Path.Homotopic.Quotient.trans ⟦β'⟧
-    (Path.Homotopic.Quotient.symm ⟦β⟧)
+  .of (Path.Homotopic.Quotient.trans ⟦β'⟧
+    (Path.Homotopic.Quotient.symm ⟦β⟧))
 
 theorem fundamentalGroupChangeBasepoint_connector
     {X : Type u} [TopologicalSpace X] {z m : X} (β β' : Path z m)
@@ -69,8 +72,8 @@ theorem fundamentalGroupChangeBasepoint_connector
   let b' : FundamentalGroupoid.mk z ⟶ FundamentalGroupoid.mk m := ⟦β'⟧
   let h : FundamentalGroup X z := CategoryTheory.End.of (b' ≫ Groupoid.inv b)
   have hcat :
-      (b' ≫ g) ≫ Groupoid.inv b' =
-        CategoryTheory.End.asHom h ≫ ((b ≫ g) ≫ Groupoid.inv b) ≫
+      (b' ≫ g.asHom) ≫ Groupoid.inv b' =
+        CategoryTheory.End.asHom h ≫ ((b ≫ g.asHom) ≫ Groupoid.inv b) ≫
           Groupoid.inv (CategoryTheory.End.asHom h) := by
     dsimp only [h, b, b', CategoryTheory.End.asHom, CategoryTheory.End.of]
     simp
@@ -78,8 +81,9 @@ theorem fundamentalGroupChangeBasepoint_connector
   rw [MulAut.conj_apply]
   rw [inv_inv]
   simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def]
-  change (b' ≫ g) ≫ Groupoid.inv b' =
-    CategoryTheory.End.asHom h ≫ ((b ≫ g) ≫ Groupoid.inv b) ≫
+  ext
+  change (b' ≫ g.asHom) ≫ Groupoid.inv b' =
+    CategoryTheory.End.asHom h ≫ ((b ≫ g.asHom) ≫ Groupoid.inv b) ≫
       Groupoid.inv (CategoryTheory.End.asHom h)
   exact hcat
 

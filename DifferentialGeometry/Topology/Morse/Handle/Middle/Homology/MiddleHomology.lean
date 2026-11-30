@@ -2077,8 +2077,8 @@ theorem euDiscClass_linearize {μ : ℕ} (hμ : 1 ≤ μ)
       ∀ y ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin μ)) 1, F (r • y) ≠ 0 := by
     refine ⟨fun y hy => ?_, fun y hy => ?_⟩
     · have hy' : ‖y‖ ≤ 1 := by rwa [Metric.mem_closedBall, dist_zero_right] at hy
-      exact (ContinuousAt.comp (f := fun y : EuclideanSpace ℝ (Fin μ) => r • y)
-        (hFc _ (hball _ hy')) (by fun_prop)).continuousWithinAt
+      exact (ContinuousAt.comp (g := F) (f := fun y : EuclideanSpace ℝ (Fin μ) => r • y)
+        (hFc _ (hball _ hy')) (continuous_const_smul r).continuousAt).continuousWithinAt
     · have hy1 : ‖y‖ = 1 := by rwa [mem_sphere_zero_iff_norm] at hy
       have := hnv 0 le_rfl zero_le_one y hy1
       simpa using this
@@ -2486,7 +2486,7 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
       bigDisc ℓ ρ (c • y) = bigDisc ℓ (ρ * c) y := by
     intro ρ c hc y
     unfold bigDisc
-    congr 1
+    refine congrArg (WithLp.toLp 2) ?_
     funext i
     have hn : ‖c • y‖ = c * ‖y‖ := by rw [norm_smul, Real.norm_eq_abs, abs_of_pos hc]
     split_ifs with h
@@ -2810,11 +2810,11 @@ theorem exists_sphere_bigDisc_sign (ℓ : ℕ) (hℓ : 1 ≤ ℓ)
       intro x
       rcases lt_or_ge (Real.cos (ρ' * Real.pi)) ((x.down : EuclideanSpace ℝ (Fin (ℓ + 1))) 0) with hx | hx
       · left
-        exact interior_maximal (fun y (hy : Real.cos (ρ' * Real.pi) < _) => hy.le)
-          (isOpen_lt continuous_const hcont0) hx
+        exact interior_maximal (fun y hy => by exact (Set.mem_setOf.mp hy).le)
+          (isOpen_lt (continuous_const (y := Real.cos (ρ' * Real.pi))) hcont0) hx
       · right
-        exact interior_maximal (fun y (hy : _ < Real.cos (ρ * Real.pi)) => hy.le)
-          (isOpen_lt hcont0 continuous_const) (lt_of_le_of_lt hx hcc)
+        exact interior_maximal (fun y hy => by exact (Set.mem_setOf.mp hy).le)
+          (isOpen_lt hcont0 (continuous_const (y := Real.cos (ρ * Real.pi)))) (lt_of_le_of_lt hx hcc)
     have hI3 := excision integerCoefficients hcover ℓ
     have hfac : bm ρ' h' = 𝟙 _ ≫ (homeoHom hh ≫ incl (Sphere.liftedSphere.{u} ℓ) U) := rfl
     rw [relativeHomologyMap_eq_of_eq integerCoefficients hfac,
@@ -3031,7 +3031,7 @@ theorem discClass_localize {X : Type u} [TopologicalSpace X] (B C : Set X) {m : 
         (by simpa using haT) ih
   let ρ : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m) := fun y => (max 1 ‖y‖)⁻¹ • y
   have hρc : Continuous ρ :=
-    ((continuous_const.max continuous_norm).inv₀ fun y => by positivity).smul continuous_id
+    (((continuous_const (y := (1 : ℝ))).max continuous_norm).inv₀ fun y => by positivity).smul continuous_id
   have hρD : ∀ y, ρ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin m)) 1 := by
     intro y
     have h1 : (0 : ℝ) < max 1 ‖y‖ := by positivity

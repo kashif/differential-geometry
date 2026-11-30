@@ -46,13 +46,15 @@ theorem composite_kernel (f : C(X, Y)) (g : C(Y, Z)) (x : X)
 
 theorem homotopy_track (f g : C(X, Y)) (H : f.Homotopy g) (x : X) :
     markedMap g x (H.evalAt x) = FundamentalGroup.map f x := by
-  ext p
-  have hn := (FundamentalGroupoidFunctor.homotopicMapsNatIso H).naturality p
-  change (FundamentalGroup.map f x p).trans (Path.Homotopic.Quotient.mk (H.evalAt x)) =
+  apply MonoidHom.ext
+  intro p
+  apply CategoryTheory.End.ext
+  have hn := (FundamentalGroupoidFunctor.homotopicMapsNatIso H).naturality p.asHom
+  change (FundamentalGroup.map f x p).asHom.trans (Path.Homotopic.Quotient.mk (H.evalAt x)) =
     Path.Homotopic.Quotient.trans ((Path.Homotopic.Quotient.mk (H.evalAt x)) : Path.Homotopic.Quotient (f x) (g x))
-      (FundamentalGroup.map g x p) at hn
+      (FundamentalGroup.map g x p).asHom at hn
   change (Path.Homotopic.Quotient.trans ((Path.Homotopic.Quotient.mk (H.evalAt x)) : Path.Homotopic.Quotient (f x) (g x))
-    (FundamentalGroup.map g x p)).trans
+    (FundamentalGroup.map g x p).asHom).trans
       (Path.Homotopic.Quotient.symm (Path.Homotopic.Quotient.mk (H.evalAt x))) = _
   rw [← hn, Path.Homotopic.Quotient.trans_assoc,
     Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.trans_refl]

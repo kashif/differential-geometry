@@ -180,7 +180,7 @@ theorem arcComplexIn_faces_subset (K : Geometry.SimplicialComplex ℝ E) (v : �
 open Classical in
 instance (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (v : ℕ → E) (n : ℕ) :
     Finite (arcComplexIn K v n).faces :=
-  ((Set.toFinite K.faces).subset fun _ hs => hs.1).to_subtype
+  ((Set.toFinite K.faces).subset (arcComplexIn_faces_subset K v n)).to_subtype
 
 omit [FiniteDimensional ℝ E] in
 open Classical in

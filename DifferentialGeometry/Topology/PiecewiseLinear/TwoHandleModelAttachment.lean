@@ -36,7 +36,7 @@ def twoHandleFaceBottom : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
 def twoHandleFaceTop : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   {p | ‖p.1‖ < 3 / 4 ∧ 0 < p.2}
 
-def twoHandleCornerDomain (a : ℝ) : Set (ℝ × ℝ) :=
+noncomputable def twoHandleCornerDomain (a : ℝ) : Set (ℝ × ℝ) :=
   Ioo (-(1 / 2)) a ×ˢ Ioo (-(1 / 2)) (1 / 2)
 
 def twoHandleBottomL (q : ℝ × ℝ) : ℝ × ℝ := (q.1 - 1, q.2 + 1)
@@ -52,12 +52,12 @@ def twoHandleRim : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {p | ‖p.1‖ = 1
 noncomputable def twoHandleRimIndex (p : EuclideanSpace ℝ (Fin 2) × ℝ) : Fin 5 :=
   if p.2 < 0 then 3 else 4
 
-def twoHandleChartSource (a : ℝ) : Fin 5 → Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+noncomputable def twoHandleChartSource (a : ℝ) : Fin 5 → Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   ![twoHandleInterior a, twoHandleFaceBottom, twoHandleFaceTop,
     cornerModelSource twoHandleBottomL (twoHandleCornerDomain a),
     cornerModelSource twoHandleTopL (twoHandleCornerDomain a)]
 
-def twoHandleChartTarget (a : ℝ) : Fin 5 → Set (EuclideanHalfSpace 3) :=
+noncomputable def twoHandleChartTarget (a : ℝ) : Fin 5 → Set (EuclideanHalfSpace 3) :=
   ![slabChartTarget 1 2 (twoHandleInterior a), slabChartTarget 1 1 twoHandleFaceBottom,
     slabChartTarget (-1) 1 twoHandleFaceTop, cornerModelTarget (twoHandleCornerDomain a),
     cornerModelTarget (twoHandleCornerDomain a)]
@@ -209,11 +209,11 @@ theorem isOpen_twoHandleChartSource (a : ℝ) (j : Fin 5) : IsOpen (twoHandleCha
   have hs : Continuous (fun p : EuclideanSpace ℝ (Fin 2) × ℝ => |p.2|) :=
     continuous_abs.comp continuous_snd
   fin_cases j
-  · exact ((isOpen_lt hn continuous_const).inter (isOpen_lt hs continuous_const)).union
-      ((isOpen_lt continuous_const hn).inter
-        ((isOpen_lt hn continuous_const).inter (isOpen_lt hs continuous_const)))
-  · exact (isOpen_lt hn continuous_const).inter (isOpen_lt continuous_snd continuous_const)
-  · exact (isOpen_lt hn continuous_const).inter (isOpen_lt continuous_const continuous_snd)
+  · exact ((isOpen_lt hn (continuous_const (y := 1 + a))).inter (isOpen_lt hs (continuous_const (y := (1 : ℝ))))).union
+      ((isOpen_lt (continuous_const (y := (1 : ℝ))) hn).inter
+        ((isOpen_lt hn (continuous_const (y := 1 + a))).inter (isOpen_lt hs (continuous_const (y := (3 / 2 : ℝ))))))
+  · exact (isOpen_lt hn (continuous_const (y := (3 / 4 : ℝ)))).inter (isOpen_lt continuous_snd (continuous_const (y := (0 : ℝ))))
+  · exact (isOpen_lt hn (continuous_const (y := (3 / 4 : ℝ)))).inter (isOpen_lt (continuous_const (y := (0 : ℝ))) continuous_snd)
   · exact isOpen_cornerModelSource contDiff_twoHandleBottomL.continuous
       (isOpen_twoHandleCornerDomain a)
   · exact isOpen_cornerModelSource contDiff_twoHandleTopL.continuous

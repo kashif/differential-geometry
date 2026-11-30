@@ -76,7 +76,14 @@ private theorem chartOrientationParity_chartAt {y : M} (c : OpenPartialHomeomorp
     rw [hfd]
     exact hdet
   unfold chartOrientationParity
-  exact (embeddingOrientationParity_eq_of_differentiableAt (d := 2) _ _ _ _ hdiff hdet').trans
+  exact (embeddingOrientationParity_eq_of_differentiableAt (d := 2)
+    ((chartAt ThreeSpace y).symm ≫ₕ c).open_source ((chartAt ThreeSpace y).symm ≫ₕ c).continuousOn
+    ((chartAt ThreeSpace y).symm ≫ₕ c).injOn
+    ⟨chartAt ThreeSpace y y, by
+      refine ⟨(chartAt ThreeSpace y).map_source (mem_chart_source ThreeSpace y), ?_⟩
+      change (chartAt ThreeSpace y).symm (chartAt ThreeSpace y y) ∈ c.source
+      rwa [(chartAt ThreeSpace y).left_inv (mem_chart_source ThreeSpace y)]⟩
+    hdiff hdet').trans
     (congrArg (fun L : ThreeSpace →L[ℝ] ThreeSpace =>
       if 0 < LinearMap.det (L : ThreeSpace →ₗ[ℝ] ThreeSpace) then (0 : ZMod 2) else 1) hfd)
 

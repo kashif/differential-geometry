@@ -153,8 +153,11 @@ theorem exists_isPiecewiseAffineOn_mapsTo_dist_lt
       (dist_le_diam_of_mem hbdd (hclose x hx) (mem_convexHull_carrierFace hxL))
       (hL'diam _ (carrierFace_mem hxL))
   · exact ((continuousOn_const.sub (continuous_fst.continuousOn)).smul
-      (hf.comp continuous_snd.continuousOn fun p hp => hp.2)).add
-      ((continuous_fst.continuousOn).smul (hgc.comp continuous_snd.continuousOn fun p hp => hp.2))
+      (hf.comp continuous_snd.continuousOn
+        fun p (hp : p ∈ Set.Icc (0 : ℝ) 1 ×ˢ K.space) => hp.2)).add
+      ((continuous_fst.continuousOn).smul
+        (hgc.comp continuous_snd.continuousOn
+          fun p (hp : p ∈ Set.Icc (0 : ℝ) 1 ×ˢ K.space) => hp.2))
   · intro p hp
     rw [← hL'space]
     exact mapsTo_lineMap_of_mem_convexHull_carrierFace L' hmapL' hclose hp.1.1 hp.1.2 hp.2

@@ -15,7 +15,7 @@ private theorem markedMap_constant_path {X Y : Type*}
     (x : X) {y : Y} (h : f x = y) :
     markedMap f x ((Path.refl y).cast rfl h) = FundamentalGroup.mapOfEq f h := by
   subst y
-  ext a
+  ext1 a
   change fundamentalGroupChangeBasepoint (Path.refl (f x))
     (FundamentalGroup.map f x a) = FundamentalGroup.mapOfEq f rfl a
   rw [fundamentalGroupChangeBasepoint_refl, FundamentalGroup.mapOfEq_apply,

@@ -1064,7 +1064,7 @@ theorem exists_exit_qRegion (hk : k.Good) : ∀ x ∈ k.qRegion, ∃ t, 0 ≤ t 
   refine k.exists_exit_of_lyapunov_pair (k.isCompact_qRegion hk)
     (L₁ := fun y => ‖posPart c.d.hk (c.d.χ.symm y)‖ ^ 2)
     (L₂ := fun y => -(c.σ * uq c.d.hk c.hkq (c.d.χ.symm y)))
-    ((c.d.continuous_posPart.norm.pow 2).comp_continuousOn
+    ((c.d.continuous_posPart.norm.fun_pow 2).comp_continuousOn
       (c.continuousOn_symm_qBall'.mono (k.qRegion_subset_qBall' hk)))
     ((continuous_const.mul (continuous_uq c.d.hk c.hkq)).neg.comp_continuousOn
       (c.continuousOn_symm_qBall'.mono (k.qRegion_subset_qBall' hk)))

@@ -138,7 +138,7 @@ theorem IsPLHomeomorphOn.exists_bicollar_inward_ambient {B W P Z O : Set E}
     exact hfix fun hmem => hx.2 (hOP hmem.1)
   obtain ⟨φ, hφ, hφf, hφoff⟩ := hf.exists_extension_of_eqOn_frontier hP hfront
   have hhalfP : ρ '' (B ×ˢ Icc (0 : ℝ) 1) ⊆ P := by
-    apply (image_subset_iff.mpr fun p hp => hρ.bijOn.mapsTo
+    apply (image_subset_iff.mpr fun p (hp : p ∈ B ×ˢ Icc (0 : ℝ) 1) => hρ.bijOn.mapsTo
       ⟨hp.1, by linarith [hp.2.1], hp.2.2⟩).trans
     exact hWP.trans interior_subset
   have hBP : B ⊆ P := hBW.trans (interior_subset.trans (hWP.trans interior_subset))

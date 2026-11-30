@@ -448,10 +448,10 @@ theorem WallProductBlock.exists_wallProductBlock_at [CompactSpace M] [T2Space M]
       let N₂ : Set M := (ec j).source ∩ (fun z => A (ec j z)) ⁻¹'
         {q : ℝ × ℝ × ℝ | |q.1| < r ∧ |q.2.1| < r ∧ 0 < q.2.2 ∧ q.2.2 < r}
       have hN₂o : IsOpen N₂ := hcoord.isOpen_inter_preimage (ec j).open_source
-        ((isOpen_lt (continuous_abs.comp continuous_fst) continuous_const).inter
-          ((isOpen_lt (continuous_abs.comp continuous_snd.fst) continuous_const).inter
-            ((isOpen_lt continuous_const continuous_snd.snd).inter
-              (isOpen_lt continuous_snd.snd continuous_const))))
+        ((isOpen_lt (continuous_abs.comp continuous_fst) (continuous_const (y := r))).inter
+          ((isOpen_lt (continuous_abs.comp continuous_snd.fst) (continuous_const (y := r))).inter
+            ((isOpen_lt (continuous_const (y := (0 : ℝ))) continuous_snd.snd).inter
+              (isOpen_lt continuous_snd.snd (continuous_const (y := r))))))
       have hyN₂ : y ∈ N₂ := by
         have hb := hy.2
         obtain ⟨h1, h2, -, h4⟩ := hb

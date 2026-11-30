@@ -105,7 +105,7 @@ theorem exists_slab_concatenation_of_eq
     eventuallyEq_of_mem (hU₀.mem_nhds (h₀ ⟨mem_univ _,by constructor <;> norm_num⟩)) hR₀
   have hnear2 (z : S2) : R =ᶠ[𝓝 (z,2)] (fun q => Q (q.1,q.2-1)) := by
     filter_upwards [hU₁.mem_nhds (h₁ ⟨mem_univ _,by constructor <;> norm_num⟩),
-      continuous_snd.continuousAt.preimage_mem_nhds (isOpen_Ioi.mem_nhds (by norm_num : (3/2:ℝ)<2))] with q hq hqt
+      continuous_snd.continuousAt.preimage_mem_nhds ((isOpen_Ioi (a := (3/2:ℝ))).mem_nhds (by norm_num : (3/2:ℝ)<2))] with q hq hqt
     rw [hR₁ hq]
     change Q (F (S q)) = _
     rw [hfix (S q) (by rw [hS]; change (1/2:ℝ) ≤ q.2-1; change (3/2:ℝ) < q.2 at hqt; linarith),hS]

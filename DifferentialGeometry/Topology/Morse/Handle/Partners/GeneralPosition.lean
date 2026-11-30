@@ -786,7 +786,7 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
           exact GradientLikeStrip.flow_mem_of_posPart_eq_zero hr hyrm hv0 hu
         have hODE : ∀ u ∈ Icc (-T) 0, D.flow u (D.flow s z) ∈ (D.chart r hr).χ ''
             {w | morseNorm n w < D.rm r hr} :=
-          fun u hu => image_mono (fun w hw => lt_of_le_of_lt hw.1 hyrm) (hstay u hu.2)
+          fun u hu => image_mono (fun w hw => by exact lt_of_le_of_lt hw.1 hyrm) (hstay u hu.2)
         have hγ := GradientLikeStrip.hasDerivAt_symm_flow_Icc hr hODE
         have hγeq : ∀ u, u ≤ 0 → ∃ w, morseNorm n w ≤ morseNorm n y ∧
             posPart (D.chart r hr).hk w = 0 ∧
@@ -869,7 +869,8 @@ theorem exists_backward_capture (hf : MorseStrip I f a b) (D : GradientLikeStrip
     have h1 : ∀ᶠ t in 𝓝[≠] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
       (tendsto_order.1 hd).2 0 (by norm_num)
     have h2 : ∀ᶠ t in 𝓝[<] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
-      h1.filter_mono (nhdsWithin_mono _ fun t (ht : t < 0) => ht.ne)
+      h1.filter_mono (nhdsWithin_mono (0 : ℝ)
+        fun t (ht : t ∈ Iio (0 : ℝ)) => show t ∈ ({0}ᶜ : Set ℝ) from (show t < 0 from ht).ne)
     obtain ⟨t, ht, ht0⟩ := (h2.and self_mem_nhdsWithin).exists
     have ht0' : t < 0 := ht0
     rw [slope_def_field, sub_zero, D.flow_zero] at ht
@@ -893,7 +894,7 @@ theorem isThin_nonReaching_below (hf : MorseStrip I f a b) (D : GradientLikeStri
     refine contDiff_pi.2 fun i => ?_
     by_cases h : (i : ℕ) < k ∧ (i : ℕ) < kdn
     · simp only [L, dite_eq_left h]
-      exact contDiff_apply ℝ ℝ (⟨i, h.2⟩ : Fin kdn)
+      exact contDiff_apply ℝ (fun _ => ℝ) (⟨i, h.2⟩ : Fin kdn)
     · simp only [L, dite_eq_right h]
       exact contDiff_const
   let e := crit.equivFin
@@ -1204,7 +1205,7 @@ theorem exists_levelChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x₀ : M}
   have hFs : ContDiffOn ℝ ∞ F φ.target := by
     refine (contDiffOn_id.sub contDiffOn_const).add ?_
     exact ((hgs.sub contDiffOn_const).sub
-      (((contDiff_apply ℝ ℝ i₀).contDiffOn).sub contDiffOn_const)).smul contDiffOn_const
+      (((contDiff_apply ℝ (fun _ => ℝ) i₀).contDiffOn).sub contDiffOn_const)).smul contDiffOn_const
   have hFi₀ : ∀ z, F z i₀ = g z - g z₀ := by
     intro z
     simp [hF, he₀]
@@ -1245,7 +1246,7 @@ theorem exists_levelChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x₀ : M}
   have hE₀D : (E₀ : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) = D := by
     ext v; rfl
   have hstrict : HasStrictFDerivAt F (E₀ : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) z₀ := by
-    have h1 := (hFs.contDiffAt (hφt.mem_nhds hz₀t)).hasStrictFDerivAt (by simp)
+    have h1 := (hFs.contDiffAt (hφt.mem_nhds hz₀t)).hasStrictFDerivAt_fderiv (by simp)
     rwa [hFD.fderiv, ← hE₀D] at h1
   set U : Set (Fin n → ℝ) := φ.target ∩ (fderiv ℝ F) ⁻¹'
     Set.range (ContinuousLinearEquiv.toContinuousLinearMap :
@@ -1431,7 +1432,7 @@ theorem isPathConnected_level_diff_thin (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) 
     have hpr_cd : ContDiff ℝ 1 pr := by
       apply contDiff_pi.2
       intro j
-      exact contDiff_apply ℝ ℝ (i₀.succAbove j)
+      exact contDiff_apply ℝ (fun _ => ℝ) (i₀.succAbove j)
     have hpr_e : ∀ y, pr (e y) = y := fun y => Fin.removeNth_insertNth (α := fun _ => ℝ) i₀ (0 : ℝ) y
     have he_ball : ∀ y ∈ Metric.ball (0 : Fin m → ℝ) δ, e y ∈ Metric.ball (0 : Fin (m + 1) → ℝ) δ := by
       intro y hy
@@ -2051,6 +2052,7 @@ theorem exists_smooth_level_family (hf : MorseStrip I f a b)
   set O' : Set (M × M) :=
     {q | f q.1 ≠ c} ∪ {q | q.2 ∈ D.regularFlowDomain c ∧ (q.1, D.π c q.2) ∈ O} with hO'def
   have hO' : IsOpen O' := by
+    rw [hO'def, Set.setOf_and]
     refine IsOpen.union ?_ (IsOpen.inter ?_ ?_)
     · exact isOpen_ne_fun (hfs.continuous.comp continuous_fst) continuous_const
     · exact (D.isOpen_regularFlowDomain hfs.continuous c).preimage continuous_snd
@@ -2149,10 +2151,11 @@ theorem exists_avoid_cell_step {G : ℝ × ℝ → M} (hG : ContMDiff 𝓘(ℝ, 
     have hy : φ (G z) + 0 ∈ φ.target := by rw [add_zero]; exact φ.map_source hs
     have e1 : ∀ᶠ q in 𝓝 ((0 : Fin n → ℝ), z), φ (G q.2) + q.1 ∈ φ.target :=
       hc1.eventually_mem ((isOpen_extChartAt_target x₀).mem_nhds hy)
+    have hsymm : ContinuousAt φ.symm (φ (G z) + 0) := continuousAt_extChartAt_symm'' hy
     have hc2 : ContinuousAt (fun q : (Fin n → ℝ) × (ℝ × ℝ) => (q.2, φ.symm (φ (G q.2) + q.1)))
         (0, z) :=
-      continuousAt_snd.prodMk ((continuousAt_extChartAt_symm'' hy).comp
-        (f := fun q : (Fin n → ℝ) × (ℝ × ℝ) => φ (G q.2) + q.1) hc1)
+      continuousAt_snd.prodMk (ContinuousAt.comp_of_eq (g := φ.symm)
+        (f := fun q : (Fin n → ℝ) × (ℝ × ℝ) => φ (G q.2) + q.1) hsymm hc1 rfl)
     have hval : ((z, φ.symm (φ (G z) + 0)) : (ℝ × ℝ) × M) ∈ 𝒪 := by
       rw [add_zero, φ.left_inv hs]; exact hgraph z
     have e2 := hc2.eventually_mem (h𝒪.mem_nhds hval)
@@ -3302,7 +3305,7 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         have e1 : ContDiffAt ℝ ∞
             (fun q : (ℝ × ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)) => ψ.symm (h q.1.1 q.1.2)) q₀ :=
           hg0'.comp q₀ contDiffAt_fst
-        have e2 : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ ℝ i₀
+        have e2 : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ (fun _ => ℝ) i₀
         have e3 : ContDiff ℝ ∞
             (fun q : (ℝ × ℝ) × ((Fin n → ℝ) × (Fin n → ℝ)) =>
               (β q.1 * lam q.2) •

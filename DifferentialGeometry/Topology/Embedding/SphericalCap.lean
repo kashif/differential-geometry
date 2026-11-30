@@ -160,7 +160,7 @@ theorem IsSmoothEmbedding.sphericalCap (hf : IsSmoothEmbedding I 𝓘(ℝ, F) n 
   let g := fun x : M => (f x, EuclideanGeometry.sphericalCapHeight a (f x))
   have hg : IsSmoothEmbedding I 𝓘(ℝ, F × ℝ) n g :=
     hf.graph (EuclideanGeometry.contDiff_sphericalCapHeight.comp
-      (contDiff_const.prodMk contDiff_id))
+      (contDiff_const.prodMk contDiff_id : ContDiff ℝ n fun x : F => (a, x)) :)
   let T := PartialDiffeomorph.fiberwiseSmul (E := F)
     (contDiff_const.add (contDiff_const.mul contDiff_id) :
       ContDiff ℝ n (fun z : ℝ => 1 + a * z))

@@ -593,7 +593,16 @@ private theorem threeSphereAwayFromRealProjectivePunctureToPuncturedSpace_isOpen
         realProjectiveSpaceQuotientMap z.1) :=
     realProjectiveSpaceQuotientMap_isOpenQuotientMap.isOpenMap.comp
       isOpen_threeSphereAwayFromRealProjectivePuncture.isOpenMap_subtype_val
-  exact hopen.codRestrict _
+  intro U hU
+  rw [isOpen_induced_iff]
+  refine ⟨(fun z : threeSphereAwayFromRealProjectivePuncture =>
+    realProjectiveSpaceQuotientMap z.1) '' U, hopen U hU, ?_⟩
+  ext ⟨y, hy⟩
+  constructor
+  · rintro ⟨x, hx, hxy⟩
+    exact ⟨x, hx, Subtype.ext hxy⟩
+  · rintro ⟨x, hx, hxy⟩
+    exact ⟨x, hx, congrArg Subtype.val hxy⟩
 
 private theorem threeSphereAwayFromRealProjectivePunctureQuotientToPuncturedSpace_isOpenMap :
     IsOpenMap

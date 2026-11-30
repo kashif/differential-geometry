@@ -44,7 +44,8 @@ private theorem continuousAt_basis_det {X : Type*} [TopologicalSpace X]
     intro j
     exact (continuous_apply i).continuousAt.comp
       (A.equivFunL.continuous.continuousAt.comp (hv j))
-  exact (continuous_id.matrix_det).continuousAt.comp hmat
+  have hc := (continuous_id.matrix_det).continuousAt.comp hmat
+  simpa only [Function.comp_def, id_eq, ← Basis.det_apply] using hc
 
 theorem SurfaceOrientation.isLocallyConstant_frame_agrees
     (o : SurfaceOrientation I M) {X : Type*} [TopologicalSpace X]

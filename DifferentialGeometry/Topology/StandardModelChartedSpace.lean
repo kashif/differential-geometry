@@ -3,8 +3,6 @@ import DifferentialGeometry.Topology.StandardModel
 noncomputable section
 open scoped Manifold ContDiff
 
-open private standardCharts standard_diffeo standard_mfld from DifferentialGeometry.Topology.StandardModel
-
 namespace DifferentialGeometry.Geometry.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

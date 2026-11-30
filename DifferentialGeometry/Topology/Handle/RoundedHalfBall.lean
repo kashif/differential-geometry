@@ -25,9 +25,9 @@ theorem convexOn_roundedHalfBallFunction (n : ℕ) {ε : ℝ} (hε : 0 < ε) (η
 
 theorem contDiff_roundedHalfBallFunction (n : ℕ) (ε η : ℝ) :
     ContDiff ℝ ∞ (roundedHalfBallFunction n ε η) :=
-  (Real.smoothMax.contDiff ε).comp
-    (((contDiff_norm_sq ℝ).sub contDiff_const).prodMk
-      ((EuclideanSpace.equivProdLast (𝕜 := ℝ) n).contDiff.snd.neg.sub contDiff_const))
+  ((Real.smoothMax.contDiff ε).comp
+    (((contDiff_norm_sq ℝ).sub (contDiff_const (c := (1 : ℝ)))).prodMk
+      ((EuclideanSpace.equivProdLast (𝕜 := ℝ) n).contDiff.snd.neg.sub (contDiff_const (c := η)))) :)
 
 theorem roundedHalfBallFunction_nonpos_bounds (n : ℕ) {ε η : ℝ} (hε : 0 < ε)
     {z : EuclideanSpace ℝ (Fin (n + 1))} (hz : roundedHalfBallFunction n ε η z ≤ 0) :

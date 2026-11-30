@@ -364,7 +364,8 @@ theorem contDiffOn_seamSecond : ContDiffOn ℝ ∞ seamSecond (Ioo (-1) 1) := by
   · rw [seamSecond, seamClamp_of_mem hs.1.le hs.2.le]
 
 theorem isOpen_signedCollarSource : IsOpen signedCollarSource :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+  (isOpen_lt (continuous_const (y := (-1 : ℝ))) continuous_snd).inter
+    (isOpen_lt continuous_snd (continuous_const (y := (1 : ℝ))))
 
 def cliffordSeam : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) SphereCarrier.{u} ∞ where
   toFun := cliffordSeamMap

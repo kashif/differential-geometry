@@ -73,7 +73,7 @@ theorem embeddedSphereHeightTangent_ne_zero {e : SphereTwo → EuclideanThree}
     intro h2
     apply hne
     ext i
-    fin_cases i <;> assumption
+    fin_cases i <;> simp [h0, h1, h2]
   apply hx
   ext v
   rw [mfderiv_embeddedSphere_height he.contMDiff]

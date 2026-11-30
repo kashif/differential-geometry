@@ -3609,7 +3609,9 @@ theorem exists_small_vertexMap_transverse_off_fixed {F : Type*} [NormedAddCommGr
       obtain ⟨φ, hfix, hclose, hgood⟩ := ih hUA'
       let I := {s : Finset E // s ∈ K.faces ∧ v ∈ s ∧
         (s.erase v : Set E) ⊆ A ∪ (U : Set E)}
-      have : Finite I := ((Set.toFinite K.faces).subset (fun _ hs => hs.1)).to_subtype
+      have : Finite I := ((Set.toFinite K.faces).subset
+        (t := {s : Finset E | s ∈ K.faces ∧ v ∈ s ∧
+          (s.erase v : Set E) ⊆ A ∪ (U : Set E)}) (fun _ hs => hs.1)).to_subtype
       have hold : ∀ s : I, good φ (s.val.erase v) := by
         intro s
         by_cases hne : (s.val.erase v).Nonempty

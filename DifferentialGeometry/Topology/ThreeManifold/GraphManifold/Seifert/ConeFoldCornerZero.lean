@@ -115,8 +115,8 @@ theorem hasDerivAt_horoCurve_im {z : ℂ} (hz : 0 < z.im) :
 
 theorem continuous_horoCurve {z : ℂ} (hz : 0 < z.im) : Continuous (horoCurve z) := by
   unfold horoCurve
-  exact continuous_const.div (continuous_const.sub ((continuous_const.mul
-    Complex.continuous_ofReal).mul continuous_const)) (fun t => one_sub_four_mul_ne hz t)
+  exact Continuous.div (f := fun _ : ℝ => z) (g := fun t : ℝ => 1 - 4 * (t : ℂ) * z)
+    continuous_const (by fun_prop) (fun t => one_sub_four_mul_ne hz t)
 
 theorem hasDerivAt_normSq_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) (c : ℂ) :
     HasDerivAt (fun t => normSq (γ t - c))
@@ -701,7 +701,8 @@ theorem exists_hasDerivAt_angleHole (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < 
       funext fun t => horoX_horoCurve hz.1 t
     rw [e]
     simpa using (hasDerivAt_id' (0 : ℝ)).const_add (horoX z)
-  have hν := (hasDerivAt_coneStep a b (horoX (horoCurve z 0))).comp (0 : ℝ) hX
+  have hν := HasDerivAt.comp (h₂ := coneStep a b) (h := fun t : ℝ => horoX (horoCurve z t)) (0 : ℝ)
+    (hasDerivAt_coneStep a b (horoX (horoCurve z 0))) hX
   have h := (hν.mul h₀).add (((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub hν).mul h₂)
   refine ⟨_, ?_, h⟩
   simp only [Function.comp_apply, horoCurve_zero, Pi.sub_apply, mul_one]

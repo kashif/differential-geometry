@@ -1797,7 +1797,7 @@ theorem closedCellBoundaryChart_symm_smooth {m : ℕ} (i : Fin (m + 1)) (σ : Bo
     exact h1.sub h2
   have hDopen : IsOpen {z : EuclideanSpace ℝ (Fin (m + 1)) |
       0 < 1 - z (0 : Fin (m + 1)) - ‖closedCellTail m z‖ ^ 2} := by
-    exact IsOpen.preimage hargAll.continuous isOpen_Ioi
+    exact IsOpen.preimage hargAll.continuous (isOpen_Ioi (a := (0 : ℝ)))
   have hiv : ContDiffOn ℝ (⊤ : ℕ∞)
       (fun z : EuclideanSpace ℝ (Fin (m + 1)) =>
         (closedCellBoundaryInvValue m e s z : EuclideanSpace ℝ (Fin (m + 1))))
@@ -2255,9 +2255,7 @@ noncomputable def cellBoundaryChartedSpace (k : ℕ)
         (stereographic' (k - 1) (cellBoundarySphereHomeomorph k (-v))).source
       rw [stereographic'_source]
       change (cellBoundarySphereHomeomorph k v) ≠ (cellBoundarySphereHomeomorph k (-v))
-      exact fun hh => hne (by
-        have hh' := congrArg (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 => z.1) hh
-        exact Subtype.ext hh')
+      exact fun hh => hne ((cellBoundarySphereHomeomorph k).injective hh)
   chart_mem_atlas := fun v => ⟨-v, rfl⟩
 
 theorem cellBoundaryHasGroupoid (k : ℕ)
@@ -2385,7 +2383,7 @@ theorem cellBoundaryInclusion_contMDiff (k : ℕ)
       ((s₀.symm y : Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1) :
         EuclideanSpace ℝ (Fin k))
     rw [OpenPartialHomeomorph.coe_trans]
-    rfl
+    simp [h, cellBoundarySphereHomeomorph]
   have hg : ContMDiffOn (𝓡 (k - 1)) (𝓘(ℝ, EuclideanSpace ℝ (Fin k))) (⊤ : ℕ∞)
       (fun y : EuclideanSpace ℝ (Fin (k - 1)) =>
         ((cellBoundaryChart k (-u)).symm y : EuclideanSpace ℝ (Fin k)))

@@ -76,7 +76,7 @@ theorem exists_small_affineIndependent_subsets_relative_in_halfSpace_with_collar
         (s ∩ B).card ≤ Module.finrank ℝ (LinearMap.ker ℓ) + 1 ∧
           AffineIndependent ℝ (fun w : (s ∩ B : Finset ι) => φ (w : ι))}
       have : Finite I := (((A ∪ B).powerset.finite_toSet).subset
-        (fun s hs => Finset.mem_powerset.mpr hs.1)).to_subtype
+        (fun s (hs : s ∈ {s : Finset ι | s ⊆ A ∪ B ∧ _}) => Finset.mem_powerset.mpr hs.1)).to_subtype
       let layers : I → AffineSubspace ℝ F := fun s => affineSpan ℝ (s.val.image φ : Set F)
       have hlayers : ∀ s, layers s ≠ ⊤ := by
         intro s htop

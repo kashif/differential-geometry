@@ -519,6 +519,9 @@ theorem zeroSectionFrame_frameShift (u : Fin 2 → (t : ℝ) → V t) (t : ℝ) 
       verticalTangent F ((t : ℝ) : AddCircle (1 : ℝ)) (u 1 t)
     exact key 1 (t + 1 - 1) (by ring) (coe_sub_one_eq (t + 1))
 
+private theorem iff_iff_not_false_aux (A P : Prop) (h : (A ↔ P) ↔ (A ↔ ¬P)) : False := by
+  tauto
+
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
 /-- **Comparison of two frames at one point.** If the orientation-sign statements of two orthonormal
 frames at the same point agree, their orientation determinant is positive. -/
@@ -560,7 +563,7 @@ theorem planeDet_pos_of_sign_iff (hF : Module.finrank ℝ F = 2)
       · intro hy
         exact mul_pos_of_neg_of_neg hneg (lt_of_le_of_ne (not_lt.mp hy) hdet)
     rw [hflip] at h
-    tauto
+    exact iff_iff_not_false_aux _ _ h
   · exact hpos
 
 omit [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in

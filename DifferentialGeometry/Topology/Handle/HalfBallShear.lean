@@ -395,7 +395,7 @@ theorem continuous_halfBallShearRoof : Continuous (halfBallShearRoof (E := E)) :
     exact halfBallShearRoof_eq_max hy
   · apply (show ContinuousAt (fun _ : E => (0 : ℝ)) x from continuousAt_const).congr_of_eventuallyEq
     have hlow : 1 < ‖x‖ ^ 2 := by linarith
-    filter_upwards [(isOpen_lt continuous_const hn).mem_nhds hlow] with y hy
+    filter_upwards [(isOpen_lt (continuous_const (y := (1 : ℝ))) hn).mem_nhds hlow] with y hy
     exact ite_eq_right (not_le_of_gt hy)
 
 noncomputable def roundedHalfBallShearRoof (ε : ℝ) (x : E) : ℝ :=
@@ -447,14 +447,14 @@ theorem contDiff_roundedHalfBallShearRoof [InnerProductSpace ℝ E]
   · have hg := contDiffOn_halfBallShearHeight.contDiffAt
       (isOpen_Ioo.mem_nhds (mem_halfBallShearHeight_domain_of_nonneg_lt (sq_nonneg ‖x‖) hx))
     have hh : ContDiffAt ℝ ∞ (fun y : E => Real.smoothMax ε (halfBallShearHeight (‖y‖ ^ 2)) 0) x :=
-      (Real.smoothMax.contDiff ε).contDiffAt.comp x
-        ((hg.comp x (contDiff_norm_sq ℝ).contDiffAt).prodMk contDiffAt_const)
+      ((Real.smoothMax.contDiff ε).contDiffAt.comp x
+        ((hg.comp x (contDiff_norm_sq ℝ).contDiffAt).prodMk (contDiffAt_const (c := (0 : ℝ)))) :)
     apply hh.congr_of_eventuallyEq
     filter_upwards [(isOpen_lt hn continuous_const).mem_nhds hx] with y hy
     exact ite_eq_left hy
   · apply (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq
     have hlow : 17 / 16 < ‖x‖ ^ 2 := by linarith
-    filter_upwards [(isOpen_lt continuous_const hn).mem_nhds hlow] with y hy
+    filter_upwards [(isOpen_lt (continuous_const (y := (17 / 16 : ℝ))) hn).mem_nhds hlow] with y hy
     exact roundedHalfBallShearRoof_eq_zero hε (by linarith)
       ((halfBallShearRadiusSq_neg_lt hε hsmall).trans hy).le
 

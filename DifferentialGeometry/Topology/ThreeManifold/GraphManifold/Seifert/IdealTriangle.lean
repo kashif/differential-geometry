@@ -388,14 +388,14 @@ theorem wallReflection_one_mul_zero_zpow_smul (n : ℤ) (z : ℍ) :
   induction n generalizing z with
   | zero => simp
   | succ k ih =>
-    rw [zpow_add_one, mul_smul, wallReflection_one_mul_zero_smul, ih, vadd_vadd]
+    rw [_root_.zpow_add_one, mul_smul, wallReflection_one_mul_zero_smul, ih, vadd_vadd]
     push_cast
     ring_nf
   | pred k ih =>
     have hinv : (wallReflection 1 * wallReflection 0)⁻¹ • z = (-1 : ℝ) +ᵥ z := by
       rw [inv_smul_eq_iff, wallReflection_one_mul_zero_smul, vadd_vadd]
       norm_num
-    rw [zpow_sub_one, mul_smul, hinv, ih, vadd_vadd]
+    rw [_root_.zpow_sub_one, mul_smul, hinv, ih, vadd_vadd]
     push_cast
     ring_nf
 

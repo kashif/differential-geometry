@@ -57,14 +57,16 @@ theorem surjective_fundamentalGroup_snd_of_nullhomotopic_fiber
   have hleft (a : FundamentalGroup M p.1) :
       e.symm (a, 1) = FundamentalGroup.map l p.1 a := by
     rw [fundamentalGroupProdEquiv_symm_apply]
-    induction a using Path.Homotopic.Quotient.ind with
+    obtain ⟨q, rfl⟩ : ∃ q, a = FundamentalGroup.fromPath q := ⟨a.toPath, rfl⟩
+    induction q using Path.Homotopic.Quotient.ind with
     | mk a =>
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk (a.prod (Path.refl p.2)) =
         Path.Homotopic.Quotient.mk (a.map l.continuous)
       congr 1
   have hkill (a : FundamentalGroup M p.1) : F (e.symm (a, 1)) = 1 := by
     rw [hleft]
-    exact (Path.Homotopic.Quotient.map_comp).symm.trans
+    exact (CategoryTheory.End.ext Path.Homotopic.Quotient.map_comp).symm.trans
       (fundamentalGroup_map_eq_one_of_nullhomotopic (f.comp l) hnull p.1 a)
   have hfactor (a : FundamentalGroup (M × Q) p) :
       F a = L (FundamentalGroup.map ContinuousMap.snd p a) := by
@@ -79,9 +81,9 @@ theorem surjective_fundamentalGroup_snd_of_nullhomotopic_fiber
   have hcomp (a : FundamentalGroup X x) :
       FundamentalGroup.map (f.comp g) x a =
         L (FundamentalGroup.map (ContinuousMap.snd.comp g) x a) := by
-    exact Path.Homotopic.Quotient.map_comp.trans
+    exact (CategoryTheory.End.ext Path.Homotopic.Quotient.map_comp).trans
       ((hfactor (FundamentalGroup.map g x a)).trans
-        (congrArg L Path.Homotopic.Quotient.map_comp.symm))
+        (congrArg L (CategoryTheory.End.ext Path.Homotopic.Quotient.map_comp).symm))
   have hL : Function.Surjective L := by
     intro a
     obtain ⟨b, hb⟩ := honto a

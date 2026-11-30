@@ -114,7 +114,7 @@ theorem exists_ball_pair_of_interior_essential_disk
   have hcloseN : Disjoint (closure (R.space \ N)) (interior N) := by
     rw [disjoint_left]
     intro y hy hyN
-    have hy' : y ∈ closure Nᶜ := closure_mono (fun _ hz => hz.2) hy
+    have hy' : y ∈ closure Nᶜ := closure_mono (fun _ (hz : _ ∈ R.space \ N) => hz.2) hy
     rw [closure_compl] at hy'
     exact hy' hyN
   have hlocal (y : EuclideanSpace ℝ (Fin 3)) (hyW : y ∈ W) (hyP : y ∉ P) :

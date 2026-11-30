@@ -20,7 +20,7 @@ private theorem range_cylinderCap
       refine Or.inr ⟨?_, ?_⟩
       · rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs, abs_inv,
           abs_of_pos hxpos, inv_mul_cancel₀ hxpos.ne']
-      · exact mul_pos ha (by nlinarith)
+      · exact Set.mem_Ioi.mpr (mul_pos ha (by nlinarith))
   · rintro (⟨x, _, rfl⟩ | ⟨hp, ht⟩)
     · exact mem_range_self x
     · exact ⟨Real.sqrt (1 + p.2 / a) • p.1,

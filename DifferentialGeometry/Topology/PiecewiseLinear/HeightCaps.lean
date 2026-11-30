@@ -67,10 +67,10 @@ theorem exists_isPLSphere_pair_of_heightIndex_eq_zero
     · intro hx
       exact ⟨⟨hx.1, (show ℓ x = r from hx.2).le⟩, hx.1, (show ℓ x = r from hx.2).ge⟩
   have hAD : A ∩ D = J := by
-    apply Subset.antisymm (fun _ hx => hSD.subset ⟨hx.1.1, hx.2⟩)
+    apply Subset.antisymm (fun _ (hx : _ ∈ A ∩ D) => hSD.subset ⟨hx.1.1, hx.2⟩)
     exact fun _ hx => ⟨⟨hx.1, (show ℓ _ = r from hx.2).le⟩, hJD hx⟩
   have hBD : B ∩ D = J := by
-    apply Subset.antisymm (fun _ hx => hSD.subset ⟨hx.1.1, hx.2⟩)
+    apply Subset.antisymm (fun _ (hx : _ ∈ B ∩ D) => hSD.subset ⟨hx.1.1, hx.2⟩)
     exact fun _ hx => ⟨⟨hx.1, (show ℓ _ = r from hx.2).ge⟩, hJD hx⟩
   obtain ⟨F, hF, -⟩ := exists_isPLHomeomorphOn_replace_ball
     (show IsPLBall 2 A from ⟨f, hf⟩).isPolyhedron hh hg hhJ hgJ hinter hAD

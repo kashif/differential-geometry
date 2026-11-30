@@ -576,14 +576,15 @@ private theorem exists_signed_extension (f : Torus × EuclideanHalfSpace 1 → T
     rcases hx.2.1.lt_or_eq with hpos | hzero
     · refine ⟨fun y => f (toHalf y), {y | 0 < y.2 ∧ y.2 < w}, ?_, ⟨hpos, hx.2.2.trans_lt hrw⟩,
         hsm.mono (fun y hy => ⟨hy.1.le, hy.2⟩), ?_⟩
-      · exact (isOpen_lt continuous_const continuous_snd).inter
-          (isOpen_lt continuous_snd continuous_const)
+      · exact (isOpen_lt (continuous_const (y := (0 : ℝ))) continuous_snd).inter
+          (isOpen_lt continuous_snd (continuous_const (y := w)))
       · intro y hy
         exact (hf₀eq y hy.1.2.2).symm
     · have hU : IsOpen (univ ×ˢ Iio r : Set (Torus × ℝ)) := isOpen_univ.prod isOpen_Iio
       have hfU : ContMDiffOn (torusModel.prod 𝓘(ℝ)) signedCollarModel ∞ f₀
           ((univ ×ˢ Iio r) ∩ (univ ×ˢ Ici (0 : ℝ))) :=
-        (hsm.mono (fun y hy => ⟨hy.2.2, hy.1.2.trans hrw⟩)).congr
+        (hsm.mono (fun y (hy : y ∈ (univ ×ˢ Iio r) ∩ (univ ×ˢ Ici (0 : ℝ))) =>
+          ⟨hy.2.2, hy.1.2.trans hrw⟩)).congr
           (fun y hy => hf₀eq y (le_of_lt hy.1.2))
       obtain ⟨V, hV, hxV, -, g, hg, hgeq⟩ :=
         exists_contMDiffOn_extension_across_product_boundary hU (p := x.1)

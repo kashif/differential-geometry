@@ -96,19 +96,25 @@ private theorem scalarRadial_contDiff :
       (smoothTransition.contDiff.comp
         ((contDiff_const.mul contDiff_snd).sub contDiff_const)))
 
-private theorem scalarRadial_contDiff_right (c a : ℝ) : ContDiff ℝ ∞ (scalarRadial c a) :=
-  scalarRadial_contDiff.comp ((contDiff_const (c := (c, a))).prodMk contDiff_id)
+private theorem scalarRadial_contDiff_right (c a : ℝ) : ContDiff ℝ ∞ (scalarRadial c a) := by
+  have h := scalarRadial_contDiff.comp ((contDiff_const (c := (c, a))).prodMk contDiff_id)
+  dsimp only [Function.comp_def] at h
+  exact h
 
 private theorem scalarRadial_hasDerivAt (c a r : ℝ) :
     HasDerivAt (scalarRadial c a) (scalarRadialDeriv c a r) r := by
   have hσsmooth : ContDiff ℝ ∞ smoothTransition := smoothTransition.contDiff
-  have hσ : HasDerivAt (fun r : ℝ => smoothTransition (2 * r - 1 / 2))
+  let g : ℝ → ℝ := fun x => 2 * x - 1 / 2
+  have hlin : HasDerivAt g 2 r := by
+    simpa only [g, mul_one] using ((hasDerivAt_id' r).const_mul (2 : ℝ)).sub_const (1 / 2 : ℝ)
+  have hσ : HasDerivAt (fun x : ℝ => smoothTransition (2 * x - 1 / 2))
       (deriv smoothTransition (2 * r - 1 / 2) * 2) r := by
-    simpa only [Function.comp_def, id_eq, mul_one] using
-      (hσsmooth.differentiable (by simp) (2 * r - 1 / 2)).hasDerivAt.comp r
-      (((hasDerivAt_id r).const_mul 2).sub_const (1 / 2))
-  convert! ((hasDerivAt_id r).const_mul c).add (hσ.const_mul (a - c)) using 1
-  simp only [scalarRadialDeriv, mul_one]
+    have h := (hσsmooth.differentiable (by simp) (g r)).hasDerivAt.comp r hlin
+    simpa only [Function.comp_def, g] using h
+  have h1 : HasDerivAt (fun x : ℝ => c * x) c r := by
+    simpa only [mul_one] using (hasDerivAt_id' r).const_mul c
+  unfold scalarRadial scalarRadialDeriv
+  exact h1.add (hσ.const_mul (a - c))
 
 private theorem scalarRadialDeriv_le {c a : ℝ} (hca : c ≤ a) (r : ℝ) :
     c ≤ scalarRadialDeriv c a r := by
@@ -194,8 +200,9 @@ private theorem scalarRadialInverse_contDiffAt {z : (ℝ × ℝ) × ℝ}
     simp
   let ψ : (ℝ × ℝ) × ℝ → ℝ := hF.contDiffAt.implicitFunction (by simp) hi
   have hψ : ContDiffAt ℝ ∞ ψ z := hF.contDiffAt.contDiffAt_implicitFunction (by simp) hi
-  have hdom : {w : (ℝ × ℝ) × ℝ | 0 < w.1.1 ∧ w.1.1 < w.1.2} ∈ nhds z :=
-    ((isOpen_lt continuous_const continuous_fst.fst).inter
+  have hdom : {w : (ℝ × ℝ) × ℝ | 0 < w.1.1 ∧ w.1.1 < w.1.2} ∈ nhds z := by
+    rw [Set.setOf_and]
+    exact ((isOpen_lt continuous_const continuous_fst.fst).inter
       (isOpen_lt continuous_fst.fst continuous_fst.snd)).mem_nhds ⟨hc, hca⟩
   apply hψ.congr_of_eventuallyEq
   filter_upwards [hF.contDiffAt.eventually_apply_implicitFunction (by simp) hi, hdom]
@@ -223,9 +230,10 @@ private noncomputable def radialSphereProdEquiv
   toFun p := (p.1, ⟨Real.scalarRadial 1 (R p.1) p.2, by
     change 0 < Real.scalarRadial 1 (R p.1) p.2
     simpa only [Real.scalarRadial_zero] using
-      Real.scalarRadial_strictMono zero_lt_one (hR p.1).le p.2.property⟩)
+      Real.scalarRadial_strictMono zero_lt_one (hR p.1).le (Set.mem_Ioi.mp p.2.property)⟩)
   invFun p := (p.1, ⟨Real.scalarRadialInverse 1 (R p.1) p.2,
-    (Real.scalarRadialInverse_pos_iff zero_lt_one (hR p.1).le).mpr p.2.property⟩)
+    Set.mem_Ioi.mpr ((Real.scalarRadialInverse_pos_iff zero_lt_one (hR p.1).le).mpr
+      (Set.mem_Ioi.mp p.2.property))⟩)
   left_inv p := by
     apply Prod.ext
     · rfl
@@ -253,8 +261,10 @@ private noncomputable def radialSphereProd
     exact (contMDiff_prod_module_iff _).mpr ⟨contMDiff_const, hR.comp contMDiff_fst⟩
   refine { toEquiv := e, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
   · have hscalar : ContMDiff ((𝓡 d).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-        (fun p : Metric.sphere (0 : E) 1 × V => ((e p).2 : ℝ)) :=
-      Real.scalarRadial_contDiff.comp_contMDiff hdata
+        (fun p : Metric.sphere (0 : E) 1 × V => ((e p).2 : ℝ)) := by
+      have h := Real.scalarRadial_contDiff.comp_contMDiff hdata
+      dsimp only [Function.comp_def] at h
+      exact h
     have htarget : ContMDiff ((𝓡 d).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : Metric.sphere (0 : E) 1 × V => (e p).2) := by
       intro p
@@ -265,10 +275,12 @@ private noncomputable def radialSphereProd
   · have hscalar : ContMDiff ((𝓡 d).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : Metric.sphere (0 : E) 1 × V => ((e.symm p).2 : ℝ)) := by
       intro p
-      exact (Real.scalarRadialInverse_contDiffAt
+      have h := (Real.scalarRadialInverse_contDiffAt
         (z := ((1, R p.1), (p.2 : ℝ))) zero_lt_one (hR1 p.1)).comp_contMDiffAt
         (f := fun q : Metric.sphere (0 : E) 1 × V => (((1 : ℝ), R q.1), (q.2 : ℝ)))
         (x := p) (hdata p)
+      dsimp only [Function.comp_def] at h
+      exact h
     have htarget : ContMDiff ((𝓡 d).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : Metric.sphere (0 : E) 1 × V => (e.symm p).2) := by
       intro p
@@ -516,13 +528,13 @@ private theorem ambientRadial_image_closedBall
         simpa only [p, unitSphereProd_apply_snd_val, mem_closedBall_zero_iff] using hx
       have hpos : 0 < Real.scalarRadial c (R p.1) p.2 := by
         simpa only [Real.scalarRadial_zero] using
-          Real.scalarRadial_strictMono hc (hRc p.1).le p.2.property
+          Real.scalarRadial_strictMono hc (hRc p.1).le (Set.mem_Ioi.mp p.2.property)
       have htop : Real.scalarRadial c (R p.1) p.2 ≤ R p.1 := by
         simpa only [Real.scalarRadial_one] using
           (Real.scalarRadial_strictMono hc (hRc p.1).le).monotone hbound
       refine Or.inr ⟨p.1, Real.scalarRadial c (R p.1) p.2, hpos, htop, ?_⟩
       rw [← hp]
-      exact ambientRadial_apply_ray R hR c hc hRc p.1 p.2 p.2.property.le
+      exact ambientRadial_apply_ray R hR c hc hRc p.1 p.2 (Set.mem_Ioi.mp p.2.property).le
   · rintro (rfl | ⟨θ, s, hs, htop, rfl⟩)
     · exact ⟨0, by simp, ambientRadial_zero R hR c hc hRc⟩
     · let r := Real.scalarRadialInverse c (R θ) s
@@ -555,13 +567,13 @@ private theorem ambientRadial_image_ball
         simpa only [p, unitSphereProd_apply_snd_val, mem_ball_zero_iff] using hx
       have hpos : 0 < Real.scalarRadial c (R p.1) p.2 := by
         simpa only [Real.scalarRadial_zero] using
-          Real.scalarRadial_strictMono hc (hRc p.1).le p.2.property
+          Real.scalarRadial_strictMono hc (hRc p.1).le (Set.mem_Ioi.mp p.2.property)
       have htop : Real.scalarRadial c (R p.1) p.2 < R p.1 := by
         simpa only [Real.scalarRadial_one] using
           Real.scalarRadial_strictMono hc (hRc p.1).le hbound
       refine Or.inr ⟨p.1, Real.scalarRadial c (R p.1) p.2, hpos, htop, ?_⟩
       rw [← hp]
-      exact ambientRadial_apply_ray R hR c hc hRc p.1 p.2 p.2.property.le
+      exact ambientRadial_apply_ray R hR c hc hRc p.1 p.2 (Set.mem_Ioi.mp p.2.property).le
   · rintro (rfl | ⟨θ, s, hs, htop, rfl⟩)
     · exact ⟨0, by simp, ambientRadial_zero R hR c hc hRc⟩
     · let r := Real.scalarRadialInverse c (R θ) s

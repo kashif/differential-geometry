@@ -13,12 +13,11 @@ theorem mem_closure_image
     (hF : TendstoUniformlyOn F f l K)
     (hy : ∃ᶠ i in l, y ∈ F i '' K) : y ∈ closure (f '' K) := by
   apply UniformSpace.mem_closure_iff_symm_ball.mpr
-  intro V hV hsymm
+  intro V hV _
   obtain ⟨i, ⟨x, hx, hxy⟩, hi⟩ := (hy.and_eventually (hF V hV)).exists
   refine ⟨f x, ⟨x, hx, rfl⟩, ?_⟩
-  change (y, f x) ∈ V
-  rw [← hxy]
-  exact hsymm.symm _ _ (hi x hx)
+  rw [SetRel.mem_ball, ← hxy]
+  exact hi x hx
 
 theorem mem_image_of_isClosed_image
     (hF : TendstoUniformlyOn F f l K) (hK : IsClosed (f '' K))

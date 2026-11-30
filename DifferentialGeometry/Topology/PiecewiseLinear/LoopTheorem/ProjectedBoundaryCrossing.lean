@@ -164,8 +164,10 @@ theorem exists_isOpen_forall_exists_small_isPLOn_boundary_crossing_in_chart
     have hsmall : dist (h.symm z) z < η / 2 := by
       simpa only [h.apply_symm_apply, dist_comm] using
         (hclose (h.symm z)).trans_le (min_le_right _ _)
-    have hdist := (dist_triangle (h.symm z) z y).trans_lt (add_lt_add hsmall hz)
-    rwa [add_halves] at hdist
+    have hdist := (dist_triangle (h.symm z) z y).trans_lt
+      (add_lt_add hsmall (show dist z y < η / 2 from hz))
+    rw [add_halves] at hdist
+    exact hdist
   have hcover : ∀ z ∈ W, K.space ∩ g ⁻¹' {z} ⊆ A ∪ B := by
     intro z hz x hx
     by_cases hxP : x ∈ P

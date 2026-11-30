@@ -92,6 +92,7 @@ theorem integralLoopHomologyClass_map (f : C(X, Y)) {x : X} (p : Path x x) :
 theorem hurewiczOne_map (f : C(X, Y)) (x : X) (γ : FundamentalGroup X x) :
     (hurewiczOne (f x) (FundamentalGroup.map f x γ)).toAdd =
       integralSingularHomologyMap 1 f (hurewiczOne x γ).toAdd := by
+  obtain ⟨γ, rfl⟩ : ∃ q, γ = FundamentalGroup.fromPath q := ⟨γ.toPath, rfl⟩
   induction γ using Path.Homotopic.Quotient.ind with
   | mk p =>
     change integralLoopHomologyClass (p.map f.continuous) =

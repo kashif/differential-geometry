@@ -16,7 +16,7 @@ theorem finite_face_induction (P : PreAbstractSimplicialComplex ι → Prop)
     (K : PreAbstractSimplicialComplex ι) [Finite K.faces] : P K := by
   generalize hn : Nat.card K.faces = n
   induction n using Nat.strong_induction_on generalizing K with
-  | h n ih =>
+  | ind n ih =>
     by_cases he : K.faces = ∅
     · exact hEmpty K he
     · obtain ⟨s, hs⟩ := (Set.toFinite K.faces).exists_maximal (Set.nonempty_iff_ne_empty.mpr he)
@@ -36,7 +36,7 @@ theorem finite_geometricFace_induction (P : Geometry.SimplicialComplex 𝕜 E �
     (K : Geometry.SimplicialComplex 𝕜 E) [Finite K.faces] : P K := by
   generalize hn : Nat.card K.faces = n
   induction n using Nat.strong_induction_on generalizing K with
-  | h n ih =>
+  | ind n ih =>
     by_cases he : K.faces = ∅
     · exact hEmpty K he
     · obtain ⟨s, hs⟩ := (Set.toFinite K.faces).exists_maximal (Set.nonempty_iff_ne_empty.mpr he)

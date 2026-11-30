@@ -65,10 +65,10 @@ theorem isLocalDiffeomorph_prod_real
     open_source := d.open_source.prod isOpen_univ
     open_target := d.open_target.prod isOpen_univ
     contMDiffOn_toFun :=
-      (d.contMDiffOn_toFun.comp contMDiff_fst.contMDiffOn (fun _ hx => hx.1)).prodMk
+      (d.contMDiffOn_toFun.comp contMDiff_fst.contMDiffOn Set.mapsTo_fst_prod).prodMk
         contMDiff_snd.contMDiffOn
     contMDiffOn_invFun :=
-      (d.contMDiffOn_invFun.comp contMDiff_fst.contMDiffOn (fun _ hx => hx.1)).prodMk
+      (d.contMDiffOn_invFun.comp contMDiff_fst.contMDiffOn Set.mapsTo_fst_prod).prodMk
         contMDiff_snd.contMDiffOn }
   refine ⟨D, ⟨hp, Set.mem_univ _⟩, ?_⟩
   intro z hz

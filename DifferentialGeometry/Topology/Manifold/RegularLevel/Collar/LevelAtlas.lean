@@ -113,7 +113,7 @@ private def levelChart {f : M → ℝ} {a : ℝ}
       (Φ.toOpenPartialHomeomorph.continuousOn.comp continuous_subtype_val.continuousOn
         (fun _ hx => hx))
     continuousOn_invFun := by
-      apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+      apply (Topology.IsInducing.continuousOn_iff (g := Subtype.val) ⟨rfl⟩).mpr
       apply (Φ.symm.toOpenPartialHomeomorph.continuousOn.comp
         (contDiff_insertZero m).continuous.continuousOn (fun _ hz => hz)).congr
       intro z hz

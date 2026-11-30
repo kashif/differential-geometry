@@ -109,7 +109,8 @@ private theorem exists_sublevel_coordinates {f : M → ℝ} {a : ℝ}
       (continuous_apply (Fin.last m)).continuousAt.comp
         (d.toOpenPartialHomeomorph.continuousAt hxd)
     have hpos : {y : M | 0 < d y (Fin.last m)} ∈ 𝓝 (x : M) :=
-      hcont.preimage_mem_nhds (isOpen_Ioi.mem_nhds (by rw [hdx]; norm_num))
+      hcont.preimage_mem_nhds ((isOpen_Ioi (a := (0 : ℝ))).mem_nhds
+        (show d x (Fin.last m) ∈ Ioi 0 by rw [Set.mem_Ioi, hdx]; norm_num))
     have hfilt : {y : M | f y < a} ∈ 𝓝 (x : M) :=
       hf.continuous.continuousAt.preimage_mem_nhds (isOpen_Iio.mem_nhds hlt)
     obtain ⟨U, hUsub, hU, hxU⟩ := mem_nhds_iff.mp (Filter.inter_mem hpos hfilt)
@@ -302,7 +303,8 @@ theorem contMDiffWithinAt_sublevel_iff
       (Φ.contMDiffOn.contMDiffAt (Φ.open_source.mem_nhds hx)).of_le hn
     have hh := hΦ.comp_contMDiffWithinAt x hg
     rw [contMDiffWithinAt_iff_target]
-    refine ⟨Topology.IsInducing.subtypeVal.continuousWithinAt_iff.mpr hg.continuousWithinAt, ?_⟩
+    refine ⟨(Topology.IsInducing.continuousWithinAt_iff (g := Subtype.val) ⟨rfl⟩).mpr
+      hg.continuousWithinAt, ?_⟩
     apply hh.congr_of_eventuallyEq
     · filter_upwards [hg.continuousWithinAt.preimage_mem_nhdsWithin (Φ.open_source.mem_nhds hx)] with y hy
       exact sublevelChart_apply I hf hr (g x) hy

@@ -22,12 +22,14 @@ variable {M : Type*} [TopologicalSpace M] [CompactSpace M] [T2Space M]
 
 def doublePositiveStrip : Opens (B × ℝ) :=
   ⟨{q | 0 < q.2 ∧ q.2 < a},
-    (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) continuous_snd).inter
+      (isOpen_lt continuous_snd (continuous_const (y := a)))⟩
 
 
 def doublePositiveBand : Opens M :=
   ⟨{x | 0 < r x ∧ r x < a},
-    (isOpen_lt continuous_const r.continuous).inter (isOpen_lt r.continuous continuous_const)⟩
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) r.continuous).inter
+      (isOpen_lt r.continuous (continuous_const (y := a)))⟩
 
 
 theorem source_doubleSeam_positive_transition :

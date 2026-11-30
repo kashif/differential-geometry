@@ -28,7 +28,8 @@ private theorem hyperplane_inclusion_coordinates (x : E) :
 
 private theorem continuous_hyperplane_inclusion :
     Continuous (fun x : E => euclideanProductPoint d x 0) :=
-  (euclideanProductChart d).symm.continuous.comp (continuous_id.prodMk continuous_const)
+  ((euclideanProductChart d).symm.continuous.comp (f := fun x : E => (x, 0))
+    (continuous_id.prodMk continuous_const) :)
 
 theorem isOpen_euclideanHyperplaneSource {U : Set E'} (hU : IsOpen U) :
     IsOpen (euclideanHyperplaneSource U) :=

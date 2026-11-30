@@ -36,7 +36,8 @@ theorem continuousOn_intervalConcatenation {X : Type*} [TopologicalSpace X]
     obtain ⟨N, hN⟩ := exists_nat_gt x
     refine ⟨Iio (N : ℝ), Iio_mem_nhds hN, (finite_Iio N).subset ?_⟩
     rintro n ⟨y, hy, hyN⟩
-    exact_mod_cast hy.1.trans_lt hyN
+    have hlt : (n : ℝ) < N := hy.1.trans_lt (mem_Iio.mp hyN)
+    exact mem_Iio.mpr (Nat.cast_lt.mp hlt)
   have hcover : (⋃ n : ℕ, Icc (n : ℝ) (n + 1)) = Ici (0 : ℝ) := by
     apply Subset.antisymm
     · intro x hx
@@ -77,7 +78,7 @@ theorem ContinuousOn.exists_continuousOn_Icc_of_tendsto_atTop
     fun t ht => sub_nonneg.mpr ((one_le_inv₀ ht.1).mpr ht.2)
   have hcont : ContinuousOn h (Ioc 0 1) := by
     apply (hg.comp ?_ hmap).congr heq
-    exact (continuousOn_id.inv₀ (fun t ht => ht.1.ne')).sub continuousOn_const
+    exact (continuousOn_id.inv₀ (fun t (ht : t ∈ Ioc (0 : ℝ) 1) => ht.1.ne')).sub continuousOn_const
   have hinv : Tendsto (fun t : ℝ => t⁻¹ - 1) (𝓝[>] (0 : ℝ)) atTop := by
     simpa only [sub_eq_add_neg] using tendsto_atTop_add_const_right _ (-1 : ℝ)
         tendsto_inv_nhdsGT_zero

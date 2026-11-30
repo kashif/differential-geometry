@@ -3032,7 +3032,7 @@ theorem dimH_whitney_bad_params_lt (h6 : 6 ≤ n) (i₀ : Fin n) {Y A : Set (Fin
   · have hD : ContDiffOn ℝ 1 (fderiv ℝ G₀) Y := hG₀.fderiv_of_isOpen hY (WithTop.coe_le_coe.2 le_top)
     have hΦ : ContDiffOn ℝ 1 (fun z : (Fin 2 → ℝ) × (Fin 2 → ℝ) => fderiv ℝ G₀ z.1 z.2)
         (A ×ˢ {u | u ≠ 0}) :=
-      (hD.comp contDiffOn_fst (fun z hz => hAY hz.1)).clm_apply contDiffOn_snd
+      (hD.comp contDiffOn_fst (fun z hz => hAY (Set.mem_prod.mp hz).1)).clm_apply contDiffOn_snd
     refine lt_of_le_of_lt (dimH_mono ?_) ((key (hA.prod isOpen_ne) hΦ (contDiff_const (c := (0 : ℝ))) contDiff_snd
       (fun z hz => Or.inr hz.2)).trans_lt ?_)
     · rintro w ⟨y, hy, hni⟩
@@ -3068,8 +3068,8 @@ theorem dimH_whitney_bad_params_lt (h6 : 6 ≤ n) (i₀ : Fin n) {Y A : Set (Fin
         ((hY.preimage continuous_snd).inter (isOpen_ne_fun continuous_snd continuous_fst))
     have hΦ : ContDiffOn ℝ 1 (fun z : (Fin 2 → ℝ) × (Fin 2 → ℝ) => G₀ z.1 - G₀ z.2)
         {z : (Fin 2 → ℝ) × (Fin 2 → ℝ) | z.1 ∈ A ∧ z.2 ∈ Y ∧ z.2 ≠ z.1} :=
-      (hG1.comp contDiffOn_fst (fun z hz => hAY hz.1)).sub
-        (hG1.comp contDiffOn_snd (fun z hz => hz.2.1))
+      (hG1.comp contDiffOn_fst (fun z hz => by exact hAY hz.1)).sub
+        (hG1.comp contDiffOn_snd (fun z hz => by exact hz.2.1))
     have hc : ContDiff ℝ 1 (fun z : (Fin 2 → ℝ) × (Fin 2 → ℝ) => β z.1 - β z.2) :=
       (hβ1.comp contDiff_fst).sub (hβ1.comp contDiff_snd)
     have hc' : ContDiff ℝ 1
@@ -3106,8 +3106,8 @@ theorem dimH_whitney_bad_params_lt (h6 : 6 ≤ n) (i₀ : Fin n) {Y A : Set (Fin
       linear_combination (norm := module) heq
     · rw [dimH_iUnion]
       refine lt_of_le_of_lt (iSup_le fun i => key (hA.prod (hU i))
-        ((hG1.comp contDiffOn_fst (fun z hz => hAY hz.1)).sub
-          ((hg i).comp contDiffOn_snd (fun z hz => hz.2)))
+        ((hG1.comp contDiffOn_fst (fun z hz => by exact hAY hz.1)).sub
+          ((hg i).comp contDiffOn_snd (fun z hz => by exact hz.2)))
         (hβ1.comp contDiff_fst) ((hβ1.comp contDiff_fst).smul contDiff_fst)
         (fun z hz => Or.inl (by rw [hβA hz.1]; exact one_ne_zero))) ?_
       rw [hEd]
@@ -3142,8 +3142,8 @@ theorem whitneyAngle_spec :
   have hCDA : ∀ y : Fin 2 → ℝ, 0 < Real.sqrt (y 0 ^ 2 + y 1 ^ 2) + y 1 →
       ContDiffAt ℝ ∞ whitneyAngle y := by
     intro y hy
-    have h0 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 0) := contDiff_apply ℝ ℝ 0
-    have h1 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 1) := contDiff_apply ℝ ℝ 1
+    have h0 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 0) := contDiff_apply ℝ (fun _ => ℝ) 0
+    have h1 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 1) := contDiff_apply ℝ (fun _ => ℝ) 1
     have hs : ContDiffAt ℝ ∞ (fun y : Fin 2 → ℝ => Real.sqrt (y 0 ^ 2 + y 1 ^ 2)) y :=
       ((h0.pow 2).add (h1.pow 2)).contDiffAt.sqrt (hΩr y hy).ne'
     have hq : ContDiffAt ℝ ∞
@@ -3187,8 +3187,8 @@ theorem whitneyAngle_spec :
   have hrd : ∀ y : Fin 2 → ℝ, 0 < Real.sqrt (y 0 ^ 2 + y 1 ^ 2) + y 1 →
       DifferentiableAt ℝ (fun y : Fin 2 → ℝ => Real.sqrt (y 0 ^ 2 + y 1 ^ 2)) y := by
     intro y hy
-    have h0 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 0) := contDiff_apply ℝ ℝ 0
-    have h1 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 1) := contDiff_apply ℝ ℝ 1
+    have h0 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 0) := contDiff_apply ℝ (fun _ => ℝ) 0
+    have h1 : ContDiff ℝ ∞ (fun y : Fin 2 → ℝ => y 1) := contDiff_apply ℝ (fun _ => ℝ) 1
     exact (((h0.pow 2).add (h1.pow 2)).contDiffAt.sqrt (hΩr y hy).ne').differentiableAt
       (by simp)
   refine ⟨fun y hy => (hCDA y hy).contDiffWithinAt, ?_, ?_, hpolar, ?_, ?_⟩
@@ -3689,7 +3689,8 @@ theorem exists_cornerInterp :
         set L : ℝ := deriv Real.smoothTransition ((2 * ρ₀ - (y 0 + 1)) / ρ₀) * (-1 / ρ₀) with hL
         have hc : HasFDerivAt (fun z : Fin 2 → ℝ => lam (z 0 + 1))
             (L • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 0) y :=
-          (hlamD (y 0 + 1)).comp_hasFDerivAt y ((hasFDerivAt_apply 0 y).add_const 1)
+          (hlamD (y 0 + 1)).comp_hasFDerivAt (f := fun z : Fin 2 → ℝ => z 0 + 1) y
+            ((hasFDerivAt_apply 0 y).add_const 1)
         have hgd : HasFDerivAt g (ContinuousLinearMap.id ℝ (Fin 2 → ℝ) +
             (lam (y 0 + 1) • (fderiv ℝ P y - ContinuousLinearMap.id ℝ (Fin 2 → ℝ)) +
               (L • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) 0).smulRight
@@ -3849,7 +3850,7 @@ theorem exists_diameterReparam :
       norm_num
     · have hyΩ : Rl y ∈ Ω := hmemΩ' y hy h
       have hev : Gm =ᶠ[𝓝 y] fun z => Rl (g (Rl z)) := by
-        filter_upwards [(isOpen_lt continuous_const (continuous_apply 0)).mem_nhds h] with z hz
+        filter_upwards [(isOpen_lt (continuous_const (y := (0 : ℝ))) (continuous_apply 0)).mem_nhds h] with z hz
         exact hGpos z hz
       have hcd : ContDiffAt ℝ ∞ (fun z => Rl (g (Rl z))) y :=
         Rl.contDiff.contDiffAt.comp y ((hgAt _ hyΩ).comp y Rl.contDiff.contDiffAt)
@@ -4004,7 +4005,7 @@ theorem exists_nonvanishing_path {s : ℕ} (hs : 2 ≤ s) {t₀ t₁ δ : ℝ} (
     refine ContinuousOn.union_of_isClosed
       (ContinuousOn.union_of_isClosed ?_ ?_ isClosed_Icc isClosed_Icc) ?_
       (isClosed_Icc.union isClosed_Icc) isClosed_Icc
-    · refine (he₁.mono (fun t ht => ⟨ht.1, ht.2⟩)).congr ?_
+    · refine (he₁.mono (fun t ht => by exact ⟨ht.1, ht.2⟩)).congr ?_
       intro t ht
       simp only [ite_eq_left ht.2]
     · refine hgc.continuousOn.congr ?_
@@ -4013,7 +4014,7 @@ theorem exists_nonvanishing_path {s : ℕ} (hs : 2 ≤ s) {t₀ t₁ δ : ℝ} (
       · subst h
         simp only [le_refl, ite_true, hga]
       · simp only [ite_eq_right (not_le.mpr h), ite_eq_left ht.2]
-    · refine (he₂.mono (fun t ht => ⟨ht.1, ht.2⟩)).congr ?_
+    · refine (he₂.mono (fun t ht => by exact ⟨ht.1, ht.2⟩)).congr ?_
       intro t ht
       rcases eq_or_lt_of_le ht.1 with h | h
       · subst h
@@ -4271,14 +4272,14 @@ theorem exists_whitney_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ 
     simp [Φ, levelProj]
   have hlp : ContDiff ℝ ∞ (levelProj i₀ : (Fin n → ℝ) → Fin n → ℝ) := by
     unfold levelProj
-    exact contDiff_id.sub ((contDiff_apply ℝ ℝ i₀).smul contDiff_const)
+    exact contDiff_id.sub ((contDiff_apply ℝ (fun _ => ℝ) i₀).smul contDiff_const)
   have hL : ContDiff ℝ ∞ (fun p : (Fin 2 → ℝ) × ((Fin n → ℝ) × (Fin 2 → Fin n → ℝ)) =>
       levelProj i₀ (p.2.1 + ∑ k, p.1 k • p.2.2 k)) := by
     refine hlp.comp ?_
     refine (contDiff_fst.comp contDiff_snd).add ?_
     refine ContDiff.sum (fun k _ => ?_)
-    exact ((contDiff_apply ℝ ℝ k).comp contDiff_fst).smul
-      ((contDiff_apply ℝ (Fin n → ℝ) k).comp (contDiff_snd.comp contDiff_snd))
+    exact ((contDiff_apply ℝ (fun _ => ℝ) k).comp contDiff_fst).smul
+      ((contDiff_apply ℝ (fun _ => Fin n → ℝ) k).comp (contDiff_snd.comp contDiff_snd))
   set W' : Set (Fin 2 → ℝ) := W ∩ h ⁻¹' ψ.target with hW'_def
   have hW' : IsOpen W' := hsm.continuousOn.isOpen_inter_preimage hW ψ.open_target
   have hgd : ContDiffOn ℝ ∞ (fun y => ψ.symm (h y)) W' := by
@@ -5024,7 +5025,7 @@ theorem LevelField.eventually_flow_eq_of_chartDir (X : LevelField I f) {m : ℕ}
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hV z₀ hz₀
   have hc : (0 : ℝ) < r / 2 / (‖e‖ + 1) := by positivity
   have h1 : ∀ᶠ p : (Fin m → ℝ) × ℝ in 𝓝 (z₀, 0), dist p.1 z₀ < r / 2 :=
-    (continuous_fst.tendsto (z₀, (0 : ℝ))) (Metric.ball_mem_nhds z₀ (by positivity))
+    (continuous_fst.tendsto (z₀, (0 : ℝ))) (Metric.ball_mem_nhds z₀ (half_pos hr))
   have h2 : ∀ᶠ p : (Fin m → ℝ) × ℝ in 𝓝 (z₀, 0), dist p.2 0 < r / 2 / (‖e‖ + 1) :=
     (continuous_snd.tendsto (z₀, (0 : ℝ))) (Metric.ball_mem_nhds (0 : ℝ) hc)
   filter_upwards [h1, h2] with p hp1 hp2
@@ -6274,12 +6275,12 @@ theorem isThin_leftSphere (D : GradientLikeStrip I f a b crit) (q : M) (hq : q �
       refine contDiff_pi.2 fun j => ?_
       by_cases h1 : j.val < i.val
       · simp only [emb, h1, ↓reduceDIte]
-        exact contDiff_apply ℝ ℝ _
+        exact contDiff_apply ℝ (fun _ => ℝ) _
       · by_cases h2 : j.val = i.val
         · simp only [emb, h2, lt_self_iff_false, ↓reduceDIte]
           exact contDiff_const
         · simp only [emb, h1, h2, ↓reduceDIte]
-          exact contDiff_apply ℝ ℝ _
+          exact contDiff_apply ℝ (fun _ => ℝ) _
     refine ⟨Fin d.k × Bool, inferInstance, fun _ => univ,
       fun p t => D.flow (f q - ε - c) (d.χ (d.sphereParam ε (emb p.1 p.2 t))),
       fun _ => isOpen_univ, ?_, ?_⟩
@@ -6365,7 +6366,7 @@ theorem isThin_rightSphere (D : GradientLikeStrip I f a b crit) (p : M) (hp : p 
       have : ∑ l, w l ^ 2 < 2 * ε := hw
       linarith
     · simp only [V, h, ↓reduceDIte]
-      exact (contDiff_apply ℝ ℝ _).contDiffOn
+      exact (contDiff_apply ℝ (fun _ => ℝ) _).contDiffOn
   have hYsm : ∀ ib, ContDiffOn ℝ ∞ (Y ib) S := by
     intro ib
     refine contDiffOn_pi.2 fun t => ?_
@@ -6510,6 +6511,7 @@ structure IsWhitneyArcs (D : GradientLikeStrip I f a b crit) (c : ℝ) {p q : M}
   endB₂ : ∀ t, |t| < δ → t • b₂ ∈ U₂ ∧ γB t = φ₂ (t • b₂)
   endB₁ : ∀ t, |t - Real.pi| < δ → (Real.pi - t) • b₁ ∈ U₁ ∧ γB t = φ₁ ((Real.pi - t) • b₁)
 
+set_option maxHeartbeats 400000 in
 theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
     (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
@@ -6879,7 +6881,7 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
         ⟨hinj, hsurj⟩).toContinuousLinearEquiv, by ext1 v; rfl⟩
   have hstrict : HasStrictFDerivAt (Ψ ∘ (extChartAt I x).symm)
       (Aeq : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) (extChartAt I x x) := by
-    rw [hAeq]; exact (hΨc.contDiffAt hnx₀).hasStrictFDerivAt (by simp)
+    rw [hAeq]; exact (hΨc.contDiffAt hnx₀).hasStrictFDerivAt_fderiv (by simp)
   obtain ⟨h, hcoe, hx₀h⟩ : ∃ h : OpenPartialHomeomorph (Fin n → ℝ) (Fin n → ℝ),
       (h : (Fin n → ℝ) → (Fin n → ℝ)) = Ψ ∘ (extChartAt I x).symm ∧
         extChartAt I x x ∈ h.source :=
@@ -6984,7 +6986,7 @@ theorem exists_cornerChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
     simp only [h1, h2, ↓reduceDIte] at e1
     have h3 : coordN y (n - 1) = 0 := by unfold coordN; simp
     rw [h3] at e1
-    linarith
+    linarith only [e1]
   have hcoordR : ∀ y ∈ U1, ∀ i : Fin (D.chart p hp).k,
       D.rightCoord p hp ε (φ y) i = coordN y i := by
     intro y hy i
@@ -7423,7 +7425,7 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
         (hbD _).hasDerivAt
       have hin : HasDerivAt (fun t => (t - t₀) / ρ) (1 / ρ) t :=
         ((hasDerivAt_id t).sub_const t₀).div_const ρ
-      exact (hb.comp t hin).const_sub 1
+      exact (hb.comp (h := fun t => (t - t₀) / ρ) t hin).const_sub 1
     have hlamdb : ∀ t, |lamd t| ≤ L / ρ := by
       intro t
       simp only [hlamd_def, abs_neg, abs_mul, one_div, abs_inv, abs_of_pos hρpos]
@@ -10491,8 +10493,8 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hρc : Continuous ρ := by
     have h1 : Continuous (fun y => Real.sqrt (w y 0 ^ 2 + w y 1 ^ 2)) :=
       (((continuous_apply 0).comp hwc).pow 2 |>.add (((continuous_apply 1).comp hwc).pow 2)).sqrt
-    have h2 : Continuous lam := continuous_const.div (continuous_const.max h1)
-      (fun y => (lt_of_lt_of_le (by linarith) (le_max_left _ _)).ne')
+    have h2 : Continuous lam := (continuous_const (y := 1 + η)).div ((continuous_const (y := 1 + η)).max h1)
+      (fun y => (lt_of_lt_of_le (show (0 : ℝ) < 1 + η by linarith) (le_max_left _ _)).ne')
     exact h2.smul hwc
   have hρK : ∀ y, ρ y ∈ K := by
     intro y
@@ -10608,7 +10610,9 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {y | |y 0| < 2 ∧ |y 1| < 3} with hV₀
   have hV₀o : IsOpen V₀ := by
     refine ((hNo.sdiff hS_closed).inter ?_).inter ?_
-    · exact (isOpen_lt hnrm continuous_const).inter (isOpen_lt continuous_const (continuous_apply 1))
+    · rw [Set.setOf_and]
+      exact (isOpen_lt hnrm (continuous_const (y := (1 + η) ^ 2))).inter
+        (isOpen_lt (continuous_const (y := -η)) (continuous_apply 1))
     · exact (isOpen_lt (continuous_apply 0).abs continuous_const).inter
         (isOpen_lt (continuous_apply 1).abs continuous_const)
   have hV₀K : V₀ ⊆ K := fun y hy => ⟨hy.1.2.1.le, hy.1.2.2.le⟩
@@ -10637,11 +10641,14 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hFamlev : ∀ θ s, f (Fam θ s) = c := fun θ s => hGlev _ (hKW (hρK _))
   set U₁ : Set (ℝ × ℝ) := {q | q.2 < 1 / 16 ∨ 15 / 16 < q.2} with hU₁
   set U₂ : Set (ℝ × ℝ) := {q | 1 / 8 < q.2 ∧ q.2 < 7 / 8 ∧ Y q ∈ V₀} with hU₂
-  have hU₁o : IsOpen U₁ :=
-    (isOpen_lt continuous_snd continuous_const).union (isOpen_lt continuous_const continuous_snd)
-  have hU₂o : IsOpen U₂ :=
-    (isOpen_lt continuous_const continuous_snd).inter
-      ((isOpen_lt continuous_snd continuous_const).inter (hV₀o.preimage hYc))
+  have hU₁o : IsOpen U₁ := by
+    rw [hU₁, Set.setOf_or]
+    exact (isOpen_lt continuous_snd (continuous_const (y := (1 / 16 : ℝ)))).union
+      (isOpen_lt (continuous_const (y := (15 / 16 : ℝ))) continuous_snd)
+  have hU₂o : IsOpen U₂ := by
+    rw [hU₂, Set.setOf_and, Set.setOf_and]
+    exact (isOpen_lt (continuous_const (y := (1 / 8 : ℝ))) continuous_snd).inter
+      ((isOpen_lt continuous_snd (continuous_const (y := (7 / 8 : ℝ)))).inter (hV₀o.preimage hYc))
   have hFamU₁ : ∀ q ∈ U₁, Function.uncurry Fam q = G (ρ 0) := by
     intro q hq
     change G (ρ (h q.2 • Y q)) = G (ρ 0)
@@ -10793,8 +10800,8 @@ theorem exists_whitney_smoothing (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have he : ContMDiff 𝓘(ℝ, Fin 2 → ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
       (fun y : Fin 2 → ℝ => (y 0 / 8, (y 1 + 4) / 8)) := by
     refine ContDiff.contMDiff ?_
-    exact ((contDiff_apply ℝ ℝ (0 : Fin 2)).div_const 8).prodMk
-      (((contDiff_apply ℝ ℝ (1 : Fin 2)).add contDiff_const).div_const 8)
+    exact ((contDiff_apply ℝ (fun _ => ℝ) (0 : Fin 2)).div_const 8).prodMk
+      (((contDiff_apply ℝ (fun _ => ℝ) (1 : Fin 2)).add contDiff_const).div_const 8)
   refine ⟨univ, N', ψ₁, isOpen_univ, subset_univ _, ?_, ?_, Metric.isOpen_thickening, ?_, ?_,
     hψ₁ψ₀, ?_⟩
   · exact ((D.contMDiff_π hf c).comp (hF'sm.comp he)).contMDiffOn
@@ -12451,7 +12458,7 @@ theorem whitney_corner_frames (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       apply ModelField.posPart_ne_zero_of_lt_nf (D.chart p hp).hk (c := f p)
       have hland2 : D.landing p hq ε c ε w ∈
           (D.chart p hp).χ '' {y | morseNorm n y ≤ (D.chart p hp).R} :=
-        image_mono (fun y (hy : morseNorm n y < (D.chart p hp).R) => le_of_lt hy) hland
+        image_mono (fun y hy => by exact (Set.mem_setOf.mp hy).le) hland
       rw [← (D.chart p hp).f_eq_nf_symm hland2,
         GradientLikeStrip.f_landing hp hf hε hε hRq hc₁.le hc₂.le hU hw0']
       linarith only [hε]
@@ -13195,6 +13202,7 @@ theorem exists_whitneyFrame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
   exact levelFields_of_normalFrame hf D hp hq hkp hkq h6 hℓ hℓn hv hc₁ hc₂ Wd Fr hFc hFf hFr
     hFA hFB
 
+set_option maxHeartbeats 400000 in
 theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ℓ : ℕ} (hkp : (D.chart p hp).k = ℓ)
     (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
@@ -14054,11 +14062,12 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       · simp only [hQ1]; fun_prop
       · simp only [hQj _ _ hi]; fun_prop
     have ha0 : ∀ x : Fin (n - 1) → ℝ, ContDiffAt ℝ 1 (fun z : Fin (n - 1) → ℝ => z i0) x :=
-      fun x => (contDiff_apply ℝ ℝ i0).contDiffAt
+      fun x => (contDiff_apply ℝ (fun _ => ℝ) i0).contDiffAt
     have ha1 : ∀ x : Fin (n - 1) → ℝ, ContDiffAt ℝ 1 (fun z : Fin (n - 1) → ℝ => z i1) x :=
-      fun x => (contDiff_apply ℝ ℝ i1).contDiffAt
+      fun x => (contDiff_apply ℝ (fun _ => ℝ) i1).contDiffAt
     have hsqd : ContDiffAt ℝ 1 (fun z : Fin (n - 1) → ℝ => √(1 - z i1 ^ 2)) 0 :=
-      (contDiffAt_const.sub ((ha1 0).pow 2)).sqrt (by simp)
+      (show ContDiffAt ℝ 1 (fun z : Fin (n - 1) → ℝ => 1 - z i1 ^ 2) 0 from
+        (contDiffAt_const (c := (1 : ℝ))).sub ((ha1 0).pow 2)).sqrt (by simp)
     have hPd : ContDiffAt ℝ 1 P 0 := by
       apply contDiffAt_pi.2
       intro i
@@ -14068,7 +14077,7 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       · simp only [hP1]
         exact (contDiffAt_const.mul ((ha0 0).add hsqd)).add (contDiffAt_const.mul (ha1 0))
       · simp only [hPj _ _ hi]
-        exact (contDiff_apply ℝ ℝ i).contDiffAt
+        exact (contDiff_apply ℝ (fun _ => ℝ) i).contDiffAt
     have hQd : DifferentiableAt ℝ Q (P 0) := by
       have hw1 : ContDiffAt ℝ 1 (fun y : Fin (n - 1) → ℝ => -u₀ 1 * y i0 + u₀ 0 * y i1) (P 0) :=
         (contDiffAt_const.mul (ha0 _)).add (contDiffAt_const.mul (ha1 _))
@@ -14089,7 +14098,7 @@ theorem whitneyChart_of_frame (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradi
       · simp only [hQ1]
         exact hw1.differentiableAt one_ne_zero
       · simp only [hQj _ _ hi]
-        exact ((contDiff_apply ℝ ℝ i).contDiffAt (x := P 0) (n := 1)).differentiableAt one_ne_zero
+        exact ((contDiff_apply ℝ (fun _ => ℝ) i).contDiffAt (x := P 0) (n := 1)).differentiableAt one_ne_zero
     have hPinj : Function.Injective (fderiv ℝ P 0) := by
       have hcomp := fderiv_comp (0 : Fin (n - 1) → ℝ) hQd (hPd.differentiableAt one_ne_zero)
       have hid : Q ∘ P = id := funext hQP
@@ -14417,8 +14426,9 @@ theorem exists_whitney_filling (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : Blo
           nlinarith
     · rintro ⟨h1, h2⟩
       have hO : IsOpen {z : EuclideanSpace ℝ (Fin 2) | r / 2 < z.ofLp 1 ∧ ‖z‖ < R} := by
+        rw [Set.setOf_and]
         refine IsOpen.inter ?_ ?_
-        · exact isOpen_lt continuous_const
+        · exact isOpen_lt (continuous_const (y := r / 2))
             ((continuous_apply 1).comp (PiLp.continuous_ofLp 2 _))
         · exact isOpen_lt continuous_norm continuous_const
       refine interior_maximal ?_ hO ⟨h1, h2⟩

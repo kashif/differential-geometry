@@ -48,8 +48,21 @@ private def squareSwapParam :
     have hd : Continuous (fun p : unitInterval × (Fin 2 → unitInterval) => squareSwapDenom p.1) := by
       dsimp [squareSwapDenom]
       fun_prop
-    fin_cases i <;> dsimp [squareSwapRaw] <;>
-      exact Continuous.div (by fun_prop) hd (fun p => ne_of_gt (squareSwapDenom_pos p.1))
+    have hr : Continuous (fun p : unitInterval × (Fin 2 → unitInterval) => (p.1 : ℝ)) :=
+      continuous_subtype_val.comp continuous_fst
+    have hv (j : Fin 2) : Continuous (fun p : unitInterval × (Fin 2 → unitInterval) => (p.2 j : ℝ)) :=
+      continuous_subtype_val.comp ((continuous_apply j).comp continuous_snd)
+    fin_cases i
+    · dsimp only [squareSwapRaw, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one]
+      exact ((((continuous_const (y := (1 : ℝ))).sub hr).mul
+          (((continuous_const (y := (2 : ℝ))).mul (hv 1)).sub (continuous_const (y := (1 : ℝ))))).sub
+        (hr.mul (((continuous_const (y := (2 : ℝ))).mul (hv 0)).sub
+          (continuous_const (y := (1 : ℝ)))))).div hd (fun p => ne_of_gt (squareSwapDenom_pos p.1))
+    · dsimp only [squareSwapRaw, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one]
+      exact ((((continuous_const (y := (1 : ℝ))).sub hr).mul
+          (((continuous_const (y := (2 : ℝ))).mul (hv 0)).sub (continuous_const (y := (1 : ℝ))))).add
+        (hr.mul (((continuous_const (y := (2 : ℝ))).mul (hv 1)).sub
+          (continuous_const (y := (1 : ℝ)))))).div hd (fun p => ne_of_gt (squareSwapDenom_pos p.1))
 
 private theorem convex_combo_strict (r : unitInterval) (a b : ℝ)
     (ha : -1 < a ∧ a < 1) (hb : -1 < b ∧ b < 1) :

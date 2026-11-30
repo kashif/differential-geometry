@@ -16,7 +16,7 @@ def oneHandleCollar (a : ℝ) : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
 def oneHandleInterior (a : ℝ) : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   {p | (‖p.1‖ < 1 ∧ |p.2| < 1 + a) ∨ (‖p.1‖ < 3 / 2 ∧ 1 < |p.2| ∧ |p.2| < 1 + a)}
 
-def oneHandleCornerDomain (a : ℝ) : Set (ℝ × ℝ) :=
+noncomputable def oneHandleCornerDomain (a : ℝ) : Set (ℝ × ℝ) :=
   Ioo (-(3 / 4)) (a / 2) ×ˢ Ioo (-(1 / 4)) (1 / 4)
 
 noncomputable def oneHandleBottomL (q : ℝ × ℝ) : ℝ × ℝ := ((-1 - q.2) / 2, (1 - q.1) / 2)
@@ -30,11 +30,11 @@ def oneHandleTopLinv (q : ℝ × ℝ) : ℝ × ℝ := (1 - 2 * q.2, 1 + 2 * q.1)
 noncomputable def oneHandleRimIndex (p : EuclideanSpace ℝ (Fin 2) × ℝ) : Fin 3 :=
   if p.2 < 0 then 1 else 2
 
-def oneHandleChartSource (a : ℝ) : Fin 3 → Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
+noncomputable def oneHandleChartSource (a : ℝ) : Fin 3 → Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   ![oneHandleInterior a, cornerModelSource oneHandleBottomL (oneHandleCornerDomain a),
     cornerModelSource oneHandleTopL (oneHandleCornerDomain a)]
 
-def oneHandleChartTarget (a : ℝ) : Fin 3 → Set (EuclideanHalfSpace 3) :=
+noncomputable def oneHandleChartTarget (a : ℝ) : Fin 3 → Set (EuclideanHalfSpace 3) :=
   ![slabChartTarget 1 2 (oneHandleInterior a), cornerModelTarget (oneHandleCornerDomain a),
     cornerModelTarget (oneHandleCornerDomain a)]
 
@@ -180,7 +180,9 @@ theorem isOpen_oneHandleChartSource (a : ℝ) (j : Fin 3) : IsOpen (oneHandleCha
   have hs : Continuous (fun p : EuclideanSpace ℝ (Fin 2) × ℝ => |p.2|) :=
     continuous_abs.comp continuous_snd
   fin_cases j
-  · exact ((isOpen_lt hn continuous_const).inter (isOpen_lt hs continuous_const)).union
+  · show IsOpen (oneHandleInterior a)
+    simp only [oneHandleInterior, Set.setOf_or, Set.setOf_and]
+    exact ((isOpen_lt hn continuous_const).inter (isOpen_lt hs continuous_const)).union
       ((isOpen_lt hn continuous_const).inter
         ((isOpen_lt continuous_const hs).inter (isOpen_lt hs continuous_const)))
   · exact isOpen_cornerModelSource contDiff_oneHandleBottomL.continuous

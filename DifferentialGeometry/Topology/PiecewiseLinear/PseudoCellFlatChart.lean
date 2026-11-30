@@ -274,6 +274,7 @@ theorem IsPseudoCell.exists_flatChart {Ec Eint Ebd : Set E3} {P : E3}
     have c1 : Continuous fun z : ℝ × ℝ × ℝ => z.1 := continuous_fst
     have c2 : Continuous fun z : ℝ × ℝ × ℝ => z.2.1 := continuous_fst.comp continuous_snd
     have c3 : Continuous fun z : ℝ × ℝ × ℝ => z.2.2 := continuous_snd.comp continuous_snd
+    simp only [hModef, Set.setOf_and]
     exact (isOpen_lt continuous_const c1).inter ((isOpen_lt continuous_const c2).inter
       ((isOpen_lt (c1.add c2) continuous_const).inter ((isOpen_lt continuous_const c3).inter
         (isOpen_lt c3 continuous_const))))

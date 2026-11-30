@@ -25,8 +25,9 @@ abbrev OuterSeam : Type := {x : EuclideanSpace ℝ (Fin 3) // 1 ≤ ‖x‖ ∧ 
 
 abbrev InnerSeam : Type := {x : EuclideanSpace ℝ (Fin 3) // (1/2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1}
 
-theorem isOpen_seamShell : IsOpen SeamShell :=
-  (isOpen_lt continuous_const continuous_norm).inter
+theorem isOpen_seamShell : IsOpen SeamShell := by
+  rw [SeamShell, Set.setOf_and]
+  exact (isOpen_lt continuous_const continuous_norm).inter
     (isOpen_lt continuous_norm continuous_const)
 
 def unitVec (x : EuclideanSpace ℝ (Fin 3)) (hx : x ≠ 0) :

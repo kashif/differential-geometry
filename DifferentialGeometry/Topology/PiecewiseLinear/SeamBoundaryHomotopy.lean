@@ -174,11 +174,12 @@ theorem exists_lift_homotopic_of_crossSeamBoundary
     · have hinner : ContinuousOn (fun z : unitInterval × Θ => ((z.1 : ℝ), co z.2))
           (univ ×ˢ Ω₁) :=
         ((continuous_subtype_val.comp continuous_fst).continuousOn).prodMk
-          (hco.comp continuous_snd.continuousOn fun z hz => hz.2)
+          (hco.comp continuous_snd.continuousOn fun z hz => (Set.mem_prod.mp hz).2)
       have hmodel : ContinuousOn
           (fun z : unitInterval × Θ => crossSeamResolveHomotopy (z.1 : ℝ) (co z.2))
           (univ ×ˢ Ω₁) :=
-        continuous_crossSeamResolveHomotopy.comp_continuousOn hinner
+        continuous_crossSeamResolveHomotopy.comp_continuousOn
+          (f := fun z : unitInterval × Θ => ((z.1 : ℝ), co z.2)) hinner
       have hcomp : ContinuousOn
           (fun z : unitInterval × Θ => chart (crossSeamResolveHomotopy (z.1 : ℝ) (co z.2)))
           (univ ×ˢ Ω₁) :=

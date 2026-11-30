@@ -98,7 +98,8 @@ theorem abs_snd_lt_one_of_cylinderSide (σ : cylinderSide ≃ₜ cylinderSide) (
     if h : cylinderSideOfPlane x ∈ cylinderSide then cylinderSidePlane (σ ⟨_, h⟩).val else x
   let U : Set (EuclideanSpace ℝ (Fin 2)) := {x | 1 < ‖x‖ ∧ ‖x‖ < 3}
   have hU : IsOpen U :=
-    (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
+    (isOpen_lt (continuous_const (y := (1 : ℝ))) continuous_norm).inter
+      (isOpen_lt continuous_norm (continuous_const (y := (3 : ℝ))))
   have hmem : ∀ x ∈ U, cylinderSideOfPlane x ∈ cylinderSide :=
     fun x hx => cylinderSideOfPlane_mem hx.1.le hx.2.le
   have hGU : ∀ x (hx : x ∈ U), G x = cylinderSidePlane (σ ⟨_, hmem x hx⟩).val :=

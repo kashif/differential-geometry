@@ -27,7 +27,7 @@ theorem Section34CutFrame.cutLe_iff_source_subset
       section34Dim l = d → ∀ m, src m ⊆ src l → Section34CutLe m l := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
         intro l hld m hml
         by_cases h : m = l
         · subst m

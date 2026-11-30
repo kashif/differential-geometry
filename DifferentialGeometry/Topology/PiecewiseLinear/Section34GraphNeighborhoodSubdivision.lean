@@ -55,7 +55,9 @@ theorem isClosed_graphSkeletonSpace_subtype [T2Space M]
 theorem isOpen_sdiff_graphSkeletonSpace [T2Space M]
     (hU : IsOpen U) (𝒦 : LocallyFinitePLPieceIn Ea 3 M U) :
     IsOpen (U \ graphSkeletonSpace 𝒦) := by
-  exact hU.inter_preimage_val_iff.mp (isClosed_graphSkeletonSpace_subtype 𝒦).isOpen_compl
+  exact hU.inter_preimage_val_iff.mp
+    (Set.preimage_compl ▸ (isClosed_graphSkeletonSpace_subtype 𝒦).isOpen_compl :
+      IsOpen (Subtype.val ⁻¹' (graphSkeletonSpace 𝒦)ᶜ : Set U))
 
 theorem exists_graph_subdivision_with_finite_carrier_assignment
     [FiniteDimensional ℝ Ea] [T2Space M] {ι : Type*} {W : Set M}

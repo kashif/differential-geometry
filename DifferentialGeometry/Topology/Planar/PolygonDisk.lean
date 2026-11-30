@@ -30,7 +30,7 @@ private theorem PrePolygon.exists_diffeomorph_corner_replacement_of_triangle_mes
               {x | 0 ≤ σ i * ((e i x) 1 - Real.smoothMax (ε i) ((e i x) 0) 0)} := by
   classical
   induction hcard : M.triangles.card using Nat.strong_induction_on generalizing M m with
-  | h N ih =>
+  | ind N ih =>
     dsimp only
     intro e U r σ ε R hnorm hU hσ hε hR hKU hdisj hside
     obtain ⟨x, hx⟩ := P.isSeparating_carrier.isConnected_inside.nonempty

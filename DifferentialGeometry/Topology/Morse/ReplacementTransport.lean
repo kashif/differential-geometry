@@ -68,6 +68,7 @@ theorem chartHessianAt_comp_diffeomorph_replacement_eq
   obtain ⟨a, ha⟩ := exists_eventuallyEq_add_const_comp_diffeomorph_replacement
     Φ hD hfix hΦnear hshift hx
   exact DifferentialGeometry.Morse.chartHessianAt_eq_of_eventuallyEq_add_const
-    (I := I) BoundarylessManifold.isInteriorPoint ha
+    (I := I) (f := fun y => h (f y)) (g := fun y => h (Φ (f y)))
+    BoundarylessManifold.isInteriorPoint ha
 
 end DifferentialGeometry.Topology.Morse

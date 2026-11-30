@@ -305,7 +305,8 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
     simpa [Function.comp_def, hydef] using this
   have hP0 : ∀ᶠ t : ℝ in 𝓝 0, 0 < outerCofactor K (-(3 / 2)) (y t) η₁ (σ.cofOne (γ t)) := by
     filter_upwards [hev] with t ht
-    exact outerCofactor_pos hK (Or.inr rfl) ht.1 (σ.etaOne_pos hz.1) (σ.cofOne_pos ht)
+    exact outerCofactor_pos (b := -(3 / 2)) (y := y t) (η := η₁) (q := σ.cofOne (γ t))
+      hK (Or.inr rfl) ht.1 (σ.etaOne_pos hz.1) (σ.cofOne_pos ht)
   have hH : ∀ᶠ t : ℝ in 𝓝 0, ((A₀ + (3 / 2 + coneProfile K (y t))) ^ 2 - (0 - -(3 / 2)) ^ 2) *
       ((0 - -(3 / 2)) ^ 2 - (A₀ - (3 / 2 + coneProfile K (y t))) ^ 2) =
       σ.wallOne (γ t) ^ 2 * outerCofactor K (-(3 / 2)) (y t) η₁ (σ.cofOne (γ t)) := by
@@ -452,6 +453,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
   have hκneg : κ < 0 := by
     have : 0 < e 0 := by rw [he0]; exact cuspZeroHeight_pos hz.1
     have : 0 < 4 * K * e 0 / (e 0 ^ 2 + K) ^ 2 := by positivity
+    rw [hκ]
     exact mul_neg_of_pos_of_neg this hκ₀neg
   have hB : HasDerivAt (fun t => coneProfile K (e t)) (σ.wallTwo (γ 0) * κ) 0 := by
     refine ((hasDerivAt_coneProfile hK (e 0)).comp 0 he').congr_deriv ?_

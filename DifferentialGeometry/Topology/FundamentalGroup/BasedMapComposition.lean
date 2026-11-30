@@ -12,9 +12,11 @@ theorem fundamentalGroup_mapOfEq_comp (f : C(X, Y)) (g : C(Y, Z))
     {x : X} {y : Y} {z : Z} (hf : f x = y) (hg : g y = z) :
     FundamentalGroup.mapOfEq (g.comp f) ((congrArg g hf).trans hg) =
       (FundamentalGroup.mapOfEq g hg).comp (FundamentalGroup.mapOfEq f hf) := by
-  ext a
+  apply MonoidHom.ext
+  rintro ⟨a⟩
   induction a using Path.Homotopic.Quotient.ind with
   | mk p =>
+    apply CategoryTheory.End.ext
     simp only [MonoidHom.comp_apply, FundamentalGroup.mapOfEq_apply,
       ← Path.Homotopic.Quotient.mk_map, ← Path.Homotopic.Quotient.mk_cast]
     apply congrArg Path.Homotopic.Quotient.mk
@@ -27,10 +29,11 @@ theorem fundamentalGroup_mapOfEq_prodMk (f : C(X, Y)) (g : C(X, Z))
     fundamentalGroupProdEquiv y z
       (FundamentalGroup.mapOfEq (f.prodMk g) (show (f.prodMk g) x = (y, z) from Prod.ext hf hg) a) =
         (FundamentalGroup.mapOfEq f hf a, FundamentalGroup.mapOfEq g hg a) := by
+  obtain ⟨a⟩ := a
   induction a using Path.Homotopic.Quotient.ind with
   | mk p =>
     rw [fundamentalGroupProdEquiv_apply]
-    apply Prod.ext <;>
+    apply Prod.ext <;> apply CategoryTheory.End.ext <;>
       simp only [Path.Homotopic.projLeft, Path.Homotopic.projRight,
         FundamentalGroup.mapOfEq_apply, ← Path.Homotopic.Quotient.mk_map,
         ← Path.Homotopic.Quotient.mk_cast] <;>

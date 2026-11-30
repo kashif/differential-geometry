@@ -228,7 +228,7 @@ theorem exists_pierced_prism_ball_pair {E : Type*} [NormedAddCommGroup E]
   · have hcont : Continuous g := continuousOn_univ.mp hg.continuousOn
     have hAo : IsOpen {y : E × ℝ | y.1 ∈ interior P ∧ -1 < y.2 ∧ y.2 < g y.1} :=
       (isOpen_interior.preimage continuous_fst).inter
-        ((isOpen_lt continuous_const continuous_snd).inter
+        ((isOpen_lt (continuous_const (y := (-1 : ℝ))) continuous_snd).inter
           (isOpen_lt continuous_snd (hcont.comp continuous_fst)))
     have hBo : IsOpen {y : E × ℝ | y.1 ∈ interior P ∧ -g y.1 < y.2 ∧ y.2 < 1} :=
       (isOpen_interior.preimage continuous_fst).inter

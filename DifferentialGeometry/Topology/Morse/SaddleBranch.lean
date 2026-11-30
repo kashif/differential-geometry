@@ -61,7 +61,7 @@ private theorem compactSupportFlow_eq_radial_curve
   have heq : EqOn (fun t => Diffeomorph.compactSupportFlow w hw hwc t (χ a))
       (fun t => χ (c t)) (Iio δ) := by
     apply isMIntegralCurveOn_eqOn_of_contMDiff_boundaryless isOpen_Iio
-      (convex_Iio δ).isPreconnected hδ (hw.of_le (by simp))
+      (convex_Iio δ).isPreconnected (show (0 : ℝ) ∈ Iio δ from hδ) (hw.of_le (by simp))
       ((Diffeomorph.isMIntegralCurve_compactSupportFlow w hw hwc (χ a)).isMIntegralCurveOn _)
       hcurve
     have hz : Diffeomorph.compactSupportFlow w hw hwc 0 (χ a) = χ a :=

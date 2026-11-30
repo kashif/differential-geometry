@@ -69,11 +69,12 @@ theorem contDiffOn_parameterFamilyInCoordinates :
       _root_.VectorField.mpullback 𝓘(ℝ, E) I c.symm V q.2 +
         ∑ i, q.1 i • _root_.VectorField.mpullback 𝓘(ℝ, E) I c.symm (A i) q.2)
       (univ ×ˢ c.target) := by
-    apply (hv.comp contDiff_snd.contDiffOn (fun _ h => h.2)).add
+    apply (hv.comp contDiff_snd.contDiffOn (fun _ (h : _ ∈ univ ×ˢ c.target) => h.2)).add
     apply ContDiffOn.sum
     intro i _
     exact (((ContinuousLinearMap.proj i : (ι → ℝ) →L[ℝ] ℝ).contDiff.comp
-      contDiff_fst).contDiffOn).smul ((ha i).comp contDiff_snd.contDiffOn (fun _ h => h.2))
+      contDiff_fst).contDiffOn).smul
+      ((ha i).comp contDiff_snd.contDiffOn (fun _ (h : _ ∈ univ ×ˢ c.target) => h.2))
   exact hs.congr (fun q _ => parameterFamilyInCoordinates_apply c V A q.1 q.2)
 
 theorem fderiv_parameterFamilyInCoordinates_comp_inl (p : ι → ℝ) {y : E}

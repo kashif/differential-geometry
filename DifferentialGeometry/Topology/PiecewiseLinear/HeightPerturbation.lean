@@ -30,7 +30,7 @@ theorem linearMap_lt_on_convexHull_sdiff_singleton
       -, rfl⟩
   · exact (hxp h).elim
   · rw [map_add, map_smul, map_sub, smul_eq_mul]
-    have hpos := mul_pos hs (sub_pos.mpr (hconv hz))
+    have hpos : 0 < s * (ℓ z - ℓ p) := mul_pos hs (sub_pos.mpr (hconv hz))
     linarith
 
 theorem eventually_preserves_strict_order

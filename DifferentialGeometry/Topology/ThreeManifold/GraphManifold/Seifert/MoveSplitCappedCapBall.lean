@@ -206,7 +206,8 @@ theorem exists_capBall_twisted (b : T.Boundary) :
           · exact hcap y hy hy1
           · exact hΦout y (not_le.mp hy1)
         · exact Filter.eventuallyEq_of_mem
-            ((isOpen_lt continuous_const continuous_norm).mem_nhds h1) fun y hy => hΦout y hy
+            ((isOpen_lt (continuous_const (y := (1 : ℝ))) continuous_norm).mem_nhds h1)
+              fun y hy => hΦout y hy
       exact IsLocalDiffeomorphAt.of_eventuallyEq heqΦ (P.isLocalDiffeomorphAt _ _ ∞ hxP)
   · intro x hx y hy hxy
     have hx' : ‖x‖ < 1 + e.radius := mem_ball_zero_iff.mp hx

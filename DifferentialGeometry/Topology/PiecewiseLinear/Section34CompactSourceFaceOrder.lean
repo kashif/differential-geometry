@@ -80,7 +80,7 @@ theorem cut_order_of_source_subset
       section34BoundedDim l = d → ∀ m, src m ⊆ src l → Section34CompactCutLe m l := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
         intro l hld m hml
         by_cases h : m = l
         · subst m

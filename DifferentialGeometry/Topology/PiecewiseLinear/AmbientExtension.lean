@@ -238,7 +238,7 @@ theorem IsPLHomeomorphOn.exists_extension_on_polyhedron [FiniteDimensional ℝ E
   have hfront : C ∩ Q ⊆ frontier C := by
     rintro x ⟨hxC, hxQ⟩
     rw [frontier_eq_closure_inter_closure]
-    exact ⟨subset_closure hxC, closure_mono (fun _ hx => hx.2) hxQ⟩
+    exact ⟨subset_closure hxC, closure_mono (s := M \ C) (fun _ hx => hx.2) hxQ⟩
   have hfixQ : EqOn f id (C ∩ Q) := fun _ hx => hfix ⟨hfront hx, hQU hx.2⟩
   have hQId : IsPLHomeomorphOn (id : E → E) Q Q :=
     isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hQ

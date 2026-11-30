@@ -53,12 +53,14 @@ theorem exists_signedStrip_partialDiffeomorph
       q ∈ f.source ∧ ∀ p ∈ f.source, f p = (p.val.1, 1 - p.val.2.val / a) := by
   obtain ⟨d, hd, _⟩ := exists_iccInteriorStrip_diffeomorph (B := B) J ∞ (a := (0 : ℝ)) (b := ε)
   let U : Opens (B × Icc (0 : ℝ) ε) :=
-    ⟨{p | 0 < p.2.val ∧ p.2.val < ε},
-      (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
+    ⟨{p | 0 < p.2.val ∧ p.2.val < ε}, by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
         (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)⟩
   let V : Opens (B × ℝ) :=
-    ⟨{p | 0 < p.2 ∧ p.2 < ε},
-      (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
+    ⟨{p | 0 < p.2 ∧ p.2 < ε}, by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
   let s := openSubtypePartialDiffeomorph (J.prod (𝓡∂ 1)) S ⟨q⟩
   let u := openSubtypePartialDiffeomorph (J.prod (𝓡∂ 1)) U ⟨⟨q.val, hq⟩⟩
   let v := openSubtypePartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) V ⟨d ⟨q.val, hq⟩⟩

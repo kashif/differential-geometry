@@ -35,7 +35,7 @@ theorem exists_disjoint_piercing_marker_routes {E : Type*} [TopologicalSpace E]
     refine interior_maximal ?_ ?_
     · exact fun _ hy => ⟨interior_subset hy.1, hy.2.1.le, hy.2.2.le⟩
     exact (isOpen_interior.preimage continuous_fst).inter
-      ((isOpen_lt continuous_const continuous_snd).inter
+      ((isOpen_lt (continuous_const (y := (-1 : ℝ))) continuous_snd).inter
         (isOpen_lt continuous_snd (hg.comp continuous_fst)))
   have hBi : {y : E × ℝ | y.1 ∈ interior P ∧ -g y.1 < y.2 ∧ y.2 < 1} ⊆
       interior {y : E × ℝ | y.1 ∈ P ∧ -g y.1 ≤ y.2 ∧ y.2 ≤ 1} := by

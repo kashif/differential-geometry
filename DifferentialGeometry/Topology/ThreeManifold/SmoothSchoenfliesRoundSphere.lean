@@ -24,7 +24,7 @@ theorem exists_diffeomorph_image_sphereTwo_subtype :
   refine ⟨Diffeomorph.refl 𝓘(ℝ, ℝ³) ℝ³ ∞, ?_⟩
   rw [Diffeomorph.coe_refl, Set.image_id, Subtype.range_coe]
 
-private abbrev closedBallComplement : TopologicalSpace.Opens ℝ³ :=
+private noncomputable abbrev closedBallComplement : TopologicalSpace.Opens ℝ³ :=
   ⟨(closedBall (0 : ℝ³) 1)ᶜ, isClosed_closedBall.isOpen_compl⟩
 
 private abbrev aboveOne : TopologicalSpace.Opens ℝ :=

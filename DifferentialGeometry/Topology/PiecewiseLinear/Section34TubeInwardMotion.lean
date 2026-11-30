@@ -35,7 +35,8 @@ theorem IsCombinatorialManifoldWithBoundary.exists_inward_homeomorph
   have hBW : frontier A.space ⊆ interior W := by
     obtain ⟨V, hV, hBV, hVW⟩ := mem_nhdsSetWithin.mp hn
     exact fun x hx => interior_maximal
-      (fun y hy => hVW ⟨hy.1, interior_subset hy.2⟩)
+      (fun y hy => hVW ⟨((Set.mem_inter_iff _ _ _).mp hy).1,
+        interior_subset ((Set.mem_inter_iff _ _ _).mp hy).2⟩)
       (hV.inter isOpen_interior) ⟨hBV hx, hBK hx⟩
   obtain ⟨φ, hφ, hfix, hmap, hpush, hboundary⟩ :=
     hρ.exists_bicollar_inward_preserving_region hBpoly hW (isPolyhedron_space K)

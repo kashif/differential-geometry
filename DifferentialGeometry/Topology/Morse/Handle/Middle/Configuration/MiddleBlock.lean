@@ -410,8 +410,8 @@ private theorem stageInvIdx.step (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D₀ :
     refine image_mono fun y (hy : morseNorm n y < _) => show morseNorm n y < _ from
       lt_of_lt_of_le hy ?_
     by_cases h : q = p
-    · subst h; rw [hr₀'p]; exact hle'
-    · rw [hr₀'ne q hq h]
+    · subst h; exact (le_of_eq hr₀'p).trans hle'
+    · exact (hr₀'ne q hq h).le
   have hrm'p : D'.rm p hp ^ 2 = 32 * ε := by rw [hrm', hDt_rmp]
   have hrm'ne : ∀ q hq, q ≠ p → D'.rm q hq = D.rm q hq := fun q hq h => by
     rw [hrm', hDt_rm q hq h]
@@ -428,8 +428,8 @@ private theorem stageInvIdx.step (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D₀ :
   · rw [hR']; exact (hD1 q hq).2.2.1
   · rw [hR'']; exact (hD1 q hq).2.2.2
   · by_cases h : q = p
-    · subst h; rw [hr₀'p]; exact hle'.trans (hD2 q hq)
-    · rw [hr₀'ne q hq h]; exact hD2 q hq
+    · subst h; exact ((le_of_eq hr₀'p).trans hle').trans (hD2 q hq)
+    · exact (hr₀'ne q hq h).trans_le (hD2 q hq)
   · rcases Finset.mem_insert.1 hqS with rfl | hqS
     · exact hrm'p
     · have h : q ≠ p := fun h => hpS (h ▸ hqS)
@@ -882,7 +882,8 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       have hp'i : morseIndex I f p' = morseIndex I f q' := by
         rw [hmid p' hp' m₀ hm₀ q' hq' hfm hfq' hm₀i, hm₀i]
       have hp'A : p' ∈ A := Finset.mem_filter.2 ⟨hp', hp'i, by linarith [hm₀max q hqA], hfq', s,
-        hs.1, hp', image_mono (fun z (hz : morseNorm n z < _) => show morseNorm n z < ρ by
+        hs.1, hp', image_mono (fun z (hz : z ∈ {z | morseNorm n z < (E.chart p' hp').r₀}) => show morseNorm n z < ρ by
+          have hz : morseNorm n z < (E.chart p' hp').r₀ := hz
           rw [hE2 p' hp'] at hz; linarith) hmem'⟩
       exact absurd (hm₀max p' hp'A) (not_le.2 hfm)
     · have : 2 * ρ / 2 = ρ := by ring
@@ -933,10 +934,10 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       have h1 := GradientLikeStrip.flow_mem_of_negPart_eq_zero (D := E) hq hyrm hu0' ht
       have h2 : E.flow (-t) ((E.chart q hq).χ y) ∈
           (E.chart q hq).χ '' Metric.ball 0 (E.chart q hq).R' :=
-        image_mono (fun z hz => (E.chart q hq).mem_ball_of_le (hz.1.trans hyR)) h1
+        image_mono (fun z hz => by exact (E.chart q hq).mem_ball_of_le (hz.1.trans hyR)) h1
       have h3 : E.flow (-t) ((E.chart q hq).χ y) ∈
           (E.chart p hp).χ '' Metric.ball 0 (E.chart p hp).R' :=
-        image_mono (fun z (hz : morseNorm n z < ρ) =>
+        image_mono (fun z (hz : z ∈ {z | morseNorm n z < ρ}) =>
           (E.chart p hp).mem_ball_of_le (hz.le.trans hρR')) hx
       exact Set.disjoint_left.1 (E.disjoint q hq p hp (Ne.symm hpq)) h2 h3
     obtain ⟨t₁, ht₁, hft₁, hstay, hprod⟩ :=
@@ -1572,7 +1573,7 @@ theorem sardMap_twisted_of_small (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hSsub : {z : Fin n → ℝ | morseNorm n z ^ 2 ≤ 2 * η + 2 * 0 ^ 2} ⊆
         {z | morseNorm n z < D.rm q hq} := fun z hz => by
       have hz' : morseNorm n z ^ 2 ≤ 2 * η + 2 * 0 ^ 2 := hz
-      exact lt_of_pow_lt_pow_left₀ 2 hrm0.le (by linarith)
+      exact lt_of_pow_lt_pow_left₀ 2 hrm0.le (show morseNorm n z ^ 2 < D.rm q hq ^ 2 by linarith)
     have hODE : ∀ s ∈ Icc 0 t, D.flow s ((D.chart q hq).χ ((D.chart q hq).sphereParam ε w)) ∈
         (D.chart q hq).χ '' {z | morseNorm n z < D.rm q hq} :=
       fun s hs => image_mono hSsub (hstay s hs)
@@ -1943,7 +1944,7 @@ theorem sardMap_twisted_zero (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     refine image_mono (fun z hz => ?_) (hstay s ⟨hs.1, hs.2.trans ht'ge⟩)
     have hz' : morseNorm n z ^ 2 ≤ 2 * η + 2 * ‖posPart (D.chart q hq).hk y‖ ^ 2 := hz
     rw [hyv, norm_zero] at hz'
-    exact lt_of_pow_lt_pow_left₀ 2 hrmq.le (by linarith)
+    exact lt_of_pow_lt_pow_left₀ 2 hrmq.le (show morseNorm n z ^ 2 < D.rm q hq ^ 2 by linarith)
   have hyrm : morseNorm n y < D.rm q hq := by
     apply lt_of_pow_lt_pow_left₀ 2 hrmq.le
     rw [(D.chart q hq).morseNorm_sq_of_mem_leftModelSphere hyS]
@@ -1961,7 +1962,7 @@ theorem sardMap_twisted_zero (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hxO : D.flow (η - ε) x ∈ (D.chart q hq).χ '' {z | morseNorm n z < D.rm q hq} :=
     hball _ right_mem_uIcc
   have hxle : D.flow (η - ε) x ∈ (D.chart q hq).χ '' {z | morseNorm n z ≤ (D.chart q hq).R} :=
-    image_mono (fun z (hz : morseNorm n z < D.rm q hq) => hz.le.trans (D.hrm q hq).2) hxO
+    image_mono (fun z (hz : z ∈ {z | morseNorm n z < D.rm q hq}) => show morseNorm n z ≤ _ from hz.le.trans (D.hrm q hq).2) hxO
   have hnf : morseNormalForm (D.chart q hq).hk (f q)
       (recombine (D.chart q hq).hk (l • negPart (D.chart q hq).hk y) (l⁻¹ • posPart (D.chart q hq).hk y)) = f q - η := by
     rw [← hscale, ← (D.chart q hq).f_eq_nf_symm hxle, hlevq]

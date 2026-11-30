@@ -148,7 +148,7 @@ theorem exists_preconnected_nhds_of_faces_FCP {S : Set B} {c : B} {U : Set B} (h
   obtain ⟨G, hGd, hGeq, hGs⟩ := exists_chart_face_map_FCP hU hcU L φ hφ hsurj
   let ψ := extChartAt (𝓡 2) c
   have hstrict : HasStrictFDerivAt G (fderiv ℝ G (ψ c)) (ψ c) :=
-    ContDiffAt.hasStrictFDerivAt hGd (by simp)
+    hGd.hasStrictFDerivAt_fderiv (by simp)
   have hrange : (fderiv ℝ G (ψ c)).range = ⊤ := LinearMap.range_eq_top.mpr hGs
   have hker : (fderiv ℝ G (ψ c)).ker.ClosedComplemented :=
     ContinuousLinearMap.ker_closedComplemented_of_finiteDimensional_range _

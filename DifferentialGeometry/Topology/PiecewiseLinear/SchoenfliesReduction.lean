@@ -24,7 +24,7 @@ theorem isSimplyEmbedded_of_heightIndex_zero_case (I : SchoenfliesInput)
         heightIndex K.space ℓ = n → IsSimplyEmbedded K.space := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro K hKfin hK ℓ hℓ hinj hindex
       let _ : Finite K.faces := hKfin
       by_cases hz : heightIndex K.space ℓ = 0

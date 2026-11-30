@@ -149,7 +149,8 @@ lemma capRadius_surjOn : SurjOn capRadius (Ici 1) (Ioc 0 1) := by
       linarith
     linarith
   have hcont : ContinuousOn capRadius (Icc (1 : ℝ) (max (7 / 4) (C / y + 1))) :=
-    contDiffOn_capRadius.continuousOn.mono fun x hx => lt_of_lt_of_le (by norm_num) hx.1
+    contDiffOn_capRadius.continuousOn.mono fun x hx =>
+      (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1) hx.1 : (0 : ℝ) < x)
   have hmem : y ∈ Icc (capRadius (max (7 / 4) (C / y + 1))) (capRadius 1) :=
     ⟨le_of_lt hsmall, by rw [capRadius_one]; exact hy.2⟩
   have hsub : y ∈ capRadius '' Icc (1 : ℝ) (max (7 / 4) (C / y + 1)) :=

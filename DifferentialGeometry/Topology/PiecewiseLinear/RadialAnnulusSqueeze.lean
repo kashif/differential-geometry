@@ -93,8 +93,7 @@ theorem exists_radialBandPush_const_family {α β p q : ℝ} (hα : 0 < α) (hα
       · nlinarith [mul_pos hm0 (sub_pos.mpr hqβ), mul_nonneg (sub_nonneg.mpr h1)
           (sub_pos.mpr hpβ).le]
   obtain ⟨σ, hσc, hσi, hσeq⟩ := exists_radialBandPush_family hα (P := P) (Q := Q)
-    continuous_const (continuous_const.add ((continuous_const.max (continuous_const.min
-      continuous_fst)).mul continuous_const)) (fun _ => ⟨hαp, hpβ⟩) hQ
+    continuous_const (by fun_prop) (fun _ => ⟨hαp, hpβ⟩) hQ
   refine ⟨σ, hσc, hσi, ?_, fun t x hx => ?_, fun x => ?_⟩
   · refine Homeomorph.ext fun x => ?_
     rw [(hσeq 0 x).1]

@@ -25,8 +25,9 @@ private theorem exists_contDiffOn_saddle_band_profile_graph
   let U : Set (ℝ × ℝ) := {z | 0 < β z.1 ∧ s + c - β z.1 * A a < q z ∧ q z < s + c}
   have hq : ContDiff ℝ ∞ q := by fun_prop
   have hU : IsOpen U :=
-    (isOpen_lt continuous_const (hβ.continuous.comp continuous_fst)).inter
-      ((isOpen_lt (by fun_prop) hq.continuous).inter (isOpen_lt hq.continuous continuous_const))
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) (hβ.continuous.comp continuous_fst)).inter
+      ((isOpen_lt (by fun_prop : Continuous fun z : ℝ × ℝ => s + c - β z.1 * A a) hq.continuous).inter
+        (isOpen_lt hq.continuous (continuous_const (y := s + c))))
   let F : (ℝ × ℝ) × ℝ → ℝ := fun p => β p.1.1 * A p.2 - (s + c - q p.1)
   have hF : ContDiff ℝ ∞ F := by dsimp [F]; fun_prop
   have hFt (z : ℝ × ℝ) (t : ℝ) :
@@ -96,8 +97,9 @@ theorem exists_contDiffOn_saddle_band_cutoff_graph
   let U : Set (ℝ × ℝ) := {z | 0 < β z.1 ∧ s + t₀ - β z.1 * A a < q z ∧ q z < s + t₀}
   have hq : ContDiff ℝ ∞ q := by fun_prop
   have hU : IsOpen U :=
-    (isOpen_lt continuous_const (hβ.continuous.comp continuous_fst)).inter
-      ((isOpen_lt (by fun_prop) hq.continuous).inter (isOpen_lt hq.continuous continuous_const))
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) (hβ.continuous.comp continuous_fst)).inter
+      ((isOpen_lt (by fun_prop : Continuous fun z : ℝ × ℝ => s + t₀ - β z.1 * A a) hq.continuous).inter
+        (isOpen_lt hq.continuous (continuous_const (y := s + t₀))))
   obtain ⟨g, hg, hgeq, hsign⟩ := exists_contDiffOn_saddle_band_profile_graph
     hβ hA (s := s) ha hAb (fun t ht => hAderiv t ht.2)
   have hmodel (z : ℝ × ℝ) (t : ℝ) :

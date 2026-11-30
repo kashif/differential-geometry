@@ -1,5 +1,6 @@
 import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CoverSubdivision
 import Mathlib.GroupTheory.Finiteness
+import Batteries.Tactic.OpenPrivate
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -16,16 +17,16 @@ structure CoverConnectors where
     (p : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y),
     path i x ≫ (FundamentalGroupoid.map (subsetToAmbient (V i))).map p = path i y
   overlap : ∀ i j (x y : ↥(V i ∩ V j)),
-    (path i ⟨x.val, x.property.1⟩ ≫ Groupoid.inv (path j ⟨x.val, x.property.2⟩) :
+    (⟨path i ⟨x.val, x.property.1⟩ ≫ Groupoid.inv (path j ⟨x.val, x.property.2⟩)⟩ :
       FundamentalGroup X x₀) =
-    (path i ⟨y.val, y.property.1⟩ ≫ Groupoid.inv (path j ⟨y.val, y.property.2⟩) :
+    (⟨path i ⟨y.val, y.property.1⟩ ≫ Groupoid.inv (path j ⟨y.val, y.property.2⟩)⟩ :
       FundamentalGroup X x₀)
 
 namespace CoverConnectors
 variable {V x₀} (C : CoverConnectors V x₀)
 
 def switch (i j : ι) (x : ↥(V i ∩ V j)) : FundamentalGroup X x₀ :=
-  C.path i ⟨x.val, x.property.1⟩ ≫ Groupoid.inv (C.path j ⟨x.val, x.property.2⟩)
+  ⟨C.path i ⟨x.val, x.property.1⟩ ≫ Groupoid.inv (C.path j ⟨x.val, x.property.2⟩)⟩
 
 noncomputable def generator (i j : ι) : FundamentalGroup X x₀ := by
   classical
@@ -58,7 +59,7 @@ noncomputable def loopFunctor (hcover : (⋃ i, V i) = univ) :
   conjugationFunctor (FundamentalGroupoid.mk x₀) (fun x => C.globalPath hcover x.as)
 
 theorem local_difference_mem (hcover : (⋃ i, V i) = univ) (i : ι) (x : V i) :
-    (C.path i x ≫ Groupoid.inv (C.globalPath hcover x.val) : FundamentalGroup X x₀) ∈
+    (⟨C.path i x ≫ Groupoid.inv (C.globalPath hcover x.val)⟩ : FundamentalGroup X x₀) ∈
       Subgroup.closure (range (fun k : ι × ι => C.generator k.1 k.2)) :=
   C.switch_mem_closure i (pointIndex hcover x.val)
     ⟨x.val, x.property, mem_pointIndex hcover x.val⟩
@@ -76,11 +77,12 @@ theorem local_path_mem (hcover : (⋃ i, V i) = univ) (i : ι)
     change ⟦(pathIn (V i) p hp).map continuous_subtype_val⟧ = ⟦p⟧
     congr 1
   rw [hmap] at hq
-  let dx : FundamentalGroup X x₀ := C.path i x ≫ Groupoid.inv (C.globalPath hcover a)
-  let dy : FundamentalGroup X x₀ := C.path i y ≫ Groupoid.inv (C.globalPath hcover b)
+  let dx : FundamentalGroup X x₀ := ⟨C.path i x ≫ Groupoid.inv (C.globalPath hcover a)⟩
+  let dy : FundamentalGroup X x₀ := ⟨C.path i y ≫ Groupoid.inv (C.globalPath hcover b)⟩
   have he : (C.loopFunctor hcover).map
       (show FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b from ⟦p⟧) =
       dy * dx⁻¹ := by
+    apply CategoryTheory.End.ext
     change C.globalPath hcover a ≫ ⟦p⟧ ≫ Groupoid.inv (C.globalPath hcover b) =
       Groupoid.inv (C.path i x ≫ Groupoid.inv (C.globalPath hcover a)) ≫
         (C.path i y ≫ Groupoid.inv (C.globalPath hcover b))
@@ -102,14 +104,15 @@ theorem groupFG [Finite ι] (hopen : ∀ i, IsOpen (V i))
   refine ⟨R, ?_, finite_range _⟩
   apply top_unique
   intro g _
-  let d : FundamentalGroup X x₀ := C.globalPath hcover x₀
-  let q : FundamentalGroup X x₀ := Groupoid.inv d ≫ g ≫ d
+  let d : FundamentalGroupoid.mk x₀ ⟶ FundamentalGroupoid.mk x₀ := C.globalPath hcover x₀
+  let q : FundamentalGroupoid.mk x₀ ⟶ FundamentalGroupoid.mk x₀ := Groupoid.inv d ≫ g.asHom ≫ d
   have h := functor_path_mem_of_cover V hopen hcover (C.loopFunctor hcover) S
     (by intro i a b p hp; exact C.local_path_mem hcover i p hp) q.out
   have he : (C.loopFunctor hcover).map
       (show FundamentalGroupoid.mk x₀ ⟶ FundamentalGroupoid.mk x₀ from ⟦q.out⟧) = g := by
     rw [Quotient.out_eq]
-    change d ≫ (Groupoid.inv d ≫ g ≫ d) ≫ Groupoid.inv d = g
+    apply CategoryTheory.End.ext
+    change d ≫ (Groupoid.inv d ≫ g.asHom ≫ d) ≫ Groupoid.inv d = g.asHom
     simp [Category.assoc]
   exact he ▸ h
 

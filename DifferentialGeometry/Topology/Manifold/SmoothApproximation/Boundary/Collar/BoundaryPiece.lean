@@ -403,8 +403,8 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     have hφo : IsOpen (φ.source ∩ φ ⁻¹' ball y₀ s) :=
       (continuousOn_extChartAt p).isOpen_inter_preimage (isOpen_extChartAt_source p) isOpen_ball
     have hVo : IsOpen ({x | rA x < s} ∩ πA ⁻¹' (φ.source ∩ φ ⁻¹' ball y₀ s)) :=
-      (hπA.mono fun x (hx : rA x < s) => (lt_trans hx hsa : rA x < aA)).isOpen_inter_preimage
-        (isOpen_lt hrA continuous_const) hφo
+      (hπA.mono fun x (hx : x ∈ {x | rA x < s}) => (show rA x < aA from lt_trans hx hsa)).isOpen_inter_preimage
+        (isOpen_lt hrA (continuous_const (y := s))) hφo
     have hpV : κ (y₀, 0) ∈ {x | rA x < s} ∩ πA ⁻¹' (φ.source ∩ φ ⁻¹' ball y₀ s) := by
       rw [hκz₀]
       refine ⟨?_, ?_, ?_⟩

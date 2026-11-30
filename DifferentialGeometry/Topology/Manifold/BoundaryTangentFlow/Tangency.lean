@@ -137,13 +137,8 @@ theorem exists_boundary_curve_of_proj_zero {y : M} (hb : (𝓡∂ (n + 1)).IsBou
     exact hℓz t
   · have hd : HasDerivAt ℓ w 0 := by
       have hs : HasDerivAt (fun t : ℝ => c * Real.sin (t / c)) 1 0 := by
-        have h1 := ((Real.hasDerivAt_sin (0 / c)).comp (0 : ℝ)
-          ((hasDerivAt_id (0 : ℝ)).div_const c)).const_mul c
-        convert h1 using 1
-        · funext t
-          rfl
-        · rw [zero_div, Real.cos_zero, one_mul]
-          field_simp
+        have h1 := ((hasDerivAt_id (0 : ℝ)).div_const c).sin.const_mul c
+        exact h1.congr_deriv (by simp only [id_eq, zero_div, Real.cos_zero, one_mul]; field_simp)
       have h2 := (hs.smul_const w).const_add z₀
       simpa only [one_smul] using h2
     have hcurve : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ℓ 0

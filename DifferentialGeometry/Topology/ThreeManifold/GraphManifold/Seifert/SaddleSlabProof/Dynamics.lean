@@ -464,6 +464,7 @@ theorem flow_chart_eq (hk : (ch D).k = 1) {y : MorseModel 2} {T : ℝ} (i : Fin 
     saddleQ w ∈ uIcc (saddleQ y) (saddleQ y - T) ∧ 0 ≤ w i * y i} with hSdef
   have hSann : S ⊆ annulus D := fun w hw => (hgood w hw.1 hw.2.1).1
   have hSclosed : IsClosed S := by
+    simp only [hSdef, Set.setOf_and]
     refine (isClosed_eq continuous_saddleK continuous_const).inter
       ((isClosed_Icc.preimage continuous_saddleQ).inter ?_)
     exact isClosed_le continuous_const ((continuous_apply i).mul continuous_const)
@@ -536,7 +537,8 @@ theorem flow_chart_eq (hk : (ch D).k = 1) {y : MorseModel 2} {T : ℝ} (i : Fin 
       refine Icc_subset_of_isClosed_of_step hQc h0Q fun t ht hIcc => ?_
       obtain ⟨δ, hδ, hδO⟩ := D.exists_Icc_flow_mem_open (isOpen_image_annulus D)
         (hQann t (hIcc ⟨ht.1, le_rfl⟩))
-      refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (t + δ) T, lt_min (by linarith) ht.2,
+      refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (t + δ) T,
+        show t < min (t + δ) T from lt_min (by linarith) ht.2,
         fun s' hs' => ?_⟩
       have hs'T : s' ∈ uIcc 0 T := by
         rw [uIcc_of_le hT]

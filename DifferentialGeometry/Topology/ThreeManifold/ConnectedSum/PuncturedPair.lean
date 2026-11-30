@@ -62,9 +62,10 @@ def puncturedPairHomeomorph :
     (fun _ => rfl) (fun _ => rfl)
   let C : {q : ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph //
       q ∉ adjunctionLower (i := m.toBallChart.boundaryMap) φ '' Tᶜ} ≃ₜ
-      c'.toBallChart.DoublePunctured d'.toBallChart := Homeomorph.setCongr (by
-    rw [retained_pair_holes m e c d a c' d' hc' hd']
-    rfl)
+      c'.toBallChart.DoublePunctured d'.toBallChart :=
+    Homeomorph.setCongr (s := (adjunctionLower (i := m.toBallChart.boundaryMap) φ '' Tᶜ)ᶜ)
+      (t := (c'.chart '' Metric.ball 0 1 ∪ d'.chart '' Metric.ball 0 1)ᶜ)
+      (congrArg (fun S => Sᶜ) (retained_pair_holes m e c d a c' d' hc' hd'))
   exact (E.symm.trans H).trans C
 
 theorem puncturedPairHomeomorph_cell (x : m.Punctured) :

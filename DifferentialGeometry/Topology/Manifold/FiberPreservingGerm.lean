@@ -123,13 +123,13 @@ theorem exists_compact_isotopy_straightening_fiber_germ
     exact ⟨hz₀, hV₀⟩
   let g : ℂ → ℂ := fun z => f (A.symm z + z₀) - f z₀
   have hg : ContDiffOn ℝ ∞ g W :=
-    (hf.comp (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => hz.1)).sub
+    (hf.comp (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ (hz : _ ∈ W) => hz.1)).sub
       contDiffOn_const
   have hg0 : g 0 = 0 := by simp only [g, map_zero, zero_add, sub_self]
   have hgd : HasFDerivAt g (ContinuousLinearMap.id ℝ ℂ) 0 := by
     have hA' : HasFDerivAt f (A : ℂ →L[ℝ] ℂ) (A.symm 0 + z₀) := by
       simpa only [map_zero, zero_add] using hA
-    have hd := (hA'.comp 0 (A.symm.hasFDerivAt.add_const z₀)).sub_const (f z₀)
+    have hd := (hA'.comp (f := fun z : ℂ => A.symm z + z₀) 0 (A.symm.hasFDerivAt.add_const z₀)).sub_const (f z₀)
     simpa only [ContinuousLinearEquiv.coe_comp_coe_symm, Function.comp_def] using hd
   have hgfiber (z : ℂ) (hz : z ∈ W) : (g z).im = z.im := by
     have hi : (A.symm z).im = z.im := by

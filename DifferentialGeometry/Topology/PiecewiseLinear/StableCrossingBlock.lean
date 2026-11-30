@@ -38,7 +38,7 @@ theorem chartBlock_mono_of_half (ec : OpenPartialHomeomorph M (EuclideanSpace �
   exact ⟨hxb.1.trans (by linarith), hxb.2.1.trans (by linarith),
     by linarith [hxb.2.2.1], by linarith [hxb.2.2.2]⟩
 
-def innerChartBlock (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
+noncomputable def innerChartBlock (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
     (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ) (r tlo : ℝ) : Set M :=
   chartBlock ec A (r / 2) (tlo / 2)
 

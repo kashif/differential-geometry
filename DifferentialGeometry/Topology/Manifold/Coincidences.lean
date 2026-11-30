@@ -83,7 +83,7 @@ theorem finite_coincidences_of_hasMFDerivWithinAt_sub_injective [T2Space M]
   rw [Filter.le_pure_iff]
   obtain ⟨L, R, hL, hR, hLR⟩ := hderiv x hx.1 hx.2
   have h := eventually_eq_of_hasMFDerivWithinAt_sub_injective hL hR hx.2 hLR
-  filter_upwards [h.filter_mono (nhdsWithin_mono x (fun _ h => h.1)),
+  filter_upwards [h.filter_mono (nhdsWithin_mono x (fun _ (h : _ ∈ {x | x ∈ K ∧ f x = g x}) => h.1)),
     self_mem_nhdsWithin] with y hy hyS
   exact hy hyS.2
 

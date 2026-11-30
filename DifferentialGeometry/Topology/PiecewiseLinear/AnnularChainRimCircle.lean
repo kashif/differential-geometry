@@ -30,10 +30,12 @@ theorem surjective_of_fundamentalGroup_map_surjective_to_circle
   let : ContractibleSpace P := s.contractibleSpace
   have hnull (g : FundamentalGroup X x) : FundamentalGroup.map f x g = 1 := by
     rw [← hfac]
-    change Path.Homotopic.Quotient.map g _ = .refl _
+    apply CategoryTheory.End.ext
+    change Path.Homotopic.Quotient.map g.asHom _ = .refl _
     rw [Path.Homotopic.Quotient.map_comp]
-    change FundamentalGroup.map j (f' x) (FundamentalGroup.map f' x g) = 1
-    rw [Subsingleton.elim (FundamentalGroup.map f' x g) 1, map_one]
+    exact congrArg CategoryTheory.End.asHom
+      (show FundamentalGroup.map j (f' x) (FundamentalGroup.map f' x g) = 1 by
+        rw [Subsingleton.elim (FundamentalGroup.map f' x g) 1, map_one])
   let a : Circle ≃ₜ S1 :=
     Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
       change z ∈ Metric.sphere (0 : ℂ) 1 ↔

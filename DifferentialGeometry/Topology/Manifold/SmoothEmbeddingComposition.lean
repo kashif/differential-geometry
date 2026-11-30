@@ -425,13 +425,13 @@ theorem IsImmersionAtOfComplement.comp
         ((((eg.toContinuousLinearMap.comp (ContinuousLinearMap.inl 𝕜 E' F')).comp Dτ).comp
           (ef.toContinuousLinearMap.comp (ContinuousLinearMap.inl 𝕜 E F))).comp
             (ContinuousLinearMap.fst 𝕜 E (F × F'))) (v₀, 0) :=
-      (hΦderiv.comp (v₀, 0) (ContinuousLinearMap.fst 𝕜 E (F ×
+      (hΦderiv.comp (f := fun p : E × (F × F') => p.1) (v₀, 0) (ContinuousLinearMap.fst 𝕜 E (F ×
         F')).hasFDerivAt).congr_of_eventuallyEq
         (Filter.EventuallyEq.of_eq (funext fun p => rfl))
     have hpair : HasFDerivAt (fun p : E × (F × F') => ((0 : E), p.2))
         ((ContinuousLinearMap.inr 𝕜 E (F × F')).comp
           (ContinuousLinearMap.snd 𝕜 E (F × F'))) (v₀, 0) :=
-      ((hasFDerivAt_prodMk_right (0 : E) (0 : F × F')).comp (v₀, 0)
+      ((hasFDerivAt_prodMk_right (0 : E) (0 : F × F')).comp (f := fun p : E × (F × F') => p.2) (v₀, 0)
         (ContinuousLinearMap.snd 𝕜 E (F × F')).hasFDerivAt).congr_of_eventuallyEq
         (Filter.EventuallyEq.of_eq (funext fun p => rfl))
     have h2 : HasFDerivAt (fun p : E × (F × F') => e_comp (0, p.2))
@@ -567,9 +567,8 @@ theorem IsImmersionAtOfComplement.comp
           simp only [OpenPartialHomeomorph.extend_coe, Function.comp_apply, Sig,
             OpenPartialHomeomorph.trans_apply]
       _ = J' (J'.symm (e_comp (e.symm (J' (D n))))) := by rw [hYapply (D n) hn']
-      _ = e_comp (e.symm (J' (D n))) := hJ'right _
-      _ = e_comp (e.symm ((D.extend J') n)) := by
-          simp only [OpenPartialHomeomorph.extend_coe, Function.comp_apply]
+      _ = e_comp (e.symm (J' (D n))) := hJ'right (e_comp (e.symm (J' (D n))))
+      _ = e_comp (e.symm ((D.extend J') n)) := rfl
   have hSigextg : ∀ y ∈ (g ∘ f) ⁻¹' Sig.source,
       (Sig.extend J') (g (f y)) = e_comp (e.symm ((D.extend J') (g (f y)))) :=
     fun y hy => hSigext (g (f y)) hy

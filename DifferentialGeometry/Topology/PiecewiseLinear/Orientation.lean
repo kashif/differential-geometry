@@ -5206,27 +5206,14 @@ theorem IsOrientable.double
   let oG₂ := o.mapGlued₂ K B
   let V₁ := complexVertexFinset G₁
   let V₂ := complexVertexFinset G₂
-  let A := @Inter.inter (Finset (E × E × ℝ))
-    (@Finset.instInter (E × E × ℝ)
-      (fun z w => oG₂.vertexOrder.toDecidableEq z w)) V₁ V₂
+  letI : DecidableEq (E × E × ℝ) := oG₂.vertexOrder.toDecidableEq
+  let A := V₁ ∩ V₂
   have hagree : ∀ z ∈ A, ∀ w ∈ A,
       (@LT.lt (E × E × ℝ) oG₁.vertexOrder.toLT z w ↔
         @LT.lt (E × E × ℝ) oG₂.vertexOrder.toLT z w) := by
     intro z hz w hw
-    have hzV : z ∈ V₁ ∧ z ∈ V₂ := by
-      change z ∈ @Inter.inter (Finset (E × E × ℝ))
-        (@Finset.instInter (E × E × ℝ)
-          (fun a b => oG₂.vertexOrder.toDecidableEq a b)) V₁ V₂ at hz
-      exact (@Finset.mem_inter (E × E × ℝ)
-        (fun a b => oG₂.vertexOrder.toDecidableEq a b)
-        z V₁ V₂).mp hz
-    have hwV : w ∈ V₁ ∧ w ∈ V₂ := by
-      change w ∈ @Inter.inter (Finset (E × E × ℝ))
-        (@Finset.instInter (E × E × ℝ)
-          (fun a b => oG₂.vertexOrder.toDecidableEq a b)) V₁ V₂ at hw
-      exact (@Finset.mem_inter (E × E × ℝ)
-        (fun a b => oG₂.vertexOrder.toDecidableEq a b)
-        w V₁ V₂).mp hw
+    have hzV : z ∈ V₁ ∧ z ∈ V₂ := Finset.mem_inter.mp hz
+    have hwV : w ∈ V₁ ∧ w ∈ V₂ := Finset.mem_inter.mp hw
     have hz₁ : {z} ∈ G₁.faces := (mem_complexVertexFinset G₁ z).mp hzV.1
     have hz₂ : {z} ∈ G₂.faces := (mem_complexVertexFinset G₂ z).mp hzV.2
     have hw₁ : {w} ∈ G₁.faces := (mem_complexVertexFinset G₁ w).mp hwV.1
@@ -5252,12 +5239,7 @@ theorem IsOrientable.double
     change @LT.lt (E × E × ℝ)
         (orderAmalgam oG₁.vertexOrder oG₂.vertexOrder V₁ V₂ A).toLT z w ↔ _
     exact orderAmalgam_lt_iff_right (V₁ := V₁) (V₂ := V₂) (A := A)
-      oG₁.vertexOrder oG₂.vertexOrder (by
-        intro x hx
-        change x ∈ @Inter.inter (Finset (E × E × ℝ))
-          (@Finset.instInter (E × E × ℝ)
-            (fun a b => oG₂.vertexOrder.toDecidableEq a b)) V₁ V₂
-        exact hx) hagree hzV hwV
+      oG₁.vertexOrder oG₂.vertexOrder (fun _ hx => hx) hagree hzV hwV
   let o₁ := oG₁.withVertexOrder r horder₁
   let o₂ := oG₂.withVertexOrder r horder₂
   have hDfaces : D.faces = G₁.faces ∪ G₂.faces := rfl

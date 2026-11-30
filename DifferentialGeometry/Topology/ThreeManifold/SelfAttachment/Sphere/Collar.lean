@@ -161,7 +161,8 @@ theorem sphereSelfAttachmentReparametrizedHomeomorph_upperSeam
       convert hseam using 1
       · congr 1
         exact Prod.ext rfl (Subtype.ext (by change 1 - p.val.2 = 1; rw [hz]; ring))
-      · congr 1
+      · refine congrArg (SelfAttachment.coreInclusion (stereographicSmallBallChart P)
+          (oppositeStereographicSmallBallChart P) _ a.toHomeomorph) ?_
         apply Subtype.ext
         change (oppositeStereographicSmallBallChart P).chart
           ((1 + -p.val.2) • (a ((sphereSelfAttachmentMonodromy a) p.val.1)).val) = _

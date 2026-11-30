@@ -51,7 +51,7 @@ theorem closedSolidTorusTwist_action (k q p : ℤ) (t : Circle)
   change closedDiskRotation ((t ^ p * x.2) ^ k) (closedDiskRotation (t ^ q) x.1) =
     closedDiskRotation (t ^ (q + k * p)) (closedDiskRotation (x.2 ^ k) x.1)
   rw [← closedDiskRotation_mul, ← closedDiskRotation_mul]
-  congr 1
+  apply congrArg (fun z => closedDiskRotation z x.1)
   simp only [mul_zpow, ← zpow_mul, zpow_add, mul_comm p k,
     mul_comm, mul_assoc]
 

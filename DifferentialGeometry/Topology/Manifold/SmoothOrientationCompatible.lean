@@ -83,7 +83,7 @@ theorem exists_manifoldOrientation_eq_of_compatibleOrientation {n : ℕ}
         0 < LinearMap.det (((C y).toLinearEquiv) : E →ₗ[ℝ] E)} ∈ nhds x :=
       Filter.inter_mem hUx
         (Filter.inter_mem (S.open_baseSet.mem_nhds hxS)
-          (hdet.eventually (isOpen_Ioi.mem_nhds hpos)))
+          (hdet.eventually (isOpen_Ioi.mem_nhds (Set.mem_Ioi.mpr hpos))))
     obtain ⟨U', hU'sub, hU'open, hxU'⟩ := _root_.mem_nhds_iff.mp hmem
     refine ⟨U', hU'open, hxU', fun y hy => (hU'sub hy).2.1, fun y hy => ?_⟩
     obtain ⟨hyU, hyS, hypos⟩ := hU'sub hy

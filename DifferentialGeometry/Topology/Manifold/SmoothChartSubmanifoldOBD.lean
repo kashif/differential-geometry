@@ -151,7 +151,7 @@ theorem linearIsManifold_OBD (W : Set H) (κ : ι → H → E) (hκs : ∀ i, Co
   simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
     Function.comp_id, Function.id_comp, Set.preimage_id, Set.range_id, Set.inter_univ]
   refine ((hκs (linearChartIdx_OBD W O hcov y)).comp_contDiffOn
-    ((hφs (linearChartIdx_OBD W O hcov x)).mono fun b hb => hb.1)).congr fun b hb => ?_
+    ((hφs (linearChartIdx_OBD W O hcov x)).mono inter_subset_left)).congr fun b hb => ?_
   exact congrArg (κ (linearChartIdx_OBD W O hcov y))
     (linearChartAt_OBD_symm_val W κ hκs φ O r hO hφs hφ hκ hcov x hb.1)
 

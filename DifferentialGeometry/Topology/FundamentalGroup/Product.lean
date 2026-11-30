@@ -23,33 +23,34 @@ noncomputable def fundamentalGroupProdEquiv
       (FundamentalGroup.map ContinuousMap.snd (x, y))) <| by
     constructor
     · intro p q hpq
-      have hleft : Path.Homotopic.projLeft p = Path.Homotopic.projLeft q :=
-        congrArg Prod.fst hpq
-      have hright : Path.Homotopic.projRight p = Path.Homotopic.projRight q :=
-        congrArg Prod.snd hpq
-      rw [← Path.Homotopic.prod_projLeft_projRight p,
-        ← Path.Homotopic.prod_projLeft_projRight q]
+      have hleft : Path.Homotopic.projLeft p.asHom = Path.Homotopic.projLeft q.asHom :=
+        congrArg (fun z => z.1.asHom) hpq
+      have hright : Path.Homotopic.projRight p.asHom = Path.Homotopic.projRight q.asHom :=
+        congrArg (fun z => z.2.asHom) hpq
+      ext
+      rw [← Path.Homotopic.prod_projLeft_projRight p.asHom,
+        ← Path.Homotopic.prod_projLeft_projRight q.asHom]
       exact congrArg₂ Path.Homotopic.prod hleft hright
     · rintro ⟨p, q⟩
-      refine ⟨Path.Homotopic.prod p q, ?_⟩
-      exact Prod.ext (Path.Homotopic.projLeft_prod p q)
-        (Path.Homotopic.projRight_prod p q)
+      refine ⟨.of (Path.Homotopic.prod p.asHom q.asHom), ?_⟩
+      exact Prod.ext (CategoryTheory.End.ext (Path.Homotopic.projLeft_prod p.asHom q.asHom))
+        (CategoryTheory.End.ext (Path.Homotopic.projRight_prod p.asHom q.asHom))
 
 theorem fundamentalGroupProdEquiv_apply
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     (x : X) (y : Y) (p : FundamentalGroup (X × Y) (x, y)) :
     fundamentalGroupProdEquiv x y p =
-      (Path.Homotopic.projLeft p, Path.Homotopic.projRight p) := by
+      (.of (Path.Homotopic.projLeft p.asHom), .of (Path.Homotopic.projRight p.asHom)) := by
   rfl
 
 theorem fundamentalGroupProdEquiv_symm_apply
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     (x : X) (y : Y) (p : FundamentalGroup X x) (q : FundamentalGroup Y y) :
-    (fundamentalGroupProdEquiv x y).symm (p, q) = Path.Homotopic.prod p q := by
+    (fundamentalGroupProdEquiv x y).symm (p, q) = .of (Path.Homotopic.prod p.asHom q.asHom) := by
   apply (fundamentalGroupProdEquiv x y).injective
   rw [MulEquiv.apply_symm_apply]
-  exact Prod.ext (Path.Homotopic.projLeft_prod p q).symm
-    (Path.Homotopic.projRight_prod p q).symm
+  exact Prod.ext (CategoryTheory.End.ext (Path.Homotopic.projLeft_prod p.asHom q.asHom).symm)
+    (CategoryTheory.End.ext (Path.Homotopic.projRight_prod p.asHom q.asHom).symm)
 
 noncomputable def fundamentalGroupProdRightEquivOfSimplyConnected
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
@@ -58,12 +59,13 @@ noncomputable def fundamentalGroupProdRightEquivOfSimplyConnected
   MulEquiv.ofBijective (FundamentalGroup.map ContinuousMap.snd (x, y)) <| by
     constructor
     · intro p q hpq
-      rw [← Path.Homotopic.prod_projLeft_projRight p,
-        ← Path.Homotopic.prod_projLeft_projRight q]
-      exact congrArg₂ Path.Homotopic.prod (Subsingleton.elim _ _) hpq
+      ext
+      rw [← Path.Homotopic.prod_projLeft_projRight p.asHom,
+        ← Path.Homotopic.prod_projLeft_projRight q.asHom]
+      exact congrArg₂ Path.Homotopic.prod (Subsingleton.elim _ _) (congrArg CategoryTheory.End.asHom hpq)
     · intro q
-      refine ⟨Path.Homotopic.prod (1 : FundamentalGroup X x) q, ?_⟩
-      exact Path.Homotopic.projRight_prod (1 : FundamentalGroup X x) q
+      refine ⟨.of (Path.Homotopic.prod (1 : FundamentalGroup X x).asHom q.asHom), ?_⟩
+      exact CategoryTheory.End.ext (Path.Homotopic.projRight_prod (1 : FundamentalGroup X x).asHom q.asHom)
 
 theorem fundamentalGroupProdRightEquivOfSimplyConnected_toMonoidHom
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
@@ -77,9 +79,9 @@ theorem fundamentalGroupProdRightEquivOfSimplyConnected_symm_apply
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     [SimplyConnectedSpace X] (x : X) (y : Y) (q : FundamentalGroup Y y) :
     (fundamentalGroupProdRightEquivOfSimplyConnected x y).symm q =
-      Path.Homotopic.prod (1 : FundamentalGroup X x) q := by
+      .of (Path.Homotopic.prod (1 : FundamentalGroup X x).asHom q.asHom) := by
   apply (fundamentalGroupProdRightEquivOfSimplyConnected x y).injective
   rw [MulEquiv.apply_symm_apply]
-  exact (Path.Homotopic.projRight_prod (1 : FundamentalGroup X x) q).symm
+  exact CategoryTheory.End.ext (Path.Homotopic.projRight_prod (1 : FundamentalGroup X x).asHom q.asHom).symm
 
 end DifferentialGeometry.Topology

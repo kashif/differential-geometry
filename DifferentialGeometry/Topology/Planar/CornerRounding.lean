@@ -52,11 +52,17 @@ private theorem exists_isotopy_between_smooth_corner_profiles_in_disk
   let g : ℝ × ℝ → ℝ := fun p =>
     (1 - p.1) * (d * Real.smoothMax ε₀ p.2 0) +
       p.1 * (d * Real.smoothMax ε₁ p.2 0)
+  have hs₀ : ContDiff ℝ ∞ fun p : ℝ × ℝ => Real.smoothMax ε₀ p.2 0 :=
+    ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε₀ q.1 q.2)
+      (f := fun p : ℝ × ℝ => (p.2, (0 : ℝ))) (Real.smoothMax.contDiff ε₀)
+      (contDiff_snd.prodMk contDiff_const)
+  have hs₁ : ContDiff ℝ ∞ fun p : ℝ × ℝ => Real.smoothMax ε₁ p.2 0 :=
+    ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε₁ q.1 q.2)
+      (f := fun p : ℝ × ℝ => (p.2, (0 : ℝ))) (Real.smoothMax.contDiff ε₁)
+      (contDiff_snd.prodMk contDiff_const)
   have hg : ContDiff ℝ ∞ g :=
-    ((contDiff_const.sub contDiff_fst).mul (contDiff_const.mul
-      ((Real.smoothMax.contDiff ε₀).comp (contDiff_snd.prodMk contDiff_const)))).add
-      (contDiff_fst.mul (contDiff_const.mul
-        ((Real.smoothMax.contDiff ε₁).comp (contDiff_snd.prodMk contDiff_const))))
+    ((contDiff_const.sub contDiff_fst).mul (contDiff_const.mul hs₀)).add
+      (contDiff_fst.mul (contDiff_const.mul hs₁))
   have hr : 0 < r := hε₀.trans_le (le_max_left _ _)
   have hrR : 3 * r < R := hR
   have hfixed : ∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -147,7 +153,7 @@ private theorem image_local_replacement_of_eqOn_compl
     (hfix : EqOn e id Nᶜ) (hAB : e '' A = B) :
     e '' ((D \ N) ∪ (K ∩ A)) = (D \ N) ∪ (K ∩ B) := by
   have hout : e '' (D \ N) = D \ N :=
-    (hfix.mono (fun _ hp => hp.2)).image_eq_self
+    (hfix.mono (fun _ (hp : _ ∈ D \ N) => hp.2)).image_eq_self
   have hc : e '' Kᶜ = Kᶜ := (hfix.mono (compl_subset_compl.mpr hNK)).image_eq_self
   have hK : e '' K = K := by
     apply compl_injective
@@ -346,7 +352,7 @@ private theorem image_indexed_replacement_of_local_eq
     g '' ((D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ A i) =
       (D \ ⋃ i, N i) ∪ ⋃ i, K i ∩ B i := by
   have hout : g '' (D \ ⋃ i, N i) = D \ ⋃ i, N i :=
-    (hfix.mono (fun _ hp => hp.2)).image_eq_self
+    (hfix.mono (fun _ (hp : _ ∈ D \ ⋃ i, N i) => hp.2)).image_eq_self
   have hlocal (i : ι) : g '' (K i ∩ A i) = K i ∩ B i := by
     have hc : e i '' (K i)ᶜ = (K i)ᶜ :=
       ((hfixe i).mono (compl_subset_compl.mpr (hNK i))).image_eq_self
@@ -518,7 +524,9 @@ private theorem affine_smooth_corner_fderiv_pos
     rw [g.decomp]
     exact g.contLinear.hasFDerivAt.add_const (g 0)
   have hs : ContDiff ℝ ∞ (fun x : ℝ => Real.smoothMax ε x 0) :=
-    (Real.smoothMax.contDiff ε).comp (contDiff_id.prodMk contDiff_const)
+    ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε q.1 q.2)
+      (f := fun x : ℝ => (x, (0 : ℝ))) (Real.smoothMax.contDiff ε)
+      (contDiff_id.prodMk contDiff_const)
   have hd := ((hs.differentiable (by simp)).differentiableAt (x := f p)).hasDerivAt
   have hcomp := hd.comp_hasFDerivAt p hf
   have hderiv := (hg'.sub hcomp).fderiv
@@ -547,9 +555,15 @@ private theorem affine_smooth_corner_interpolation_regular
   let A := fun q => g₀ q - Real.smoothMax ε₀ (f₀ q) 0
   let B := fun q => g₁ q - Real.smoothMax ε₁ (f₁ q) 0
   have hA : ContDiff ℝ ∞ A := g₀.contDiff.sub
-    ((Real.smoothMax.contDiff ε₀).comp (f₀.contDiff.prodMk contDiff_const))
+    (ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε₀ q.1 q.2)
+      (f := fun q => (f₀ q, (0 : ℝ))) (Real.smoothMax.contDiff ε₀)
+      (f₀.contDiff.prodMk contDiff_const) :
+      ContDiff ℝ ∞ fun q => Real.smoothMax ε₀ (f₀ q) 0)
   have hB : ContDiff ℝ ∞ B := g₁.contDiff.sub
-    ((Real.smoothMax.contDiff ε₁).comp (f₁.contDiff.prodMk contDiff_const))
+    (ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε₁ q.1 q.2)
+      (f := fun q => (f₁ q, (0 : ℝ))) (Real.smoothMax.contDiff ε₁)
+      (f₁.contDiff.prodMk contDiff_const) :
+      ContDiff ℝ ∞ fun q => Real.smoothMax ε₁ (f₁ q) 0)
   have hdA := (hA.differentiable (by simp)).differentiableAt (x := p)
   have hdB := (hB.differentiable (by simp)).differentiableAt (x := p)
   have hderiv := ((hdA.hasFDerivAt.const_mul (1 - t)).add
@@ -1147,7 +1161,10 @@ private theorem exists_isotopy_between_normalized_corner_profiles
     let g : Plane →ᴬ[ℝ] ℝ := ⟨cartesianY.comp e.toAffineMap,
       (cartesianY.comp e.toAffineMap).continuous_of_finiteDimensional⟩
     exact contDiff_const.mul (g.contDiff.sub
-      ((Real.smoothMax.contDiff ε).comp (f.contDiff.prodMk contDiff_const)))
+      (ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε q.1 q.2)
+      (f := fun q => (f q, (0 : ℝ))) (Real.smoothMax.contDiff ε)
+      (f.contDiff.prodMk contDiff_const) :
+        ContDiff ℝ ∞ fun q => Real.smoothMax ε (f q) 0))
   obtain ⟨η₀, η₁, hη₀, hη₁, hcore⟩ :=
     exists_normalized_corner_interpolation_compact_core e₀ e₁ hr₀ hr₁ hσ
       ha₀ hb₀ hc₀ ha₁ hb₁ hc₁ hW hcW

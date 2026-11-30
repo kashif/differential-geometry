@@ -140,9 +140,13 @@ theorem contMDiff_collarNormalization [IsManifold I 1 M]
       (fun p => (⟨p, V p⟩ : TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ)))) (ε u : ℝ) :
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)).tangent ∞
       (fun p => (⟨p, collarNormalization V ε u p⟩ :
-        TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))) :=
-  contMDiff_collarReparametrization hV
-    ((contDiff_collarNormalizationTimeHomotopy ε).comp (contDiff_const.prodMk contDiff_id))
+        TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))) := by
+  have hφ : ContDiff ℝ ∞ (fun t => collarNormalizationTimeHomotopy ε u t) := by
+    have h := (contDiff_collarNormalizationTimeHomotopy ε).comp
+      ((contDiff_const (c := u)).prodMk contDiff_id)
+    dsimp only [Function.comp_def] at h
+    exact h
+  exact contMDiff_collarReparametrization hV hφ
 
 
 theorem contMDiff_collarNormalization_joint [IsManifold I 1 M]

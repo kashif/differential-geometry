@@ -120,7 +120,8 @@ theorem faceHeight_pos_iff [Finite K.faces] (hs : s ∈ K.faces) (x : K.space) :
     0 < faceHeight K s hs x ↔ x.val ∈ faceOpenStar K s := by
   have hc : (0 : ℝ) < s.card := Nat.cast_pos.mpr (Finset.card_pos.mpr
     (K.nonempty_of_mem_faces hs))
-  rw [faceHeight, ContinuousMap.coe_mk, mul_pos_iff_of_pos_left hc, mem_faceOpenStar_iff]
+  change 0 < (s.card : ℝ) * _ ↔ _
+  rw [mul_pos_iff_of_pos_left hc, mem_faceOpenStar_iff]
   constructor
   · intro h p hp
     exact h.trans_le (Finset.inf'_le _ hp)

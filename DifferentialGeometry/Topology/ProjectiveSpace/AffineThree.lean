@@ -1,6 +1,7 @@
 import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import Batteries.Tactic.OpenPrivate
 
 noncomputable section
 
@@ -114,7 +115,8 @@ private theorem realProjectiveThreeAffineInverse_right_inv
   apply Subtype.ext
   change NormedSpace.normalize
     (realProjectiveThreeAffineVector (realProjectiveThreeAffineInverse z)) = z.1.1
-  rw [hv, NormedSpace.normalize_smul_of_pos (inv_pos.mpr z.2),
+  rw [hv, NormedSpace.normalize_smul_of_pos
+      (inv_pos.mpr (show 0 < realProjectiveThreeHeight z.1.1 from z.2)),
     NormedSpace.normalize_eq_self_of_norm_eq_one (norm_eq_of_mem_sphere z.1)]
 
 private theorem realProjectiveThreeAffineLift_contMDiff :

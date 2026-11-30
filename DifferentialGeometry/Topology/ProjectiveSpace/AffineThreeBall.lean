@@ -2,6 +2,7 @@ import DifferentialGeometry.Topology.ProjectiveSpace.AffineThree
 import DifferentialGeometry.Topology.ProjectiveSpace.Real
 import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
 import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+import Batteries.Tactic.OpenPrivate
 
 section
 open private realProjectiveThreeSplit realProjectiveThreeScalarLine

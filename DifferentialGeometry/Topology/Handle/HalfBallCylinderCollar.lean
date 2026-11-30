@@ -22,7 +22,9 @@ private theorem halfBallCylinder_denominator_pos (x : E) :
 theorem contDiff_halfBallCylinderMap [InnerProductSpace ℝ E] :
     ContDiff ℝ ∞ (halfBallCylinderMap (E := E)) := by
   have hden : ContDiff ℝ ∞ (fun p : E × ℝ => Real.smoothMax (1 / 4) (1 / 2) (‖p.1‖ ^ 2)) :=
-    (Real.smoothMax.contDiff _).comp (contDiff_const.prodMk ((contDiff_norm_sq ℝ).comp contDiff_fst))
+    ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax (1 / 4) q.1 q.2)
+      (f := fun p : E × ℝ => ((1 / 2 : ℝ), ‖p.1‖ ^ 2)) (Real.smoothMax.contDiff _)
+      (contDiff_const.prodMk ((contDiff_norm_sq ℝ).comp contDiff_fst))
   exact (((contDiff_const.add ((contDiff_snd.pow 2).div hden
     (fun p => (halfBallCylinder_denominator_pos p.1).ne'))).sqrt (fun p => by
       change 1 + p.2 ^ 2 / Real.smoothMax (1 / 4) (1 / 2) (‖p.1‖ ^ 2) ≠ 0
@@ -37,7 +39,9 @@ theorem hasFDerivAt_halfBallCylinderMap_zero [InnerProductSpace ℝ E] (x : E) :
     HasFDerivAt halfBallCylinderMap (ContinuousLinearMap.id ℝ (E × ℝ)) (x, 0) := by
   let d : E × ℝ → ℝ := fun p => Real.smoothMax (1 / 4) (1 / 2) (‖p.1‖ ^ 2)
   have hd : ContDiff ℝ ∞ d :=
-    (Real.smoothMax.contDiff _).comp (contDiff_const.prodMk ((contDiff_norm_sq ℝ).comp contDiff_fst))
+    ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax (1 / 4) q.1 q.2)
+      (f := fun p : E × ℝ => ((1 / 2 : ℝ), ‖p.1‖ ^ 2)) (Real.smoothMax.contDiff _)
+      (contDiff_const.prodMk ((contDiff_norm_sq ℝ).comp contDiff_fst))
   have ht : HasFDerivAt (𝕜 := ℝ) (fun p : E × ℝ => p.2 ^ 2) (0 : (E × ℝ) →L[ℝ] ℝ) (x, 0) := by
     simpa using ((hasFDerivAt_snd (𝕜 := ℝ) (p := (x, (0 : ℝ)))).pow 2)
   have hdi := (((hd.inv (fun p => (halfBallCylinder_denominator_pos p.1).ne')).differentiable

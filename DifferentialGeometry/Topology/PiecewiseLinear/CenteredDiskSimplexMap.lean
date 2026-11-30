@@ -82,7 +82,8 @@ theorem exists_continuous_injective_image_closedBall_eq_stdSimplex :
   have hFc : Continuous F := by
     refine continuous_pi fun i => ?_
     refine Fin.cases ?_ (fun j => ?_) i
-    · exact continuous_const.sub (continuous_finsetSum _ fun j _ => continuous_apply j)
+    · exact (continuous_const (y := (1 : ℝ))).sub
+        (continuous_finsetSum Finset.univ fun j _ => continuous_apply j)
     · exact continuous_apply j
   have hFi : Function.Injective F := by
     intro w w' hw

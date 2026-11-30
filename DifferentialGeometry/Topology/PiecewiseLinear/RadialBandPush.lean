@@ -271,8 +271,14 @@ theorem exists_radialBandPush_family {P Q : ℝ × E → ℝ} (ha : 0 < a) (hPc 
         radialBandPush_radialBandPush ha (fun u => hP (t, u)) (fun u => hQ (t, u)) x
       right_inv := fun x =>
         radialBandPush_radialBandPush ha (fun u => hQ (t, u)) (fun u => hP (t, u)) x
-      continuous_toFun := hf.comp (continuous_const.prodMk continuous_id)
-      continuous_invFun := hg.comp (continuous_const.prodMk continuous_id) }
+      continuous_toFun := by
+        have h := hf.comp ((continuous_const (y := t)).prodMk continuous_id)
+        dsimp only [Function.comp_def] at h
+        exact h
+      continuous_invFun := by
+        have h := hg.comp ((continuous_const (y := t)).prodMk continuous_id)
+        dsimp only [Function.comp_def] at h
+        exact h }
   exact ⟨σ, hf, hg, fun _ _ => ⟨rfl, rfl⟩⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

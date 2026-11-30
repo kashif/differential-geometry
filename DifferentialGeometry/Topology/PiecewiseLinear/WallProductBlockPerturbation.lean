@@ -308,7 +308,7 @@ theorem IsStableCrossingBlock.exists_recentre_localized_subset [T2Space M]
   have hAc : Continuous A := A.toAffineMap.continuous_of_finiteDimensional
   set O : Set M := ec.source ∩ ⇑ec ⁻¹' (⇑A ⁻¹' ball (A (ec y₀)) ρ) ∩ O₀
   have hOo : IsOpen O := (ec.isOpen_inter_preimage (isOpen_ball.preimage hAc)).inter hO₀
-  have hy₀O : y₀ ∈ O := ⟨⟨hy₀s, mem_ball_self hρpos⟩, hy₀O₀⟩
+  have hy₀O : y₀ ∈ O := ⟨⟨hy₀s, (mem_ball_self hρpos : A (ec y₀) ∈ ball (A (ec y₀)) ρ)⟩, hy₀O₀⟩
   set A' : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ :=
     A.trans (AffineEquiv.constVAdd ℝ (ℝ × ℝ × ℝ) (-(A (ec y₀)))) with hA'def
   have hA'app : ∀ z, A' z = A z - A (ec y₀) := by

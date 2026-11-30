@@ -277,41 +277,37 @@ theorem exists_descending_arc_transport {f : M → ℝ}
   let F : ℝ × ℝ → M := fun z => Φ (z.2 * τ z.1) (A z.1)
   have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ F (J ×ˢ Icc 0 1) := by
     exact hΦ.comp_contMDiffOn
-      ((contMDiffOn_snd.mul (hτ.contMDiffOn.comp contMDiffOn_fst (fun _ hz => hz.1))).prodMk
-        (hA.comp contMDiffOn_fst (fun z hz => (hJ z.1 hz.1).1)))
+      ((contMDiffOn_snd.mul (hτ.contMDiffOn.comp contMDiffOn_fst
+        (fun _ (hz : _ ∈ J ×ˢ Icc (0 : ℝ) 1) => hz.1))).prodMk
+        (hA.comp contMDiffOn_fst (fun z (hz : z ∈ J ×ˢ Icc (0 : ℝ) 1) => (hJ z.1 hz.1).1)))
   have hinj : InjOn F (J ×ˢ Icc 0 1) := flow_strip_injOn Φ hz hadd
     (hAinj.mono (fun s hs => (hJ s hs).1)) (fun s hs => hlevel s (hJ s hs).1)
     (fun s hs => (hJ s hs).2.2.2.1.1) hanti
   have hemb : Topology.IsClosedEmbedding
       (fun z : J × Icc (0 : ℝ) 1 => F (z.1, z.2)) := by
     have hc : Continuous (fun z : J × Icc (0 : ℝ) 1 => F (z.1, z.2)) :=
-      hF.continuousOn.comp_continuous
+      (hF.continuousOn.comp_continuous
         ((continuous_subtype_val.comp continuous_fst).prodMk
-          (continuous_subtype_val.comp continuous_snd)) (fun z => ⟨z.1.2, z.2.2⟩)
+          (continuous_subtype_val.comp continuous_snd)) (fun z => ⟨z.1.2, z.2.2⟩) :)
     apply hc.isClosedEmbedding
     intro z z' heq
     have hh := hinj ⟨z.1.2, z.2.2⟩ ⟨z'.1.2, z'.2.2⟩ heq
     exact Prod.ext (Subtype.ext (congrArg Prod.fst hh)) (Subtype.ext (congrArg Prod.snd hh))
-  refine ⟨w, hw, hwc, hwO, δ, hδ, (fun s hs => (hJ s hs).1), τ, hτ, hτ₀,
-    (fun s hs => (hJ s hs).2.2.2.1.1), hF, hemb, ?_, ?_, ?_, ?_⟩
-  · intro s hs
-    constructor
-    · change Φ (0 * τ s) (A s) = A s
-      rw [zero_mul, hz]
-    · change Φ (1 * τ s) (A s) ∈ N ∩ f ⁻¹' {f (γ b)}
-      rw [one_mul]
-      exact ⟨(hJ s hs).2.2.2.2, hroot s hs⟩
-  · intro t ht
-    change Φ (t * τ s₀) (A s₀) = _
-    rw [hτ₀, hA₀]
-    apply hcentral
-    exact ⟨mul_nonneg ht.1 hd.le,
-      by simpa only [one_mul] using mul_le_mul_of_nonneg_right ht.2 hd.le⟩
-  · intro z hz'
-    exact hUO (hstay z.1 hz'.1 (z.2 * τ z.1)
+  have hF01 : ∀ s ∈ J, F (s, 0) = A s ∧ F (s, 1) ∈ N ∩ f ⁻¹' {f (γ b)} := fun s hs =>
+    ⟨(congrArg (fun u => Φ u (A s)) (zero_mul (τ s))).trans (hz (A s)),
+     (show Φ (τ s) (A s) = F (s, 1) from (congrArg (fun u => Φ u (A s)) (one_mul (τ s))).symm) ▸
+       ⟨(hJ s hs).2.2.2.2, hroot s hs⟩⟩
+  have hFs0 : ∀ t ∈ Icc (0 : ℝ) 1, F (s₀, t) = γ (t * (b - a) + a) := fun t ht =>
+    (show F (s₀, t) = Φ (t * d) (γ a) from congrArg₂ (fun u x => Φ (t * u) x) hτ₀ hA₀).trans
+      (hcentral (t * d) ⟨mul_nonneg ht.1 hd.le,
+        by simpa only [one_mul] using mul_le_mul_of_nonneg_right ht.2 hd.le⟩)
+  have hFO : ∀ z ∈ J ×ˢ Icc (0 : ℝ) 1, F z ∈ O := fun z hz' =>
+    hUO (hstay z.1 hz'.1 (z.2 * τ z.1)
       ⟨mul_nonneg hz'.2.1 (hJ z.1 hz'.1).2.2.2.1.1.le,
         by simpa only [one_mul] using
           mul_le_mul_of_nonneg_right hz'.2.2 (hJ z.1 hz'.1).2.2.2.1.1.le⟩)
+  refine ⟨w, hw, hwc, hwO, δ, hδ, (fun s hs => (hJ s hs).1), τ, hτ, hτ₀,
+    (fun s hs => (hJ s hs).2.2.2.1.1), hF, hemb, hF01, hFs0, hFO, ?_⟩
   · intro s hs t ht
     refine ⟨(hsame _ (hstay s hs t ht)).2, ?_⟩
     rw [← (hsame _ (hstay s hs t ht)).1]

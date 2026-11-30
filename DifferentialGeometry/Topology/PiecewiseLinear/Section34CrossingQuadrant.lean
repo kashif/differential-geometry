@@ -63,7 +63,7 @@ theorem exists_quadrantChart {P V D : Set E3} {q : (Fin 3 → ℝ) → E3} (hP :
         (y ∈ D ↔ (φ y).2.2 = 0 ∧ (φ y).2.1 ≤ 0) := by
   classical
   set J := q '' stdSimplexBoundary 2 with hJdef
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1).trans hq.image_eq.subset
   have hΦ : IsPLSphere 2 (frontier V) := hV.isPLSphere_frontier
   have hPc : IsClosed P := hP.isPolyhedron.isClosed
   have hVc : IsClosed V := hV.isPolyhedron.isClosed
@@ -321,7 +321,7 @@ theorem exists_sideCollar {P V D E E' F G : Set E3} {q : (Fin 3 → ℝ) → E3}
           O ∩ (frontier P ∪ frontier V ∪ F) ⊆ D ∪ A := by
   classical
   set J := q '' stdSimplexBoundary 2 with hJdef
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1).trans hq.image_eq.subset
   have hJF : ∀ x ∈ J, x ∉ F := fun x hx hxF => Set.disjoint_left.mp hFD hxF (hJD hx)
   have hJsph : IsPLSphere 1 J := hq.isPLSphere_image_stdSimplexBoundary (n := 1)
   have hPc : IsClosed P := hP.isPolyhedron.isClosed

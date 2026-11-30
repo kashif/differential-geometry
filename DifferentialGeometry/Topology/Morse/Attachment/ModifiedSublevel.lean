@@ -490,7 +490,8 @@ lemma hasDerivAt_modifiedNormalForm_posCoord {n k : ℕ} (hk : k ≤ n) (c ε δ
     have hg0 : HasDerivAt (modGamma δ) (deriv (modGamma δ) ‖posPart hk y‖)
         (‖posPart hk (y + (0 : ℝ) • e)‖) := by
       simpa using hg
-    have hcomp := hg0.comp (x := 0) hnorm'
+    have hcomp := HasDerivAt.comp (h₂ := modGamma δ)
+      (h := fun h : ℝ => ‖posPart hk (y + h • e)‖) 0 hg0 hnorm'
     have hfuneq : (fun h : ℝ => modGamma δ ‖posPart hk (y + h • e)‖) =
         modGamma δ ∘ (fun h : ℝ => ‖posPart hk (y + h • e)‖) := by
       rfl
@@ -631,7 +632,8 @@ lemma hasDerivAt_modifiedNormalForm_negCoord {n k : ℕ} (hk : k ≤ n) (c ε δ
     have hcv0 : HasDerivAt (modMu ε) (deriv (modMu ε) (‖negPart hk y‖ ^ 2))
         (‖negPart hk (y + (0 : ℝ) • e)‖ ^ 2) := by
       simpa using hcv
-    simpa [Function.comp_def] using (hcv0.comp (x := 0) ht)
+    simpa [Function.comp_def] using (HasDerivAt.comp (h₂ := modMu ε)
+      (h := fun h : ℝ => ‖negPart hk (y + h • e)‖ ^ 2) 0 hcv0 ht)
   have hga : HasDerivAt (fun h : ℝ => modGamma δ ‖posPart hk (y + h • e)‖) 0 0 := by
     have hfun : (fun h : ℝ => modGamma δ ‖posPart hk (y + h • e)‖) = fun _ : ℝ => modGamma δ ‖posPart hk y‖ := by
       funext h
@@ -698,7 +700,7 @@ theorem contDiff_modMu {ε : ℝ} : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop �
     fun_prop
   have hcomp : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun t : ℝ => Real.smoothTransition ((t - 2 * ε) / (2 * ε))) :=
-    ContDiff.comp hst haff
+    ContDiff.comp (g := Real.smoothTransition) (f := fun t : ℝ => (t - 2 * ε) / (2 * ε)) hst haff
   have hone : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun t : ℝ => 1 - Real.smoothTransition ((t - 2 * ε) / (2 * ε))) :=
     ContDiff.sub (contDiff_const : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (fun _ : ℝ => (1 : ℝ))) hcomp
@@ -716,7 +718,7 @@ theorem contDiff_modGamma {δ : ℝ} : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop
     fun_prop
   have hcomp : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun s : ℝ => Real.smoothTransition ((2 * s - δ) / δ)) :=
-    ContDiff.comp hst haff
+    ContDiff.comp (g := Real.smoothTransition) (f := fun s : ℝ => (2 * s - δ) / δ) hst haff
   have hone : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun s : ℝ => 1 - Real.smoothTransition ((2 * s - δ) / δ)) :=
     ContDiff.sub (contDiff_const : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (fun _ : ℝ => (1 : ℝ))) hcomp
@@ -1674,7 +1676,7 @@ private noncomputable def modifiedCollarRetractionC {n k : ℕ} (hk : k ≤ n) (
       change Continuous (({y : MorseModel n | modifiedNormalForm hk c ε δ y ≤ c - ε}).domRestrict
         (modifiedCollarRetraction hk c ε))
       exact (continuousOn_iff_continuous_domRestrict).1 (continuousOn_modifiedCollarRetraction_sublevel hk c ε δ)
-    exact (Topology.IsInducing.subtypeVal.continuous_iff).2 hcont⟩
+    exact (Topology.IsInducing.continuous_iff (g := Subtype.val) ⟨rfl⟩).2 hcont⟩
 
 private noncomputable def modifiedCollarInclusionC {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) :
@@ -1682,7 +1684,7 @@ private noncomputable def modifiedCollarInclusionC {n k : ℕ} (hk : k ≤ n) (c
   ⟨fun y => ⟨y.1, lowerCellUnion_subset_modifiedSublevel hk c ε δ hε hδ y.2⟩, by
     have hcont : Continuous (fun y : lowerUnion hk c ε => (y.1 : MorseModel n)) :=
       continuous_subtype_val
-    exact (Topology.IsInducing.subtypeVal.continuous_iff).2 hcont⟩
+    exact (Topology.IsInducing.continuous_iff (g := Subtype.val) ⟨rfl⟩).2 hcont⟩
 
 noncomputable def modifiedCollarRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) :
@@ -1764,7 +1766,7 @@ theorem continuous_modifiedCollarRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n
       {y : MorseModel n // modifiedNormalForm hk c ε δ y ≤ c - ε} =>
       modifiedCollarHomotopy hk c ε (p.1 : ℝ) p.2.1) ∘ reparam)
     exact hcomp
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2 hcont
+  exact (Topology.IsInducing.continuous_iff (g := Subtype.val) ⟨rfl⟩).2 hcont
 
 theorem continuous_modifiedCollarInclusionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) :
@@ -1822,7 +1824,7 @@ theorem continuous_modifiedCollarInclusionHomotopyFun {n k : ℕ} (hk : k ≤ n)
     change Continuous ((fun p : Set.Icc (0 : ℝ) 1 × lowerUnion hk c ε =>
       modifiedCollarHomotopy hk c ε (p.1 : ℝ) p.2.1) ∘ reparam)
     exact hcomp
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2 hcont
+  exact (Topology.IsInducing.continuous_iff (g := Subtype.val) ⟨rfl⟩).2 hcont
 
 theorem modifiedCollarRetractionHomotopyFun_zero {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ)

@@ -206,14 +206,15 @@ theorem cuspCoord_one_wall_two (z : ℍ) :
 theorem cuspCoord_wallReflection {i j : Fin 3} (hij : i ≠ j) (z : ℍ) :
     ∃ n : ℤ, cuspCoord j ((wallReflection i • z : ℍ) : ℂ) = n - conj (cuspCoord j z) := by
   fin_cases i <;> fin_cases j
-  all_goals first
-    | exact absurd rfl hij
-    | exact ⟨_, cuspCoord_one_wall_zero z⟩
-    | exact ⟨_, cuspCoord_two_wall_zero z⟩
-    | exact ⟨_, cuspCoord_zero_wall_one z⟩
-    | exact ⟨_, cuspCoord_two_wall_one z⟩
-    | exact ⟨_, cuspCoord_zero_wall_two z⟩
-    | exact ⟨_, cuspCoord_one_wall_two z⟩
+  · exact absurd rfl hij
+  · exact ⟨_, cuspCoord_one_wall_zero z⟩
+  · exact ⟨_, cuspCoord_two_wall_zero z⟩
+  · exact ⟨_, cuspCoord_zero_wall_one z⟩
+  · exact absurd rfl hij
+  · exact ⟨_, cuspCoord_two_wall_one z⟩
+  · exact ⟨_, cuspCoord_zero_wall_two z⟩
+  · exact ⟨_, cuspCoord_one_wall_two z⟩
+  · exact absurd rfl hij
 
 theorem cuspHeight_wallReflection {i j : Fin 3} (hij : i ≠ j) (z : ℍ) :
     cuspHeight j ((wallReflection i • z : ℍ) : ℂ) = cuspHeight j z := by

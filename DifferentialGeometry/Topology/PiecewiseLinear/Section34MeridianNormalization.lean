@@ -108,7 +108,7 @@ theorem Section34MeridianPosition.exists_disjoint_image
     exact this _ J hpos rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro K hK hn
     by_cases hne : (K ∩ f '' (D.space ×ˢ {r})).Nonempty
     · obtain ⟨H, hH, hnew, hlt⟩ := hK.exists_strict_slide D M hD hM hf hends hdim hr hne

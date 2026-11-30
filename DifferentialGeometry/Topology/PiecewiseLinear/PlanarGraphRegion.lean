@@ -75,9 +75,10 @@ theorem isOpen_openGraphRegion (s t p q : ℝ) :
     (EuclideanSpace.proj (0 : Fin 2)).continuous
   have hc1 : Continuous fun w : EuclideanSpace ℝ (Fin 2) => w 1 :=
     (EuclideanSpace.proj (1 : Fin 2)).continuous
-  exact (isOpen_lt continuous_const hc1).inter ((isOpen_lt hc1 continuous_const).inter
-    ((isOpen_lt continuous_const hc0).inter
-      (isOpen_lt hc0 ((continuous_const.mul hc1).add continuous_const))))
+  exact (isOpen_lt (continuous_const (y := s)) hc1).inter
+    ((isOpen_lt hc1 (continuous_const (y := t))).inter
+    ((isOpen_lt (continuous_const (y := (0 : ℝ))) hc0).inter
+      (isOpen_lt hc0 (((continuous_const (y := p)).mul hc1).add (continuous_const (y := q))))))
 
 theorem interior_graphRegion_nonempty {a : ℝ → ℝ} {s t p q u : ℝ}
     (haff : ∀ v ∈ Icc s t, a v = p * v + q) (hu : u ∈ Ioo s t) (hau : 0 < a u) :
@@ -188,11 +189,11 @@ theorem isPLBall_two_graphRegion_union {a : ℝ → ℝ} {s t v : ℝ} (hst : s 
   have hIC : graphRegion a s t ∩ graphRegion a t v ⊆ frontier (graphRegion a s t) := by
     rintro w ⟨hw1, hw2⟩
     exact (mem_frontier_iff_notMem_interior hw1).mpr
-      (notMem_interior_of_forall_le (fun x hx => hx.1.2) hw2.1.1)
+      (notMem_interior_of_forall_le (fun x (hx : x ∈ graphRegion a s t) => hx.1.2) hw2.1.1)
   have hID : graphRegion a s t ∩ graphRegion a t v ⊆ frontier (graphRegion a t v) := by
     rintro w ⟨hw1, hw2⟩
     exact (mem_frontier_iff_notMem_interior hw2).mpr
-      (notMem_interior_of_forall_ge (fun x hx => hx.1.1) hw1.1.2)
+      (notMem_interior_of_forall_ge (fun x (hx : x ∈ graphRegion a t v) => hx.1.1) hw1.1.2)
   rw [← union_graphRegion hst htv]
   exact (isPLBall_union_and_finite_frontier_inter hC hD hI hIC hID).1
 
@@ -273,9 +274,9 @@ theorem mem_interior_graphRegion {a : ℝ → ℝ} {s t : ℝ} (hcont : Continuo
     ContinuousAt.comp (g := a) (f := fun x : EuclideanSpace ℝ (Fin 2) => (x 1 : ℝ))
       (hcont.continuousAt hIcc) hc1.continuousAt
   rw [mem_interior_iff_mem_nhds]
-  filter_upwards [(isOpen_lt continuous_const hc1).mem_nhds hw1.1,
-    (isOpen_lt hc1 continuous_const).mem_nhds hw1.2,
-    (isOpen_lt continuous_const hc0).mem_nhds hw0,
+  filter_upwards [(isOpen_lt (continuous_const (y := s)) hc1).mem_nhds hw1.1,
+    (isOpen_lt hc1 (continuous_const (y := t))).mem_nhds hw1.2,
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) hc0).mem_nhds hw0,
     hc0.continuousAt.eventually_lt hA hlt] with x hx1 hx2 hx3 hx4
   exact ⟨⟨hx1.le, hx2.le⟩, hx3.le, hx4.le⟩
 

@@ -41,7 +41,7 @@ private theorem sphereFlattening_mem_maximalAtlas (v : E) :
   · apply ContDiffOn.contMDiffOn
     change ContDiffOn ℝ ∞ (fun x => inversion v 2 x + v) _
     exact (contDiffOn_const.inversion contDiffOn_const contDiffOn_id
-      (fun x hx => hx.1)).add contDiffOn_const
+      (fun x (hx : x ∈ (sphereFlattening v).source) => hx.1)).add contDiffOn_const
   · apply ContDiffOn.contMDiffOn
     change ContDiffOn ℝ ∞ (fun x => inversion v 2 (x + -v)) _
     exact contDiffOn_const.inversion contDiffOn_const

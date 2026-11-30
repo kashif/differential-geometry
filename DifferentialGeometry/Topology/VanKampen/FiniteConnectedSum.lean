@@ -173,7 +173,7 @@ theorem ConnectedSumStep.forwardFundamentalGroupEquiv_comp_inl
     {A B C : BasedConnectedClosedSmoothThreeManifold} (s : ConnectedSumStep A B C) :
     s.forwardFundamentalGroupEquiv.toMonoidHom.comp Monoid.Coprod.inl =
       s.leftFactorHom := by
-  ext g
+  refine MonoidHom.ext fun g => ?_
   change
     s.realizationFundamentalGroupEquiv
       ((fundamentalGroupEquivConnectedSum
@@ -203,7 +203,7 @@ theorem ConnectedSumStep.forwardFundamentalGroupEquiv_comp_inr
     {A B C : BasedConnectedClosedSmoothThreeManifold} (s : ConnectedSumStep A B C) :
     s.forwardFundamentalGroupEquiv.toMonoidHom.comp Monoid.Coprod.inr =
       s.rightFactorHom := by
-  ext g
+  refine MonoidHom.ext fun g => ?_
   change
     s.realizationFundamentalGroupEquiv
       ((fundamentalGroupEquivConnectedSum

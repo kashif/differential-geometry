@@ -34,7 +34,9 @@ theorem contDiff_roundedTriangleFunction (b : AffineBasis (Fin 3) ℝ Schoenflie
     (⟨b.coord i, (b.coord i).continuous_of_finiteDimensional⟩ :
       Schoenflies.Plane →ᴬ[ℝ] ℝ).contDiff.neg
   exact (Real.smoothMax.contDiff ε).comp
-    (((Real.smoothMax.contDiff ε).comp ((hc 0).prodMk (hc 1))).prodMk (hc 2))
+    (f := fun x => (Real.smoothMax ε (-b.coord 0 x) (-b.coord 1 x), -b.coord 2 x))
+    (((Real.smoothMax.contDiff ε).comp (f := fun x => (-b.coord 0 x, -b.coord 1 x))
+      ((hc 0).prodMk (hc 1))).prodMk (hc 2))
 
 theorem sublevel_roundedTriangleFunction_subset (b : AffineBasis (Fin 3) ℝ Schoenflies.Plane)
     {ε : ℝ} (hε : 0 < ε) :

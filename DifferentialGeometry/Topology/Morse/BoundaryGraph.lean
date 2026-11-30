@@ -42,10 +42,10 @@ theorem exists_isotopy_rounded_boundaryMorse_sublevel {n : ℕ}
     dsimp only [q]
     fun_prop
   have hg : ContDiff ℝ ∞ g :=
-    (Real.smoothMax.contDiff ε).comp
+    ((Real.smoothMax.contDiff ε).comp
       (contDiff_const.prodMk ((hq.comp contDiff_snd).sub
         (contDiff_const.add
-          (((b.contDiff.comp contDiff_snd).mul contDiff_fst).mul contDiff_const))))
+          (((b.contDiff.comp contDiff_snd).mul contDiff_fst).mul contDiff_const)))) :)
   have hzero : ∀ x, b.rOut ≤ ‖x‖ → b x = 0 := by
     intro x hx
     exact b.zero_of_le_dist (by simpa only [dist_zero_right] using hx)

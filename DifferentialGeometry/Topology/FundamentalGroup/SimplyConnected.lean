@@ -21,10 +21,10 @@ theorem simplyConnectedSpace_iff_fundamentalGroup_eq_one (x : X) :
     refine ⟨inferInstance, fun y p => ?_⟩
     let e := FundamentalGroup.fundamentalGroupMulEquivOfPathConnected y x
     apply Path.Homotopic.Quotient.exact
-    change Path.Homotopic.Quotient.mk p = (1 : FundamentalGroup X y)
-    apply e.injective
-    rw [map_one]
-    exact h _
+    exact congrArg CategoryTheory.End.asHom
+      (e.injective (show e ⟨Path.Homotopic.Quotient.mk p⟩ = e 1 by
+        rw [map_one]
+        exact h (e ⟨Path.Homotopic.Quotient.mk p⟩)))
 
 theorem exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace
     (h : ¬ SimplyConnectedSpace X) (x : X) :

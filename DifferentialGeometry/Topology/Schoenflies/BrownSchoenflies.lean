@@ -138,7 +138,7 @@ theorem exists_side_disks_of_sphere_collapse (t : X → ℝ) (ht : Continuous t)
     have hBD : {x | 1 ≤ t x} ⊆ interior D := by
       apply Subset.trans (b := {x | 0 < t x}) (fun x hx => by dsimp at *; linarith)
       exact interior_maximal (fun x hx => by change 0 ≤ t x; exact le_of_lt hx)
-        (isOpen_Ioi.preimage ht)
+        ((isOpen_Ioi (a := (0 : ℝ))).preimage ht)
     let f₀ : D → upperClosedHemisphere m := fun x => ⟨F x, (hupper x).mpr x.2⟩
     have hf₀ : Continuous f₀ := (hF.comp continuous_subtype_val).subtype_mk _
     have hfs₀ : Function.Surjective f₀ := by

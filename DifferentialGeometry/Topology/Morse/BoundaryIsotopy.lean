@@ -106,7 +106,7 @@ private theorem boundary_normal_invariant {n : ℕ}
     intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · exact contDiff_snd.fst
-    · exact (contDiff_apply ℝ ℝ j).comp contDiff_snd.snd
+    · exact (contDiff_apply ℝ (fun _ => ℝ) j).comp contDiff_snd.snd
   have hw : ContDiff ℝ 1 (fun p : ℝ × (ℝ × (Fin n → ℝ)) => w p.1 p.2) :=
     A.contDiff.comp (hv.comp (contDiff_fst.prodMk hcons))
   have ht : ∀ u (x : Fin n → ℝ), (w u (0, x)).1 = 0 := by

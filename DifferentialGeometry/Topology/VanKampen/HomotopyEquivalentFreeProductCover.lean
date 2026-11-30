@@ -100,7 +100,7 @@ theorem fundamentalGroupEquivFreeProductOfHomotopyEquiv_comp_left
       (Monoid.CoprodI.of (M := fundamentalGroupSourceFactor k₀ l₀) (i := false)) =
       (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
         (FundamentalGroup.mapOfEq eU.toFun hbaseU) := by
-  ext g
+  ext1 g
   change (fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀)
       (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := false)
         (FundamentalGroup.mapOfEq eU.toFun hbaseU g)) =
@@ -125,7 +125,7 @@ theorem fundamentalGroupEquivFreeProductOfHomotopyEquiv_comp_right
       (Monoid.CoprodI.of (M := fundamentalGroupSourceFactor k₀ l₀) (i := true)) =
       (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom.comp
         (FundamentalGroup.mapOfEq eV.toFun hbaseV) := by
-  ext g
+  ext1 g
   change (fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀)
       (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := true)
         (FundamentalGroup.mapOfEq eV.toFun hbaseV g)) =

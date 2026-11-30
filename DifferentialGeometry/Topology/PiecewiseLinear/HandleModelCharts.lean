@@ -259,7 +259,8 @@ theorem continuousOn_cornerModelVec {L : ℝ × ℝ → ℝ × ℝ} (hL : Contin
   have hdir : ContinuousOn (fun p : EuclideanSpace ℝ (Fin 2) × ℝ => ‖p.1‖⁻¹ • p.1)
       (cornerModelSource L Ω ∩ W) :=
     ((continuous_norm.comp continuous_fst).continuousOn.inv₀
-      fun p hp => norm_ne_zero_iff.mpr hp.1.1).smul continuous_fst.continuousOn
+      fun p (hp : p ∈ cornerModelSource L Ω ∩ W) => norm_ne_zero_iff.mpr hp.1.1).smul
+        continuous_fst.continuousOn
   have hg : ContinuousOn (fun p : EuclideanSpace ℝ (Fin 2) × ℝ =>
       ((L (‖p.1‖, p.2)).1, (L (‖p.1‖, p.2)).2, ‖p.1‖⁻¹ • p.1)) (cornerModelSource L Ω ∩ W) :=
     (continuous_fst.comp hLp).continuousOn.prodMk
@@ -278,15 +279,15 @@ theorem continuousOn_cornerModelInv {Linv : ℝ × ℝ → ℝ × ℝ} (hLinv : 
   have hG : ContinuousOn (fun y : EuclideanHalfSpace 3 =>
       ((cornerChartInvZ y.val).re, (cornerChartInvZ y.val).im,
         ‖cornerChartPlane y.val‖⁻¹ • cornerChartPlane y.val)) (cornerModelTarget Ω) :=
-    continuousOn_cornerChartInv.comp continuous_subtype_val.continuousOn
-      fun y hy => ⟨y.2, hy.1⟩
+    (continuousOn_cornerChartInv.comp continuous_subtype_val.continuousOn
+      fun y (hy : y ∈ cornerModelTarget Ω) => ⟨y.2, hy.1⟩ :)
   have hF : Continuous (fun t : ℝ × ℝ × EuclideanSpace ℝ (Fin 2) =>
       ((Linv (t.1, t.2.1)).1 • t.2.2, (Linv (t.1, t.2.1)).2)) := by
     have h1 : Continuous (fun t : ℝ × ℝ × EuclideanSpace ℝ (Fin 2) => Linv (t.1, t.2.1)) :=
       hLinv.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd))
     exact ((continuous_fst.comp h1).smul (continuous_snd.comp continuous_snd)).prodMk
       (continuous_snd.comp h1)
-  exact hF.comp_continuousOn hG
+  exact (hF.comp_continuousOn hG :)
 
 theorem contMDiffAt_cornerModelInv {Linv : ℝ × ℝ → ℝ × ℝ} (hLinv : ContDiff ℝ ∞ Linv)
     {Ω : Set (ℝ × ℝ)} (hΩr : ∀ q ∈ Ω, 0 < (Linv q).1) :

@@ -33,7 +33,7 @@ theorem exists_embeddedDisk_of_stallings_induction
         R.basepoint = R.boundaryLoop 0 → Nonempty (NormalSystem.EmbeddedDisk R) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k inductionHypothesis =>
+    | ind k inductionHypothesis =>
         intro M R hcomplexity hproperR hbaseR
         by_cases sphereBoundary : IsPLSphere 2 R.boundaryComponent
         · exact R.nonempty_embeddedDisk_of_isPLSphere_boundaryComponent sphereBoundary

@@ -110,8 +110,8 @@ theorem exists_cap_core_collar_matching (v : S2) :
   obtain ⟨e, he, heq⟩ := C.exists_coreBoundaryCollar b
   let A := collarTransition C b d e v
   let O : Set E3 := {x | 1 / 2 < ‖x‖ ∧ ‖x‖ < 3 / 2}
-  have hO : IsOpen O := (isOpen_lt continuous_const continuous_norm).inter
-    (isOpen_lt continuous_norm continuous_const)
+  have hO : IsOpen O := (isOpen_lt (continuous_const (y := (1 / 2 : ℝ))) continuous_norm).inter
+    (isOpen_lt continuous_norm (continuous_const (y := (3 / 2 : ℝ))))
   have hSO : sphere (0 : E3) 1 ⊆ O := by
     intro x hx
     have hn := mem_sphere_zero_iff_norm.mp hx

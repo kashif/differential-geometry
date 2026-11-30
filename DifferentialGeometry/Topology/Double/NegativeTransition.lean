@@ -20,8 +20,8 @@ variable {M : Type*} [TopologicalSpace M] [CompactSpace M] [T2Space M]
 
 def doubleNegativeStrip : Opens (B × ℝ) :=
   ⟨{q | 0 < -q.2 ∧ -q.2 < a},
-    (isOpen_lt continuous_const continuous_snd.neg).inter
-      (isOpen_lt continuous_snd.neg continuous_const)⟩
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) continuous_snd.neg).inter
+      (isOpen_lt continuous_snd.neg (continuous_const (y := a)))⟩
 
 
 theorem source_doubleSeam_negative_transition :

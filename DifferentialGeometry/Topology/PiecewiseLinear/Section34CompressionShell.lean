@@ -276,7 +276,7 @@ theorem exists_compressionShell {P V D F O : Set E3} {q : (Fin 3 → ℝ) → E3
         Tout ∩ P = Aout ∧ Lin ⊆ Tin := by
   classical
   set J := q '' stdSimplexBoundary 2 with hJdef
-  have hJD : J ⊆ D := (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+  have hJD : J ⊆ D := (image_mono fun _ hx => by exact hx.1).trans hq.image_eq.subset
   have hJsph : IsPLSphere 1 J := hq.isPLSphere_image_stdSimplexBoundary (n := 1)
   have hPc : IsClosed P := hP.isPolyhedron.isClosed
   have hDc : IsClosed D := (IsPLBall.isPolyhedron ⟨q, hq⟩).isClosed
@@ -309,7 +309,7 @@ theorem exists_compressionShell {P V D F O : Set E3} {q : (Fin 3 → ℝ) → E3
     · intro z hz
       refine ⟨hJD hz, ?_⟩
       rw [← hqiJ] at hz
-      exact hqi.image_eq.subset (image_mono (fun _ hx => hx.1) hz)
+      exact hqi.image_eq.subset (image_mono (fun _ hx => by exact hx.1) hz)
   have hE₁S : E₁ ⊆ frontier P := hEu ▸ subset_union_left
   have hE₂S : E₂ ⊆ frontier P := hEu ▸ subset_union_right
   have hZ₁ : IsPLSphere 2 (D ∪ E₁) :=

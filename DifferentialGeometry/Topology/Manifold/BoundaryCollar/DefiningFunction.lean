@@ -67,7 +67,7 @@ theorem exists_smooth_boundary_definingFunction (hK : IsCompact ((𝓡∂ n).bou
   have hfzero (y : M) (hy : y ∈ U) : f y = 0 ↔ (𝓡∂ n).IsBoundaryPoint y := by
     refine ⟨fun hh => ?_, hz y⟩
     obtain ⟨i, _, hi⟩ := (Finset.sum_pos_iff_of_nonneg
-      (fun (i : Fin a.card) _ => ρ.nonneg i y)).mp hy
+      (fun (i : Fin a.card) _ => ρ.nonneg i y)).mp (show 0 < ∑ i : Fin a.card, ρ i y from hy)
     have hgi := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hgn i y)).mp hh i
       (Finset.mem_univ i)
     have hheight : chartHeight (n := n) (p i) y = 0 :=

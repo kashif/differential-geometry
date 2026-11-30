@@ -113,8 +113,10 @@ theorem isOpen_openStdSimplex3 : IsOpen openStdSimplex3 := by
   have h0 : Continuous fun y : ThreeSpace => y 0 := by fun_prop
   have h1 : Continuous fun y : ThreeSpace => y 1 := by fun_prop
   have h2 : Continuous fun y : ThreeSpace => y 2 := by fun_prop
-  exact (isOpen_lt continuous_const h0).inter ((isOpen_lt continuous_const h1).inter
-    ((isOpen_lt continuous_const h2).inter (isOpen_lt ((h0.add h1).add h2) continuous_const)))
+  exact (isOpen_lt (continuous_const (y := (0 : ℝ))) h0).inter
+    ((isOpen_lt (continuous_const (y := (0 : ℝ))) h1).inter
+    ((isOpen_lt (continuous_const (y := (0 : ℝ))) h2).inter
+      (isOpen_lt ((h0.add h1).add h2) (continuous_const (y := (1 : ℝ))))))
 
 theorem convex_openStdSimplex3 : Convex ℝ openStdSimplex3 := by
   intro y hy z hz a b ha hb hab

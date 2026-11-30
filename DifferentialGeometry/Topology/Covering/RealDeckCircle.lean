@@ -87,8 +87,16 @@ theorem coveringDeckGroup_translation_range_cyclic
     have hg0 : gamma = 0 := by exact_mod_cast hg
     subst hg0
     simpa using hy.1
-  obtain ⟨c, hclosure⟩ := AddSubgroup.cyclic_of_isolated_zero hδ hdisj
-  exact ⟨τ, c, hτ, hclosure.trans (AddSubgroup.zmultiples_eq_closure c).symm⟩
+  have hcyc : IsAddCyclic τ.range := AddSubgroup.isAddCyclic_of_disjoint_Ioo_zero hδ hdisj
+  obtain ⟨⟨c, hc⟩, hgen⟩ := hcyc
+  refine ⟨τ, c, hτ, ?_⟩
+  ext y
+  constructor
+  · intro hy
+    obtain ⟨k, hk⟩ := hgen ⟨y, hy⟩
+    exact ⟨k, congrArg Subtype.val hk⟩
+  · rintro ⟨k, rfl⟩
+    exact zsmul_mem hc k
 
 
 

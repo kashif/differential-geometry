@@ -22,10 +22,12 @@ theorem IsImmersion.prodMk_zero (hf : IsImmersion I 𝓘(𝕜, F) n f) :
     apply ψ.mem_maximalAtlas_of_contMDiffOn
     · apply ContDiffOn.contMDiffOn
       exact (((contMDiffOn_of_mem_maximalAtlas h.codChart_mem_maximalAtlas).contDiffOn.comp
-        contDiff_fst.contDiffOn (fun _ hy => hy.1)).prodMk contDiff_snd.contDiffOn)
+        contDiff_fst.contDiffOn (fun _ (hy : _ ∈ h.codChart.source ×ˢ Set.univ) => hy.1)).prodMk
+          contDiff_snd.contDiffOn)
     · apply ContDiffOn.contMDiffOn
       exact (((contMDiffOn_symm_of_mem_maximalAtlas h.codChart_mem_maximalAtlas).contDiffOn.comp
-        contDiff_fst.contDiffOn (fun _ hy => hy.1)).prodMk contDiff_snd.contDiffOn)
+        contDiff_fst.contDiffOn (fun _ (hy : _ ∈ h.codChart.target ×ˢ Set.univ) => hy.1)).prodMk
+          contDiff_snd.contDiffOn)
   let A : (E × (hf.complement × V)) ≃L[𝕜] F × V :=
     (ContinuousLinearEquiv.prodAssoc 𝕜 E hf.complement V).symm.trans
       (h.equiv.prodCongr (ContinuousLinearEquiv.refl 𝕜 V))

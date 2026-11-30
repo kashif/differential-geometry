@@ -42,10 +42,10 @@ theorem contDiff_quadraticCapsuleFunction (n : ℕ) (ε r h : ℝ) :
     ContDiff ℝ ∞ (quadraticCapsuleFunction n ε r h) := by
   let A := EuclideanSpace.equivProdLast (𝕜 := ℝ) n
   apply ((contDiff_norm_sq ℝ).comp (contDiff_fst.comp A.contDiff)).add
-  exact (Real.smoothMax.contDiff ε).comp (contDiff_const.prodMk
+  exact ((Real.smoothMax.contDiff ε).comp (contDiff_const.prodMk
     ((Real.smoothMax.contDiff ε).comp
       ((contDiff_const.mul ((contDiff_snd.comp A.contDiff).add contDiff_const)).prodMk
-        (contDiff_const.mul ((contDiff_snd.comp A.contDiff).sub contDiff_const)))))
+        (contDiff_const.mul ((contDiff_snd.comp A.contDiff).sub contDiff_const))))) :)
 
 theorem quadraticCapsuleFunction_nonpos_bounds (n : ℕ) {ε r h : ℝ}
     (hε : 0 < ε) {z : EuclideanSpace ℝ (Fin (n + 1))}
@@ -281,10 +281,10 @@ private theorem quadraticCapsuleFunction_axis_lt_zero (n : ℕ) {ε r h t : ℝ}
 private theorem contDiff_quadraticCapsule_vertical (ε r h : ℝ) :
     ContDiff ℝ ∞ (fun t : ℝ => Real.smoothMax ε (-(r ^ 2))
       (Real.smoothMax ε (-2 * (t + h)) (2 * (t - h)))) :=
-  (Real.smoothMax.contDiff ε).comp (contDiff_const.prodMk
+  ((Real.smoothMax.contDiff ε).comp ((contDiff_const (c := -(r ^ 2))).prodMk
     ((Real.smoothMax.contDiff ε).comp
-      ((contDiff_const.mul (contDiff_id.add contDiff_const)).prodMk
-        (contDiff_const.mul (contDiff_id.sub contDiff_const)))))
+      (((contDiff_const (c := (-2 : ℝ))).mul (contDiff_id.add (contDiff_const (c := h)))).prodMk
+        ((contDiff_const (c := (2 : ℝ))).mul (contDiff_id.sub (contDiff_const (c := h))))))) :)
 
 theorem quadraticCapsuleRadius_pos {ε r h t : ℝ}
     (hε : 0 < ε) (hr : ε < r ^ 2) (hh : ε < h) (ht : t ∈ Ioo (-h) h) :

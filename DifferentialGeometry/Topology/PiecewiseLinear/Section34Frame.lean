@@ -127,7 +127,8 @@ theorem fundamentalGroup_map_continuousMap_comp {X Y Z : Type*} [TopologicalSpac
     FundamentalGroup.map (g.comp f) x =
       (FundamentalGroup.map g (f x)).comp (FundamentalGroup.map f x) := by
   apply MonoidHom.ext
-  intro p
+  rintro ⟨p⟩
+  apply CategoryTheory.End.ext
   induction p using Path.Homotopic.Quotient.ind with
   | mk p =>
     change Path.Homotopic.Quotient.mk (p.map (g.comp f).continuous) =

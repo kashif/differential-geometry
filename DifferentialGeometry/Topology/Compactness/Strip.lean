@@ -35,6 +35,6 @@ theorem exists_shorter_strip_image_subset
   rw [← hRV]
   apply hrR
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg t.2.1]
-  exact lt_of_lt_of_le ht (le_trans (min_le_right _ _) (by linarith))
+  exact lt_trans ht ((min_le_right _ _).trans_lt (half_lt_self hr))
 
 end DifferentialGeometry.Topology

@@ -62,7 +62,9 @@ def puncturedBallHomeomorph :
     (Homeomorph.refl _) (Homeomorph.refl _) (e.pairRestrictionHomeomorph c d)
     (fun _ => rfl) (by rintro ⟨b, z⟩; cases b <;> rfl)
   let C : {q : Quotient c d hcd a // q ∉ adjunctionLower (i := boundaryInclusion) φ '' Tᶜ} ≃ₜ e'.Punctured :=
-    Homeomorph.setCongr (by rw [retained_ball_hole e c d hcd a e' he'])
+    Homeomorph.setCongr (s := (adjunctionLower (i := boundaryInclusion) φ '' Tᶜ)ᶜ)
+      (t := (e'.chart '' Metric.ball 0 1)ᶜ)
+      (congrArg (fun S => Sᶜ) (retained_ball_hole e c d hcd a e' he'))
   exact (E.symm.trans H).trans C
 
 theorem puncturedBallHomeomorph_cell (p : Band (n := 3)) :

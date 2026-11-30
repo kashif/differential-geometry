@@ -156,7 +156,7 @@ theorem twistedStripMap_eq_iff {p q : ℝ × ℝ}
       refine ⟨-1, ?_⟩
       ext <;> simp [halfTurnTranslation, hp, hq, hqt] <;> ring
 
-def twistedSourceRect : Set (ℝ × ℝ) := Icc (-1 / 4 : ℝ) (5 / 4) ×ˢ Icc (0 : ℝ) 1
+noncomputable def twistedSourceRect : Set (ℝ × ℝ) := Icc (-1 / 4 : ℝ) (5 / 4) ×ˢ Icc (0 : ℝ) 1
 
 theorem twistedStripMap_fiber_le_two (y : halfTurnQuotient) :
     (twistedSourceRect ∩ twistedStripMap ⁻¹' {y}).encard ≤ 2 := by

@@ -22,18 +22,22 @@ theorem exists_positiveCoordinates_diffeomorph
           Opens (B × Icc (0 : ℝ) a)) Y ∞)
     (hd : ∀ q, (d q).val = c q.val) :
     let P : Opens (B × ℝ) :=
-      ⟨{q | 0 < q.2 ∧ q.2 < a},
-        (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
-    let V : Opens M := ⟨{x | 0 < r x ∧ r x < a},
-      (isOpen_lt continuous_const r.continuous).inter (isOpen_lt r.continuous continuous_const)⟩
+      ⟨{q | 0 < q.2 ∧ q.2 < a}, by
+        rw [Set.ofPred_and]
+        exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
+    let V : Opens M := ⟨{x | 0 < r x ∧ r x < a}, by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const r.continuous).inter (isOpen_lt r.continuous continuous_const)⟩
     ∃ e : Diffeomorph (J.prod 𝓘(ℝ, ℝ)) I P V ∞,
       ∀ q : P, (e q).val = c (q.val.1, ⟨q.val.2, q.property.1.le, q.property.2.le⟩) := by
   intro P V
   let S : Opens (B × Icc (0 : ℝ) a) :=
-    ⟨{q | 0 < q.2.val ∧ q.2.val < a},
-      (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
+    ⟨{q | 0 < q.2.val ∧ q.2.val < a}, by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
         (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)⟩
-  obtain ⟨Z, _, _, d', hd', _⟩ := Diffeomorph.exists_restrict_opens d S (fun _ hq => hq.2)
+  obtain ⟨Z, _, _, d', hd', _⟩ := Diffeomorph.exists_restrict_opens d S
+    (fun (q : B × Icc (0 : ℝ) a) (hq : 0 < q.2.val ∧ q.2.val < a) => hq.2)
   have hZ : Z = V := by
     apply SetLike.coe_injective
     ext x

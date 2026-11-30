@@ -629,9 +629,9 @@ theorem exists_trajectoryCutoff' [T2Space M] [SigmaCompactSpace M] [I.Boundaryle
     obtain ⟨t', ht'⟩ := GradientLikeStrip.exists_flow_mem_closedSmallBall_of_mem_thick hf hq hε
       (hεr q hq).1 (hεr q hq).2 hxq
     have hmemp : D.flow t x ∈ (D.chart p hp).χ '' {y | morseNorm n y < r' p hp} :=
-      image_mono (fun y (hy : morseNorm n y ≤ _) => lt_of_le_of_lt hy (hr' p hp)) ht
+      image_mono (fun y (hy : y ∈ {y | morseNorm n y ≤ _}) => lt_of_le_of_lt hy (hr' p hp)) ht
     have hmemq : D.flow t' x ∈ (D.chart q hq).χ '' {y | morseNorm n y < r' q hq} :=
-      image_mono (fun y (hy : morseNorm n y ≤ _) => lt_of_le_of_lt hy (hr' q hq)) ht'
+      image_mono (fun y (hy : y ∈ {y | morseNorm n y ≤ _}) => lt_of_le_of_lt hy (hr' q hq)) ht'
     refine hnocommon p hp q hq hpP hqP hpI hqI _ hmemp (t' - t) ?_
     rw [GradientLikeStrip.flow_flow, add_sub_cancel]
     exact hmemq
@@ -706,9 +706,9 @@ theorem exists_trajectoryCutoff' [T2Space M] [SigmaCompactSpace M] [I.Boundaryle
     obtain ⟨p, hp, ⟨hpP, hpI⟩, -, s, -, hs⟩ := (hmemA₀ x).1 hx₀
     obtain ⟨q, hq, ⟨hqP, hqI⟩, -, s', -, hs'⟩ := (hmemA₁ x).1 hx₁
     have hmemp : D.flow s x ∈ (D.chart p hp).χ '' {y | morseNorm n y < r' p hp} :=
-      image_mono (fun y (hy : morseNorm n y < _) => lt_of_lt_of_le hy (hρr' p hp)) hs
+      image_mono (fun y (hy : y ∈ {y | morseNorm n y < _}) => lt_of_lt_of_le hy (hρr' p hp)) hs
     have hmemq : D.flow s' x ∈ (D.chart q hq).χ '' {y | morseNorm n y < r' q hq} :=
-      image_mono (fun y (hy : morseNorm n y < _) => lt_of_lt_of_le hy (hρr' q hq)) hs'
+      image_mono (fun y (hy : y ∈ {y | morseNorm n y < _}) => lt_of_lt_of_le hy (hρr' q hq)) hs'
     refine hnocommon p hp q hq hpP hqP hpI hqI _ hmemp (s' - s) ?_
     rw [GradientLikeStrip.flow_flow, add_sub_cancel]
     exact hmemq
@@ -863,9 +863,9 @@ theorem basin_eq_of_le {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k = 0) {ρ
     rw [← captured_index_zero_eq_basin hk] at hx
     obtain ⟨T, hT⟩ := captured_eventually_small hx hρ
     refine ⟨max T 0, le_max_right _ _, ?_⟩
-    exact image_mono (fun z hz => hz.1) (hT _ (le_max_left _ _))
+    exact image_mono (fun z hz => by exact hz.1) (hT _ (le_max_left _ _))
   · rintro ⟨t, ht, hmem⟩
-    exact ⟨t, ht, image_mono (fun z (hz : morseNorm n z < ρ) => hz.trans_le hρrm) hmem⟩
+    exact ⟨t, ht, image_mono (fun z (hz : z ∈ {z | morseNorm n z < ρ}) => show morseNorm n z < _ from hz.trans_le hρrm) hmem⟩
 
 def bottomAt (D : GradientLikeStrip I f a b crit) (a₁ : ℝ) : Set M :=
   {x | ∃ t, 0 ≤ t ∧ f (D.flow t x) < a₁}
@@ -1174,7 +1174,7 @@ theorem exists_flow_armPt_eq (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D : Gradie
   have hSsub : {z : Fin n → ℝ | morseNorm n z ^ 2 ≤ 2 * ε + 2 * 0 ^ 2} ⊆
       {z | morseNorm n z < D.rm q hq} := fun z hz => by
     have hz' : morseNorm n z ^ 2 ≤ 2 * ε + 2 * 0 ^ 2 := hz
-    exact lt_of_pow_lt_pow_left₀ 2 hrm0.le (by linarith)
+    exact lt_of_pow_lt_pow_left₀ 2 hrm0.le (show morseNorm n z ^ 2 < D.rm q hq ^ 2 by linarith)
   have hODE : ∀ s ∈ Icc 0 t, D.flow s x ∈ d.χ '' {z | morseNorm n z < D.rm q hq} :=
     fun s hs => image_mono hSsub (hstay s hs)
   have hγ := hasDerivAt_symm_flow_Icc hq hODE

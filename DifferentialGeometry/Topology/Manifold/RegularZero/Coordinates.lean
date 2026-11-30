@@ -50,7 +50,7 @@ theorem exists_coordinates [FiniteDimensional ℝ B]
       (∀ y, (Φ y).1 = g y) ∧ (Φ a).2 = 0 := by
   let L := fderiv ℝ g a
   have hker := L.ker_closedComplemented_of_finiteDimensional_range
-  let d := ((hg.contDiffAt (hS.mem_nhds ha)).hasStrictFDerivAt hn).implicitFunctionDataOfComplemented g L
+  let d := ((hg.contDiffAt (hS.mem_nhds ha)).hasStrictFDerivAt_fderiv hn).implicitFunctionDataOfComplemented g L
     (LinearMap.range_eq_top.mpr hreg) hker
   have hd : ContDiffOn ℝ n d.prodFun S :=
     hg.prodMk (((Classical.choose hker).contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn)
@@ -106,7 +106,8 @@ def fiberChart (g : A → B)
   exact {
     toFun := fun x => (Φ x.val).2
     invFun := fun z => if hz : (0, z) ∈ Φ.target then
-      ⟨Φ.symm (0, z), hΦS (Φ.map_target hz), (hΦ _).symm.trans (congrArg Prod.fst (Φ.right_inv hz))⟩ else a
+      ⟨Φ.symm (0, z), Set.subset_def.mp hΦS _ (Φ.map_target hz),
+        (hΦ _).symm.trans (congrArg Prod.fst (Φ.right_inv hz))⟩ else a
     source := Subtype.val ⁻¹' Φ.source
     target := (fun z => (0, z)) ⁻¹' Φ.target
     map_source' := by
@@ -146,13 +147,14 @@ def fiberChart (g : A → B)
       (Φ.toOpenPartialHomeomorph.continuousOn.comp continuous_subtype_val.continuousOn
         (fun _ hx => hx)).snd
     continuousOn_invFun := by
-      apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+      refine (Topology.IsInducing.mk (f := (Subtype.val : {y : A // y ∈ S ∧ g y = 0} → A))
+        rfl).continuousOn_iff.mpr ?_
       apply (Φ.symm.toOpenPartialHomeomorph.continuousOn.comp
-        (continuous_const.prodMk continuous_id).continuousOn (fun _ hz => hz)).congr
+        (continuous_const.prodMk continuous_id).continuousOn
+        (fun _ (hz : _ ∈ (fun z => (0, z)) ⁻¹' Φ.target) => hz)).congr
       intro z hz
-      change (0, z) ∈ Φ.target at hz
-      simp only [Function.comp_apply, dite_eq_left hz]
-      rfl }
+      change (if hz' : (0, z) ∈ Φ.target then _ else a).val = Φ.symm (0, z)
+      rw [dite_eq_left (Set.mem_preimage.mp hz)] }
 
 omit [CompleteSpace A] in
 theorem fiberChart_source (g : A → B)

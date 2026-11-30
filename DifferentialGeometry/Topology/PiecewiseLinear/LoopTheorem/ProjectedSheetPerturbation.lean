@@ -217,7 +217,7 @@ private theorem crossing_of_submodules_in_open_halfSpace
   refine ⟨univ, univ, fun y => y - x, P, Q, 0, 0,
     isOpen_univ, isOpen_univ, mem_univ x, ht, sub_self x,
     hP, hQ, hI, hPQ, Or.inl rfl, Or.inl rfl, Or.inl rfl, ?_⟩
-  filter_upwards [(isOpen_lt continuous_const m.continuous).mem_nhds hmx] with y hy
+  filter_upwards [(isOpen_lt (continuous_const (y := (0 : ℝ))) m.continuous).mem_nhds hmx] with y hy
   have hPy : y - x ∈ P ↔ y ∈ P := P.sub_mem_iff_left hxP
   have hQy : y - x ∈ Q ↔ y ∈ Q := Q.sub_mem_iff_left hxQ
   simp only [mem_inter_iff, SetLike.mem_coe, mem_ofPred_eq, hPy, hQy, LinearMap.zero_apply,

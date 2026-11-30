@@ -944,7 +944,8 @@ theorem exists_morseStrip_proof {n : ℕ} {H : Type*} [TopologicalSpace H] {M : 
   obtain ⟨tR, -, htR⟩ := hR.elim_nhds_subcover
     (fun q => (chartAt H q).source ∩ extChartAt I q ⁻¹' Metric.ball (extChartAt I q q) (r q))
     (fun q _ => (isOpen_extChartAt_preimage q Metric.isOpen_ball).mem_nhds
-      ⟨mem_chart_source H q, Metric.mem_ball_self (hr0 q)⟩)
+      ⟨mem_chart_source H q,
+        (Metric.mem_ball_self (hr0 q) : extChartAt I q q ∈ Metric.ball (extChartAt I q q) (r q))⟩)
   have hDcomp : ∀ q : M,
       IsCompact (R ∩ (extChartAt I q).symm '' Metric.closedBall (extChartAt I q q) (r q)) :=
     fun q => hR.inter_right ((isCompact_closedBall _ _).image_of_continuousOn
@@ -968,7 +969,8 @@ theorem exists_morseStrip_proof {n : ℕ} {H : Type*} [TopologicalSpace H] {M : 
     (fun c => (chartAt H c).source ∩
       extChartAt I c ⁻¹' Metric.ball (extChartAt I c c) ((bump c).rIn / 2))
     (fun c _ => (isOpen_extChartAt_preimage c Metric.isOpen_ball).mem_nhds
-      ⟨mem_chart_source H c, Metric.mem_ball_self (by linarith [(bump c).rIn_pos])⟩)
+      ⟨mem_chart_source H c, (Metric.mem_ball_self (by linarith [(bump c).rIn_pos]) :
+        extChartAt I c c ∈ Metric.ball (extChartAt I c c) ((bump c).rIn / 2))⟩)
   have hCBT : ∀ c : M, Metric.closedBall (extChartAt I c c) ((bump c).rIn / 2) ⊆
       (extChartAt I c).target := fun c y hy => (bump c).closedBall_subset
     ⟨Metric.closedBall_subset_closedBall

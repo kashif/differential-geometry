@@ -110,6 +110,7 @@ theorem exists_section34_vertex_carrier_balls
   let F := {s : Section34SimplexIndex 𝒦 3 // ¬ Section34Incident w.1 s.1}
   let B : Set M₁ := U \ ⋃ s : F, simplexBody 𝒦 s.1.1
   have hB : IsOpen B := by
+    rw [show B = U ∩ (⋃ s : F, simplexBody 𝒦 s.1.1)ᶜ from Set.diff_eq _ _]
     apply hU.inter_preimage_val_iff.mp
     change IsOpen ((Subtype.val : U → M₁) ⁻¹' ⋃ s : F, simplexBody 𝒦 s.1.1)ᶜ
     rw [preimage_iUnion]

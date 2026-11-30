@@ -65,7 +65,7 @@ noncomputable def halfBallCorner (r : ℝ) (v : sphere (0 : E) 1) :
     · apply Prod.ext
       · change r ^ 2 - ‖Real.sqrt (r ^ 2 - p.2.1 - p.2.2 ^ 2) • p.1.val‖ ^ 2 - p.2.2 ^ 2 = p.2.1
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), norm_eq_of_mem_sphere,
-          mul_one, Real.sq_sqrt hp.le]
+          mul_one, Real.sq_sqrt (show (0 : ℝ) ≤ r ^ 2 - p.2.1 - p.2.2 ^ 2 from le_of_lt hp)]
         ring
       · rfl
 
@@ -92,7 +92,7 @@ theorem halfBallCorner_symm_norm_sq_add_sq (r : ℝ) (v : sphere (0 : E) 1)
   rw [halfBallCorner_symm_apply]
   dsimp
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), norm_eq_of_mem_sphere,
-    mul_one, Real.sq_sqrt hp.le]
+    mul_one, Real.sq_sqrt (show (0 : ℝ) ≤ r ^ 2 - p.2.1 - p.2.2 ^ 2 from le_of_lt hp)]
   ring
 
 theorem halfBallCorner_symm_mem_halfBall (r : ℝ) (v : sphere (0 : E) 1)
@@ -229,7 +229,7 @@ theorem halfBallRounding_halfBallCorner_symm {E : Type*}
       (e.symm p).1, (Real.smoothAbs ε (p.2.1 + p.2.2) - (p.2.1 - p.2.2)) / 2) = _
   rw [hnorm]
   simp only [e, OpenPartialHomeomorph.halfBallCorner_symm_apply,
-    smul_smul, div_mul_cancel₀ _ (Real.sqrt_pos.mpr hp).ne']
+    smul_smul, div_mul_cancel₀ _ (Real.sqrt_pos.mpr (show 0 < r ^ 2 - p.2.1 - p.2.2 ^ 2 from hp)).ne']
 
 private theorem smoothMax_sq_sub_neg_nonpos_iff {r ε : ℝ} (hε : 0 < ε)
     (hsmall : ε < min 1 (r ^ 2)) (t : ℝ) :

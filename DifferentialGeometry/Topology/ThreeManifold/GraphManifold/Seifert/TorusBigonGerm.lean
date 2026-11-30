@@ -37,8 +37,9 @@ def lensPar (z : ℝ × ℝ) : ℝ × ℝ := (z.2 / lensRho z, 1 - lensRho z)
 
 def lensGood : Set (ℝ × ℝ) := {z | z.2 ≠ 0 ∨ 0 < z.1}
 
-theorem isOpen_lensGood : IsOpen lensGood :=
-  (isOpen_ne_fun continuous_snd continuous_const).union (isOpen_lt continuous_const continuous_fst)
+theorem isOpen_lensGood : IsOpen lensGood := by
+  rw [lensGood, Set.setOf_or]
+  exact (isOpen_ne_fun continuous_snd continuous_const).union (isOpen_lt continuous_const continuous_fst)
 
 theorem lensRho_pos {z : ℝ × ℝ} (hz : z ∈ lensGood) : 0 < lensRho z := by
   unfold lensRho
@@ -284,9 +285,9 @@ theorem exists_bigon_normal {γ : ℝ → ℝ × ℝ} (hγ : ContDiff ℝ ∞ γ
   have hd : ContDiff ℝ ∞ (deriv γ) := (contDiff_infty_iff_deriv.mp hγ).2
   have hd2 : Continuous (fun t => (deriv γ t).2) := continuous_snd.comp hd.continuous
   obtain ⟨η₁, hη₁, hball₁⟩ := Metric.isOpen_iff.mp
-    (isOpen_lt continuous_const hd2) (-1) htm
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) hd2) (-1) htm
   obtain ⟨η₂, hη₂, hball₂⟩ := Metric.isOpen_iff.mp
-    (isOpen_lt hd2 continuous_const) 1 htp
+    (isOpen_lt hd2 (continuous_const (y := (0 : ℝ)))) 1 htp
   set η := min (min η₁ η₂) (1 / 2) with hηdef
   have hη : 0 < η := lt_min (lt_min hη₁ hη₂) (by norm_num)
   have hηle₁ : η ≤ η₁ := (min_le_left _ _).trans (min_le_left _ _)

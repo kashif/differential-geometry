@@ -122,7 +122,7 @@ theorem basedRepresentative_homotopic [PathConnectedSpace X] (γ : freeLoop X) (
 open Classical in
 noncomputable def fundamentalGroupRepresentative [PathConnectedSpace X]
     (γ : freeLoop X) (x : X) : FundamentalGroup X x :=
-  Path.Homotopic.Quotient.mk (circleToPath (FreeLoop.basedRepresentative γ x))
+  .of (Path.Homotopic.Quotient.mk (circleToPath (FreeLoop.basedRepresentative γ x)))
 
 open Classical in
 noncomputable def conjugacyClass [PathConnectedSpace X] (γ : freeLoop X) (x : X) :
@@ -133,18 +133,18 @@ end FreeLoop
 
 def basedCircleFundamentalGroupClass {X : Type u} [TopologicalSpace X] {x : X}
     (γ : basedCircleLoop x) : FundamentalGroup X x :=
-  Path.Homotopic.Quotient.mk (circleToPath γ)
+  .of (Path.Homotopic.Quotient.mk (circleToPath γ))
 
 theorem isConj_circleToPath_of_freeHomotopic {X : Type u} [TopologicalSpace X] {x : X}
     (γ δ : basedCircleLoop x) (h : γ.val.Homotopic δ.val) :
     IsConj (basedCircleFundamentalGroupClass γ) (basedCircleFundamentalGroupClass δ) := by
   obtain ⟨H⟩ := h
   let r : FundamentalGroup X x :=
-    Path.Homotopic.Quotient.mk (basedCircleHomotopyTrack γ δ H)
-  have heq := Path.Homotopic.Quotient.eq.mpr
-    (basedCircleHomotopyTrack_commutes γ δ H)
-  change r * basedCircleFundamentalGroupClass γ =
-    basedCircleFundamentalGroupClass δ * r at heq
+    .of (Path.Homotopic.Quotient.mk (basedCircleHomotopyTrack γ δ H))
+  have heq : r * basedCircleFundamentalGroupClass γ =
+      basedCircleFundamentalGroupClass δ * r :=
+    CategoryTheory.End.ext (Path.Homotopic.Quotient.eq.mpr
+      (basedCircleHomotopyTrack_commutes γ δ H))
   rw [isConj_iff]
   refine ⟨r, ?_⟩
   calc
@@ -187,7 +187,7 @@ theorem loopRepresentativeAlong_pathToCircle
     loopRepresentativeAlong q
         (⟨pathToCircle p, pathToCircle_zero p⟩ : basedCircleLoop y) =
       DifferentialGeometry.Topology.fundamentalGroupChangeBasepoint q
-        (Path.Homotopic.Quotient.mk p) := by
+        (.of (Path.Homotopic.Quotient.mk p)) := by
   unfold loopRepresentativeAlong basedCircleFundamentalGroupClass
   rw [show circleToPath
       (⟨pathToCircle p, pathToCircle_zero p⟩ : basedCircleLoop y) = p from
@@ -231,6 +231,7 @@ theorem FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong
         show circleToPath δ = p from (basedPathCircleHomeomorph x).left_inv p]
       unfold p loopRepresentativeAlong
       rw [fundamentalGroupChangeBasepoint_apply]
+      ext
       simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
       exact (Path.Homotopic.Quotient.trans_assoc _ _ _).symm
 
@@ -505,7 +506,7 @@ noncomputable def normalSystemBoundaryNeighborhood
   derivedNeighborhood (normalSystemBoundaryComplex T) C
 
 open Classical in
-abbrev normalSystemBoundaryNeighborhoodSpace
+noncomputable abbrev normalSystemBoundaryNeighborhoodSpace
     {K L : Geometry.SimplicialComplex ℝ E} (T : DerivedNeighborhoodTriangulation K L)
     (C : Geometry.SimplicialComplex ℝ E) :=
   (normalSystemBoundaryNeighborhood T C).space
@@ -590,7 +591,7 @@ noncomputable def boundaryNeighborhood (S : NormalSystem E) :
   normalSystemBoundaryNeighborhood S.neighborhood S.loopComplex
 
 open Classical in
-abbrev boundaryNeighborhoodSpace (S : NormalSystem E) :=
+noncomputable abbrev boundaryNeighborhoodSpace (S : NormalSystem E) :=
   normalSystemBoundaryNeighborhoodSpace S.neighborhood S.loopComplex
 
 open Classical in

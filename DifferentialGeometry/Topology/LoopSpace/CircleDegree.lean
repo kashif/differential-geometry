@@ -184,10 +184,10 @@ theorem intLoop_eq_circleToPath_comp_circlePow (γ : freeLoop X) (n : ℤ) :
   rfl
 
 def loopDegreeClass (γ : freeLoop X) (n : ℤ) : FundamentalGroup X (γ 0) :=
-  Path.Homotopic.Quotient.mk (intLoop γ n)
+  .of (Path.Homotopic.Quotient.mk (intLoop γ n))
 
 theorem loopDegreeClass_zero (γ : freeLoop X) : loopDegreeClass γ 0 = 1 := by
-  have h : loopDegreeClass γ 0 = Path.Homotopic.Quotient.mk (Path.refl (γ 0)) := by
+  have h : loopDegreeClass γ 0 = .of (Path.Homotopic.Quotient.mk (Path.refl (γ 0))) := by
     unfold loopDegreeClass
     rw [intLoop_zero]
   rw [h, Path.Homotopic.Quotient.mk_refl]
@@ -217,6 +217,7 @@ theorem loopDegreeClass_add (γ : freeLoop X) (j k : ℤ) :
   rw [loopAlong_realRay_intCast γ (j + k) hzero hjk, htrans, hsecond,
     loopAlong_realRay_intCast γ j hzero hj] at hhom
   rw [FundamentalGroup.mul_def]
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk (intLoop γ (j + k)) =
     Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.mk (intLoop γ j))
       (Path.Homotopic.Quotient.mk (intLoop γ k))

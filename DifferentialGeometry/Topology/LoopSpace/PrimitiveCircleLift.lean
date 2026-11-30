@@ -55,7 +55,7 @@ theorem integer_shift_eq_one_or_neg_one_of_surjective_fundamentalGroup
   let φ := circleQuotientCovering.fundamentalGroupToMulOpposite a
   let zn : zmultiples (1 : ℝ) := ⟨(n : ℝ), intCast_mem_zmultiples_one (R := ℝ) n⟩
   have hmon : circleQuotientCovering.isCoveringMap.monodromy
-      (FundamentalGroup.map ρ 0 s) a = b := by
+      (FundamentalGroup.map ρ 0 s).toPath a = b := by
     apply circleQuotientCovering.isCoveringMap.monodromy_eq_of_map_eq
       (Path.Homotopic.Quotient.mk (unitRealPath.map F.continuous))
     change Path.Homotopic.Quotient.mk _ =

@@ -22,7 +22,7 @@ universe u v
 abbrev EuclideanLine := EuclideanSpace ℝ (Fin 1)
 
 
-abbrev CircleZero := Metric.sphere (0 : EuclideanLine) 1
+noncomputable abbrev CircleZero := Metric.sphere (0 : EuclideanLine) 1
 
 
 abbrev PuncturedLine := ({0}ᶜ : Set EuclideanLine)

@@ -78,7 +78,7 @@ theorem exists_positive_local_definingFunction {e : S → M}
     · exact ⟨f, hf, hz, hr, hp⟩
   have hc := continuousAt_mfderiv_apply_along J hV.continuousAt hU hg hx
   obtain ⟨W, hWsub, hW, hxW⟩ := mem_nhds_iff.mp
-    (hc.preimage_mem_nhds (isOpen_Ioi.mem_nhds hpos))
+    (hc.preimage_mem_nhds ((isOpen_Ioi (a := (0 : ℝ))).mem_nhds hpos))
   obtain ⟨A, hA, hApre⟩ := he.isEmbedding.isInducing.isOpen_iff.mp hW
   refine ⟨U ∩ A, hU.inter hA, ⟨hx, ?_⟩, g, hg.mono inter_subset_left,
     (fun y hy => hgz y hy.1), (fun y hy => hgr y hy.1), ?_⟩

@@ -106,19 +106,21 @@ noncomputable def graphShift {X : Type*} [TopologicalSpace X] {f : X → ℝ}
   right_inv p := Prod.ext rfl (intervalShift_left_inv (hab p.1).1 (hab p.1).2 ha hb p.2)
   continuous_toFun := by
     apply continuous_fst.prodMk
-    exact continuous_snd.add (((hf.comp continuous_fst).sub continuous_const).mul
-      (continuous_const.max
-        (((continuous_snd.sub continuous_const).div_const _).min
-          ((continuous_const.sub continuous_snd).div_const _))))
+    dsimp only [intervalShift]
+    exact continuous_snd.add (((hf.comp continuous_fst).sub (continuous_const (y := (0 : ℝ)))).mul
+      ((continuous_const (y := (0 : ℝ))).max
+        (((continuous_snd.sub (continuous_const (y := a))).div_const (0 - a)).min
+          (((continuous_const (y := b)).sub continuous_snd).div_const (b - 0)))))
   continuous_invFun := by
     apply continuous_fst.prodMk
-    exact continuous_snd.add ((continuous_const.sub (hf.comp continuous_fst)).mul
-      (continuous_const.max
-        (((continuous_snd.sub continuous_const).div
-          ((hf.comp continuous_fst).sub continuous_const)
+    dsimp only [intervalShift]
+    exact continuous_snd.add (((continuous_const (y := (0 : ℝ))).sub (hf.comp continuous_fst)).mul
+      ((continuous_const (y := (0 : ℝ))).max
+        (((continuous_snd.sub (continuous_const (y := a))).div
+          ((hf.comp continuous_fst).sub (continuous_const (y := a)))
           (fun p => (sub_pos.mpr (hab p.1).1).ne')).min
-        ((continuous_const.sub continuous_snd).div
-          (continuous_const.sub (hf.comp continuous_fst))
+        (((continuous_const (y := b)).sub continuous_snd).div
+          ((continuous_const (y := b)).sub (hf.comp continuous_fst))
           (fun p => (sub_pos.mpr (hab p.1).2).ne')))))
 
 @[simp] theorem graphShift_apply_zero {X : Type*} [TopologicalSpace X] {f : X → ℝ}

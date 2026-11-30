@@ -1299,7 +1299,9 @@ theorem contDiffOn_modelModifiedUnstretchFactor (ε δ r : ℝ) (hε : 0 < ε) (
         (fun z : ℝ × ℝ => modelModifiedFiberDip ε δ z.1 z.2) Set.univ
         (p.1, modelModifiedFiberRoot ε δ r hε hδ hr p.1 p.2) :=
       (contDiff_modelModifiedFiberDip hδ).contDiffAt.contDiffWithinAt
-    exact ContDiffWithinAt.comp p hdipW hpairW (by intro q hq; trivial)
+    exact ContDiffWithinAt.comp (g := fun z : ℝ × ℝ => modelModifiedFiberDip ε δ z.1 z.2)
+      (f := fun q : ℝ × ℝ => (q.1, modelModifiedFiberRoot ε δ r hε hδ hr q.1 q.2)) p hdipW hpairW
+      (by intro q hq; trivial)
   have hnumW : ContDiffWithinAt ℝ (⊤ : ℕ∞)
       (fun q : ℝ × ℝ => q.1 + 2 * modelModifiedFiberDip ε δ q.1
         (modelModifiedFiberRoot ε δ r hε hδ hr q.1 q.2) - 2 * ε) Q p := by
@@ -5178,7 +5180,8 @@ theorem modelSublevelFamilyCutoff_notCritical_of_ratio_top {n k : ℕ} (hk : k �
   have hρtop : ∀ᶠ z in nhds y, 1 < modelSublevelCutoffRatio hk c ε r δ R₀ R₁ ε₀ z := by
     have hmain : ∀ᶠ z in nhds y,
         modelSublevelCutoffRatio hk c ε r δ R₀ R₁ ε₀ z ∈ Set.Ioi (1 : ℝ) :=
-      hρcont.tendsto.eventually (isOpen_Ioi.mem_nhds hρ)
+      hρcont.tendsto.eventually
+        (Filter.eventually_mem_set.mpr ((isOpen_Ioi (a := (1 : ℝ))).mem_nhds (Set.mem_Ioi.mpr hρ)))
     filter_upwards [hmain] with z hz
     exact hz
   have hloc : (fun z : MorseModel n => modelSublevelFamilyCutoff hk c ε r δ R₀ R₁ ε₀

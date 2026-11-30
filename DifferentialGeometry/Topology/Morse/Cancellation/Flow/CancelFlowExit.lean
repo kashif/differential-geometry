@@ -986,7 +986,7 @@ theorem cancellationFlow_mem_crossingRegion_until (hk : k.Good) {x : M} (hx : x 
   refine Icc_subset_of_isClosed_of_step hQ (by simp [hx]) fun s hs hIcc => ?_
   have hsC : k.cancellationFlow s x ∈ k.crossingRegion := hIcc (right_mem_Icc.2 hs.1)
   obtain ⟨ε, hε, hεC⟩ := k.local_crossingRegion hk hsC (hF s (Ico_subset_Icc_self hs))
-  refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (s + ε) t, lt_min (by linarith) hs.2,
+  refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (s + ε) t, lt_min (by linarith : s < s + ε) hs.2,
     fun s' hs' => ?_⟩
   have hs'ε : s' ≤ s + ε := hs'.2.trans (min_le_left _ _)
   change k.cancellationFlow s' x ∈ k.crossingRegion

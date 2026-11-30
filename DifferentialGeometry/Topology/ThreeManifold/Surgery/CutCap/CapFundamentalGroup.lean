@@ -58,6 +58,7 @@ private theorem bijective_map_val_of_isClopen {X : Type*} [TopologicalSpace X] {
     change U.piecewise id (fun _ => x.val) u.val = u.val
     exact Set.piecewise_eq_of_mem _ _ _ u.2
   · intro p
+    obtain ⟨p, rfl⟩ : ∃ q, p = FundamentalGroup.fromPath q := ⟨p.toPath, rfl⟩
     induction p using Path.Homotopic.Quotient.ind with
     | mk γ =>
       have hγ (t) : γ t ∈ U :=
@@ -68,7 +69,8 @@ private theorem bijective_map_val_of_isClopen {X : Type*} [TopologicalSpace X] {
           continuous_toFun := γ.continuous.subtype_mk hγ
           source' := Subtype.ext γ.source
           target' := Subtype.ext γ.target }
-      refine ⟨Path.Homotopic.Quotient.mk δ, ?_⟩
+      refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ), ?_⟩
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk (δ.map continuous_subtype_val) =
         Path.Homotopic.Quotient.mk γ
       congr 1
@@ -154,7 +156,8 @@ private theorem exists_eq_coreBoundarySphere_of_cap_eq (b : T.Boundary) {z : Clo
 private theorem isPathConnected_range_cap (b : T.Boundary) :
     IsPathConnected (range (C.cap b)) := by
   have : PathConnectedSpace (ClosedCell 3) := by
-    apply isPathConnected_iff_pathConnectedSpace.mp
+    apply (isPathConnected_iff_pathConnectedSpace
+      (F := ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _))).mp
     have hcell : ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) =
         Metric.closedBall 0 1 := by
       ext x
@@ -331,7 +334,7 @@ theorem fundamentalGroup_map_coreInclusion_bijective (x : T.core) :
       (FundamentalGroup.map (C.coreInclusion.comp ιD) ⟨x, mem_connectedComponent⟩) := by
     rw [hsq, map_comp_eq]
     exact (bijective_map_val_of_isClopen (C.isClopen_capPiece x s hs) _).comp hbij
-  rw [map_comp_eq] at hcomp
+  rw [map_comp_eq, MonoidHom.coe_comp] at hcomp
   exact (Bijective.of_comp_iff _
     (bijective_map_val_of_isClopen isClopen_connectedComponent _)).mp hcomp
 

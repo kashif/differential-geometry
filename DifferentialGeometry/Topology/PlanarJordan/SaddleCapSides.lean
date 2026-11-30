@@ -152,8 +152,10 @@ private theorem exists_open_side_neighborhood_of_saddleBandLevelCurve_of_mem_clo
   let f : Plane → ℝ := fun x => c + (1 - (B.symm x).1 ^ 2) *
     ((B.symm x).2 ^ 2 + 2 * s) / 2 - (c + s + τ)
   let W : Set (ℝ × ℝ) := U ∩ {z | z.1 ∈ Ioo (-k) k ∧ 0 < σ * z.2}
-  have hW : IsOpen W := hU.inter ((isOpen_Ioo.preimage continuous_fst).inter
-    (isOpen_lt continuous_const (continuous_const.mul continuous_snd)))
+  have hW : IsOpen W := by
+    simp only [W, Set.setOf_and]
+    exact hU.inter ((isOpen_Ioo.preimage continuous_fst).inter
+      (isOpen_lt continuous_const (continuous_const.mul continuous_snd)))
   have hBW : IsOpen (B '' W) := B.toHomeomorph.isOpenMap _ hW
   have hinterval : Ioo (-k) k ⊆ Ioo (-1 : ℝ) 1 :=
     fun u hu => ⟨by linarith [hu.1], hu.2.trans hk⟩

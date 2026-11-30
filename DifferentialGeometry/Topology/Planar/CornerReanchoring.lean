@@ -459,11 +459,11 @@ theorem PrePolygon.vertex_eq_of_local_corner_graph
   have hxzero : (e (P.vertex i)) 0 = 0 := by
     by_contra hn
     rcases lt_or_gt_of_ne hn with hneg | hpos
-    · apply hnot_line e (hU.inter (isOpen_lt hcont continuous_const)) ⟨hiU, hneg⟩
+    · apply hnot_line e (hU.inter (isOpen_lt hcont (continuous_const (y := (0 : ℝ))))) ⟨hiU, hneg⟩
       intro x hx hxC
       rw [hgraph x hx.1 hxC, max_eq_right hx.2.le]
     · let f := e.trans cornerSwap.toAffineEquiv
-      apply hnot_line f (hU.inter (isOpen_lt continuous_const hcont)) ⟨hiU, hpos⟩
+      apply hnot_line f (hU.inter (isOpen_lt (continuous_const (y := (0 : ℝ))) hcont)) ⟨hiU, hpos⟩
       intro x hx hxC
       change (e x) 1 - (e x) 0 = 0
       rw [hgraph x hx.1 hxC, max_eq_left hx.2.le, sub_self]

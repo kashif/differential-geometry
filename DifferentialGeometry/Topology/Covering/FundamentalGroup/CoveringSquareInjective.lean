@@ -22,12 +22,14 @@ theorem fundamentalGroup_map_injective_of_covering_square
     Function.Injective (FundamentalGroup.map i (q s)) := by
   refine (injective_iff_map_eq_one (FundamentalGroup.map i (q s))).mpr ?_
   intro a
-  obtain ⟨γ, rfl⟩ := Path.Homotopic.Quotient.mk_surjective a
+  obtain ⟨γ, hγ⟩ := Path.Homotopic.Quotient.mk_surjective a.toPath
+  obtain rfl : a = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ) :=
+    CategoryTheory.End.ext hγ.symm
   intro ha
   obtain ⟨Γ, hΓq, hΓ0⟩ := hq.exists_path_lifts γ s γ.source
   have hΓt (t : I) : q (Γ t) = γ t := congrFun hΓq t
   have hnull : (γ.map (map_continuous i)).Homotopic (Path.refl (i (q s))) :=
-    Path.Homotopic.Quotient.eq.mp ha
+    Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom ha)
   have hstart : (γ.map (map_continuous i)).toContinuousMap 0 = p (j s) :=
     (DFunLike.congr_arg i γ.source).trans (comm s).symm
   have hx : i (q s) = p (j s) := (comm s).symm
@@ -54,7 +56,7 @@ theorem fundamentalGroup_map_injective_of_covering_square
   have hmap : FundamentalGroup.map q s
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk δ)) =
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ) :=
-    congrArg Path.Homotopic.Quotient.mk hδq
+    CategoryTheory.End.ext (congrArg Path.Homotopic.Quotient.mk hδq)
   exact hmap.symm.trans ((congrArg (FundamentalGroup.map q s) hδ).trans
     (map_one (FundamentalGroup.map q s)))
 

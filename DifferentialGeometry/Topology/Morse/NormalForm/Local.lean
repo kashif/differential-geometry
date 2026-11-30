@@ -733,7 +733,7 @@ theorem contDiffAt_morsePivotSqrt
     (hcontp : ContDiffAt ℝ 1 (fun x => morsePivot a x) 0) (hpiv : morsePivot a 0 ≠ 0) :
     ContDiffAt ℝ 1 (fun x => Real.sqrt |morsePivot a x|) 0 := by
   have habsp : ContDiffAt ℝ 1 (fun x => |morsePivot a x|) 0 := by
-    exact ContDiffAt.comp 0 (contDiffAt_abs hpiv) hcontp
+    exact (contDiffAt_abs (n := 1) hpiv).comp 0 hcontp
   have hsqrt : ContDiffAt ℝ 1 (Real.sqrt) |morsePivot a 0| :=
     Real.contDiffAt_sqrt (abs_pos.mpr hpiv).ne'
   simpa [Function.comp_def] using (ContDiffAt.comp 0 hsqrt habsp)
@@ -1710,7 +1710,7 @@ theorem morseTaylorBilin_symm (g : E → ℝ) (hg : ContDiff ℝ 2 g) (x u v : E
   have hsym : ∀ y : E, IsSymmSndFDerivAt ℝ g y := by
     intro y
     exact (hg.contDiffAt (x := y)).isSymmSndFDerivAt
-      (by norm_num [minSmoothness] : minSmoothness ℝ 2 ≤ (2 : WithTop ℕ∞))
+      (by rw [minSmoothness_of_isRCLikeNormedField] : minSmoothness ℝ 2 ≤ (2 : WithTop ℕ∞))
   have hinner : ∀ t : ℝ, (fderiv ℝ (fderiv ℝ g) (t • x)) u v = (fderiv ℝ (fderiv ℝ g) (t • x)) v u := by
     intro t
     exact (hsym (t • x)) u v

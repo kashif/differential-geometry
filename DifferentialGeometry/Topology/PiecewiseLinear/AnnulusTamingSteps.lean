@@ -113,8 +113,8 @@ theorem exists_openPartialHomeomorph_of_halfAnnulus_embedding {S : Type*} [Topol
         ‖v.val‖ < 1 → Φ ((2 : ℝ) • v.val) = e v := by
   classical
   set U : Set (EuclideanSpace ℝ (Fin 2)) := {x | 1 < ‖x‖ ∧ ‖x‖ < 2} with hUdef
-  have hU : IsOpen U := (isOpen_lt continuous_const continuous_norm).inter
-    (isOpen_lt continuous_norm continuous_const)
+  have hU : IsOpen U := (isOpen_lt (continuous_const (y := (1 : ℝ))) continuous_norm).inter
+    (isOpen_lt continuous_norm (continuous_const (y := (2 : ℝ))))
   have hhalf : ∀ x : EuclideanSpace ℝ (Fin 2), ‖(1 / 2 : ℝ) • x‖ = ‖x‖ / 2 := fun x => by
     rw [norm_smul, Real.norm_of_nonneg (by norm_num)]
     ring

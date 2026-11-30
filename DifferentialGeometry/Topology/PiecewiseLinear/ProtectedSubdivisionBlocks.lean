@@ -65,7 +65,7 @@ theorem exists_pos_doublePointSet_inter_subset {X : Type*} [MetricSpace X]
       by_contra hlt
       exact hxx' (huis x hx x' hx' (not_le.mp hlt) (hgx.trans hgx'.symm))
     have hpP : (x, x') ∈ P₀ := ⟨⟨hx, hx'⟩, hd⟩
-    have h1 : m₁ ≤ dist (f x) (f x') + infDist (f x) (Q \ O) := isMinOn_iff.mp hmin _ hpP
+    have h1 : m₁ ≤ dist (f x) (f x') + infDist (f x) (Q \ O) := isMinOn_iff.mp hmin (x, x') hpP
     have h2 : infDist (f x) (Q \ O) ≤ dist (f x) y := infDist_le_dist_of_mem ⟨hyQ, hyO⟩
     have h3 : dist (f x) (f x') ≤ dist (f x) y + dist y (f x') := dist_triangle _ _ _
     have h4 := hg x hx
@@ -154,7 +154,7 @@ theorem IsStableCrossingBlock.exists_recentre_localized [T2Space M]
   have hAc : Continuous A := A.toAffineMap.continuous_of_finiteDimensional
   set O : Set M := ec.source ∩ ⇑ec ⁻¹' (⇑A ⁻¹' ball (A (ec y₀)) ρ)
   have hOo : IsOpen O := ec.isOpen_inter_preimage (isOpen_ball.preimage hAc)
-  have hy₀O : y₀ ∈ O := ⟨hy₀s, mem_ball_self hρpos⟩
+  have hy₀O : y₀ ∈ O := ⟨hy₀s, (mem_ball_self hρpos : A (ec y₀) ∈ ball (A (ec y₀)) ρ)⟩
   set A' : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ :=
     A.trans (AffineEquiv.constVAdd ℝ (ℝ × ℝ × ℝ) (-(A (ec y₀)))) with hA'def
   have hA'app : ∀ z, A' z = A z - A (ec y₀) := by

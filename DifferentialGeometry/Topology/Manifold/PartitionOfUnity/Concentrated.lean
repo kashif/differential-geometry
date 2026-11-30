@@ -29,11 +29,11 @@ def concentrate (f : SmoothPartitionOfUnity ι I M s) (i₀ : ι)
     nonneg' := ?_
     sum_eq_one' := ?_
     sum_le_one' := ?_ }
-  · apply ContMDiff.add
-    · exact (contMDiff_const.sub β.contMDiff).mul (f i).contMDiff
-    · split_ifs
-      · exact β.contMDiff
-      · exact contMDiff_const
+  · by_cases hi : i = i₀
+    · simp only [if_pos hi]
+      exact ((contMDiff_const.sub β.contMDiff).mul (f i).contMDiff).add β.contMDiff
+    · simp only [if_neg hi, add_zero]
+      exact (contMDiff_const.sub β.contMDiff).mul (f i).contMDiff
   · intro i x
     apply add_nonneg (mul_nonneg (sub_nonneg.mpr (hβ x).2) (f.nonneg i x))
     split_ifs

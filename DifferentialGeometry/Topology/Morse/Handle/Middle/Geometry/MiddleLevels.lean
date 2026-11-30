@@ -157,7 +157,7 @@ theorem exists_pushOff_chart {m : ℕ} {F : (Fin m → ℝ) → M} (hF : Continu
       obtain ⟨j, hj⟩ := Function.ne_iff.1 hne
       exact ⟨fun z : S => (z : Fin m → ℝ) j,
         ⟨⟨fun z : S => (z : Fin m → ℝ) j, (continuous_apply j).comp continuous_subtype_val⟩,
-          ⟨fun y => y j, contDiff_apply ℝ ℝ j, fun z => rfl⟩, rfl⟩, hj⟩
+          ⟨fun y => y j, contDiff_apply ℝ (fun _ => ℝ) j, fun z => rfl⟩, rfl⟩, hj⟩
     obtain ⟨h, hh⟩ := ContinuousMap.exists_mem_subalgebra_near_continuous_of_separatesPoints B
       hsep (fun z : S => g z) (continuousOn_iff_continuous_domRestrict.1 hg) η hη
     obtain ⟨Φ, hΦ, hhΦ⟩ := h.2
@@ -344,7 +344,7 @@ theorem exists_pushOff_chart {m : ℕ} {F : (Fin m → ℝ) → M} (hF : Continu
     · rw [hHmF 1 y hyV] at hGi
       rcases hyc with hyL | ⟨hysrc, hyr⟩
       · exact hLavoid y ⟨hyL, hy⟩ i hi hGi
-      · exact hyV ⟨hysrc, Metric.mem_ball.2 (by linarith)⟩
+      · exact hyV ⟨hysrc, Metric.mem_ball.2 (show dist (e (F y)) z₀ < 7 * r / 4 by linarith)⟩
 
 theorem exists_pushOff {m : ℕ} {F : (Fin m → ℝ) → M} (hF : ContinuousOn F (Icc 0 1))
     {A : Set (Fin m → ℝ)} (hA : IsClosed A) {ι : Type*} (s : Finset ι) (d : ι → ℕ)
@@ -467,16 +467,18 @@ theorem exists_pushOff {m : ℕ} {F : (Fin m → ℝ) → M} (hF : ContinuousOn 
       refine ⟨fun t y => if t ≤ 1 / 2 then Hm (2 * t) y else Hm' (2 * t - 1) y, ?_, ?_, ?_, ?_, ?_⟩
       · have e1 : ContinuousOn (fun q : ℝ × (Fin m → ℝ) => Hm (2 * q.1) q.2)
             (Icc 0 (1 / 2) ×ˢ Icc 0 1) :=
-          hHc.comp ((continuousOn_const.mul continuousOn_fst).prodMk continuousOn_snd)
+          hHc.comp (f := fun q : ℝ × (Fin m → ℝ) => (2 * q.1, q.2))
+            (((continuousOn_const (c := (2 : ℝ))).fun_mul continuousOn_fst).prodMk continuousOn_snd)
             (fun q hq => by
-              refine ⟨⟨?_, ?_⟩, hq.2⟩ <;> simp only [Pi.mul_apply] <;>
+              refine ⟨⟨?_, ?_⟩, hq.2⟩ <;> try simp only [Pi.mul_apply] <;>
                 linarith [hq.1.1, hq.1.2])
         have e2 : ContinuousOn (fun q : ℝ × (Fin m → ℝ) => Hm' (2 * q.1 - 1) q.2)
             (Icc (1 / 2) 1 ×ˢ Icc 0 1) :=
-          hH'c.comp (((continuousOn_const.mul continuousOn_fst).sub continuousOn_const).prodMk
-            continuousOn_snd)
+          hH'c.comp (f := fun q : ℝ × (Fin m → ℝ) => (2 * q.1 - 1, q.2))
+            ((((continuousOn_const (c := (2 : ℝ))).fun_mul continuousOn_fst).fun_sub
+              (continuousOn_const (c := (1 : ℝ)))).prodMk continuousOn_snd)
             (fun q hq => by
-              refine ⟨⟨?_, ?_⟩, hq.2⟩ <;> simp only [Pi.mul_apply, Pi.sub_apply] <;>
+              refine ⟨⟨?_, ?_⟩, hq.2⟩ <;> try simp only [Pi.mul_apply, Pi.sub_apply] <;>
                 linarith [hq.1.1, hq.1.2])
         refine (ContinuousOn.union_of_isClosed (e1.congr ?_) (e2.congr ?_)
           (isClosed_Icc.prod isClosed_Icc) (isClosed_Icc.prod isClosed_Icc)).mono ?_
@@ -2206,7 +2208,7 @@ theorem exists_isotopy_generator {m : ℕ} {K : Set (Fin m → ℝ)} (hK : IsCom
   set Φ : ℝ × (Fin m → ℝ) → ℝ × (Fin m → ℝ) := fun p => (p.1, F p) with hΦdef
   have hΦsmooth : ContDiff ℝ ∞ Φ := contDiff_fst.prodMk hHs
   have hFstrict : ∀ p, HasStrictFDerivAt F (fderiv ℝ F p) p := fun p =>
-    hHs.contDiffAt.hasStrictFDerivAt (by simp)
+    hHs.contDiffAt.hasStrictFDerivAt_fderiv (by simp)
   have hΦstrict : ∀ p, HasStrictFDerivAt Φ
       ((ContinuousLinearMap.fst ℝ ℝ (Fin m → ℝ)).prod (fderiv ℝ F p)) p := fun p =>
     hasStrictFDerivAt_fst.prodMk (hFstrict p)
@@ -2679,7 +2681,7 @@ theorem CollarChart.realizes_of_boxField (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         · exact ⟨by linarith, by linarith [hu.2]⟩
         · exact ⟨by linarith [hu.1], by linarith⟩
       refine Ch.avoid k hk s hsI p hp ?_
-      exact image_mono (fun z (hz : morseNorm n z < (D.chart p hp).r₀) =>
+      exact image_mono (fun z (hz : z ∈ {z | morseNorm n z < (D.chart p hp).r₀}) =>
         (show morseNorm n z < D.rm p hp from lt_trans hz (D.r₀_lt_rm p hp))) hmem
     have := f_flow_eq_sub_of_avoid_uIcc (D := D) hf hx hxT havoid u right_mem_uIcc
     rw [this, hfk]
@@ -3387,7 +3389,7 @@ theorem exists_injOn_nhds_of_immersion {m : ℕ} {Φ : (Fin m → ℝ) → M} {W
     have hinjy : Function.Injective (fderiv ℝ (e ∘ Φ) y) := (hiff y hyW₁).mpr (himm y hy)
     have hcd : ContDiffAt ℝ 1 (e ∘ Φ) y := hg.contDiffAt (hW₁o.mem_nhds hyW₁)
     have hstrict : HasStrictFDerivAt (e ∘ Φ) (fderiv ℝ (e ∘ Φ) y) y :=
-      hcd.hasStrictFDerivAt one_ne_zero
+      hcd.hasStrictFDerivAt_fderiv one_ne_zero
     obtain ⟨A, hA0, hA⟩ :=
       ((fderiv ℝ (e ∘ Φ) y : (Fin m → ℝ) →ₗ[ℝ] (Fin n → ℝ))).injective_iff_antilipschitz.mp hinjy
     obtain ⟨s, hs, hsapprox⟩ :=
@@ -3425,7 +3427,7 @@ theorem exists_injOn_nhds_of_immersion {m : ℕ} {Φ : (Fin m → ℝ) → M} {W
   have hNo : IsOpen N := by
     refine (isOpen_biUnion fun y hy => (hVo y hy).prod (hVo y hy)).union ?_
     refine ContinuousOn.isOpen_inter_preimage ?_ (hW.prod hW) isClosed_diagonal.isOpen_compl
-    exact (hΦc.comp continuousOn_fst (fun p hp => hp.1)).prodMk
+    exact (hΦc.comp continuousOn_fst (fun p hp => (Set.mem_prod.mp hp).1)).prodMk
       (hΦc.comp continuousOn_snd (fun p hp => hp.2))
   have hKN : K ×ˢ K ⊆ N := by
     rintro ⟨a, b⟩ ⟨ha, hb⟩
@@ -3619,9 +3621,9 @@ theorem exists_collarChart_of_injOn (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have := hy.2
       rwa [he, extChartAt_source] at this
     have hGstrict : HasStrictFDerivAt G (fderiv ℝ G y₀) y₀ :=
-      (hGs.contDiffAt (hOo.mem_nhds hy₀O)).hasStrictFDerivAt (by simp)
+      (hGs.contDiffAt (hOo.mem_nhds hy₀O)).hasStrictFDerivAt_fderiv (by simp)
     have hFstrict : HasStrictFDerivAt F (fderiv ℝ F (e x₀)) (e x₀) :=
-      (hFs.contDiffAt (hte.mem_nhds hx₀t)).hasStrictFDerivAt (by simp)
+      (hFs.contDiffAt (hte.mem_nhds hx₀t)).hasStrictFDerivAt_fderiv (by simp)
     have hΦmd : MDifferentiableAt 𝓘(ℝ, Fin (n - 1) → ℝ) I Φ y₀ :=
       (hΦ.contMDiffAt (hW.mem_nhds hy₀W)).mdifferentiableAt (by simp)
     have hmΦ : ∀ v, (mfderiv 𝓘(ℝ, Fin (n - 1) → ℝ) I Φ y₀ v : Fin n → ℝ) = fderiv ℝ G y₀ v := by
@@ -3708,7 +3710,7 @@ theorem exists_collarChart_of_injOn (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have hc : ContinuousAt (fun u => fderiv ℝ F u w) (e x₀) :=
         ((hFs.continuousOn_fderiv_of_isOpen hte (by simp)).continuousAt
           (hte.mem_nhds hx₀t)).clm_apply continuousAt_const
-      refine hc.preimage_mem_nhds (Ioi_mem_nhds ?_)
+      refine hc.preimage_mem_nhds (Ioi_mem_nhds (a := (0 : ℝ)) ?_)
       change 0 < L₁ w
       rw [hw]
       exact one_pos
@@ -3948,7 +3950,7 @@ theorem zero_set_eq_of_fderiv {m s : ℕ} (F : (Fin m → ℝ) → EuclideanSpac
     funext j; simp only [π]; split_ifs <;> rfl
   have hπP : ∀ y, ∀ j ∈ J, π y j = y₀ j := by
     intro y j hj; simp only [π, hj, ite_true]
-  have hstrict := (hF.hasStrictFDerivAt (by norm_num)).isLittleO
+  have hstrict := (hF.hasStrictFDerivAt_fderiv (by norm_num)).isLittleO
   have hc : (0 : ℝ) < 1 / (2 * (K : ℝ)) := by
     have : (0 : ℝ) < K := hKpos
     positivity

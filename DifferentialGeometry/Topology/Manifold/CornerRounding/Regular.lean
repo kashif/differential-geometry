@@ -192,7 +192,7 @@ theorem mfderiv_roundedMin_ne_zero {φ ψ : M → ℝ} {x : M}
 theorem contMDiff_roundedMin {φ ψ : M → ℝ} (hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ)
     (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ) (ε : ℝ) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => roundedMin ε (φ x) (ψ x)) :=
-  (contDiff_roundedMin ε).comp_contMDiff (hφ.prodMk_space hψ)
+  ((contDiff_roundedMin ε).comp_contMDiff (hφ.prodMk_space hψ) :)
 
 /-- **Corner rounding by a regularized minimum.**  Regular faces and positive independence of the
 two differentials on the corner band make `0` a regular value of `F = roundedMin ε (φ, ψ)` for

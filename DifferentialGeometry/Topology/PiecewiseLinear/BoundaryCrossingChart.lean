@@ -220,7 +220,7 @@ theorem HasPLCrossingAt.exists_openPartialHomeomorph_slab_interior
   have hcont : ContinuousAt (fun y => (φ y).1) x :=
     (hφ.isPiecewiseAffineOn.continuousOn.continuousAt (hU.mem_nhds hxU)).fst
   have hgt : {y | 0 < (φ y).1} ∈ 𝓝 x :=
-    hcont.preimage_mem_nhds (Ioi_mem_nhds (by simpa only [hφx] using hr))
+    hcont.preimage_mem_nhds (Ioi_mem_nhds (a := (0 : ℝ)) (by simpa only [hφx] using hr))
   have hlt : {y | (φ y).1 < c} ∈ 𝓝 x :=
     hcont.preimage_mem_nhds (Iio_mem_nhds (by simpa only [hφx] using hrc))
   have hN : {y | y ∈ U ∧ y ∈ W ∧ y ∈ interior M ∧ 0 < (φ y).1 ∧ (φ y).1 < c ∧
@@ -321,7 +321,7 @@ theorem HasPLTwoSidedCrossingAt.exists_openPartialHomeomorph_slab_interior_isIma
   have hcont : ContinuousAt (fun y => (φ y).1) x :=
     (hφ.isPiecewiseAffineOn.continuousOn.continuousAt (hU.mem_nhds hxU)).fst
   have hgt : {y | 0 < (φ y).1} ∈ 𝓝 x :=
-    hcont.preimage_mem_nhds (Ioi_mem_nhds (by simpa only [hφx] using hr))
+    hcont.preimage_mem_nhds (Ioi_mem_nhds (a := (0 : ℝ)) (by simpa only [hφx] using hr))
   have hlt : {y | (φ y).1 < c} ∈ 𝓝 x :=
     hcont.preimage_mem_nhds (Iio_mem_nhds (by simpa only [hφx] using hrc))
   have hN : {y | y ∈ U ∧ y ∈ W ∧ y ∈ interior M ∧ 0 < (φ y).1 ∧ (φ y).1 < c ∧

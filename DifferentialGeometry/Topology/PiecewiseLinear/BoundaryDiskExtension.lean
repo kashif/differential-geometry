@@ -59,7 +59,8 @@ theorem exists_isPLHomeomorphOn_extension_boundary_patch
     intro hxM
     apply hxC.2
     exact interior_maximal
-      (fun y hy => hUC ⟨hy.1, interior_subset hy.2⟩)
+      (fun y hy => hUC ⟨((Set.mem_inter_iff _ _ _).mp hy).1,
+        interior_subset ((Set.mem_inter_iff _ _ _).mp hy).2⟩)
       (hU.inter isOpen_interior) ⟨hxU, hxM⟩
   have hcomp : closure (frontier C \ (C ∩ frontier M)) ⊆ Uᶜ := by
     apply closure_minimal ?_ hU.isClosed_compl

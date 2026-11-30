@@ -109,9 +109,10 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     (ModelField.negPartL c.dq.hk).continuous.inner continuous_const
   set S : Set M := c.qTube ∩ c.qExtendedChart ⁻¹' {z | 0 < c.qArc z ∧ c.qArc z ^ 2 < c.sqSum} with hS
   have hSo : IsOpen S :=
-    hΨc.isOpen_inter_preimage hqTo
-      ((isOpen_lt continuous_const hqArcc).inter
-        (isOpen_lt (hqArcc.pow 2) continuous_const))
+    hΨc.isOpen_inter_preimage hqTo (by
+      rw [Set.setOf_and]
+      exact (isOpen_lt (continuous_const (y := (0 : ℝ))) hqArcc).inter
+        (isOpen_lt (hqArcc.fun_pow 2) (continuous_const (y := c.sqSum))))
   set A : Set (Fin n → ℝ) := {y | c.dp.r₀ < morseNorm n y ∧ morseNorm n y < c.D.rm p hpq}
     with hA
   have hAo : IsOpen A :=
@@ -158,7 +159,10 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
           fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y)) c.y₀ :=
       (ContinuousLinearMap.prodₗᵢ ℝ).continuous.continuousAt.comp
         (continuousAt_const.prodMk hdb)
-    exact (ContinuousLinearMap.prodₗᵢ ℝ).continuous.continuousAt.comp (hdN.prodMk h1)
+    exact (ContinuousLinearMap.prodₗᵢ ℝ).continuous.continuousAt.comp
+      (f := fun y => (fderiv ℝ (morseNormalForm c.dp.hk (f p)) y, ContinuousLinearMap.prodₗᵢ ℝ
+        (ModelField.negPartL c.dp.hk,
+          fderiv ℝ (fun y => posPart c.dq.hk (c.qExtendedChart (c.dp.χ y))) y))) (hdN.prodMk h1)
   have hL₀ : Function.Injective (Lm c.y₀) := by
     intro w₁ w₂ h
     exact c.transversal_y₀.2 h
@@ -569,7 +573,8 @@ theorem band_common_ascent :
       (c.qHeightProfile_spec.1 _ (by linarith) hsq').1.of_le (by decide)
     have hqc : ContDiffOn ℝ 2 (fun y => c.qArc (c.qExtendedChart (c.dp.χ y))) W := by
       rw [hqArcF]; exact qArcL.contDiff.comp_contDiffOn hT2
-    exact hHc.comp_contDiffWithinAt y (hqc y hy)
+    exact hHc.comp_contDiffWithinAt (g := c.qHeightProfile)
+      (f := fun y => c.qArc (c.qExtendedChart (c.dp.χ y))) y (hqc y hy)
   have hσs : ∀ s ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀),
       morseNormalForm c.dp.hk (f p) (c.pRayAt s) = s ∧ negPart c.dp.hk (c.pRayAt s) = 0 ∧
         posPart c.dq.hk (c.qExtendedChart (c.dp.χ (c.pRayAt s))) = 0 ∧ c.pPerp (c.pRayAt s) = 0 ∧
@@ -652,7 +657,7 @@ theorem band_common_ascent :
         rw [hqArcF]
         have h := qArcL.hasFDerivAt.comp (c.pRayAt s) (hTd _ (hσW s hs)).hasFDerivAt
         exact h
-      have hd := hHd.comp_hasFDerivAt (c.pRayAt s) hqa
+      have hd := hHd.comp_hasFDerivAt (f := fun z => c.qArc (c.qExtendedChart (c.dp.χ z))) (c.pRayAt s) hqa
       have hd' : HasFDerivAt (fun y => c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y))))
           (deriv c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ (c.pRayAt s)))) •
             qArcL.comp (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) (c.pRayAt s))) (c.pRayAt s) := hd
@@ -1169,7 +1174,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
     set O : Set (Fin n → ℝ) := {y | morseNorm n y < Real.sqrt (2 * c.ε) ∧
         morseNormalForm c.dp.hk (f p) y < c.fb - 3 * β / 2} with hO_def
     have hOo : IsOpen (c.dp.χ '' O) := by
-      rw [c.dp.χ.isOpen_image_iff_of_subset_source (fun y hy => hsrc y (hy.1.trans hrrm))]
+      rw [c.dp.χ.isOpen_image_iff_of_subset_source (fun y hy => by exact hsrc y (hy.1.trans hrrm))]
       exact (isOpen_morseNorm_lt _).inter
         (isOpen_lt (ModelField.contDiff_nf c.dp.hk (f p)).continuous continuous_const)
     have hmem : ∀ y : Fin n → ℝ, morseNorm n y < Real.sqrt (2 * c.ε) → x = c.dp.χ y →
@@ -1262,7 +1267,7 @@ theorem lyapunovOn_q {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β ≤ 
     ⟨hKdom hx, hKlev x hx, (hKarc x hx).2⟩
   set gA : (Fin n → ℝ) → ℝ := fun y => c.qHeightProfile (c.qArc y) with hgAdef
   have hgA : ∀ x ∈ W, ContDiffAt ℝ ∞ gA (c.qExtendedChart x) := fun x hx =>
-    (hHqs _ hx.2.2).comp (c.qExtendedChart x) hqArcD.contDiffAt
+    (hHqs _ hx.2.2).comp (g := c.qHeightProfile) (f := c.qArc) (c.qExtendedChart x) hqArcD.contDiffAt
   have hL₀W : ∀ x ∈ W, c.blendedQuadraticFunction η β x = c.qQuad η (c.qExtendedChart x) := fun x hx => by
     unfold TransverseCancellingPair.blendedQuadraticFunction; rw [hκ x hx.2.1]; ring
   have hAW : ∀ x ∈ W, c.blendedArcCoordinate β x = gA (c.qExtendedChart x) := fun x hx => by

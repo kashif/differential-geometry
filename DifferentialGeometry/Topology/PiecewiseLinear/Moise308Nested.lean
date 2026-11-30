@@ -17,8 +17,8 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private abbrev DiskModel := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1
-private abbrev CircleModel := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
+private noncomputable abbrev DiskModel := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1
+private noncomputable abbrev CircleModel := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
 
 private noncomputable def circleModelHomeomorph : Circle ≃ₜ CircleModel := by
   let e : ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
@@ -162,7 +162,8 @@ private theorem fundamentalGroup_map_comp
     FundamentalGroup.map (g.comp f) x =
       (FundamentalGroup.map g (f x)).comp (FundamentalGroup.map f x) := by
   apply MonoidHom.ext
-  intro p
+  rintro ⟨p⟩
+  apply CategoryTheory.End.ext
   induction p using Path.Homotopic.Quotient.ind with
   | mk p =>
     change Path.Homotopic.Quotient.mk (p.map (g.comp f).continuous) =

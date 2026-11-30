@@ -191,11 +191,12 @@ theorem injective_fundamentalGroup_map_domain {K : Set X} [PathConnectedSpace K]
   have hcomp := hA.comp hi
   intro p q hpq
   apply hcomp
-  change (Path.Homotopic.Quotient.map p i).map
+  apply CategoryTheory.End.ext
+  change (Path.Homotopic.Quotient.map p.toPath i).map
       (VanKampen.subsetToAmbient (c.domainNeighborhood K)) =
-    (Path.Homotopic.Quotient.map q i).map
+    (Path.Homotopic.Quotient.map q.toPath i).map
       (VanKampen.subsetToAmbient (c.domainNeighborhood K))
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]
-  exact hpq
+  exact congrArg CategoryTheory.End.asHom hpq
 
 end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar

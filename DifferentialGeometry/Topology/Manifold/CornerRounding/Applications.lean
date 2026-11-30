@@ -197,7 +197,8 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     exact ⟨by linarith, by linarith⟩
   · apply ((isCompact_closedBall _ _).prod isCompact_Icc).of_isClosed_subset _ hsub'
     exact isClosed_le continuous_const
-      ((contDiff_roundedMin ε).continuous.comp (hφ.continuous.prodMk hψ.continuous))
+      ((contDiff_roundedMin ε).continuous.comp (f := fun p => (φ p, ψ p))
+        (hφ.continuous.prodMk hψ.continuous))
   · intro z z' hz t
     rw [hz]
 

@@ -59,7 +59,7 @@ def section34SplitDiskImage {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (e : Section34EdgeIndex 𝒦 𝒦') : Set M₂ :=
   g '' c (Section34Label.splitDisk e)
 
-def section34TraceComponents {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+noncomputable def section34TraceComponents {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
     (tgtV : Section34VertexIndex 𝒦 𝒦' → Set M₂)
     (fblBd : Section34SimplexIndex 𝒦 3 → Set M₂) (s : Section34SimplexIndex 𝒦 3) :
     Set (Set M₂) :=

@@ -62,7 +62,7 @@ theorem embeddingOrientationParity_comp
       embeddingOrientationParity hU hf hfi x +
         embeddingOrientationParity hV hg hgi ⟨f x, hm x.2⟩ := by
   unfold embeddingOrientationParity
-  erw [euclideanLocalDegree_sub_comp_of_injOn hU hV hf hfi hg hgi hm x.2]
+  simp only [Function.comp_apply, euclideanLocalDegree_sub_comp_of_injOn hU hV hf hfi hg hgi hm x.2]
   rcases euclideanLocalDegree_eq_one_or_neg_one_of_injOn hU hf hfi x.2 with hp | hn
   · rcases euclideanLocalDegree_eq_one_or_neg_one_of_injOn hV hg hgi (hm x.2) with hgp | hgn
     · simp [hp, hgp]

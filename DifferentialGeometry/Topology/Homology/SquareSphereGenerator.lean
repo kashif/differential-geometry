@@ -214,7 +214,7 @@ private theorem squareTriangleCollapse_mapsTo :
     MapsTo liftedSquareCollapse ({squareTriangleCenter}ᶜ : Set (liftedSquare.{u}))
       ({liftedSquareCollapse squareTriangleCenter}ᶜ : Set (liftedHomotopySphere.{u} 1)) := by
   intro t ht h
-  exact ht (liftedCubeSphereProjection_eq_of_mem 1 squareTriangleCenter_mem_cubeInterior h)
+  exact ht (liftedCubeSphereProjection_eq_of_mem 1 squareTriangleCenter_mem_cubeInterior.{u} h)
 
 private theorem squareTriangleCollapse_localChain :
     squareTriangleLocalChain ≫
@@ -252,7 +252,7 @@ def squareSphereLocalDegree : integralSingularHomology 2 (liftedHomotopySphere.{
       ((LinearEquiv.ofBijective
         (integralRelativeHomologyMap 2 liftedSquareCollapse squareTriangleCollapse_mapsTo)
         (integralRelativeHomologyMap_liftedCubeSphereProjection_bijective 1 2 squareTriangleCenter
-          squareTriangleCenter_mem_cubeInterior)).symm.toLinearMap.comp
+          squareTriangleCenter_mem_cubeInterior.{u})).symm.toLinearMap.comp
         (integralAbsoluteToRelative 2
           ({liftedSquareCollapse squareTriangleCenter}ᶜ : Set (liftedHomotopySphere.{u} 1)))))
 
@@ -261,7 +261,7 @@ theorem squareSphereLocalDegree_squareSphereFundamentalClass :
   let e := LinearEquiv.ofBijective
     (integralRelativeHomologyMap 2 liftedSquareCollapse squareTriangleCollapse_mapsTo)
     (integralRelativeHomologyMap_liftedCubeSphereProjection_bijective 1 2 squareTriangleCenter
-      squareTriangleCenter_mem_cubeInterior)
+      squareTriangleCenter_mem_cubeInterior.{u})
   have he : e squareTriangleLocalClass =
       integralAbsoluteToRelative 2
         ({liftedSquareCollapse squareTriangleCenter}ᶜ : Set (liftedHomotopySphere.{u} 1))

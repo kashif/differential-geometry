@@ -41,7 +41,7 @@ private noncomputable def modelHomeo
   I.toHomeomorph.trans e.toHomeomorph
 
 @[implicit_reducible]
-private noncomputable def standardCharts
+noncomputable def standardCharts
     [I.Boundaryless] {F : Type uF}
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] F) : ChartedSpace F M :=
@@ -50,7 +50,7 @@ private noncomputable def standardCharts
     h.toOpenPartialHomeomorph.singletonChartedSpace (by simp [h])
   ChartedSpace.comp F H M
 
-private noncomputable def standard_diffeo
+noncomputable def standard_diffeo
     [I.Boundaryless]
     {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] F) :
@@ -81,7 +81,7 @@ private noncomputable def standard_diffeo
       rw [(extChartAt 𝓘(ℝ, F) x).right_inv hy.1]
     · simp
 
-private theorem standard_mfld
+theorem standard_mfld
     [I.Boundaryless] [IsManifold I ∞ M]
     {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] F) :

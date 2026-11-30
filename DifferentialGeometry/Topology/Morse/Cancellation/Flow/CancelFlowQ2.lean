@@ -135,7 +135,7 @@ theorem cancellationFlow_mem_qRegion_until (hk : k.Good) {x : M} (hx : x ∈ k.q
   obtain ⟨ε, hε, hεO⟩ := k.exists_Icc_cancellationFlow_mem_open
     ((c.isOpen_qBall'_inter (P := fun r => -(2 * k.δ) < r) (isOpen_lt continuous_const
       continuous_id)).inter (isOpen_lt continuous_const c.hfs.continuous)) hO
-  refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (s + ε) t, lt_min (by linarith) hs.2,
+  refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (s + ε) t, lt_min (by linarith : s < s + ε) hs.2,
     fun s' hs' => ?_⟩
   have hs'ε : s' ≤ s + ε := hs'.2.trans (min_le_left _ _)
   have hall : ∀ u ∈ Icc s s', k.cancellationFlow u x ∈ c.qBall' := fun u hu =>
@@ -396,7 +396,7 @@ theorem cancellationFlow_mem_qNegativeRegion_until (hk : k.Good) {x : M} (hx : x
   obtain ⟨ε, hε, hεO⟩ := k.exists_Icc_cancellationFlow_mem_open
     (c.isOpen_qBall'_inter (P := fun r => -(2 * k.δ) < r)
       (isOpen_lt continuous_const continuous_id)) hO
-  refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (s + ε) t, lt_min (by linarith) hs.2,
+  refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (s + ε) t, lt_min (by linarith : s < s + ε) hs.2,
     fun s' hs' => ?_⟩
   have hs'ε : s' ≤ s + ε := hs'.2.trans (min_le_left _ _)
   have hall : ∀ u ∈ Icc s s', k.cancellationFlow u x ∈ c.qBall' := fun u hu =>
@@ -419,7 +419,7 @@ theorem exists_exit_qNegativeRegion (hk : k.Good) : ∀ x ∈ k.qNegativeRegion,
     (L₂ := fun y => -‖posPart c.d.hk (c.d.χ.symm y)‖ ^ 2)
     ((continuous_const.mul (continuous_uq c.d.hk c.hkq)).comp_continuousOn
       (c.continuousOn_symm_qBall'.mono ((k.qNegativeRegion_subset_qRegion).trans (k.qRegion_subset_qBall' hk))))
-    ((c.d.continuous_posPart.norm.pow 2).neg.comp_continuousOn
+    ((c.d.continuous_posPart.norm.fun_pow 2).fun_neg.comp_continuousOn
       (c.continuousOn_symm_qBall'.mono ((k.qNegativeRegion_subset_qRegion).trans (k.qRegion_subset_qBall' hk))))
     (Z := {y | c.σ * uq c.d.hk c.hkq (c.d.χ.symm y) = 0 ∧
       βq c.d.hk c.hkq k.δ k.τ c.σ (c.d.χ.symm y) * ψq c.d.hk c.hkq c.uA c.uB (c.d.χ.symm y) = 0})
@@ -565,7 +565,7 @@ theorem cancellationFlow_mem_qAxis_until (hk : k.Good) {x : M} (hx : x ∈ c.qAx
   obtain ⟨ε₂, hε₂, hsub⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hev
   have hε₂' : s < ε₂ := hε₂
   refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (min (s + ε) ε₂) t,
-    lt_min (lt_min (by linarith) hε₂') hs.2, fun s' hs' => ?_⟩
+    lt_min (lt_min (by linarith : s < s + ε) hε₂') hs.2, fun s' hs' => ?_⟩
   have hs'ε : s' ≤ s + ε := hs'.2.trans ((min_le_left _ _).trans (min_le_left _ _))
   have hs'ε₂ : s' ≤ ε₂ := hs'.2.trans ((min_le_left _ _).trans (min_le_right _ _))
   have hall : ∀ u ∈ Icc s s', k.cancellationFlow u x ∈ c.qBall' := fun u hu =>

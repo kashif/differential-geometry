@@ -104,17 +104,16 @@ theorem IsConeBase.boundaryComplex_space_of_halfSpace_germ
       have hcont : Continuous (fun s : ℝ => p + s • (z - p)) :=
         continuous_const.add (continuous_id.smul continuous_const)
       simpa only [zero_smul, add_zero] using (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
-    have hevent := (htend.eventually hgerm.eventuallyEq_nhds).and
+    have hevent := (htend.eventually hgerm.eventually_nhds).and
       (Ioo_mem_nhdsGT (zero_lt_one' ℝ))
     obtain ⟨s, hsEq, hs, hs1⟩ := hevent.exists
     have hxC : p + s • (z - p) ∈ (coneComplex hp).space :=
       (mem_coneComplex_space_iff hp).mpr (Or.inr ⟨z, hz, s, hs, hs1.le, rfl⟩)
-    have hxH : p + s • (z - p) ∈ {x | 0 ≤ ℓ x} := (iff_of_eq hsEq.eq_of_nhds).mp hxC
+    have hxH : p + s • (z - p) ∈ {x | 0 ≤ ℓ x} := hsEq.self_of_nhds.mp hxC
     have hfrontiff : p + s • (z - p) ∈ frontier (coneComplex hp).space ↔
         p + s • (z - p) ∈ frontier {x | 0 ≤ ℓ x} := by
       rw [mem_frontier_iff_notMem_interior hxC, mem_frontier_iff_notMem_interior hxH,
-        Filter.EventuallyEqSet.mem_interior_iff (Filter.eventuallyEqSet_iff.mpr
-          (hsEq.mono fun _ h => iff_of_eq h))]
+        Filter.EventuallyEqSet.mem_interior_iff hsEq]
     rw [← hp.mem_frontier_combo_iff hn hL hz hs hs1, hfrontiff, hfront]
     change ℓ (p + s • (z - p)) = 0 ↔ ℓ z = 0
     simp only [map_add, map_smul, map_sub, hpℓ, zero_add, sub_zero, smul_eq_mul,
@@ -147,7 +146,6 @@ theorem exists_isPLHomeomorphOn_geometricLink_halfSpace
     restrict_space_affine_ge_of_halfSpace_faces K ℓ.toLinearMap.toAffineMap 0 hside
   have hRgerm : R.space =ᶠ[𝓝 p] H := by
     filter_upwards [hK] with x hx
-    apply propext
     rw [hRspace]
     exact ⟨fun h => h.2, fun h => ⟨hx, h⟩⟩
   have hL : IsPLBall (n + 1) L.space := isPLBall_geometricLink_of_halfSpace hn R hpR
@@ -160,12 +158,11 @@ theorem exists_isPLHomeomorphOn_geometricLink_halfSpace
       (fun s hs => hside s (SimplicialComplex.geometricLink_le K {p} hs))
   have hcone := isConeBase_geometricLink R (p := p)
   have hCgerm : (coneComplex hcone).space =ᶠ[𝓝 p] H := by
-    apply Filter.EventuallyEq.trans (g := R.space) ?_ hRgerm
+    apply Filter.EventuallyEqSet.trans (t := R.space) ?_ hRgerm
     rw [← closedStar_eq_coneComplex_space R hpR]
     obtain ⟨V, hV, hVstar⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp
       (closedStar_mem_nhdsWithin R p)
     filter_upwards [hV] with x hx
-    apply propext
     exact ⟨fun h => closedStar_subset_space R p h, fun h => hVstar ⟨hx, h⟩⟩
   have hboundary := hcone.boundaryComplex_space_of_halfSpace_germ hn hL ℓ hℓ hpℓ hCgerm
   obtain ⟨f, hf⟩ := hL

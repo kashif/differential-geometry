@@ -444,7 +444,7 @@ theorem exists_compact_saddleBandLevelCurve_parameter_neighborhood
     p.2.2 ∈ Ioo (-1 : ℝ) 1 ∧ 0 < p.1 + p.2.1 + s * p.2.2 ^ 2}
   let f := fun p : ℝ × (ℝ × ℝ) => (p.1, B (saddleBandLevelCurve s (p.1 + p.2.1) σ p.2.2))
   have hD : IsOpen D := (isOpen_Ioo.preimage (continuous_snd.snd)).inter
-    (isOpen_lt continuous_const
+    (isOpen_lt (continuous_const (y := (0 : ℝ)))
       ((continuous_fst.add continuous_snd.fst).add
         (continuous_const.mul (continuous_snd.snd.pow 2))))
   have hf : ContinuousOn f D := by
@@ -649,7 +649,7 @@ theorem exists_partialDiffeomorph_saddle_band_negative_half_strip
   have hnegσ : (-σ) ^ 2 = 1 := by simpa only [neg_sq] using hσ
   have hU : IsOpen {z : ℝ × ℝ | z.2 ∈ Ioo (-1 : ℝ) 1 ∧ 0 < z.1 + s * z.2 ^ 2} :=
     (isOpen_Ioo.preimage continuous_snd).inter
-      (isOpen_lt continuous_const
+      (isOpen_lt (continuous_const (y := (0 : ℝ)))
         (show Continuous (fun z : ℝ × ℝ => z.1 + s * z.2 ^ 2) by fun_prop))
   obtain ⟨χ, hsource, hfun, hinv⟩ := exists_partialDiffeomorph_saddleBandLevelCurve_on
     (s := s) hnegσ hU Subset.rfl

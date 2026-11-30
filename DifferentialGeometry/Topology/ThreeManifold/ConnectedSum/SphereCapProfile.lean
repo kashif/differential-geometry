@@ -80,7 +80,7 @@ lemma capRadius_of_le {ρ : ℝ} (h1 : 1 ≤ ρ) (h2 : ρ ≤ 3 / 2) : capRadius
     exact ((Real.hasDerivAt_log h0).comp s h1').neg.congr_deriv (by ring)
   have hint : IntervalIntegrable (fun s : ℝ => (2 - s)⁻¹) volume 1 ρ := by
     apply ContinuousOn.intervalIntegrable
-    apply ContinuousOn.inv₀
+    apply ContinuousOn.inv₀ (f := fun s : ℝ => 2 - s)
     · fun_prop
     · intro s hs
       have hs' : s ∈ Icc (1 : ℝ) ρ := by simpa [uIcc_of_le h1] using hs
@@ -105,7 +105,7 @@ lemma contDiffOn_capDensity : ContDiffOn ℝ ∞ capDensity (Ioi 0) := by
     refine ContDiffOn.add ?_ ?_
     · refine ContDiffOn.mul ?_ ?_
       · exact contDiffOn_const.sub capWeight_contDiff.contDiffOn
-      · refine ContDiffOn.inv ?_ ?_
+      · refine ContDiffOn.inv (f := fun y : ℝ => 2 - y) ?_ ?_
         · fun_prop
         · intro y hy
           have hy2 : y < (x + 2) / 2 := hy.2

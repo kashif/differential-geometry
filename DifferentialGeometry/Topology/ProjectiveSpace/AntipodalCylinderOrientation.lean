@@ -64,7 +64,7 @@ theorem not_antipodal_product_localDiffeomorphAt_zero
     change q (sphereEquator 0, 0) = q (sphereEquator Real.pi, 0)
     rw [sphereEquator_pi]
     exact (hantipodal (sphereEquator 0, 0)).symm
-  have horientation : (B 0).orientation = (B Real.pi).orientation :=
+  have horientation :=
     three_orientation_frame_orientation_eq_of_loop o γ hγ B hcontinuous 0 Real.pi hloop
   have hcomp : q ∘ cylinderAntipodalProductDiffeomorph = q := by
     funext p

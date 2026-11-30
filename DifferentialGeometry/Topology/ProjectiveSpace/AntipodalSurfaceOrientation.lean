@@ -49,8 +49,7 @@ theorem SurfaceOrientation.not_antipodal_localDiffeomorph
   have hloop : γ 0 = γ Real.pi := by
     change q (sphereEquator 0) = q (sphereEquator Real.pi)
     rw [sphereEquator_pi, hantipodal]
-  have horientation : (B 0).orientation = (B Real.pi).orientation :=
-    o.frame_orientation_eq_of_loop γ hγ B hcontinuous 0 Real.pi hloop
+  have horientation := o.frame_orientation_eq_of_loop γ hγ B hcontinuous 0 Real.pi hloop
   have hcomp : q ∘ sphereAntipodalDiffeomorph = q := by
     funext x
     exact hantipodal x

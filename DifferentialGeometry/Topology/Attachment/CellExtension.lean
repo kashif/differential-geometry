@@ -13,9 +13,15 @@ namespace DifferentialGeometry.Topology
 noncomputable def closedCellHomeomorphExtension {n m : ℕ}
     (f : CellBoundary n ≃ₜ CellBoundary m) : ClosedCell n ≃ₜ ClosedCell m := by
   let e₁ : CellBoundary n ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin n)) 1 :=
-    Homeomorph.setCongr (by ext x; exact mem_sphere_zero_iff_norm.symm)
+    Homeomorph.setCongr
+      (s := {x : EuclideanSpace ℝ (Fin n) | ‖x‖ = 1})
+      (t := sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
+      (by ext x; exact mem_sphere_zero_iff_norm.symm)
   let e₂ : CellBoundary m ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin m)) 1 :=
-    Homeomorph.setCongr (by ext x; exact mem_sphere_zero_iff_norm.symm)
+    Homeomorph.setCongr
+      (s := {x : EuclideanSpace ℝ (Fin m) | ‖x‖ = 1})
+      (t := sphere (0 : EuclideanSpace ℝ (Fin m)) 1)
+      (by ext x; exact mem_sphere_zero_iff_norm.symm)
   exact (sphereRadialHomeomorph ((e₁.symm.trans f).trans e₂)).subtype fun x => by
     rw [norm_sphereRadialHomeomorph]
 

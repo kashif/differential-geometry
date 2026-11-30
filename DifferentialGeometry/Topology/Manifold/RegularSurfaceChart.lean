@@ -79,7 +79,7 @@ theorem exists_level_chart_in_coordinates (hdim : Module.finrank ℝ F = 2)
   let L := fderiv ℝ g (c x)
   have hker := L.ker_closedComplemented_of_finiteDimensional_range
   let P := Classical.choose hker
-  let data := (hgcx.hasStrictFDerivAt (by simp)).implicitFunctionDataOfComplemented g L
+  let data := (hgcx.hasStrictFDerivAt_fderiv (by simp)).implicitFunctionDataOfComplemented g L
     (LinearMap.range_eq_top.mpr hsurj) hker
   have hdata : ContDiffOn ℝ ∞ data.prodFun W :=
     (hg.mono inter_subset_left).prodMk

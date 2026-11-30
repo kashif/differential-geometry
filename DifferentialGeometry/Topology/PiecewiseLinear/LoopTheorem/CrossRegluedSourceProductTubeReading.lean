@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 private noncomputable def bandParameter (r c s : ℝ) : ℝ := (s - c) / r + c
 
-private def narrowBand (r c : ℝ) : Set (ℝ × ℝ) :=
+private noncomputable def narrowBand (r c : ℝ) : Set (ℝ × ℝ) :=
   Icc (c - r / 2) (c + r / 2) ×ˢ Icc (0 : ℝ) 1
 
 private noncomputable def bandMap (r c : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
@@ -243,7 +243,7 @@ private theorem narrow_source_eq {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
       apply (narrowSheetNeg_mem_cylinder hr).mp
       exact heq.symm ▸ hq
 
-private def narrowFace (r : ℝ) : Set (ℝ × ℝ) :=
+private noncomputable def narrowFace (r : ℝ) : Set (ℝ × ℝ) :=
   ((Icc 0 (3 / 2 - r / 2) ×ˢ Icc (0 : ℝ) 1) ∪
     (Icc (3 / 2 + r / 2) (7 / 2 - r / 2) ×ˢ Icc (0 : ℝ) 1)) ∪
       (Icc (7 / 2 + r / 2) 5 ×ˢ Icc (0 : ℝ) 1)

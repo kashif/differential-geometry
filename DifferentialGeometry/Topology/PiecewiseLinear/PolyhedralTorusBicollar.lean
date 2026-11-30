@@ -227,10 +227,10 @@ private def chart : OpenPartialHomeomorph (GC.Topology.Torus × ℝ) ℝ³ where
     constructor <;> linarith
   left_inv' p hp := chartInv_chartFun hp
   right_inv' x hx := chartFun_chartInv hx
-  open_source := (isOpen_lt continuous_const continuous_snd).inter
-    (isOpen_lt continuous_snd continuous_const)
-  open_target := (isOpen_lt continuous_const (continuous_sqN.comp continuous_merOf)).inter
-    (isOpen_lt (continuous_sqN.comp continuous_merOf) continuous_const)
+  open_source := (isOpen_lt (continuous_const (y := (-1 : ℝ))) continuous_snd).inter
+    (isOpen_lt continuous_snd (continuous_const (y := (1 : ℝ))))
+  open_target := (isOpen_lt (continuous_const (y := (1 / 2 : ℝ))) (continuous_sqN.comp continuous_merOf)).inter
+    (isOpen_lt (continuous_sqN.comp continuous_merOf) (continuous_const (y := (3 / 2 : ℝ))))
   continuousOn_toFun := continuous_chartFun.continuousOn
   continuousOn_invFun := by
     have hpl : MapsTo planeOf shell {0}ᶜ := by

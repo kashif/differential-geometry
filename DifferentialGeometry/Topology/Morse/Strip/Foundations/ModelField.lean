@@ -187,8 +187,8 @@ theorem posPart_modelDesc (y : Fin n → ℝ) : posPart hk (modelDesc k y) = -po
 theorem contDiff_modelDesc : ContDiff ℝ ∞ (modelDesc (n := n) k) := by
   refine contDiff_pi.2 fun i => ?_
   by_cases h : i.val < k
-  · simp only [modelDesc, h, ite_true]; exact contDiff_apply ℝ ℝ i
-  · simp only [modelDesc, h, ite_false]; exact (contDiff_apply ℝ ℝ i).neg
+  · simp only [modelDesc, h, ite_true]; exact contDiff_apply ℝ (fun _ => ℝ) i
+  · simp only [modelDesc, h, ite_false]; exact (contDiff_apply ℝ (fun _ => ℝ) i).neg
 
 theorem modelDesc_zero : modelDesc k (0 : Fin n → ℝ) = 0 := by
   ext i; simp [modelDesc]
@@ -1016,7 +1016,8 @@ theorem hasDerivAt_invariant (hr₀ : 0 < r₀) (hε : 0 < ε) (hρ : 0 < ρ) {�
       smul_eq_mul]
   rw [hJ'] at hJ
   rw [hnf'] at hnf
-  have hB := (hasDerivAt_levelCutoff c ε (morseNormalForm hk c (γ t))).comp t hnf
+  have hB := HasDerivAt.comp (h₂ := levelCutoff c ε) (h := fun s => morseNormalForm hk c (γ s)) t
+    (hasDerivAt_levelCutoff c ε (morseNormalForm hk c (γ t))) hnf
   have := hJ.sub (hB.smul_const z)
   convert this using 1
   · funext s; rfl

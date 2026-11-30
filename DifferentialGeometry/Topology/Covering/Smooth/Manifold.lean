@@ -446,8 +446,10 @@ theorem fibre_countable
         rw [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
           Path.Homotopic.Quotient.trans_refl] }
   have hPHQ_countable :
-      Countable (Path.Homotopic.Quotient (default : M) (default : M)) :=
-    h_pi1_countable
+      Countable (Path.Homotopic.Quotient (default : M) (default : M)) := by
+    letI := h_pi1_countable
+    exact Function.Injective.countable (f := FundamentalGroup.fromPath)
+      (fun _ _ h => congrArg CategoryTheory.End.asHom h)
   exact Countable.of_equiv _ (e_fibre.trans e_pathTrans).symm
 
 theorem sigmaCompact_from_countable_fibre

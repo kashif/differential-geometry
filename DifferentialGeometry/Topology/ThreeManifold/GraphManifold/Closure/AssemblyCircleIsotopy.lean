@@ -136,7 +136,7 @@ theorem contDiff_circleLiftHomeomorph_symm {F : ℝ → ℝ} (hF : ContDiff ℝ 
   (circleLiftHomeomorph hF hper hpos s).contDiff_symm_deriv
     (fun t => (circleLiftHomotopy_deriv_pos hpos s t).ne')
     (fun t => hasDerivAt_circleLiftHomotopy hF s t)
-    ((contDiff_circleLiftHomotopy hF).comp (contDiff_const.prodMk contDiff_id))
+    ((contDiff_circleLiftHomotopy hF).comp (f := fun t : ℝ => (s, t)) (contDiff_const.prodMk contDiff_id))
 
 theorem circleLiftHomeomorph_symm_add_one {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
     (hper : ∀ t, F (t + 1) = F t + 1) (hpos : ∀ t, 0 < deriv F t) (s u : ℝ) :
@@ -186,7 +186,7 @@ def circleLiftHomotopyDiffeomorph {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
       ((circleLiftHomeomorph hF hper hpos s).symm t) : ℝ) : AddCircle (1 : ℝ)) = t
     rw [Homeomorph.apply_symm_apply]
   contMDiff_toFun := contMDiff_addCircleDescent (circleLiftHomotopy_add_one hper s)
-    ((contDiff_circleLiftHomotopy hF).comp (contDiff_const.prodMk contDiff_id))
+    ((contDiff_circleLiftHomotopy hF).comp (f := fun t : ℝ => (s, t)) (contDiff_const.prodMk contDiff_id))
   contMDiff_invFun := contMDiff_addCircleDescent (circleLiftHomeomorph_symm_add_one hF hper hpos s)
     (contDiff_circleLiftHomeomorph_symm hF hper hpos s)
 

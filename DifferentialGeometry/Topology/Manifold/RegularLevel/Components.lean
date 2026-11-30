@@ -19,7 +19,7 @@ private theorem exists_open_isPreconnected_superlevel_inter_model
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp Φ.open_target (Φ x) (Φ.map_source hxΦ)
   let V := Φ.source ∩ Φ ⁻¹' ball (Φ x) r
   have hV : IsOpen V := Φ.toOpenPartialHomeomorph.isOpen_inter_preimage isOpen_ball
-  have hxe : x ∈ V := ⟨hxΦ, mem_ball_self hr⟩
+  have hxe : x ∈ V := ⟨hxΦ, (mem_ball_self hr : Φ x ∈ ball (Φ x) r)⟩
   have heq : V ∩ {y | a < f y} = Φ.symm ''
       (ball (Φ x) r ∩ {z | z (Fin.last m) < 0}) := by
     apply Subset.antisymm

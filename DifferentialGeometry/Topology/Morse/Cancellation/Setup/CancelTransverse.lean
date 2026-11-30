@@ -424,7 +424,7 @@ theorem flow_z₀_mem_openChartTube {s : ℝ} (hs : s ∈ Icc 0 c.transitTime) :
     have hmem := flow_mem_of_posPart_eq_zero (D := c.D) c.hq (c.morseNorm_armPt_lt c.i)
       (c.d.armPt_mem_leftModelSphere c.hkq c.hε.le c.i).1 (t := c.ε₂ - c.ε)
       (by linarith [c.ε₂_lt_ε])
-    exact image_mono (fun z hz => hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
+    exact image_mono (fun z hz => by exact hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
 
 theorem ζ_flow_z₀ {s : ℝ} (hs : s ∈ Icc 0 c.transitTime) : c.ζ (c.D.flow s c.z₀) = 0 := by
   unfold ζ w
@@ -560,7 +560,7 @@ theorem mem_levelDeformationDomain {x : M} (hx : x ∈ c.openChartTube) : ((0 : 
 theorem eventually_lev_mem {x : M} (hx : x ∈ c.openChartTube) :
     ∀ᶠ r in 𝓝 (0 : ℝ), morseNorm n (c.lev r (c.w x)) < c.D.rm q c.hq := by
   have hc : Continuous (fun r : ℝ => c.lev r (c.w x)) :=
-    c.continuous_lev.comp (continuous_id.prodMk continuous_const)
+    c.continuous_lev.comp (f := fun r : ℝ => (r, c.w x)) (continuous_id.prodMk continuous_const)
   have := (hc.continuousAt (x := 0)).preimage_mem_nhds
     ((isOpen_morseNorm_lt (c.D.rm q c.hq)).mem_nhds (by
       change morseNorm n (c.lev 0 (c.w x)) < c.D.rm q c.hq
@@ -577,7 +577,7 @@ theorem contMDiffOn_levelDeformation : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
     contMDiffOn_fst.prodMk_space (c.contMDiffOn_w.comp contMDiffOn_snd fun z hz => hz.1)
   have hlev : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, Fin n → ℝ) ∞
       (fun z : ℝ × M => c.lev z.1 (c.w z.2)) c.levelDeformationDomain :=
-    c.contDiff_lev.contMDiff.comp_contMDiffOn hw
+    c.contDiff_lev.contMDiff.comp_contMDiffOn (f := fun z : ℝ × M => (z.1, c.w z.2)) hw
   have hχ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun z : ℝ × M => c.d.χ (c.lev z.1 (c.w z.2))) c.levelDeformationDomain :=
     c.d.hχ.comp hlev fun z hz => mem_ball_of_morseNorm_lt (hz.2.trans (c.D.rm_lt_R' q c.hq))
   have hpair : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
@@ -814,7 +814,7 @@ theorem eventually_segment_mem {x : M} (hx : x ∈ c.openChartTube)
     ∀ᶠ r in 𝓝 (0 : ℝ), morseNorm n (c.lev r (c.w x)) < c.D.rm q c.hq ∧
       ∀ s ∈ uIcc 0 (c.c₂ - f x), c.D.flow s (c.d.χ (c.lev r (c.w x))) ∈ c.qBall := by
   have hlevc : Continuous (fun r : ℝ => c.lev r (c.w x)) :=
-    c.continuous_lev.comp (continuous_id.prodMk continuous_const)
+    c.continuous_lev.comp (f := fun r : ℝ => (r, c.w x)) (continuous_id.prodMk continuous_const)
   have hOo : IsOpen {z : ℝ × ℝ | c.lev z.2 (c.w x) ∈ Metric.ball (0 : Fin n → ℝ) c.d.R'} :=
     (Metric.isOpen_ball.preimage hlevc).preimage continuous_snd
   have h1 : ContinuousOn (fun z : ℝ × ℝ => c.d.χ (c.lev z.2 (c.w x)))

@@ -182,7 +182,8 @@ def carrierSublevelPiece (i : ConnectedComponents {x : W.Carrier // f x ≤ c}) 
   haveI := compactSpace_carrierSublevel W f c hf.continuous
   haveI := locallyConnectedSpace_carrierSublevel W f c hf hreg hint
   { Piece := carrierSublevelComponent W f c hf hreg hint i
-    secondCountable := (Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal :
+    secondCountable := (((⟨rfl⟩ : Topology.IsInducing
+        (Subtype.val : {x : W.Carrier // f x ≤ c} → W.Carrier))).comp Topology.IsInducing.subtypeVal :
       Topology.IsInducing (fun q : carrierSublevelComponent W f c hf hreg hint i =>
         ((q : {x : W.Carrier // f x ≤ c}) : W.Carrier))).secondCountableTopology
     compact := isCompact_iff_compactSpace.mp

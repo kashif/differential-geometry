@@ -55,11 +55,13 @@ private def conjugationFunctor
     {C : Type*} [Groupoid C] (b : C) (q : ∀ x : C, b ⟶ x) :
     C ⥤ SingleObj (End b) where
   obj _ := SingleObj.star _
-  map {x y} f := (q x ≫ f ≫ Groupoid.inv (q y) : b ⟶ b)
+  map {x y} f := ⟨q x ≫ f ≫ Groupoid.inv (q y)⟩
   map_id x := by
+    apply CategoryTheory.End.ext
     change q x ≫ 𝟙 x ≫ Groupoid.inv (q x) = 𝟙 b
     simp
   map_comp {x y z} f g := by
+    apply CategoryTheory.End.ext
     change q x ≫ (f ≫ g) ≫ Groupoid.inv (q z) =
       (q x ≫ f ≫ Groupoid.inv (q y)) ≫ (q y ≫ g ≫ Groupoid.inv (q z))
     simp [Category.assoc]
@@ -123,7 +125,7 @@ private structure CoverConnectors
 private def CoverConnectors.overlapLoop
     {X : Type*} [TopologicalSpace X] {U V : Set X} {x₀ : X}
     (q : CoverConnectors U V x₀) (x : ↑(U ∩ V)) : FundamentalGroup X x₀ :=
-  q.left ⟨x.val, x.property.1⟩ ≫ Groupoid.inv (q.right ⟨x.val, x.property.2⟩)
+  ⟨q.left ⟨x.val, x.property.1⟩ ≫ Groupoid.inv (q.right ⟨x.val, x.property.2⟩)⟩
 
 private theorem CoverConnectors.overlapLoop_eq
     {X : Type*} [TopologicalSpace X] {U V : Set X} {x₀ : X}
@@ -136,6 +138,7 @@ private theorem CoverConnectors.overlapLoop_eq
     (FundamentalGroupoid.map (subsetToAmbient (U ∩ V))).map a
   change q.left ⟨x.val, x.property.1⟩ ≫ r = q.left ⟨y.val, y.property.1⟩ at hU
   change q.right ⟨x.val, x.property.2⟩ ≫ r = q.right ⟨y.val, y.property.2⟩ at hV
+  apply CategoryTheory.End.ext
   dsimp only [overlapLoop]
   rw [← hU, ← hV]
   simp [Category.assoc]
@@ -169,8 +172,9 @@ private theorem CoverConnectors.realization_weight
     {X : Type*} [TopologicalSpace X] {U V : Set X} {x₀ : X}
     (q : CoverConnectors U V x₀) (hcover : U ∪ V = univ) (x : V) :
     q.realization (coverComponentWeight U V (FundamentalGroupoid.mk x)) =
-      q.glued hcover (FundamentalGroupoid.mk x.val) ≫ Groupoid.inv (q.right x) := by
+      ⟨q.glued hcover (FundamentalGroupoid.mk x.val) ≫ Groupoid.inv (q.right x)⟩ := by
   classical
+  apply CategoryTheory.End.ext
   by_cases hx : x.val ∈ U
   · simp [coverComponentWeight, realization, overlapLoop, glued, hx]
   · simp [coverComponentWeight, glued, hx]
@@ -185,10 +189,11 @@ private theorem CoverConnectors.reconstruction_left
   · intro x; rfl
   · intro x y p
     apply heq_of_eq
+    apply CategoryTheory.End.ext
     change q.glued hcover (FundamentalGroupoid.mk x.as.val) ≫
         (FundamentalGroupoid.map (subsetToAmbient U)).map p ≫
           Groupoid.inv (q.glued hcover (FundamentalGroupoid.mk y.as.val)) =
-      q.realization 1
+      (q.realization 1).asHom
     rw [map_one, q.glued_left, q.glued_left, ← Category.assoc, q.left_comp]
     exact Groupoid.comp_inv _
 
@@ -202,10 +207,11 @@ private theorem CoverConnectors.reconstruction_right
   · intro x; rfl
   · intro x y p
     apply heq_of_eq
+    apply CategoryTheory.End.ext
     change q.glued hcover (FundamentalGroupoid.mk x.as.val) ≫
         (FundamentalGroupoid.map (subsetToAmbient V)).map p ≫
           Groupoid.inv (q.glued hcover (FundamentalGroupoid.mk y.as.val)) =
-      q.realization ((coverComponentWeight U V y)⁻¹ * coverComponentWeight U V x)
+      (q.realization ((coverComponentWeight U V y)⁻¹ * coverComponentWeight U V x)).asHom
     rw [map_mul, map_inv, q.realization_weight hcover y.as,
       q.realization_weight hcover x.as]
     change q.glued hcover (FundamentalGroupoid.mk x.as.val) ≫
@@ -249,18 +255,21 @@ theorem exists_injective_fundamentalGroup_hom_freeGroup_of_open_cover
   let q : CoverConnectors U V x₀ := ⟨qU, qV, hqU, hqV⟩
   let F := (coverComponentFunctorData U V).extension hU hV hcover
   let f : FundamentalGroup X x₀ →* FreeGroup (ZerothHomotopy (↑(U ∩ V))) :=
-    F.mapEnd (FundamentalGroupoid.mk x₀)
+    { toFun := fun p => F.map p.asHom
+      map_one' := F.map_id _
+      map_mul' := fun p r => F.map_comp r.asHom p.asHom }
   have hf (p : FundamentalGroup X x₀) :
-      q.realization (f p) = q.glued hcover (FundamentalGroupoid.mk x₀) ≫ p ≫
-        Groupoid.inv (q.glued hcover (FundamentalGroupoid.mk x₀)) :=
-    eq_of_heq (Functor.hcongr_hom (q.reconstruction hU hV hcover) p)
+      q.realization (f p) = ⟨q.glued hcover (FundamentalGroupoid.mk x₀) ≫ p.asHom ≫
+        Groupoid.inv (q.glued hcover (FundamentalGroupoid.mk x₀))⟩ :=
+    eq_of_heq (Functor.hcongr_hom (q.reconstruction hU hV hcover) p.asHom)
   refine ⟨f, fun p r h ↦ ?_⟩
   have he := congrArg q.realization h
   rw [hf, hf] at he
   have he' := congrArg
     (fun s : FundamentalGroup X x₀ ↦
-      Groupoid.inv (q.glued hcover (FundamentalGroupoid.mk x₀)) ≫ s ≫
+      Groupoid.inv (q.glued hcover (FundamentalGroupoid.mk x₀)) ≫ s.asHom ≫
         q.glued hcover (FundamentalGroupoid.mk x₀)) he
+  apply CategoryTheory.End.ext
   simpa [Category.assoc] using he'
 
 theorem isMulTorsionFree_fundamentalGroup_of_open_cover
@@ -281,8 +290,8 @@ private def overlapRetractionWeight
     (y : FundamentalGroupoid V) : FundamentalGroup U x₀ := by
   classical
   exact if hy : y.as.val ∈ U then
-    q (FundamentalGroupoid.mk ⟨y.as.val, hy⟩) ≫
-      Groupoid.inv (k ⟨y.as.val, hy, y.as.property⟩)
+    ⟨q (FundamentalGroupoid.mk ⟨y.as.val, hy⟩) ≫
+      Groupoid.inv (k ⟨y.as.val, hy, y.as.property⟩)⟩
   else 1
 
 private def overlapRetractionData
@@ -301,13 +310,14 @@ private def overlapRetractionData
     · intro x; rfl
     · intro x y p
       apply heq_of_eq
+      apply CategoryTheory.End.ext
       change q ((FundamentalGroupoid.map (interToLeft U V)).obj x) ≫
           (FundamentalGroupoid.map (interToLeft U V)).map p ≫
             Groupoid.inv (q ((FundamentalGroupoid.map (interToLeft U V)).obj y)) =
-        (overlapRetractionWeight x₀ q k
+        ((overlapRetractionWeight x₀ q k
           ((FundamentalGroupoid.map (interToRight U V)).obj y))⁻¹ *
         overlapRetractionWeight x₀ q k
-          ((FundamentalGroupoid.map (interToRight U V)).obj x)
+          ((FundamentalGroupoid.map (interToRight U V)).obj x)).asHom
       have hx : x.as.val ∈ U := x.as.property.1
       have hy : y.as.val ∈ U := y.as.property.1
       simp only [overlapRetractionWeight, FundamentalGroupoid.map, interToRight,
@@ -332,18 +342,19 @@ theorem injective_fundamentalGroup_map_of_open_cover_of_overlap_components
   let F := overlapRetractionData x₀ q k hk
   let L := F.extension hU hV hcover
   have hL (p : FundamentalGroup U x₀) :
-      L.map ((FundamentalGroupoid.map (subsetToAmbient U)).map p) =
-        q (FundamentalGroupoid.mk x₀) ≫ p ≫
-          Groupoid.inv (q (FundamentalGroupoid.mk x₀)) :=
-    eq_of_heq (Functor.hcongr_hom (F.extension_comp_left hU hV hcover) p)
+      L.map ((FundamentalGroupoid.map (subsetToAmbient U)).map p.asHom) =
+        ⟨q (FundamentalGroupoid.mk x₀) ≫ p.asHom ≫
+          Groupoid.inv (q (FundamentalGroupoid.mk x₀))⟩ :=
+    eq_of_heq (Functor.hcongr_hom (F.extension_comp_left hU hV hcover) p.asHom)
   intro p r h
   have he := congrArg
-    (fun a : FundamentalGroup X x₀.val ↦ L.map a) h
-  change L.map ((FundamentalGroupoid.map (subsetToAmbient U)).map p) =
-    L.map ((FundamentalGroupoid.map (subsetToAmbient U)).map r) at he
+    (fun a : FundamentalGroup X x₀.val ↦ L.map a.asHom) h
+  change L.map ((FundamentalGroupoid.map (subsetToAmbient U)).map p.asHom) =
+    L.map ((FundamentalGroupoid.map (subsetToAmbient U)).map r.asHom) at he
   rw [hL, hL] at he
   have he' := congrArg (fun s : FundamentalGroup U x₀ ↦
-    Groupoid.inv (q (FundamentalGroupoid.mk x₀)) ≫ s ≫ q (FundamentalGroupoid.mk x₀)) he
+    Groupoid.inv (q (FundamentalGroupoid.mk x₀)) ≫ s.asHom ≫ q (FundamentalGroupoid.mk x₀)) he
+  apply CategoryTheory.End.ext
   simpa [Category.assoc] using he'
 
 end DifferentialGeometry.Topology.VanKampen

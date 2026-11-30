@@ -206,11 +206,11 @@ private theorem contDiffAt_halfBallShearRawHeight {s : ℝ} (hs : 0 ≤ s) (hne 
   · have hg := contDiffOn_halfBallShearHeight.contDiffAt (isOpen_Ioo.mem_nhds
       (Icc_subset_halfBallShearHeight_domain ⟨hs, hh.le⟩))
     apply hg.congr_of_eventuallyEq
-    filter_upwards [isOpen_Iio.mem_nhds hh] with y hy
-    exact ite_eq_left hy.le
+    filter_upwards [Iio_mem_nhds hh] with y hy
+    exact ite_eq_left (Set.mem_Iio.mp hy).le
   · apply (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq
-    filter_upwards [isOpen_Ioi.mem_nhds hh] with y hy
-    exact ite_eq_right (not_le.mpr hy)
+    filter_upwards [Ioi_mem_nhds hh] with y hy
+    exact ite_eq_right (not_le.mpr (Set.mem_Ioi.mp hy))
 
 theorem exists_roundedHalfBallCornerRoof_graph
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

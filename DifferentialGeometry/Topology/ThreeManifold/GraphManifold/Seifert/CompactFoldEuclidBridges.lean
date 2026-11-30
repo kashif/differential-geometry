@@ -85,6 +85,7 @@ theorem isOpen_domOne : IsOpen σ.domOne := by
   have h2 : Continuous fun z : ℂ =>
       ‖z - σ.vertexOne‖ + (Real.sin σ.θ₂ - (exp (-((σ.θ₃ : ℂ) * I)) * z).re) := by fun_prop
   have h3 : Continuous fun z : ℂ => ‖z‖ := by fun_prop
+  simp only [domOne, Set.setOf_and]
   exact (isOpen_lt continuous_const h1).inter ((isOpen_lt continuous_const h2).inter
     (isOpen_lt h3 continuous_const))
 
@@ -92,6 +93,7 @@ theorem isOpen_domZero : IsOpen σ.domZero := by
   have h1 : Continuous fun z : ℂ => ‖z‖ + z.re := by fun_prop
   have h2 : Continuous fun z : ℂ => ‖z - σ.vertexTwo‖ + (Real.sin σ.θ₁ - z.re) := by fun_prop
   have h3 : Continuous fun z : ℂ => ‖z‖ := by fun_prop
+  simp only [domZero, Set.setOf_and]
   exact (isOpen_lt continuous_const h1).inter ((isOpen_lt continuous_const h2).inter
     (isOpen_lt h3 continuous_const))
 
@@ -101,6 +103,7 @@ theorem isOpen_domTwo : IsOpen σ.domTwo := by
   have h2 : Continuous fun z : ℂ => ‖z - σ.vertexOne‖ + (Real.sin σ.θ₃ - (σ.rotTwo z).re) := by
     fun_prop
   have h3 : Continuous fun z : ℂ => ‖z‖ := by fun_prop
+  simp only [domTwo, Set.setOf_and]
   exact (isOpen_lt continuous_const h1).inter ((isOpen_lt continuous_const h2).inter
     (isOpen_lt h3 continuous_const))
 

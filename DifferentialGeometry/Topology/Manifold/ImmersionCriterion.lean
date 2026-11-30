@@ -54,7 +54,7 @@ theorem isImmersionAtOfComplement_of_hasFDerivAt
   have hβmax : β ∈ IsManifold.maximalAtlas 𝓘(𝕜, F) n F := by
     apply β.mem_maximalAtlas_of_contMDiffOn
     · exact (A.contDiff.comp_contDiffOn (heinv.mono inter_subset_left)).contMDiffOn
-    · exact (he.comp A.symm.contDiff.contDiffOn (fun _ h => h.2)).contMDiffOn
+    · exact (he.comp A.symm.contDiff.contDiffOn (fun _ (h : _ ∈ β.target) => h.2)).contMDiffOn
   have hGzero (z : E) : e (z, (0 : C)) = f z := by
     rw [heq]
     simp [G]

@@ -82,8 +82,8 @@ theorem exists_uniform_retracted_loop_homotopy
     fun p => e (Γ p.1.2 p.2) + (p.1.1 : ℝ) • (B p.1.2 p.2 - e (Γ p.1.2 p.2))
   have hcA : Continuous (fun p : (unitInterval × K) × loopCircle => e (Γ p.1.2 p.2)) :=
     A.uncurry.continuous.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd)
-  have hcB : Continuous (fun p : (unitInterval × K) × loopCircle => B p.1.2 p.2) :=
-    B.uncurry.continuous.comp ((continuous_snd.comp continuous_fst).prodMk continuous_snd)
+  have hcB : Continuous (fun p : (unitInterval × K) × loopCircle => B p.1.2 p.2) := by
+    fun_prop
   have hcv : Continuous v := hcA.add
     ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).smul (hcB.sub hcA))
   have hvclose (p : (unitInterval × K) × loopCircle) :
@@ -112,8 +112,8 @@ theorem exists_uniform_retracted_loop_homotopy
   · intro k t
     have htU : B k (t : loopCircle) ∈ U := (har (Γ k (t : loopCircle)) _ (hclose k _)).1
     have hB : ContDiff ℝ ∞ (fun t : ℝ => B k (t : loopCircle)) :=
-      DifferentialGeometry.Analysis.smoothPeriodic_contDiff φ
-        ((A k).continuous.comp (AddCircle.continuous_mk' (1 : ℝ)))
+      (DifferentialGeometry.Analysis.smoothPeriodic_contDiff φ
+        ((A k).continuous.comp (AddCircle.continuous_mk' (1 : ℝ))) :)
     have hs := ((hr _ htU).contMDiffAt (hU.mem_nhds htU)).comp t hB.contMDiff.contMDiffAt
     simpa only [hS, Function.comp_def] using hs
   · intro d a ha j

@@ -9280,7 +9280,8 @@ theorem morseFarExpandTimeSmooth_deriv_nonpos {c ε δ ρ ρ' : ℝ} (hρ : 0 < 
         fun_prop
     have hβdiff : DifferentiableAt ℝ β t := by
       dsimp [β]
-      exact hσdiff.comp t hargDiff.differentiableAt
+      exact DifferentiableAt.comp (g := Real.smoothTransition)
+        (f := fun t => (t - (c - ε - δ + ρ')) / ρ) t hσdiff hargDiff.differentiableAt
     have hderβ : deriv β t = deriv Real.smoothTransition ((t - (c - ε - δ + ρ')) / ρ) * (1 / ρ) := by
       have hc := deriv_comp (h₂ := Real.smoothTransition)
         (h := fun u : ℝ => (u - (c - ε - δ + ρ')) / ρ) (x := t)
@@ -15611,7 +15612,7 @@ theorem continuousOn_morseSharpUnionUnround {m k : ℕ} (hk : k ≤ m + 1) (c ε
       rw [nhdsWithin_eq_iff_eventuallyEqSet]
       refine hUev.mono ?_
       intro y hyU
-      exact propext (by
+      exact (by
         constructor
         · intro hy
           exact ⟨hyU, hy⟩
@@ -17786,7 +17787,9 @@ private theorem no_critical_morseSublevelIsotopyFamily {m k : ℕ} (hk : k ≤ m
           funext z
           rfl
         exact (hEq ▸ hc3).contMDiffAt
-      exact ContMDiffAt.comp_of_eq hmd hχsmd hsymm
+      exact ContMDiffAt.comp_of_eq
+        (g := fun z : MorseModel (m + 1) => CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z)
+        (f := data.χ.symm) hmd hχsmd hsymm
     intro hcrit
     change mfderiv I 𝓘(ℝ, ℝ) (fun z : M =>
       morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) x = 0 at hcrit
@@ -18232,7 +18235,9 @@ theorem no_critical_morseSublevelIsotopyFamily_strip {m k : ℕ} (hk : k ≤ m +
           funext z
           rfl
         exact (hEq ▸ hc3).contMDiffAt
-      exact ContMDiffAt.comp_of_eq hmd hχsmd hsymm
+      exact ContMDiffAt.comp_of_eq
+        (g := fun z : MorseModel (m + 1) => CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z)
+        (f := data.χ.symm) hmd hχsmd hsymm
     intro hcrit
     change mfderiv I 𝓘(ℝ, ℝ) (fun z : M =>
       morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) x = 0 at hcrit

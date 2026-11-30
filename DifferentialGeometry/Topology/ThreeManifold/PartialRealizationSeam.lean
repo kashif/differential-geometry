@@ -24,10 +24,10 @@ theorem sphereToClosedCell_injective : Function.Injective sphereToClosedCell := 
   exact Subtype.ext (congrArg (fun u : ClosedCell 3 => (u : EuclideanSpace ℝ (Fin 3))) h)
 
 theorem isEmbedding_sphereToClosedCell : Topology.IsEmbedding sphereToClosedCell :=
-  ⟨Topology.IsInducing.subtypeVal.of_comp_iff.mp
+  ⟨Topology.IsEmbedding.subtypeVal.isInducing.of_comp_iff.mp
       (show Topology.IsInducing
         ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) ∘ sphereToClosedCell)
-        from Topology.IsInducing.subtypeVal),
+        from Topology.IsEmbedding.subtypeVal.isInducing),
     sphereToClosedCell_injective⟩
 
 theorem tubeEndLevel_false_ne_true : tubeEndLevel false ≠ tubeEndLevel true := by

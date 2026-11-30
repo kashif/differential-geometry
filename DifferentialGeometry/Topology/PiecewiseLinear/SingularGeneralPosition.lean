@@ -434,6 +434,8 @@ theorem exists_small_affineIndependent_subsets_relative [FiniteDimensional ℝ F
     let I := {s : Finset ι // s ⊆ V ∪ B ∧ s.card ≤ Module.finrank ℝ F ∧
       AffineIndependent ℝ (fun w : (s ∩ B : Finset ι) => φ₀ (w : ι))}
     have : Finite I := (((V ∪ B).powerset.finite_toSet).subset
+      (t := {s : Finset ι | s ⊆ V ∪ B ∧ s.card ≤ Module.finrank ℝ F ∧
+        AffineIndependent ℝ (fun w : (s ∩ B : Finset ι) => φ₀ (w : ι))})
       (fun s hs => Finset.mem_powerset.mpr hs.1)).to_subtype
     let A : I → AffineSubspace ℝ F := fun s => affineSpan ℝ (s.val.image φ : Set F)
     have hA : ∀ s, A s ≠ ⊤ := by

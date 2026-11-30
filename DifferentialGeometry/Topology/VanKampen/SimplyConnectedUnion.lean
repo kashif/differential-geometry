@@ -29,7 +29,7 @@ theorem simplyConnectedSpace_iff_fundamentalGroup_subsingleton
     have hySub : Subsingleton (FundamentalGroup Y y) :=
       ⟨fun a b => e.symm.injective (h.elim _ _)⟩
     rw [← Path.Homotopic.Quotient.eq]
-    exact hySub.elim _ _
+    exact congrArg CategoryTheory.End.asHom (hySub.elim ⟨_⟩ ⟨_⟩)
 
 theorem simplyConnectedSpace_of_open_cover
     {X : Type u} [TopologicalSpace X]

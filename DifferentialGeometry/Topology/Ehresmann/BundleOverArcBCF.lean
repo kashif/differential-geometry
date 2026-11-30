@@ -102,7 +102,7 @@ theorem glue_step_BCF (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc :
     ⟨hIU hs, hb.trans hs.1, hs.2.trans hc⟩
   -- the two slices over `a b`
   have hEb : E '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} :=
-    image_slice_BCF ha (fun s hs => ⟨hs.1, hs.2.trans (hbc.trans hc)⟩) hEπ hEim ⟨hb, le_rfl⟩
+    image_slice_BCF ha (fun s (hs : s ∈ Icc (0 : ℝ) b) => ⟨hs.1, hs.2.trans (hbc.trans hc)⟩) hEπ hEim ⟨hb, le_rfl⟩
   have hτb : τ '' (univ ×ˢ {b}) = P ∩ π ⁻¹' {a b} :=
     image_slice_BCF ha inter_subset_right hτπ hτim hbI
   set g : Q → Wt := fun z => E (z, b) with hg

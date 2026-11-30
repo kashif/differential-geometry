@@ -39,8 +39,8 @@ theorem exists_boundaryAttachment_signed_seam
                 range (fun p : BoundaryManifold (𝓡∂ (n + 1)) M => attachmentProduct (𝓡∂ (n + 1)) (p, 1)) ∧
               let U : Opens (BoundaryManifold (𝓡∂ (n + 1)) M × Icc (-1 : ℝ) 1) :=
                 ⟨{q | -1 < q.2.val ∧ q.2.val < 1},
-                  (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
-                    (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)⟩
+                  (isOpen_lt (continuous_const (y := (-1 : ℝ))) (continuous_subtype_val.comp continuous_snd)).inter
+                    (isOpen_lt (continuous_subtype_val.comp continuous_snd) (continuous_const (y := (1 : ℝ))))⟩
               ∃ Z : Opens (BoundaryAttachment (M := M) (𝓡∂ (n + 1))),
                 (Z : Set _) = DifferentialGeometry.Topology.Collar.attachmentSeam f c a hzero '' (U : Set _) ∧
                 range (fun p : BoundaryManifold (𝓡∂ (n + 1)) M =>

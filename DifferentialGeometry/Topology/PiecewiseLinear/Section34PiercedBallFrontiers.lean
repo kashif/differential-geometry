@@ -26,12 +26,14 @@ theorem frontier_inter_signed_height_balls {E : Type*} [TopologicalSpace E]
   have hBc : IsClosed B := (hP.preimage continuous_fst).inter
     ((isClosed_le (hg.neg.comp continuous_fst) continuous_snd).inter
       (isClosed_le continuous_snd continuous_const))
-  have hAo : IsOpen {y : E × ℝ | y.1 ∈ interior P ∧ -1 < y.2 ∧ y.2 < g y.1} :=
-    (isOpen_interior.preimage continuous_fst).inter
+  have hAo : IsOpen {y : E × ℝ | y.1 ∈ interior P ∧ -1 < y.2 ∧ y.2 < g y.1} := by
+    rw [Set.setOf_and, Set.setOf_and]
+    exact (isOpen_interior.preimage continuous_fst).inter
       ((isOpen_lt continuous_const continuous_snd).inter
         (isOpen_lt continuous_snd (hg.comp continuous_fst)))
-  have hBo : IsOpen {y : E × ℝ | y.1 ∈ interior P ∧ -g y.1 < y.2 ∧ y.2 < 1} :=
-    (isOpen_interior.preimage continuous_fst).inter
+  have hBo : IsOpen {y : E × ℝ | y.1 ∈ interior P ∧ -g y.1 < y.2 ∧ y.2 < 1} := by
+    rw [Set.setOf_and, Set.setOf_and]
+    exact (isOpen_interior.preimage continuous_fst).inter
       ((isOpen_lt (hg.neg.comp continuous_fst) continuous_snd).inter
         (isOpen_lt continuous_snd continuous_const))
   have hAi : {y : E × ℝ | y.1 ∈ interior P ∧ -1 < y.2 ∧ y.2 < g y.1} ⊆ interior A :=

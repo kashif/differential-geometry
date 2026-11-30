@@ -573,7 +573,8 @@ theorem IsPLBall.exists_isOpen_isPreconnected_inter_interior
     inter_subset_right.trans interior_subset, ?_⟩
   · have hxmem : x ∈ Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) ⁻¹'
         Metric.ball (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x) r ∩ Dom :=
-      ⟨Metric.mem_ball_self hr, hx⟩
+      ⟨(Metric.mem_ball_self hr : Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x ∈
+        Metric.ball (Function.invFunOn φ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) x) r), hx⟩
     rw [hV₁eq] at hxmem
     exact hxmem.1
   · exact mem_interior_iff_mem_nhds.mpr hV₀

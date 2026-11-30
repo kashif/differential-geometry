@@ -110,7 +110,7 @@ theorem exists_local_inverse_ZSP35 {a : ℝ → ℝ} {t₀ : ℝ} (ha : ContDiff
       deriv e (a t₀) ≠ 0 := by
   have hn : (∞ : ℕ∞ω) ≠ 0 := by decide
   let i : ℝ ≃L[ℝ] ℝ := .unitsEquivAut ℝ (.mk0 _ hne)
-  have hfd : HasStrictFDerivAt a i.toContinuousLinearMap t₀ := ha.hasStrictDerivAt hn
+  have hfd : HasStrictFDerivAt a i.toContinuousLinearMap t₀ := ha.hasStrictDerivAt_deriv hn
   have hf' : HasFDerivAt a (i : ℝ →L[ℝ] ℝ) t₀ := hfd.hasFDerivAt
   refine ⟨ha.localInverse hf' hn, ha.to_localInverse hf' hn,
     (ha.hasStrictFDerivAt' hf' hn).eventually_left_inverse, ?_⟩

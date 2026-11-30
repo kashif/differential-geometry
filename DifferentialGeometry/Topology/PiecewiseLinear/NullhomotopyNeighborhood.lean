@@ -27,7 +27,9 @@ theorem exists_neighborhood_fundamentalGroup_map_eq_one {n : ℕ}
       ∀ hSN : S ⊆ N.space,
         FundamentalGroup.map (⟨Set.inclusion hSN, continuous_inclusion hSN⟩ :
           C(S, N.space)) x g = 1 := by
-  obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
+  obtain ⟨q, rfl⟩ : ∃ q, g = FundamentalGroup.fromPath q := ⟨g.toPath, rfl⟩
+  obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective q
+  replace hg := congrArg CategoryTheory.End.asHom hg
   change Path.Homotopic.Quotient.mk (p.map (continuous_inclusion hSU)) =
     Path.Homotopic.Quotient.mk (Path.refl (Set.inclusion hSU x)) at hg
   obtain ⟨H⟩ := Path.Homotopic.Quotient.exact hg
@@ -42,6 +44,7 @@ theorem exists_neighborhood_fundamentalGroup_map_eq_one {n : ℕ}
     exists_isCombinatorialManifoldWithBoundary_neighborhood hdim hC hU hCU
   refine ⟨N, hNfin, hN, (subset_union_left : S ⊆ C).trans hCN, hNU, ?_⟩
   intro hSN
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk (p.map (continuous_inclusion hSN)) =
     Path.Homotopic.Quotient.mk (Path.refl (Set.inclusion hSN x))
   apply Path.Homotopic.Quotient.eq.mpr
@@ -68,7 +71,9 @@ theorem exists_connected_neighborhood_fundamentalGroup_map_eq_one {n : ℕ}
       ∀ hSN : S ⊆ N.space,
         FundamentalGroup.map (⟨Set.inclusion hSN, continuous_inclusion hSN⟩ :
           C(S, N.space)) x g = 1 := by
-  obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
+  obtain ⟨q, rfl⟩ : ∃ q, g = FundamentalGroup.fromPath q := ⟨g.toPath, rfl⟩
+  obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective q
+  replace hg := congrArg CategoryTheory.End.asHom hg
   change Path.Homotopic.Quotient.mk (p.map (continuous_inclusion hSU)) =
     Path.Homotopic.Quotient.mk (Path.refl (Set.inclusion hSU x)) at hg
   obtain ⟨H⟩ := Path.Homotopic.Quotient.exact hg
@@ -96,6 +101,7 @@ theorem exists_connected_neighborhood_fundamentalGroup_map_eq_one {n : ℕ}
     rwa [nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp (hCM hy))] at h
   refine ⟨N, hNfin, hN, hNc, subset_union_left.trans hCNint, hNU, ?_⟩
   intro hSN
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk (p.map (continuous_inclusion hSN)) =
     Path.Homotopic.Quotient.mk (Path.refl (Set.inclusion hSN x))
   apply Path.Homotopic.Quotient.eq.mpr

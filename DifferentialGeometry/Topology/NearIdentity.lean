@@ -28,9 +28,7 @@ theorem inj_of_uniform_close
   · exact hz (mem_ball_self x hW)
   · apply hz
     apply hVV
-    apply mem_ball_comp (hclose x)
-    rw [hxy]
-    exact (mem_ball_symmetry (V := V)).mp (hclose y)
+    exact ⟨f y, hclose y, hxy ▸ hVsymm.symm _ _ (hclose x)⟩
   · exact hxy
 
 theorem surj_of_uniform_close
@@ -44,14 +42,14 @@ theorem surj_of_uniform_close
   obtain ⟨V, hV, hcover⟩ :=
     lebesgue_number_lemma_nhds (K := (Set.univ : Set α))
       isCompact_univ (fun x _ => hcomponent x)
-  refine ⟨V, hV, ?_⟩
+  refine ⟨V ∩ Prod.swap ⁻¹' V, inter_mem hV (symm_le_uniformity hV), ?_⟩
   intro f hclose hrange
   rw [← Set.range_eq_univ]
   apply Set.eq_univ_of_forall
   intro x
   obtain ⟨z, hz⟩ := hcover x (Set.mem_univ x)
   have hx : x ∈ connectedComponent z := hz (mem_ball_self x hV)
-  have hfx : f x ∈ connectedComponent z := hz (hclose x)
+  have hfx : f x ∈ connectedComponent z := hz (SetRel.mem_ball.mpr (hclose x).2)
   have hsame : connectedComponent z = connectedComponent (f x) :=
     connectedComponent_eq hfx
   have hx' : x ∈ connectedComponent (f x) := hsame ▸ hx

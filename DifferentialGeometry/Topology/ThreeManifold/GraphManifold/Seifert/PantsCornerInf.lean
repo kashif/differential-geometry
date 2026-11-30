@@ -334,7 +334,7 @@ theorem det_fderiv_cornerInf_ne_zero {z : ℂ} (hz : 0 < z.im) : (fderiv ℝ cor
   have hAx : HasDerivAt (fun t : ℝ => angleInf (z.re + t) z.im) a 0 :=
     HasDerivAt.comp_const_add z.re 0 (by rwa [add_zero])
   have hRy : HasDerivAt (fun t : ℝ => foldRho (z.im + t)) R 0 :=
-    HasDerivAt.comp_const_add z.im 0 (by rwa [add_zero])
+    HasDerivAt.comp_const_add (f := foldRho) z.im 0 (by rw [add_zero]; exact hRd)
   have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * Complex.I) Complex.I 0 := by
     simpa using (((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const Complex.I).const_add z)
   have hg : HasFDerivAt (fun w : ℂ => angleInf w.re w.im)

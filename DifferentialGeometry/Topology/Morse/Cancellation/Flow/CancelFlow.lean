@@ -32,7 +32,7 @@ theorem exists_pos_lt_of_hasDerivAt_pos {g : ℝ → ℝ} {r : ℝ} (hr : 0 < r)
     (hg : HasDerivAt g r 0) : ∃ t₀ : ℝ, 0 < t₀ ∧ g 0 < g t₀ := by
   have hslope := (hasDerivAt_iff_tendsto_slope.1 hg)
   have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < slope g 0 t :=
-    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun t (ht : 0 < t) => ht.ne'))).1
+    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun t (ht : t ∈ Ioi 0) => show t ∈ {0}ᶜ from (show 0 < t from ht).ne'))).1
       0 hr)
   obtain ⟨t₀, ht₀, hpos⟩ := (hev.and self_mem_nhdsWithin).exists
   have ht₀' : (0 : ℝ) < t₀ := hpos
@@ -57,7 +57,7 @@ theorem eventually_gt_of_hasDerivAt_pos {g : ℝ → ℝ} {r t : ℝ} (hr : 0 < 
     (hg : HasDerivAt g r t) : ∀ᶠ s in 𝓝[>] t, g t < g s := by
   have hslope := (hasDerivAt_iff_tendsto_slope.1 hg)
   have hev : ∀ᶠ s in 𝓝[>] t, 0 < slope g t s :=
-    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun s (hs : t < s) => hs.ne'))).1
+    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun s (hs : s ∈ Ioi t) => show s ∈ {t}ᶜ from (show t < s from hs).ne'))).1
       0 hr)
   filter_upwards [hev, self_mem_nhdsWithin] with s hs hts
   have hts' : t < s := hts
@@ -140,8 +140,8 @@ variable [DecidableEq M] {a' b' : ℝ} {p q : M} (c : IndexZeroCancellingPair I 
 
 theorem f_mem_of_mem_smallBall {x : M} {p' : M} {hp' : p' ∈ ({p, q} : Finset M)}
     (hx : x ∈ c.D.smallBall p' hp') : a' + c.η₀ < f x ∧ f x < b' - c.η₀ :=
-  c.η₀_spec p' hp' x (image_mono (fun y (hy : morseNorm n y < _) =>
-    hy.le.trans (c.D.r₀_lt_R p' hp').le) hx)
+  c.η₀_spec p' hp' x (image_mono (fun y (hy : y ∈ {y | morseNorm n y < (c.D.chart p' hp').r₀}) =>
+    show morseNorm n y ≤ _ from hy.le.trans (c.D.r₀_lt_R p' hp').le) hx)
 
 def dζ (V : (x : M) → TangentSpace I x) (x : M) : EuclideanSpace ℝ (Fin (n - c.d.k)) :=
   (NormedSpace.fromTangentSpace (c.ζ x))
@@ -862,7 +862,7 @@ theorem exists_exit_middleTube : ∀ x ∈ k.middleTube, ∃ t, 0 ≤ t ∧ k.ca
     rw [h1, norm_zero] at h2
     linarith [k.δ'_pos]
   refine k.exists_exit_of_lyapunov_weak k.isCompact_middleTube (L₁ := fun y => ‖c.ζ y‖ ^ 2)
-    (k.continuousOn_ζ_middleTube.norm.pow 2) (Z := {y | c.ζ y = 0 ∨ k.δ' ≤ ‖c.ζ y‖}) ?_ ?_
+    (k.continuousOn_ζ_middleTube.norm.fun_pow 2) (Z := {y | c.ζ y = 0 ∨ k.δ' ≤ ‖c.ζ y‖}) ?_ ?_
   · intro y hy
     have hT := k.middleTube_subset_orientedChartTube hy
     refine ⟨-(4 * (c.lam * k.βm' y)) * ‖c.ζ y‖ ^ 2, ?_, k.hasDerivAt_normSq_ζ_cancellationFlow_mid hT hy.2.1 hy.2.2,
@@ -925,7 +925,7 @@ theorem cancellationFlow_mem_middleTube_of_notMem_outsideMiddleBand {x : M} (hx 
   have hsT : k.cancellationFlow s x ∈ k.middleTube := hIcc (right_mem_Icc.2 hs.1)
   obtain ⟨ε, hε, hεO⟩ := k.exists_Icc_cancellationFlow_mem_open c.isOpen_orientedChartTube
     (k.middleTube_subset_orientedChartTube hsT)
-  refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (s + ε) t, lt_min (by linarith) hs.2,
+  refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (s + ε) t, lt_min (by linarith : s < s + ε) hs.2,
     fun s' hs' => ?_⟩
   have hs'ε : s' ≤ s + ε := hs'.2.trans (min_le_left _ _)
   have hs't : s' ≤ t := hs'.2.trans (min_le_right _ _)
@@ -1260,7 +1260,7 @@ theorem exists_ρs : ∃ ρ : ℝ, c.ρA ≤ ρ ∧ ρ < c.ρB ∧
     (contDiff_cut _ _).continuous.continuousAt
   have h1 : cut (c.ρA ^ 2) (c.ρB ^ 2) (c.ρA ^ 2) = 1 := cut_eq_one hAB le_rfl
   have hev : ∀ᶠ t in 𝓝 (c.ρA ^ 2), 9 / 10 < cut (c.ρA ^ 2) (c.ρB ^ 2) t :=
-    hc (Ioi_mem_nhds (by rw [h1]; norm_num))
+    hc (Ioi_mem_nhds (a := (9 / 10 : ℝ)) (by rw [h1]; norm_num))
   obtain ⟨w, hw, hball⟩ := Metric.mem_nhds_iff.1 hev
   set w' := min (w / 2) ((c.ρB ^ 2 - c.ρA ^ 2) / 2) with hw'
   have hw'0 : 0 < w' := lt_min (by positivity) (by linarith)
@@ -2061,7 +2061,7 @@ theorem exists_reach_middleTube_of_mem_pAxialAnnulus {x : M} (hx : x ∈ k.pAxia
           this).le
     obtain ⟨u₁, hu₁, hsub₁⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hev₁
     refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (min u₁ (s + ε₁)) t,
-      lt_min (lt_min hu₁ (by linarith)) hs.2, fun s' hs' => ?_⟩
+      lt_min (lt_min hu₁ (by linarith : s < s + ε₁)) hs.2, fun s' hs' => ?_⟩
     have hs'u : s' ≤ u₁ := hs'.2.trans ((min_le_left _ _).trans (min_le_left _ _))
     have hs'ε : s' ≤ s + ε₁ := hs'.2.trans ((min_le_left _ _).trans (min_le_right _ _))
     have hs't : s' ≤ t := hs'.2.trans (min_le_right _ _)

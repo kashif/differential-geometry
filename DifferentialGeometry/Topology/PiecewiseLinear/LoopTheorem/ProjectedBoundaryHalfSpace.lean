@@ -49,7 +49,7 @@ private theorem exists_halfSpace_chart_of_frontier_chart
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp e.open_target (e y) (e.map_source hye)
   let O := e.source ∩ e ⁻¹' Metric.ball (e y) r
   have hO : IsOpen O := e.continuousOn.isOpen_inter_preimage e.open_source Metric.isOpen_ball
-  have hyO : y ∈ O := ⟨hye, Metric.mem_ball_self hr⟩
+  have hyO : y ∈ O := ⟨hye, (Metric.mem_ball_self hr : e y ∈ Metric.ball (e y) r)⟩
   let P := e.symm '' (Metric.ball (e y) r ∩ {z | 0 < ℓ z})
   let N := e.symm '' (Metric.ball (e y) r ∩ {z | ℓ z < 0})
   have hP : IsPreconnected P :=

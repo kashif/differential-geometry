@@ -483,7 +483,7 @@ theorem exists_collar_of_smoothEmbeddedClosedThreeCellWithCollar
           hpq ▸ p.2
         have hq0 : (0 : ℝ) ≤ q.2 := (B.twoSidedCollar.mem_complement_iff q).mp hpmem
         refine ⟨(q.1, ⟨q.2, hq0, le_of_lt (lt_of_lt_of_le hq2.2 (by norm_num))⟩), ?_, ?_⟩
-        · exact lt_of_lt_of_le hq2.2 (by norm_num)
+        · exact lt_of_lt_of_le hq2.2 le_rfl
         · apply Subtype.ext
           rw [hcol_val, hpq]
     rw [hset]

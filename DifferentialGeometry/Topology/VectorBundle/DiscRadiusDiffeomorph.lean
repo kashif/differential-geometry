@@ -218,7 +218,8 @@ omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
 def normClosedDiscSublevelHomeomorph (R : ℝ) (hR : 0 < R) :
     {z : TotalSpace F V // ‖z.2‖ ≤ R} ≃ₜ
       {z : TotalSpace F V // fiberRadiusSquared z ≤ R ^ 2} :=
-  Homeomorph.setCongr (by
+  Homeomorph.setCongr (s := {z : TotalSpace F V | ‖z.2‖ ≤ R})
+    (t := {z : TotalSpace F V | fiberRadiusSquared z ≤ R ^ 2}) (by
     ext z
     change ‖z.2‖ ≤ R ↔ fiberRadiusSquared z ≤ R ^ 2
     rw [fiberRadiusSquared, real_inner_self_eq_norm_sq]

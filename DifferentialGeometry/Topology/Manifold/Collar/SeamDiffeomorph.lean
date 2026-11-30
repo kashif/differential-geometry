@@ -95,8 +95,9 @@ theorem exists_attachmentSeam_diffeomorph
           nlinarith [q.2.property.1, a.property.1, a.property.2]⟩⟩)) :
     let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := G) h
     let U : Opens (B × Icc (-1 : ℝ) 1) :=
-      ⟨{q | -1 < q.2.val ∧ q.2.val < 1},
-        (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
+      ⟨{q | -1 < q.2.val ∧ q.2.val < 1}, by
+        rw [Set.ofPred_and]
+        exact (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
           (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)⟩
     ∃ Z : Opens (DifferentialGeometry.Topology.MappingCylinder f),
       (Z : Set _) = DifferentialGeometry.Topology.Collar.attachmentSeam f c a hzero '' (U : Set _) ∧
@@ -107,8 +108,9 @@ theorem exists_attachmentSeam_diffeomorph
   intro C U
   let _ := C
   let R : Opens (B × Icc (0 : ℝ) ε) :=
-    ⟨{q | 0 < q.2.val ∧ q.2.val < 2 * a.val},
-      (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
+    ⟨{q | 0 < q.2.val ∧ q.2.val < 2 * a.val}, by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
         (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)⟩
   let p : Diffeomorph (J.prod (𝓡∂ 1)) (J.prod (𝓡∂ 1)) U R ∞ :=
     seamParameterDiffeomorph J a.val ha h2a U R (fun q => q.property.2.le)

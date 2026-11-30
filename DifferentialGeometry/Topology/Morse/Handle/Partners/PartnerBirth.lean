@@ -142,9 +142,9 @@ theorem exists_flowBox_of_levelChart (hf : MorseStrip I f a b)
     have h1 : ContMDiffOn 𝓘(ℝ, Fin n → ℝ) (𝓘(ℝ, ℝ).prod I) ∞
         (fun y : Fin n → ℝ => (-(y i₀), ψ₀ (y - y i₀ • e))) (boxSet i₀ ρ L) := by
       refine ContMDiffOn.prodMk ?_ ?_
-      · exact (contDiff_apply ℝ ℝ i₀).neg.contMDiff.contMDiffOn
+      · exact (contDiff_apply ℝ (fun _ => ℝ) i₀).neg.contMDiff.contMDiffOn
       · refine hψ₀.comp ?_ (fun y hy => hface (hbox_face y hy))
-        exact (contDiff_id.sub ((contDiff_apply ℝ ℝ i₀).smul contDiff_const)).contMDiff.contMDiffOn
+        exact (contDiff_id.sub ((contDiff_apply ℝ (fun _ => ℝ) i₀).smul contDiff_const)).contMDiff.contMDiffOn
     exact D.contMDiff_flow_joint.comp_contMDiffOn h1
   obtain ⟨E, hEs, -, hEΨ, -, hEsm, hEsms⟩ :=
     exists_openPartialHomeomorph_of_inverse (I := I) hbox_open hTopen hΨT hΦT hΦΨ hΨΦ hΨsm
@@ -616,7 +616,7 @@ theorem hessian_diagModel {F : (Fin n → ℝ) → ℝ} {g : ℝ → ℝ} (i₀ 
     simp only [Finset.mem_univ, ite_true]
   have hGc : ContDiffAt ℝ 2 G x₀ := by
     have h1 : ContDiff ℝ 2 (fun y : Fin n → ℝ => g (y i₀)) :=
-      (hg.of_le (by simp)).comp (contDiff_apply ℝ ℝ i₀)
+      (hg.of_le (by simp)).comp (contDiff_apply ℝ (fun _ => ℝ) i₀)
     have h2 : ContDiff ℝ 2 (fun y : Fin n → ℝ => ∑ j, (if j = i₀ then 0 else w j * y j ^ 2)) := by
       apply ContDiff.sum
       intro j _
@@ -624,7 +624,7 @@ theorem hessian_diagModel {F : (Fin n → ℝ) → ℝ} {g : ℝ → ℝ} (i₀ 
       · simp only [hj, ite_true]
         exact contDiff_const
       · simp only [hj, ite_false]
-        exact contDiff_const.mul ((contDiff_apply ℝ ℝ j).pow 2)
+        exact contDiff_const.mul ((contDiff_apply ℝ (fun _ => ℝ) j).pow 2)
     exact (h1.add h2).contDiffAt
   have hHess : DifferentialGeometry.Topology.Morse.chartHessianAt G x₀ = QuadraticMap.weightedSumSquares ℝ W := by
     ext v
@@ -1048,13 +1048,13 @@ theorem exists_model_pair_fat {l : ℕ} (hl : l < n) (i₀ : Fin n) {α β : ℝ
     refine ContDiff.sum fun j _ => ?_
     by_cases h : j = i₀
     · simp only [h, ite_true]; exact contDiff_const
-    · simp only [h, ite_false]; exact (contDiff_apply ℝ ℝ j).pow 2
+    · simp only [h, ite_false]; exact (contDiff_apply ℝ (fun _ => ℝ) j).pow 2
   have hQc : ContDiff ℝ ∞ (diagQuad i₀ w : (Fin n → ℝ) → ℝ) := by
     change ContDiff ℝ ∞ (fun y : Fin n → ℝ => ∑ j, if j = i₀ then (0 : ℝ) else w j * y j ^ 2)
     refine ContDiff.sum fun j _ => ?_
     by_cases h : j = i₀
     · simp only [h, ite_true]; exact contDiff_const
-    · simp only [h, ite_false]; exact contDiff_const.mul ((contDiff_apply ℝ ℝ j).pow 2)
+    · simp only [h, ite_false]; exact contDiff_const.mul ((contDiff_apply ℝ (fun _ => ℝ) j).pow 2)
   have hoffnn : ∀ y, 0 ≤ offAxisSq i₀ y := by
     intro y; unfold offAxisSq
     exact Finset.sum_nonneg fun j _ => by split_ifs <;> positivity
@@ -1074,7 +1074,7 @@ theorem exists_model_pair_fat {l : ℕ} (hl : l < n) (i₀ : Fin n) {α β : ℝ
       γ (y i₀) * diagQuad i₀ w y * b (offAxisSq i₀ y) := by
     intro y; rw [hFdef]; rfl
   have hFc : ContDiff ℝ ∞ F := by
-    have happ : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ ℝ i₀
+    have happ : ContDiff ℝ ∞ (fun y : Fin n → ℝ => y i₀) := contDiff_apply ℝ (fun _ => ℝ) i₀
     rw [hFdef]
     exact (happ.add ((hsc.comp happ).mul (hac.comp hoffc))).add
       (((hγc.comp happ).mul hQc).mul (hbc.comp hoffc))
@@ -3265,7 +3265,7 @@ theorem exists_local_param_retraction {A : ℝ → ℝ → M}
     exact P.hasFDerivAt.comp p₀ hαd
   have hFs : HasStrictFDerivAt F
       ((ContinuousLinearEquiv.refl ℝ (ℝ × ℝ) : ℝ × ℝ →L[ℝ] ℝ × ℝ)) p₀ := by
-    have := (hFO.contDiffAt (hO.mem_nhds hp₀O)).hasStrictFDerivAt (by simp)
+    have := (hFO.contDiffAt (hO.mem_nhds hp₀O)).hasStrictFDerivAt_fderiv (by simp)
     rw [ContinuousLinearEquiv.coe_refl]
     rwa [hFd.fderiv] at this
   set h := hFs.toOpenPartialHomeomorph F with hhdef

@@ -19,8 +19,9 @@ theorem fundamentalGroupChangeBasepoint_loopRepresentativeAlong
   let b : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y := ⟦β⟧
   let c : FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk z := ⟦q⟧
   let g : FundamentalGroup X z := basedCircleFundamentalGroupClass γ
-  change (b ≫ ((c ≫ g) ≫ Groupoid.inv c)) ≫ Groupoid.inv b =
-    ((b ≫ c) ≫ g) ≫ Groupoid.inv (b ≫ c)
+  apply CategoryTheory.End.ext
+  change (b ≫ ((c ≫ g.asHom) ≫ Groupoid.inv c)) ≫ Groupoid.inv b =
+    ((b ≫ c) ≫ g.asHom) ≫ Groupoid.inv (b ≫ c)
   simp [Category.assoc]
 
 open Classical in

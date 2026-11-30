@@ -156,10 +156,14 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_manifold_pair_of_map_eq_one
       ext x
       exact (congrArg Subtype.val (hf x)).symm
     rw [heq]
-    change Path.Homotopic.Quotient.map a _ = .refl _
-    rw [Path.Homotopic.Quotient.map_comp]
-    change FundamentalGroup.map d _ (FundamentalGroup.map f s a) = 1
-    rw [hfn, map_one]
+    have hcomp : FundamentalGroup.map (d.comp f) s a =
+        FundamentalGroup.map d (f s) (FundamentalGroup.map f s a) := by
+      apply CategoryTheory.End.ext
+      show (FundamentalGroupoid.map (d.comp f)).map a.asHom =
+        (FundamentalGroupoid.map d).map ((FundamentalGroupoid.map f).map a.asHom)
+      obtain ⟨q, rfl⟩ : ∃ q, a = FundamentalGroup.fromPath q := ⟨a.toPath, rfl⟩
+      induction q using Path.Homotopic.Quotient.ind with | _ p => rfl
+    rw [hcomp, hfn, map_one]
   refine ⟨a, ha, ?_⟩
   rcases hside with hn | hp
   · exact Or.inl ⟨hLA, transfer _ (fun _ => rfl) rfl hLA hn⟩

@@ -41,7 +41,9 @@ theorem singularBarycentricSubdivision_naturality
 
 noncomputable def singularBarycentricSubdivisionIterate
     (X : TopCat) : (k : ℕ) →
-    End (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
+    (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
+      (ModuleCat.of ℤ ℤ)).obj X ⟶
+      ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
       (ModuleCat.of ℤ ℤ)).obj X)
   | 0 => 𝟙 _
   | k + 1 => singularBarycentricSubdivisionIterate X k ≫

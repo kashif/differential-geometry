@@ -136,7 +136,7 @@ theorem eventually_isLocalDiffeomorphOn_nhds_of_open_coordinate_convergence
   let W := e '' (Subtype.val ⁻¹' B')
   have hWopen : IsOpen W := e.isOpen_image_of_subset_source
     (Metric.isOpen_ball.preimage continuous_subtype_val) (by rw [he]; exact subset_univ _)
-  refine ⟨W, hWopen, ⟨z, Metric.mem_ball_self (by positivity), rfl⟩, ?_, ?_⟩
+  refine ⟨W, hWopen, ⟨z, Metric.mem_ball_self (show (0 : ℝ) < r / 4 by positivity), rfl⟩, ?_, ?_⟩
   · rintro q ⟨u, hu, rfl⟩
     exact hBV u (hL'B (Metric.ball_subset_closedBall hu))
   · filter_upwards [hlocal, htarget] with n hn ht

@@ -132,14 +132,16 @@ theorem exists_halfBall_attachment_chart_of_nested_flat_caps
       have hh := interior_mono hsub hp
       change p ∈ interior (L.symm.toHomeomorph ⁻¹' closedBall (0 : M) 1) at hh
       rw [← L.symm.toHomeomorph.preimage_interior, interior_closedBall (0 : M) one_ne_zero] at hh
-      have hh' := mem_ball_zero_iff.mp hh
+      have hh' := mem_ball_zero_iff.mp (Set.mem_preimage.mp hh)
       change ‖L.symm p‖ < 1 at hh'
       rw [← hnorm]
       nlinarith [norm_nonneg (L.symm p)]
     · intro hp
       let O : Set (E × ℝ) := {q | ‖q.1‖ ^ 2 + q.2 ^ 2 < 1 ∧ 0 < q.2}
-      have hO : IsOpen O := (isOpen_lt ((continuous_fst.norm.pow 2).add (continuous_snd.pow 2))
-        continuous_const).inter (isOpen_lt continuous_const continuous_snd)
+      have hO : IsOpen O := by
+        simp only [O, Set.setOf_and]
+        exact (isOpen_lt ((continuous_fst.norm.pow 2).add (continuous_snd.pow 2))
+          continuous_const).inter (isOpen_lt continuous_const continuous_snd)
       have hOP : O ⊆ P := fun _ hq => ⟨hq.1.le, hq.2.le⟩
       exact hO.subset_interior_iff.mpr hOP ⟨hp, ht⟩
   have hFAinterior (p : E × ℝ) : F p ∈ interior A ↔ p ∈ interior P := by

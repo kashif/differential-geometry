@@ -360,7 +360,7 @@ theorem isOpen_orientedChartTube : IsOpen c.orientedChartTube := by
   have hc : ContinuousOn (fun x => c.σ * uq c.d.hk c.hkq (c.w x)) c.openChartTube :=
     continuousOn_const.mul
       ((continuous_uq c.d.hk c.hkq).comp_continuousOn c.contMDiffOn_w.continuousOn)
-  exact hc.isOpen_inter_preimage c.isOpen_openChartTube isOpen_Ioi
+  exact hc.isOpen_inter_preimage c.isOpen_openChartTube (isOpen_Ioi (a := 0))
 
 theorem f_lt_f_q_of_mem_tube {x : M} (hx : f x ∈ Icc (c.c₁ - c.η) (c.c₂ + c.η)) :
     f x < f q := by
@@ -636,7 +636,7 @@ theorem σ_uq_w_z₀_pos : 0 < c.σ * uq c.d.hk c.hkq (c.w c.z₀) := by
   have hstay : ∀ s ∈ uIcc 0 (c.ε₂ - c.ε), c.D.flow s c.z₀ ∈ c.qBall := by
     intro s hs
     rw [uIcc_of_ge hT] at hs
-    exact image_mono (fun z hz => hz.1.trans_lt harm)
+    exact image_mono (fun z hz => by exact hz.1.trans_lt harm)
       (flow_mem_of_posPart_eq_zero (D := c.D) c.hq harm hv hs.2)
   have hne : ∀ s ∈ uIcc 0 (c.ε₂ - c.ε),
       uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s c.z₀)) ≠ 0 := by
@@ -940,7 +940,7 @@ theorem flow_z₀_mem_openChartTube_of_eq {s : ℝ} (hs : f (c.D.flow s c.z₀) 
   have hmem := flow_mem_of_posPart_eq_zero (D := c.D) c.hq (c.morseNorm_armPt_lt c.i)
     (c.d.armPt_mem_leftModelSphere c.hkq c.hε.le c.i).1 (t := c.ε₂ - c.ε)
     (by linarith [c.ε₂_lt_ε])
-  exact image_mono (fun z hz => hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
+  exact image_mono (fun z hz => by exact hz.1.trans_lt (c.morseNorm_armPt_lt c.i)) hmem
 
 theorem axis_p_mem_orientedChartTube {a : ℝ} (ha₀ : c.e.r₀ < a) (ha : a ^ 2 < 3 * c.ε)
     (hf : f (c.e.χ (a • c.e₁)) ∈ Ioo (c.c₁ - c.η) (c.c₂ + c.η)) :
@@ -2351,9 +2351,9 @@ theorem exists_r₁ : ∃ r₁ : ℝ, 0 < r₁ ∧ ∀ v : EuclideanSpace ℝ (F
     rw [c.pSheetCoordinates_zero, axial_smul_self c.morseNorm_e₁]
     exact Real.sqrt_pos.2 (by linarith [c.ε₁_pos])
   have h2 : {v : EuclideanSpace ℝ (Fin (n - c.d.k)) | 0 < axial c.e₁ (c.pSheetCoordinates v)} ∈ 𝓝 0 :=
-    ((continuous_axial c.e₁).continuousAt.comp hG).preimage_mem_nhds (isOpen_Ioi.mem_nhds hax0)
+    ((continuous_axial c.e₁).continuousAt.comp hG).preimage_mem_nhds (Ioi_mem_nhds hax0)
   have h3 : {v : EuclideanSpace ℝ (Fin (n - c.d.k)) | ‖v‖ ^ 2 < c.ε} ∈ 𝓝 0 :=
-    (continuous_norm.pow 2).continuousAt.preimage_mem_nhds (isOpen_Iio.mem_nhds hv0)
+    (continuous_norm.fun_pow 2).continuousAt.preimage_mem_nhds (Iio_mem_nhds hv0)
   obtain ⟨r₁, hr₁, hball⟩ := Metric.mem_nhds_iff.1 (inter_mem (inter_mem h3 h1) h2)
   refine ⟨r₁, hr₁, fun v hv => ?_⟩
   have := hball (show v ∈ Metric.ball 0 r₁ by simpa using hv)
@@ -2616,7 +2616,7 @@ theorem exists_cone_ball {δ' : ℝ} (hδ' : 0 < δ') : ∃ r : ℝ, 0 < r ∧ �
       c.isOpen_orientedChartTube
   have hζc : ContinuousOn (fun y => ‖c.ζ (c.e.χ y)‖) U :=
     (c.continuousOn_ζ.comp (c.e.χ.continuousOn.mono (inter_subset_left.trans c.e.hball))
-      fun y hy => hy.2.1).norm
+      fun y hy => by exact hy.2.1).norm
   set U' := U ∩ (fun y => ‖c.ζ (c.e.χ y)‖) ⁻¹' Iio δ' with hU'
   have hU'o : IsOpen U' := hζc.isOpen_inter_preimage hUo isOpen_Iio
   have hmem : c.ρA • c.e₁ ∈ U' := by

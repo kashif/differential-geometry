@@ -54,7 +54,7 @@ theorem exists_complexity_eq_zero_of_descendingSurgery_of_motive
         doublePointSet D' D'.domain = ∅ ∧ motive D' hD' := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n inductionHypothesis =>
+    | ind n inductionHypothesis =>
       intro D₀ hD₀ hn hD₀motive
       by_cases hzero : hD₀.singularSet.complexity = 0
       · exact ⟨D₀, hD₀, hzero, hD₀.complexity_eq_zero_iff.mp hzero,

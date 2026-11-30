@@ -160,7 +160,7 @@ def radialCapAttachmentHomeomorph {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
   let i := radialCapBoundary hL
   let φ := retainedBoundary hB
   let c := capInclusion (L := L) hB
-  let Q := adjunctionHomeomorphUnionImage i (H ∘ φ) c
+  let Q := adjunctionHomeomorphUnionImage i (fun y => H (φ y)) c
     (retainedBoundary_capInclusion hL hB)
     (capInclusion_injective hB) (capInclusion_continuous hB)
     (capInclusion_boundary hL hB) (shell_isClosed L B)

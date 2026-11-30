@@ -10,6 +10,15 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
+private theorem fundamentalGroup_map_comp_apply' {A B Z : Type*} [TopologicalSpace A]
+    [TopologicalSpace B] [TopologicalSpace Z] (f : C(B, Z)) (g : C(A, B)) (x : A)
+    (v : FundamentalGroup A x) :
+    FundamentalGroup.map (f.comp g) x v =
+      FundamentalGroup.map f (g x) (FundamentalGroup.map g x v) := by
+  apply CategoryTheory.End.ext
+  obtain ⟨q, rfl⟩ : ∃ q, v = FundamentalGroup.fromPath q := ⟨v.toPath, rfl⟩
+  induction q using Path.Homotopic.Quotient.ind with | _ p => rfl
+
 theorem surjective_fundamentalGroup_map_comp_of_surjective_comp
     {A B C Z : Type*} [TopologicalSpace A] [TopologicalSpace B]
     [TopologicalSpace C] [TopologicalSpace Z] [PathConnectedSpace B]
@@ -21,8 +30,7 @@ theorem surjective_fundamentalGroup_map_comp_of_surjective_comp
     intro z
     obtain ⟨w, hw⟩ := hfa z
     refine ⟨FundamentalGroup.map a x w, ?_⟩
-    change Path.Homotopic.Quotient.map w (f.comp a) = z at hw
-    rw [Path.Homotopic.Quotient.map_comp] at hw
+    rw [fundamentalGroup_map_comp_apply'] at hw
     exact hw
   let p := PathConnectedSpace.somePath (g y) (a x)
   let eB := FundamentalGroup.fundamentalGroupMulEquivOfPath p
@@ -37,9 +45,7 @@ theorem surjective_fundamentalGroup_map_comp_of_surjective_comp
   obtain ⟨w, hw⟩ := hbase' z
   obtain ⟨v, hv⟩ := hg w
   refine ⟨v, ?_⟩
-  change Path.Homotopic.Quotient.map v (f.comp g) = z
-  rw [Path.Homotopic.Quotient.map_comp]
-  change FundamentalGroup.map f (g y) (FundamentalGroup.map g y v) = z
+  rw [fundamentalGroup_map_comp_apply']
   rw [hv, hw]
 
 theorem surjective_of_fundamentalGroup_map_surjective_to_homeomorphic_circle
@@ -61,9 +67,7 @@ theorem surjective_of_fundamentalGroup_map_surjective_to_homeomorphic_circle
     obtain ⟨w, hw⟩ := ha z
     obtain ⟨v, hv⟩ := h w
     refine ⟨v, ?_⟩
-    change Path.Homotopic.Quotient.map v (a.comp f) = z
-    rw [Path.Homotopic.Quotient.map_comp]
-    change FundamentalGroup.map a (f x) (FundamentalGroup.map f x v) = z
+    rw [fundamentalGroup_map_comp_apply']
     rw [hv, hw]
   intro y
   obtain ⟨z, hz⟩ := surjective_of_fundamentalGroup_map_surjective_to_circle

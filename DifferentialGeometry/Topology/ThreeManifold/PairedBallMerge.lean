@@ -327,12 +327,16 @@ def mergePuncturedFactorHomeomorph
   let h : ∀ v, X v ≃ₜ Y v := fun v => by
     cases v with
     | none =>
-      apply Homeomorph.setCongr
+      refine Homeomorph.setCongr
+        (s := {x | Sigma.mk none x ∉ ⋃ p, flagMap N' ep' ch' p '' ball (0 : E3) 1})
+        (t := {q | q ∉ ⋃ p, (b p).chart '' ball (0 : E3) 1}) ?_
       ext x
       exact not_congr (Set.ext_iff.mp
         (mergeFlag_holes_none N endpoint chart s a b hends (ball (0 : E3) 1)) x)
     | some v =>
-      apply Homeomorph.setCongr
+      refine Homeomorph.setCongr
+        (s := {x | Sigma.mk (some v) x ∉ ⋃ p, flagMap N' ep' ch' p '' ball (0 : E3) 1})
+        (t := {x | Sigma.mk v.val x ∉ ⋃ p, flagMap N endpoint chart p '' ball (0 : E3) 1}) ?_
       ext x
       exact not_congr (Set.ext_iff.mp
         (mergeFlag_holes_some N endpoint chart s a b v (ball (0 : E3) 1)) x)

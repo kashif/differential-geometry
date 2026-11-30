@@ -154,7 +154,7 @@ theorem eventually_lt_left_of_hasDerivAt_pos {g : ℝ → ℝ} {r t : ℝ} (hr :
     (hg : HasDerivAt g r t) : ∀ᶠ s in 𝓝[<] t, g s < g t := by
   have hslope := (hasDerivAt_iff_tendsto_slope.1 hg)
   have hev : ∀ᶠ s in 𝓝[<] t, 0 < slope g t s :=
-    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun s (hs : s < t) => hs.ne))).1
+    ((tendsto_order.1 (hslope.mono_left (nhdsWithin_mono _ fun s (hs : s ∈ Iio t) => show s ∈ {t}ᶜ from (show s < t from hs).ne))).1
       0 hr)
   filter_upwards [hev, self_mem_nhdsWithin] with s hs hst
   have hst' : s < t := hst
@@ -182,7 +182,7 @@ theorem antitoneOn_Icc_of_right_local {g : ℝ → ℝ} {T : ℝ} (hg : Continuo
     · rintro t ⟨htS, ht⟩
       have htS' : g t ≤ g s₁ := htS
       obtain ⟨ε, hε, hεt⟩ := hloc t ⟨hs₁.1.trans ht.1, ht.2⟩
-      refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (t + ε) T, lt_min (by linarith) ht.2,
+      refine mem_nhdsGT_iff_exists_Ioc_subset.2 ⟨min (t + ε) T, lt_min (by linarith : t < t + ε) ht.2,
         fun u hu => ?_⟩
       have hu1 : u ≤ t + ε := hu.2.trans (min_le_left _ _)
       have hu2 : u ≤ T := hu.2.trans (min_le_right _ _)

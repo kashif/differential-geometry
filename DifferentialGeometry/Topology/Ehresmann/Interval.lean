@@ -53,9 +53,9 @@ noncomputable def regularBandHomeomorph
   let hcollar := levelSetCollarHomeomorph I f hf v hv hsupp hdfOn hrate
   let htarget : {x : M // x ∈ sublevel f b ∧ a ≤ f x} ≃ₜ
       (f ⁻¹' Set.Icc a b) :=
-    Homeomorph.setCongr (by
+    Homeomorph.setCongr (s := {x | x ∈ sublevel f b ∧ a ≤ f x}) (t := f ⁻¹' Set.Icc a b) (by
       ext x
-      simp only [sublevel, Set.mem_preimage, Set.mem_Icc]
+      simp only [Set.mem_setOf_eq, sublevel, Set.mem_preimage, Set.mem_Icc]
       exact and_comm)
   exact hshift.trans (hcollar.trans htarget)
 

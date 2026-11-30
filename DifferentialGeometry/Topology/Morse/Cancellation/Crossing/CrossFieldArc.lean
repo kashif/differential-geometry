@@ -129,7 +129,7 @@ theorem arc_eq : c.arc =
   have hlandB : c.D.landing p hqC c.ε c.c c.ε c.w₀ ∈ c.dp.χ '' Metric.ball 0 c.dp.R' :=
     c.dp.image_lt_subset_image_ball c.dp.hRR'.le hlandR
   have hlandLe : c.D.landing p hqC c.ε c.c c.ε c.w₀ ∈ c.dp.χ '' {y | morseNorm n y ≤ c.dp.R} :=
-    image_mono (fun y (hy : morseNorm n y < c.dp.R) => le_of_lt hy) hlandR
+    image_mono (fun y (hy : y ∈ {y | morseNorm n y < c.dp.R}) => show morseNorm n y ≤ c.dp.R from le_of_lt hy) hlandR
   have hχy₀ : c.dp.χ c.y₀ = c.D.landing p hqC c.ε c.c c.ε c.w₀ := c.dp.symm_image_eq hlandB
   have hεR : 2 * c.ε ≤ c.dq.R ^ 2 := by
     have h1 := (c.D.hrm q hqC).2
@@ -476,7 +476,7 @@ theorem p_ray_mem_arc {t : ℝ} (ht : 0 < t) (ht' : t ^ 2 ≤ 3 * c.ε) :
     GradientLikeStrip.f_landing (D := c.D) (mem_pair_left p q) hsmooth hε hε hRq c.hc₁.le c.hc₂.le c.hlev hw0'
   have hland2 : c.D.landing p (mem_pair_right p q) c.ε c.c c.ε c.w₀ ∈
       c.dp.χ '' {y | morseNorm n y ≤ c.dp.R} :=
-    image_mono (fun y (hy : morseNorm n y < c.dp.R) => le_of_lt hy) hland
+    image_mono (fun y (hy : y ∈ {y | morseNorm n y < c.dp.R}) => show morseNorm n y ≤ c.dp.R from le_of_lt hy) hland
   have hnf : morseNormalForm c.dp.hk (f p) c.y₀ = f p + c.ε := by
     rw [← hfL, c.dp.f_eq_nf_symm hland2]
     rfl
@@ -657,7 +657,13 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
     · exact (hinj _ _ h (hσ' ▸ hfL') hfland).elim
   have hnL' : morseNorm n (recombine c.dp.hk 0 (Real.sqrt (2 * c.ε) • e')) < c.dp.R := by
     have h := c.dp.morseNorm_sq_of_mem_rightModelSphere hL'mem
-    exact lt_of_pow_lt_pow_left₀ 2 (by linarith) (by rw [h]; nlinarith)
+    exact lt_of_pow_lt_pow_left₀ 2 (by linarith)
+      (show morseNorm n (recombine c.dp.hk 0 (Real.sqrt (2 * c.ε) • e')) ^ 2 < c.dp.R ^ 2 by
+        rw [h]
+        have hrm := c.D.hrm p (mem_pair_left p q)
+        have hrmpos := c.D.rm_pos p (mem_pair_left p q)
+        have : c.D.rm p (mem_pair_left p q) ^ 2 ≤ c.dp.R ^ 2 := pow_le_pow_left₀ hrmpos.le hrm.2 2
+        linarith [c.hrmp, c.hε])
   have hdom : w ∈ c.D.sardDom p hq c.ε c.c c.ε hp := ⟨hw0, by rw [mem_preimage, hLL]; exact ⟨_, hnL', rfl⟩⟩
   have hzero : c.D.sardMap p hq c.ε c.c c.ε hp w = 0 := by
     rw [GradientLikeStrip.sardMap, hLL, hL'def, c.dp.χ.left_inv (c.dp.hsrc _ hnL'.le),

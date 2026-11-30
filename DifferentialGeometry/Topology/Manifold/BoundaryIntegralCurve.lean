@@ -29,7 +29,7 @@ theorem exists_eqOn_initial_Icc_of_isMIntegralCurveOn
     exact Eventually.of_forall (fun x ↦ ⟨(chartAt H (γ 0)) x, rfl⟩)
   have hN : c.source ∩ c ⁻¹' S ∈ 𝓝 (γ 0) :=
     inter_mem (extChartAt_source_mem_nhds _) (hc hS)
-  have hboth : {t | γ t ∈ c.source ∩ c ⁻¹' S ∧ η t ∈ c.source ∩ c ⁻¹' S}
+  have hboth : γ ⁻¹' (c.source ∩ c ⁻¹' S) ∩ η ⁻¹' (c.source ∩ c ⁻¹' S)
       ∈ 𝓝[Icc 0 T] 0 :=
     inter_mem ((hγ.continuousWithinAt ⟨le_rfl, hT.le⟩).preimage_mem_nhdsWithin hN)
       ((hη.continuousWithinAt ⟨le_rfl, hT.le⟩).preimage_mem_nhdsWithin (hinit ▸ hN))
@@ -143,7 +143,8 @@ theorem isMIntegralCurveOn_Ioo_eqOn [T2Space M]
   · rw [hs, inter_comm, ← Subtype.image_preimage_val, inter_comm, ← Subtype.image_preimage_val,
       image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
     intro t ht
-    rw [mem_preimage, ← closure_subtype] at ht
+    change (t : ℝ) ∈ closure (Subtype.val '' (Subtype.val ⁻¹' {t | γ t = η t})) at ht
+    rw [← closure_subtype] at ht
     revert ht t
     apply IsClosed.closure_subset (isClosed_eq _ _)
     · rw [continuous_iff_continuousAt]

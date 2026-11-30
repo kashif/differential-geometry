@@ -382,6 +382,8 @@ theorem pathLoopOfSimplex_delta_mul [PathConnectedSpace X] (x : X)
     pathLoopOfSimplex_delta_zero x τ, pathLoopOfSimplex_delta_one x τ]
   dsimp only [FundamentalGroup.fromPath, FundamentalGroup.fromArrow]
   simp only [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
+  apply CategoryTheory.End.ext
+  dsimp only
   refine (Path.Homotopic.Quotient.trans_assoc _ _ _).trans ?_
   nth_rewrite 1 [Path.Homotopic.Quotient.trans_assoc]
   nth_rewrite 3 [← Path.Homotopic.Quotient.trans_assoc]
@@ -391,32 +393,32 @@ theorem pathLoopOfSimplex_delta_mul [PathConnectedSpace X] (x : X)
 
 theorem abelianization_face_product [PathConnectedSpace X] (x : X)
     (τ : integralSingularSimplex 2 X) :
-    Abelianization.of (FundamentalGroup.fromPath
+    Group.Abelianization.of (FundamentalGroup.fromPath
         (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x
           ((TopCat.toSSet.obj (TopCat.of X)).δ 0 τ)))) *
-      (Abelianization.of (FundamentalGroup.fromPath
+      (Group.Abelianization.of (FundamentalGroup.fromPath
         (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x
           ((TopCat.toSSet.obj (TopCat.of X)).δ 1 τ)))))⁻¹ *
-      Abelianization.of (FundamentalGroup.fromPath
+      Group.Abelianization.of (FundamentalGroup.fromPath
         (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x
           ((TopCat.toSSet.obj (TopCat.of X)).δ 2 τ)))) = 1 := by
-  have h := congrArg (Abelianization.of (G := FundamentalGroup X x))
+  have h := congrArg (Group.Abelianization.of (G := FundamentalGroup X x))
     (pathLoopOfSimplex_delta_mul x τ)
   rw [map_mul] at h
   rw [mul_right_comm, ← h]
   exact mul_inv_cancel _
 
 def hurewiczPairing [PathConnectedSpace X] (x : X) :
-    (integralSingularChains X).X 1 →ₗ[ℤ] Additive (Abelianization (FundamentalGroup X x)) :=
+    (integralSingularChains X).X 1 →ₗ[ℤ] Additive (Group.Abelianization (FundamentalGroup X x)) :=
   (integralSingularChainBasis 1 X).constr
-    (M' := Additive (Abelianization (FundamentalGroup X x))) ℕ
-    (fun σ => Additive.ofMul (Abelianization.of (FundamentalGroup.fromPath
+    (M' := Additive (Group.Abelianization (FundamentalGroup X x))) ℕ
+    (fun σ => Additive.ofMul (Group.Abelianization.of (FundamentalGroup.fromPath
       (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x σ)))))
 
 theorem hurewiczPairing_simplex [PathConnectedSpace X] (x : X)
     (σ : integralSingularSimplex 1 X) :
     hurewiczPairing x (integralSimplexChain 1 σ) =
-      Additive.ofMul (Abelianization.of (FundamentalGroup.fromPath
+      Additive.ofMul (Group.Abelianization.of (FundamentalGroup.fromPath
         (Path.Homotopic.Quotient.mk (pathLoopOfSimplex x σ)))) := by
   rw [← integralSingularChainBasis_apply]
   exact (integralSingularChainBasis 1 X).constr_basis ℕ _ σ

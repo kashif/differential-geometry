@@ -67,23 +67,23 @@ def sourceTetrahedronRemainder {K : Geometry.SimplicialComplex ℝ E} (N : Set E
     (t : SourceTetrahedron K) : Set E :=
   sourceFaceRemainder N t.1
 
-def sourcePatch (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
+noncomputable def sourcePatch (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
     (t : SourceTetrahedron K) (v : SourceVertex K) : Set E :=
   sourceTetrahedronRemainder N t ∩ sourceDualCell K L v
 
-def sourceFaceEdgePoint {K : Geometry.SimplicialComplex ℝ E} (N : Set E)
+noncomputable def sourceFaceEdgePoint {K : Geometry.SimplicialComplex ℝ E} (N : Set E)
     (s : SourceFace K) (e : SourceEdge K) : Set E :=
   frontier (sourceFaceRemainder N s.1) ∩ frontier (sourceSplittingDisk K e)
 
-def sourceVertexFaceTrace (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
+noncomputable def sourceVertexFaceTrace (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
     (v : SourceVertex K) (s : SourceFace K) : Set E :=
   sourceDualCell K L v ∩ frontier (sourceFaceRemainder N s.1)
 
-def sourceTetrahedronEdgeTrace (K : Geometry.SimplicialComplex ℝ E) (N : Set E)
+noncomputable def sourceTetrahedronEdgeTrace (K : Geometry.SimplicialComplex ℝ E) (N : Set E)
     (t : SourceTetrahedron K) (e : SourceEdge K) : Set E :=
   sourceTetrahedronRemainder N t ∩ frontier (sourceSplittingDisk K e)
 
-def sourcePatchFrontier (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
+noncomputable def sourcePatchFrontier (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
     (t : SourceTetrahedron K) (v : SourceVertex K) : Set E :=
   frontier (sourcePatch K L N t v)
 

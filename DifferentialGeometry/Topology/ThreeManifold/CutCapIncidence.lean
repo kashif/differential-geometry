@@ -96,8 +96,9 @@ theorem removedBand_isOpen (a : T.Index) : IsOpen (T.removedBand a) := by
     rw [ModelWithCorners.interior_prod]
     exact ⟨BoundarylessManifold.isInteriorPoint,
       Icc_isInteriorPoint_interior ⟨by linarith [hz.1], by linarith [hz.2]⟩⟩
-  · exact ((isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
-      (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)).mem_nhds hz
+  · exact ((isOpen_lt (continuous_const (y := (-1 : ℝ))) (continuous_subtype_val.comp continuous_snd)).inter
+      (isOpen_lt (continuous_subtype_val.comp continuous_snd)
+        (continuous_const (y := (1 : ℝ))))).mem_nhds ⟨hz.1, hz.2⟩
 
 end SphericalTubeSystem
 

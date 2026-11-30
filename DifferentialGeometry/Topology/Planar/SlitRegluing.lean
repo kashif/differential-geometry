@@ -621,13 +621,19 @@ theorem targetCell_pairwiseDisjoint :
 
 theorem baseCell_isOpen (i : Fin 3) : IsOpen (baseCell i) := by
   fin_cases i
-  · exact (isOpen_lt continuous_const Complex.continuous_im).inter
+  · dsimp only [baseCell]
+    rw [Set.setOf_and, Set.setOf_and]
+    exact (isOpen_lt continuous_const Complex.continuous_im).inter
       ((isOpen_lt Complex.continuous_im Complex.continuous_re).inter
         (isOpen_lt Complex.continuous_re continuous_const))
-  · exact (isOpen_lt continuous_const Complex.continuous_re).inter
+  · dsimp only [baseCell]
+    rw [Set.setOf_and, Set.setOf_and]
+    exact (isOpen_lt continuous_const Complex.continuous_re).inter
       ((isOpen_lt Complex.continuous_re Complex.continuous_im).inter
         (isOpen_lt (Complex.continuous_im.const_mul 2) (continuous_const.add Complex.continuous_re)))
-  · exact (isOpen_lt continuous_const Complex.continuous_re).inter
+  · dsimp only [baseCell]
+    rw [Set.setOf_and, Set.setOf_and]
+    exact (isOpen_lt continuous_const Complex.continuous_re).inter
       ((isOpen_lt (continuous_const.add Complex.continuous_re) (Complex.continuous_im.const_mul 2)).inter
         (isOpen_lt Complex.continuous_im continuous_const))
 

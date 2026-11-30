@@ -30,7 +30,7 @@ theorem exists_constant_axial_sign
     let j : S2 → SphereCylinder := fun p => (p, 0)
     have hj : Continuous j := continuous_id.prodMk continuous_const
     have hF : ContinuousOn f A.source := cylinderAxialDerivative_continuousOn A
-    exact continuousOn_univ.mp (hF.comp hj.continuousOn (fun p _ => hsource p))
+    exact continuousOn_univ.mp (hF.comp hj.continuousOn (fun p _ => hsource p) :)
   have hne : ∀ p, d p ≠ 0 := fun p => axial_derivative_ne_zero_of_zero_section A hsource hzero p
   by_cases hp : ∀ p : S2, 0 < d p
   · exact ⟨1, Or.inl rfl, fun p => by simpa [d] using hp p⟩

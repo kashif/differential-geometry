@@ -3329,7 +3329,7 @@ private def reconnectionPathArrow
 private def reconnectionPathClass
     {X : Type u} [TopologicalSpace X] {x : X}
     (p : Path x x) : FundamentalGroup X x :=
-  reconnectionPathArrow p
+  .of (reconnectionPathArrow p)
 
 private theorem pathClass_reverse_reconnection_original
     {X : Type u} [TopologicalSpace X] {a b : X}
@@ -3339,6 +3339,7 @@ private theorem pathClass_reverse_reconnection_original
         reconnectionPathClass (υ.trans c.symm) *
         reconnectionPathClass (c.trans τ) *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
@@ -3356,6 +3357,7 @@ private theorem pathClass_reverse_reconnection_first
     reconnectionPathClass (σ.trans υ.symm) =
       (reconnectionPathClass (υ.trans c.symm))⁻¹ *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def,
     Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
@@ -3373,6 +3375,7 @@ private theorem pathClass_reverse_reconnection_second
         reconnectionPathClass (υ.trans c.symm) *
         reconnectionPathClass (c.trans φ) *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
@@ -3391,6 +3394,7 @@ private theorem pathClass_preserving_reconnection_original
       reconnectionPathClass φ * reconnectionPathClass (c.trans υ) *
         reconnectionPathClass (c.trans (τ.trans c.symm)) *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
@@ -3408,6 +3412,7 @@ private theorem pathClass_preserving_reconnection_first
     reconnectionPathClass (σ.trans υ) =
       reconnectionPathClass (c.trans υ) *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
@@ -3423,6 +3428,7 @@ private theorem pathClass_preserving_reconnection_second
       (reconnectionPathClass φ)⁻¹ * reconnectionPathClass (c.trans υ) *
         (reconnectionPathClass (c.trans (τ.trans c.symm)))⁻¹ *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def,
     Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]

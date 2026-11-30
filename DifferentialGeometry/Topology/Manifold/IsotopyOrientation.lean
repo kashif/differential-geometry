@@ -111,7 +111,8 @@ private theorem eventually_preservesOrientation_iff {U : Type u} [TopologicalSpa
     rw [hfun]
     exact ((J t₀).symm.contMDiff).comp hJc
   have hRcont : ContinuousAt (fun t : ℝ => R t x₀) t₀ :=
-    hRc.continuous.continuousAt.comp (continuousAt_id.prodMk continuousAt_const)
+    hRc.continuous.continuousAt.comp (f := fun t : ℝ => (t, x₀))
+      (continuousAt_id.prodMk continuousAt_const)
   have hx₀mem : x₀ ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact mem_chart_source ThreeSpace x₀

@@ -60,7 +60,7 @@ lemma radialPhi_continuous : Continuous radialPhi := by
   · exact (continuousOn_const.sub (continuousOn_id.const_mul 2)).div
       (continuousOn_id.pow 2) (fun x hx => by
         have hx' : (4:ℝ) / 3 ≤ x := hx
-        positivity)
+        exact pow_ne_zero 2 (by linarith : (0:ℝ) < x).ne')
   · exact continuousOn_const
   · intro x hx
     rw [← hx]
@@ -70,7 +70,7 @@ lemma radialSigma_continuous : Continuous radialSigma := by
   refine continuous_if_le continuous_const continuous_id ?_ ?_ ?_
   · exact (continuousOn_const.div continuousOn_id (fun x hx => by
       have hx' : (4:ℝ) / 3 ≤ x := hx
-      positivity)).sub continuousOn_const
+      exact (by linarith : (0:ℝ) < x).ne')).sub continuousOn_const
   · exact (continuousOn_id : ContinuousOn (fun x : ℝ => x) {x : ℝ | x ≤ 4 / 3}).const_mul
       (-(3 / 8))
   · intro x hx

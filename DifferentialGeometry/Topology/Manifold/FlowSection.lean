@@ -54,7 +54,7 @@ theorem isLocalDiffeomorphAt_flow_of_transverse
   let F : ℝ × ℝ → M := fun z => Φ z.2 (A z.1)
   have hF : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞ F (S ×ˢ univ) :=
     (Diffeomorph.contMDiff_compactSupportFlow w hw hwc).comp_contMDiffOn
-      (contMDiffOn_snd.prodMk (hA.comp contMDiffOn_fst (fun _ hz => hz.1)))
+      (contMDiffOn_snd.prodMk (hA.comp contMDiffOn_fst (fun _ hz => (Set.mem_prod.mp hz).1)))
   have hz : (fun u => F (u, 0)) = A := by
     funext u
     exact DFunLike.congr_fun (Diffeomorph.compactSupportFlow_zero w hw hwc) (A u)

@@ -111,7 +111,7 @@ private theorem coordinate_rectangles_boundary_zero {l b u : ℝ} (hl : l < b) (
     isOpen_univ, isOpen_univ, mem_univ _, hh, sub_self _, hP, hQ, hI, hsup,
     ⟨((0, 0), 1), ⟨rfl, rfl⟩, rfl⟩, ?_⟩
   have hheight : ∀ᶠ q : (ℝ × ℝ) × ℝ in 𝓝 ((0, b), 0), q.2 < 1 :=
-    (isOpen_Iio.preimage continuous_snd).mem_nhds (by norm_num)
+    ((isOpen_Iio (a := (1 : ℝ))).preimage continuous_snd).mem_nhds (by norm_num)
   filter_upwards [coordinate_rectangles_germ hl hu 0, hheight] with q hq ht
   have hIcc : q.2 ∈ Icc (0 : ℝ) 1 ↔ 0 ≤ q.2 := and_iff_left ht.le
   refine ⟨?_, ?_, ?_⟩
@@ -132,7 +132,7 @@ private theorem coordinate_rectangles_boundary_one {l b u : ℝ} (hl : l < b) (h
     isOpen_univ, isOpen_univ, mem_univ _, hh, sub_self _, hP, hQ, hI, hsup,
     ⟨((0, 0), -1), ⟨rfl, rfl⟩, by norm_num⟩, ?_⟩
   have hheight : ∀ᶠ q : (ℝ × ℝ) × ℝ in 𝓝 ((0, b), 1), 0 < q.2 :=
-    (isOpen_Ioi.preimage continuous_snd).mem_nhds (by norm_num)
+    ((isOpen_Ioi (a := (0 : ℝ))).preimage continuous_snd).mem_nhds (by norm_num)
   filter_upwards [coordinate_rectangles_germ hl hu 1, hheight] with q hq ht
   have hIcc : q.2 ∈ Icc (0 : ℝ) 1 ↔ 0 ≤ -(q.2 - 1) := by
     constructor

@@ -208,10 +208,14 @@ def sheetChart [T2Space M] (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1))
       rw [halfPt_chartCoord, e.left_inv hq.1, ← double_snd_abs]
       exact mul_abs_eq_of_pos (abs_sgn s₀) hq.2
   right_inv' := fun t ht => chartCoord_symm_halfPt e ht.1.le ht.2
-  open_source := (e.open_source.preimage (continuous_fst.comp continuous_subtype_val)).inter
-    (isOpen_lt continuous_const
-      (continuous_const.mul (continuous_snd.comp continuous_subtype_val)))
-  open_target := isOpen_Ioi.inter (e.open_target.preimage continuous_halfPt)
+  open_source := by
+    rw [Set.ofPred_and]
+    exact (e.open_source.preimage (continuous_fst.comp continuous_subtype_val)).inter
+      (isOpen_lt continuous_const
+        (continuous_const.mul (continuous_snd.comp continuous_subtype_val)))
+  open_target := by
+    rw [Set.ofPred_and]
+    exact isOpen_Ioi.inter (e.open_target.preimage continuous_halfPt)
   continuousOn_toFun :=
     (continuousOn_chartCoord e).comp (continuous_fst.comp continuous_subtype_val).continuousOn
       fun _ hq => hq.1
@@ -237,7 +241,8 @@ theorem mem_doubleChartAt_source [T2Space M] (q : Double M) : q ∈ (doubleChart
   unfold doubleChartAt
   split_ifs with h
   · exact mem_bdryNbhd_self ⟨q.1.1, mem_boundary_of_snd_eq_zero q h⟩
-  · refine ⟨mem_chart_source _ q.1.1, ?_⟩
+  · change q.1.1 ∈ (chartAt (EuclideanHalfSpace 1) q.1.1).source ∧ 0 < sgn q.1.2 * q.1.2
+    refine ⟨mem_chart_source _ q.1.1, ?_⟩
     rw [sgn_mul_self]
     exact abs_pos.mpr h
 

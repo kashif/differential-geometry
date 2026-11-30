@@ -39,7 +39,7 @@ theorem exists_local_coordinates_of_fderiv_ne_zero
     rw [Module.finrank_self]
     omega
   let k : L.ker ≃L[ℝ] ℝ := ContinuousLinearEquiv.ofFinrankEq hkdim
-  have hstrict : HasStrictFDerivAt f L p := hf.hasStrictFDerivAt (by norm_num)
+  have hstrict : HasStrictFDerivAt f L p := hf.hasStrictFDerivAt_fderiv (by norm_num)
   let φ₀ := hstrict.implicitToOpenPartialHomeomorphOfComplemented f L hLr hLk
   let φ := φ₀.restrOpen D hD
   have hpφ : p ∈ φ.source :=
@@ -196,7 +196,8 @@ theorem locallyPathConnectedSpace_level_of_fderiv_ne_zero
   rw [Filter.hasBasis_self]
   intro s hs
   obtain ⟨T, hTs, hT, hpT⟩ := _root_.mem_nhds_iff.mp hs
-  obtain ⟨U, hU, hUT⟩ := _root_.Topology.IsInducing.subtypeVal.isOpen_iff.mp hT
+  obtain ⟨U, hU, hUT⟩ :=
+    (_root_.Topology.IsInducing.mk (f := (Subtype.val : {x : E // x ∈ D ∧ f x = a} → E)) rfl).isOpen_iff.mp hT
   have hpU : (p : E) ∈ U := by
     have h := Set.ext_iff.mp hUT p
     exact h.mpr hpT

@@ -42,11 +42,11 @@ def prismCornerSource : TopologicalSpace.Opens
     (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (0 : ℝ) 1 : Set ((Fin 3 → ℝ) × ℝ)) where
   carrier := {p | 0 < p.val.1 1 ∧ 0 < p.val.1 2 ∧ p.val.2 < 1}
   is_open' :=
-    (isOpen_lt continuous_const ((continuous_apply 1).comp
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) ((continuous_apply 1).comp
       (continuous_fst.comp continuous_subtype_val))).inter
-      ((isOpen_lt continuous_const ((continuous_apply 2).comp
+      ((isOpen_lt (continuous_const (y := (0 : ℝ))) ((continuous_apply 2).comp
         (continuous_fst.comp continuous_subtype_val))).inter
-          (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const))
+          (isOpen_lt (continuous_snd.comp continuous_subtype_val) (continuous_const (y := (1 : ℝ)))))
 
 noncomputable def prismCornerTarget : TopologicalSpace.Opens (EuclideanHalfSpace 3) where
   carrier := {q | (cornerRoot (q.val 0, q.val 1)).1 + |q.val 2| < 1 ∧
@@ -54,8 +54,9 @@ noncomputable def prismCornerTarget : TopologicalSpace.Opens (EuclideanHalfSpace
   is_open' := by
     have hr : Continuous (fun q : EuclideanHalfSpace 3 => cornerRoot (q.val 0, q.val 1)) :=
       continuous_cornerRoot.comp (by fun_prop)
-    exact (isOpen_lt (hr.fst.add (by fun_prop)) continuous_const).inter
-      (isOpen_lt hr.snd continuous_const)
+    exact (isOpen_lt (hr.fst.add (by fun_prop : Continuous fun q : EuclideanHalfSpace 3 => |q.val 2|))
+      (continuous_const (y := (1 : ℝ)))).inter
+      (isOpen_lt hr.snd (continuous_const (y := (1 : ℝ))))
 
 theorem prismCornerMap_mem_halfSpace {p : (Fin 3 → ℝ) × ℝ}
     (hp : p ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ Icc (0 : ℝ) 1) : 0 ≤ prismCornerMap p 0 := by
@@ -114,7 +115,9 @@ theorem prismCornerMap_mem_target
     ⟨p.property.1.1 0, p.property.2.1⟩
   have hs : p.val.1 0 + p.val.1 1 + p.val.1 2 = 1 := by
     simpa [Fin.sum_univ_three] using p.property.1.2
-  change 0 < p.val.1 1 ∧ 0 < p.val.1 2 ∧ p.val.2 < 1 at hp
+  replace hp : 0 < p.val.1 1 ∧ 0 < p.val.1 2 ∧ p.val.2 < 1 := by
+    obtain ⟨h1, h2, h3⟩ := hp
+    exact ⟨h1, h2, h3⟩
   change cornerRoot (2 * p.val.1 0 * p.val.2, (p.val.1 0) ^ 2 - p.val.2 ^ 2) =
     (p.val.1 0, p.val.2) at hr
   change (cornerRoot _).1 + |p.val.1 1 - p.val.1 2| < 1 ∧ (cornerRoot _).2 < 1

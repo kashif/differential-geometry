@@ -161,7 +161,8 @@ theorem subset_or_subset_of_hinge_of_inter_eq (K : Geometry.SimplicialComplex �
   have hc0 : Continuous fun p : EuclideanSpace ℝ (Fin 2) => p 0 := by fun_prop
   have hc1 : Continuous fun p : EuclideanSpace ℝ (Fin 2) => p 1 := by fun_prop
   have hO : IsOpen O :=
-    (isOpen_lt continuous_const hc0).inter (isOpen_lt (hc0.add hc1.abs) continuous_const)
+    (isOpen_lt (continuous_const (y := (0 : ℝ))) hc0).inter
+      (isOpen_lt (hc0.fun_add hc1.abs) (continuous_const (y := (1 : ℝ))))
   let g : EuclideanSpace ℝ (Fin 2) → E := fun p =>
     (1 - p 0 - |p 1|) • a + p 0 • b + max (p 1) 0 • c₁ + max (-p 1) 0 • c₂
   have hgc : Continuous g := by fun_prop
@@ -487,7 +488,8 @@ theorem edgeGraph_geometricLink_connected_of_inter_eq (K : Geometry.SimplicialCo
   let Z (P : E → Prop) : Set E :=
     ⋃ σ ∈ {σ ∈ K.faces | v ∈ σ ∧ ∀ x ∈ σ, x ≠ v → P x}, convexHull ℝ (σ : Set E)
   have hclosed (P : E → Prop) : IsClosed (Z P) :=
-    ((Set.toFinite K.faces).subset fun _ h => h.1).isClosed_biUnion
+    ((Set.toFinite K.faces).subset
+      fun _ (h : _ ∈ {σ ∈ K.faces | v ∈ σ ∧ ∀ x ∈ σ, x ≠ v → P x}) => h.1).isClosed_biUnion
       fun σ _ => (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hlinkv : ∀ σ ∈ K.faces, v ∈ σ → ∀ x ∈ σ, x ≠ v → ({x} : Finset E) ∈ Lk.faces := by
     intro σ hσ hvσ x hx hxv

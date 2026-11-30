@@ -171,7 +171,9 @@ theorem affine_smooth_corner_regular
     (⟨g, g.continuous_of_finiteDimensional⟩ : Plane →ᴬ[ℝ] ℝ).contDiff
   have hH : ContDiff ℝ ∞ (fun p => σ * (g p - d * Real.smoothMax ε (f p) 0)) :=
     contDiff_const.mul (hg.sub (contDiff_const.mul
-      ((Real.smoothMax.contDiff ε).comp (hf.prodMk contDiff_const))))
+      (ContDiff.comp (g := fun q : ℝ × ℝ => Real.smoothMax ε q.1 q.2)
+        (f := fun p => (f p, (0 : ℝ))) (Real.smoothMax.contDiff ε)
+        (hf.prodMk contDiff_const))))
   refine ⟨hH, fun p => ?_⟩
   let w := e.linear.symm (Plane.mk 0 1)
   have hfw : f.linear w = 0 := by

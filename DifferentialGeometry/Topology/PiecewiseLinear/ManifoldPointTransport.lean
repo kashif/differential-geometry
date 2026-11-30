@@ -44,7 +44,8 @@ private theorem exists_local_supported_point_transport {n : ℕ} {X : Type*}
     Metric.isOpen_ball (Metric.mem_ball_self (half_pos hr))
   let V := (e.source ∩ e ⁻¹' Metric.ball (e p) δ) ∩ U
   have hV : IsOpen V := (e.isOpen_inter_preimage Metric.isOpen_ball).inter hU
-  refine ⟨V, C, hV, ⟨⟨hep, Metric.mem_ball_self hδ⟩, hp⟩, inter_subset_right, hC, hCU, ?_⟩
+  refine ⟨V, C, hV, ⟨⟨hep, (Metric.mem_ball_self hδ : e p ∈ Metric.ball (e p) δ)⟩, hp⟩,
+    inter_subset_right, hC, hCU, ?_⟩
   intro q hq
   obtain ⟨k, hk, hkfix, hkp⟩ := hmove (e q) (Metric.mem_ball.mp hq.1.2)
   have hkC₀ : EqOn k id C₀ᶜ := fun z hz => hkfix fun hzb => hz (Metric.ball_subset_closedBall hzb)

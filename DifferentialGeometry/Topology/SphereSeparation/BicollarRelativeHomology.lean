@@ -92,7 +92,7 @@ private theorem subtypeVal_image_centralSliceComplementUpper {a : ℝ}
     exact (ne_of_gt hx.2) hzero.2
 
 private theorem centralSliceComplementLower_isConnected {a : ℝ} (ha : 0 < a) :
-    IsConnected (centralSliceComplementLower ha) := by
+    _root_.IsConnected (centralSliceComplementLower ha) := by
   refine ⟨?_, ?_⟩
   · obtain ⟨t, ht⟩ := (lowerAxis_connected (axialZero ha)).nonempty
     obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
@@ -105,7 +105,7 @@ private theorem centralSliceComplementLower_isConnected {a : ℝ} (ha : 0 < a) :
       (lowerAxis_connected (axialZero ha))).isPreconnected
 
 private theorem centralSliceComplementUpper_isConnected {a : ℝ} (ha : 0 < a) :
-    IsConnected (centralSliceComplementUpper ha) := by
+    _root_.IsConnected (centralSliceComplementUpper ha) := by
   refine ⟨?_, ?_⟩
   · obtain ⟨t, ht⟩ := (upperAxis_connected (axialZero ha)).nonempty
     obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty

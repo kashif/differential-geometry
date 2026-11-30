@@ -62,8 +62,10 @@ theorem exists_uniform_regular_retracted_loop_homotopy (e : M → F)
   refine ⟨min a b, lt_min ha hb, fun φ hφ => ?_⟩
   let B : C(K, freeLoop F) := ⟨fun k => averagedLoop φ (A k),
     averagedLoop_continuous_family φ A.continuous⟩
-  have hBsmooth (k : K) : ContDiff ℝ ∞ (fun t : ℝ => B k (t : loopCircle)) :=
-    DifferentialGeometry.Analysis.smoothPeriodic_contDiff φ ((A k).continuous.comp (AddCircle.continuous_mk' (1 : ℝ)))
+  have hBsmooth (k : K) : ContDiff ℝ ∞ (fun t : ℝ => B k (t : loopCircle)) := by
+    show ContDiff ℝ ∞ (fun t : ℝ => averagedLoop φ (A k) (t : loopCircle))
+    simp only [DifferentialGeometry.Topology.averagedLoop_coe]
+    exact DifferentialGeometry.Analysis.smoothPeriodic_contDiff φ (hA₁ k).continuous
   have hdB : Continuous (fun p : K × ℝ => deriv (fun t : ℝ => B p.1 (t : loopCircle)) p.2) := by
     have hAlift : Continuous (fun p : K × ℝ => A p.1 (p.2 : loopCircle)) :=
       A.uncurry.continuous.comp

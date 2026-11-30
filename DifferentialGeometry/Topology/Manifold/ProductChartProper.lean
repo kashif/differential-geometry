@@ -38,7 +38,8 @@ theorem continuousOn_productChartMap_nonnegative
       exact hc.continuousWithinAt
     apply hc'.congr_of_eventuallyEq_of_mem _ hz
     have hsmall : ∀ᶠ w : N × ℝ in 𝓝 z, w.2 < 1 :=
-      continuous_snd.continuousAt.preimage_mem_nhds (Iio_mem_nhds (by rw [hzero]; norm_num))
+      continuous_snd.continuousAt.preimage_mem_nhds
+        (Iio_mem_nhds (show z.2 < 1 by rw [hzero]; norm_num))
     filter_upwards [self_mem_nhdsWithin, hsmall.filter_mono nhdsWithin_le_nhds] with w hw hwl
     have hfloor : ⌊w.2⌋₊ = 0 := Nat.floor_eq_zero.mpr hwl
     simp only [productChartMap, hfloor, Nat.cast_zero, sub_zero]
@@ -183,7 +184,8 @@ theorem productChartMap_isLocalDiffeomorphOn_nonnegative
     · apply hsource 0
       exact ⟨mem_univ _, by rw [hzero]; exact ⟨le_rfl, zero_le_one⟩⟩
     · have hnear : ∀ᶠ w : N × ℝ in 𝓝 z.val, w.2 < 1 :=
-        continuous_snd.continuousAt.preimage_mem_nhds (Iio_mem_nhds (by rw [hzero]; norm_num))
+        continuous_snd.continuousAt.preimage_mem_nhds
+          (Iio_mem_nhds (show z.val.2 < 1 by rw [hzero]; norm_num))
       filter_upwards [hnear] with w hw
       have hfloor : ⌊w.2⌋₊ = 0 := Nat.floor_eq_zero.mpr hw
       simp only [productChartMap, hfloor, Nat.cast_zero, sub_zero]

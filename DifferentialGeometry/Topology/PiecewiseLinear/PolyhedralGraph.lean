@@ -160,13 +160,13 @@ theorem exists_tetrahedron_oneSkeleton :
   · exact ⟨Classical.choice hnonempty, hdegree _⟩
 
 open Classical in
-def derivedNeighborhoodExhaustionAmbient {m : ℕ}
+noncomputable def derivedNeighborhoodExhaustionAmbient {m : ℕ}
     (A L : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))) :
     Set (EuclideanSpace ℝ (Fin m)) :=
   ⋃ i, (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space
 
 open Classical in
-def derivedNeighborhoodExhaustionCore {m : ℕ}
+noncomputable def derivedNeighborhoodExhaustionCore {m : ℕ}
     (A L : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))) :
     Set (derivedNeighborhoodExhaustionAmbient A L) :=
   deformationRetractExhaustionCore (fun i => (L i).space)

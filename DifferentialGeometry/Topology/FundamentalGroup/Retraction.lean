@@ -15,9 +15,11 @@ theorem fundamentalGroup_mapOfEq_leftInverse
     Function.LeftInverse (FundamentalGroup.mapOfEq r (hr x₀))
       (FundamentalGroup.map f x₀) := by
   intro p
+  obtain ⟨p⟩ := p
   rw [FundamentalGroup.mapOfEq_apply]
   induction p using Path.Homotopic.Quotient.ind with
   | mk p =>
+    ext
     change Path.Homotopic.Quotient.mk
       (((p.map f.continuous).map r.continuous).cast (hr x₀).symm (hr x₀).symm) =
         Path.Homotopic.Quotient.mk p

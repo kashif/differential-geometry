@@ -88,7 +88,7 @@ theorem exists_preservesOrientation_diffeomorph_apply_eq_of_mem_nhds {M : Type*}
     exact hy₀K (heq ▸ hyK)
   let t : Set M := e.source ∩ e ⁻¹' Metric.ball (e x) R
   have htopen : IsOpen t := by simpa only [t] using e.isOpen_inter_preimage isOpen_ball
-  have hxt : x ∈ t := ⟨hxsrc, Metric.mem_ball_self hRpos⟩
+  have hxt : x ∈ t := ⟨hxsrc, (Metric.mem_ball_self hRpos : e x ∈ Metric.ball (e x) R)⟩
   refine ⟨t, htopen.mem_nhds hxt, ?_⟩
   rintro z ⟨hzsrc, hzball⟩
   have hznorm : ‖e z - e x‖ < R := by

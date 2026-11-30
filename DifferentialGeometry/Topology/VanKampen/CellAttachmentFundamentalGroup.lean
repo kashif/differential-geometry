@@ -27,7 +27,8 @@ theorem fundamentalGroup_map_changeBasepoint
   let F := FundamentalGroupoid.map f
   let α := (CategoryTheory.Groupoid.isoEquivHom
     (FundamentalGroupoid.mk x) (FundamentalGroupoid.mk x₀)).symm ⟦p⟧
-  change (F.mapIso α).conj (F.map g) = F.map (α.conj g)
+  apply CategoryTheory.End.ext
+  change ((F.mapIso α).conj (F.mapEnd _ g)).asHom = F.map (α.conj g).asHom
   exact (F.map_conj α g).symm
 
 

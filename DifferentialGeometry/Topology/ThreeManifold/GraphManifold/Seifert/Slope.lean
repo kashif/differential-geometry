@@ -41,8 +41,9 @@ private theorem markedMap_comp {X : Type*} [TopologicalSpace X] (f g : C(X, X)) 
     GC.Topology.markedMap (g.comp f) b (δ.trans (γ.map g.continuous)) =
       (GC.Topology.markedMap g b δ).comp (GC.Topology.markedMap f b γ) := by
   ext x
+  obtain ⟨x, rfl⟩ : ∃ q, x = FundamentalGroup.fromPath q := ⟨x.toPath, rfl⟩
   simp only [GC.Topology.markedMap, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
-    fundamentalGroupChangeBasepoint_apply, FundamentalGroup.map_apply]
+    fundamentalGroupChangeBasepoint_apply, FundamentalGroup.map_apply_asHom]
   induction x using Path.Homotopic.Quotient.ind with | _ p => ?_
   have hq : ∀ {x y : X} (q : Path x y),
       (⟦q⟧ : Path.Homotopic.Quotient x y) = Path.Homotopic.Quotient.mk q := fun _ => rfl
@@ -55,6 +56,7 @@ private theorem markedMap_comp {X : Type*} [TopologicalSpace X] (f g : C(X, X)) 
 private theorem markedMap_refl {X : Type*} [TopologicalSpace X] (b : X) :
     GC.Topology.markedMap (ContinuousMap.id X) b (Path.refl b) = MonoidHom.id _ := by
   ext x
+  obtain ⟨x, rfl⟩ : ∃ q, x = FundamentalGroup.fromPath q := ⟨x.toPath, rfl⟩
   induction x using Path.Homotopic.Quotient.ind with | _ p => ?_
   change Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.trans
       (Path.Homotopic.Quotient.mk (Path.refl b)) (Path.Homotopic.Quotient.mk (p.map continuous_id)))

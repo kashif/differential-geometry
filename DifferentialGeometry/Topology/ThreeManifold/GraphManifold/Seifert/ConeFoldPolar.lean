@@ -256,7 +256,7 @@ theorem det_fderiv_polar {c : ℂ} {S : ℝ → ℝ} {ρ Θ : ℂ → ℝ} {z V 
       ((((S' * b : ℝ) : ℂ) + (S (ρ z) : ℂ) * e * I) * exp ((Θ z : ℂ) * I)) 0 := by
     have hSρ : HasDerivAt (fun t : ℝ => S (ρ (z + t * N))) (S' * b) 0 := by
       have h0 : ρ (z + ((0 : ℝ) : ℂ) * N) = ρ z := by simp
-      exact (h0 ▸ hS).comp 0 hρN
+      exact HasDerivAt.comp (h₂ := S) (h := fun t : ℝ => ρ (z + t * N)) 0 (h0 ▸ hS) hρN
     have h := (hSρ.ofReal_comp.mul ((hΘN.ofReal_comp.mul_const I).cexp)).const_add c
     refine h.congr_deriv ?_
     simp only [zero_mul, add_zero, ofReal_zero]

@@ -585,9 +585,10 @@ theorem contractibleSpace_attachedCellInner
     Metric.contractibleSpace_ball (by norm_num)
   let _ := hball
   let hcell : CellInterior n ≃ₜ Metric.ball
-      (0 : EuclideanSpace ℝ (Fin n)) 1 := Homeomorph.setCongr (by
+      (0 : EuclideanSpace ℝ (Fin n)) 1 := Homeomorph.setCongr (s := {x : EuclideanSpace ℝ (Fin n) | ‖x‖ < 1})
+      (t := Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1) (by
     ext x
-    change ‖x‖ < 1 ↔ dist x 0 < 1
+    change ‖x‖ < 1 ↔ dist x (0 : EuclideanSpace ℝ (Fin n)) < 1
     rw [dist_zero_right])
   let _ : ContractibleSpace (CellInterior n) := hcell.contractibleSpace
   exact (attachedCellInnerHomeomorphCellInterior e hboundary).contractibleSpace
@@ -793,11 +794,10 @@ theorem continuous_attachedCellOuterDiskRadialExpansion
     {Y : Type*} [TopologicalSpace Y] {X D : Set Y} {n : ℕ}
     (e : ClosedCell n ≃ₜ D) :
     Continuous (attachedCellOuterDiskRadialExpansion (X := X) e) := by
-  exact (attachedCellOuterDiskHomeomorphPuncturedClosedCell e).symm.continuous.comp
-    ((continuous_puncturedClosedCellRadialExpansion n).comp
-      (continuous_fst.prodMk
-        ((attachedCellOuterDiskHomeomorphPuncturedClosedCell e).continuous.comp
-          continuous_snd)))
+  have h1 := (attachedCellOuterDiskHomeomorphPuncturedClosedCell e).continuous.comp
+    (continuous_snd : Continuous (Prod.snd : unitInterval × AttachedCellOuterDisk (X := X) e → _))
+  have h2 := (continuous_puncturedClosedCellRadialExpansion n).comp (continuous_fst.prodMk h1)
+  exact ((attachedCellOuterDiskHomeomorphPuncturedClosedCell e).symm.continuous.comp h2 :)
 
 theorem attachedCellOuterDisk_parametrization
     {Y : Type*} [TopologicalSpace Y] {X D : Set Y} {n : ℕ}
@@ -1089,11 +1089,11 @@ theorem attachedTwoCellKernelGeneratorLoop_mk
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     Path.Homotopic.Quotient.mk
         (circleToPath (attachedTwoCellKernelGeneratorLoop e hboundary x₀ hx₀)) =
-      (VanKampen.fundamentalGroupInterToLeft
+      ((VanKampen.fundamentalGroupInterToLeft
         (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀).hom
         (attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
           (VanKampen.overlapBasepoint
-            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)) := by
+            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀))).asHom := by
   exact fundamentalGroupBasedCircleRepresentative_mk _
 
 open Classical in
@@ -1136,11 +1136,11 @@ theorem attachedTwoCellGeometricGeneratorLoop_mk_heq
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     Path.Homotopic.Quotient.mk
         (circleToPath (attachedTwoCellGeometricGeneratorLoop e hboundary x₀ hx₀)) ≍
-      (VanKampen.fundamentalGroupInterToLeft
+      ((VanKampen.fundamentalGroupInterToLeft
         (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀).hom
         (attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
           (VanKampen.overlapBasepoint
-            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)) := by
+            (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀))).asHom := by
   let z := attachedCellOverlapTwoFundamentalGroupGenerator e hboundary
     (VanKampen.overlapBasepoint
       (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)
@@ -1156,14 +1156,14 @@ theorem attachedTwoCellGeometricGeneratorLoop_mk_heq
     exact congrArg f (pathToCircle_coe (fundamentalGroupPathRepresentative z) t)
   have hmap : Path.Homotopic.Quotient.mk
         (circleToPath (attachedTwoCellGeometricGeneratorLoop e hboundary x₀ hx₀)) =
-      FundamentalGroup.map f
+      (FundamentalGroup.map f
         (VanKampen.overlapBasepoint
-          (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀) z := by
+          (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀) z).asHom := by
     rw [hcircle, Path.Homotopic.Quotient.mk_map,
       fundamentalGroupPathRepresentative_mk]
     rfl
   exact (heq_of_eq hmap).trans
-    (VanKampen.fundamentalGroup_mapOfEq_heq_map f
+    (VanKampen.fundamentalGroup_mapOfEq_asHom_heq_map f
       (VanKampen.overlapBasepoint
         (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀)
       (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1)

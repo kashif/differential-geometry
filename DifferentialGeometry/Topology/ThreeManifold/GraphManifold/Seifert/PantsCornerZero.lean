@@ -279,7 +279,8 @@ private theorem det_fderiv_hole_ne_zero {ang : ℝ → ℝ → ℝ} {F : ℂ →
     have h1 : DifferentiableAt ℝ (fun w : ℂ => ang w.re w.im) (-1 / (4 * (-1 / (4 * z)))) := by
       rw [hφφ z hz0]
       exact hang.differentiableAt (by simp)
-    exact h1.comp (-1 / (4 * z)) (hφd _ hw₀0)
+    exact DifferentiableAt.comp (g := fun w : ℂ => ang w.re w.im)
+      (f := fun w : ℂ => -1 / (4 * w)) (-1 / (4 * z)) h1 (hφd _ hw₀0)
   have hGd : DifferentiableAt ℝ (fun u : ℂ => 3 / 2 + (bridgeSigma u.im : ℂ) *
       Complex.exp (Complex.I * (ang (-1 / (4 * u)).re (-1 / (4 * u)).im : ℂ))) (-1 / (4 * z)) := by
     have h1 : DifferentiableAt ℝ (fun u : ℂ => ((bridgeSigma u.im : ℝ) : ℂ)) (-1 / (4 * z)) :=
@@ -292,11 +293,13 @@ private theorem det_fderiv_hole_ne_zero {ang : ℝ → ℝ → ℝ} {F : ℂ →
   have heq : F =ᶠ[𝓝 z] (fun u : ℂ => 3 / 2 + (bridgeSigma u.im : ℂ) *
       Complex.exp (Complex.I * (ang (-1 / (4 * u)).re (-1 / (4 * u)).im : ℂ))) ∘
         (fun w : ℂ => -1 / (4 * w)) := by
-    filter_upwards [hF, (Complex.continuous_im.isOpen_preimage _ isOpen_Ioi).mem_nhds hz]
+    filter_upwards [hF, (Complex.continuous_im.isOpen_preimage _ isOpen_Ioi).mem_nhds
+      (show z ∈ Complex.im ⁻¹' Set.Ioi 0 from hz)]
       with u hu hu'
     have hu0 : u ≠ 0 := fun h => by simp [h] at hu'
     rw [hu, Function.comp_apply, hφφ u hu0, coe_neg_inv_four_mul_im hu']
-  rw [heq.fderiv_eq, fderiv_comp z hGd (hφd z hz0), ContinuousLinearMap.det,
+  rw [heq.fderiv_eq, fderiv_comp (f := fun w : ℂ => -1 / (4 * w)) z hGd (hφd z hz0),
+    ContinuousLinearMap.det,
     ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp]
   obtain ⟨D, hD, hDd⟩ := hder
   have ha : HasDerivAt (fun t : ℝ => ang (-1 / (4 * (-1 / (4 * z) + t))).re
@@ -335,8 +338,9 @@ theorem det_fderiv_cornerZero_ne_zero {z : ℂ} (hz : 0 < z.im)
 theorem det_fderiv_bridgeTwo_ne_zero {z : ℂ} (hz : 0 < z.im) : (fderiv ℝ bridgeTwo z).det ≠ 0 := by
   refine det_fderiv_hole_ne_zero hz (contDiffAt_angleTwoHole hz)
     (exists_hasDerivAt_angleTwoHole (heightOne_pos hz)) ?_
-  filter_upwards [(Complex.continuous_im.isOpen_preimage _ isOpen_Ioi).mem_nhds hz] with u hu
-  rw [← bridgeTwo_sub_eq_polar hu]
+  filter_upwards [(Complex.continuous_im.isOpen_preimage _ isOpen_Ioi).mem_nhds
+      (show z ∈ Complex.im ⁻¹' Set.Ioi 0 from hz)] with u hu
+  rw [← bridgeTwo_sub_eq_polar (show 0 < u.im from hu)]
   ring
 
 theorem cornerZero_eq_bridgeZero {z : ℂ} (hz : 0 < z.im) (h : 599 / 1000 < heightOne z.re z.im)
@@ -555,8 +559,9 @@ theorem det_fderiv_cornerHalf_ne_zero {z : ℂ} (hz : 0 < z.im)
   have h' : 599 / 1000 < heightOne (foldMirror z).re (foldMirror z).im := by
     rwa [foldMirror_re, foldMirror_im]
   have hC := ((contDiffAt_cornerZero hz' h').differentiableAt (by simp)).hasFDerivAt
-  have hH := (hasFDerivAt_neg_conj (cornerZero (foldMirror z))).comp z
-    (hC.comp z (hasFDerivAt_foldMirror z))
+  have hH := HasFDerivAt.comp (g := fun u : ℂ => -(starRingEnd ℂ) u)
+    (f := cornerZero ∘ foldMirror) z (hasFDerivAt_neg_conj (cornerZero (foldMirror z)))
+    (HasFDerivAt.comp (g := cornerZero) (f := foldMirror) z hC (hasFDerivAt_foldMirror z))
   have he : ((fun u : ℂ => -(starRingEnd ℂ) u) ∘ cornerZero ∘ foldMirror) = cornerHalf := rfl
   rw [he] at hH
   have hd := det_fderiv_cornerZero_ne_zero hz' h'

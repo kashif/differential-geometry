@@ -167,14 +167,15 @@ theorem modelBall_forward_invariant_of_index_zero {p : M} {hp : p ∈ crit}
     ext i
     have := i.isLt
     omega
-  exact image_mono (fun z hz => hz.1) (flow_mem_of_negPart_eq_zero hp hy hu ht)
+  exact image_mono (fun z hz => by exact hz.1) (flow_mem_of_negPart_eq_zero hp hy hu ht)
 
 theorem flow_mem_modelBall_of_index_zero {p : M} {hp : p ∈ crit}
     (hk : (D.chart p hp).k = 0) {x : M}
     (hx : x ∈ (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp}) {t : ℝ} (ht : 0 ≤ t) :
     D.flow t x ∈ (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp} := by
   obtain ⟨y, hy, rfl⟩ := hx
-  exact image_mono (fun z (hz : morseNorm n z ≤ morseNorm n y) => lt_of_le_of_lt hz hy)
+  exact image_mono (fun z (hz : z ∈ {z | morseNorm n z ≤ morseNorm n y}) =>
+    show morseNorm n z < _ from lt_of_le_of_lt hz hy)
     (modelBall_forward_invariant_of_index_zero hk hy ht)
 
 theorem flow_mem_basin_of_mem {p : M} {hp : p ∈ crit} (hk : (D.chart p hp).k = 0) {x : M}
@@ -200,7 +201,7 @@ theorem captured_index_zero_eq_basin {p : M} {hp : p ∈ crit} (hk : (D.chart p 
   constructor
   · rintro ⟨T, hT⟩
     have hT' : D.flow T x ∈ (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp} :=
-      image_mono (fun z hz => hz.1) hT
+      image_mono (fun z hz => by exact hz.1) hT
     rcases le_or_gt 0 T with h | h
     · exact ⟨T, h, hT'⟩
     · refine ⟨0, le_rfl, ?_⟩
@@ -243,7 +244,7 @@ theorem eventually_f_flow_lt (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M}
   have h1 : ∀ᶠ t in 𝓝[≠] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
     (tendsto_order.1 hd).2 0 (by norm_num)
   have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), slope (fun s => f (D.flow s x)) 0 t < 0 :=
-    h1.filter_mono (nhdsWithin_mono _ fun t (ht : 0 < t) => ht.ne')
+    h1.filter_mono (nhdsWithin_mono _ fun t ht => by exact (show (0 : ℝ) < t from ht).ne')
   filter_upwards [h2, self_mem_nhdsWithin] with t ht ht0
   have ht0' : (0 : ℝ) < t := ht0
   rw [slope_def_field, sub_zero, flow_zero] at ht

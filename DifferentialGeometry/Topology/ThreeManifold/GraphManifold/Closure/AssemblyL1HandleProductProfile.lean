@@ -87,7 +87,9 @@ theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ 
   have hcd0 : Continuous (deriv T₀) := h0.continuous_deriv (by simp)
   have hcd1 : Continuous (deriv T₁) := h1.continuous_deriv (by simp)
   let O : Set ℝ := {s | 0 < deriv T₀ s ∧ 0 < deriv T₁ s}
-  have hO : IsOpen O := (isOpen_lt continuous_const hcd0).inter (isOpen_lt continuous_const hcd1)
+  have hO : IsOpen O := by
+    rw [show O = {s | 0 < deriv T₀ s} ∩ {s | 0 < deriv T₁ s} from Set.setOf_and]
+    exact (isOpen_lt continuous_const hcd0).inter (isOpen_lt continuous_const hcd1)
   obtain ⟨η, hη, hηO⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := a)).exists_thickening_subset_open hO
     (fun s hs => ⟨hd0 s hs, hd1 s hs⟩)
   have hsepO : ∀ᶠ s in 𝓝 a, T₀ s < 1 - T₁ s :=
