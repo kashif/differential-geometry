@@ -105,11 +105,9 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
     (hpull.sub hmodel).congr (fun r _ => W.comparison.jet_zero r y v)
   apply (hzero s ⟨hcs.le, hs.2⟩).congr_set
   filter_upwards [Ioi_mem_nhds hcs] with r hr
-  apply propext
-  change (c ≤ r ∧ r ≤ 0) ↔ (-modelDepth delta ≤ r ∧ r ≤ 0)
   have hcr : c < r := hr
   have har : -modelDepth delta < r := hac.trans hcr
-  simp only [hcr.le, har.le, true_and]
+  simp only [Set.mem_Icc, hcr.le, har.le, true_and]
 
 theorem WindowedModelWitness.comparison_jet_contDiffWithinAt
     {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
@@ -252,11 +250,9 @@ private theorem StrongNeck.comparison_jet_zero_contDiffWithinAt
   have hzero := nk.comparison_jet_zero_contDiffOn hS hac hc hslab hreg' y hy v
   apply (hzero s ⟨hcs.le, hs.2⟩).congr_set
   filter_upwards [Ioi_mem_nhds hcs] with r hr
-  apply propext
-  change (c ≤ r ∧ r ≤ 0) ↔ (-1 ≤ r ∧ r ≤ 0)
   have hcr : c < r := hr
   have har : -1 < r := hac.trans hcr
-  simp only [hcr.le, har.le, true_and]
+  simp only [Set.mem_Icc, hcr.le, har.le, true_and]
 
 theorem StrongNeck.comparison_jet_contDiffWithinAt
     {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} (hS : IsSolutionOn S)
