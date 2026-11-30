@@ -239,7 +239,7 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
   have hδη : δ < η := (min_le_right _ _).trans_lt (by linarith)
   have hδ4 : δ ≤ δ₀ / 4 := (min_le_left _ _).trans (min_le_right _ _)
   have hδ2 : δ ≤ δ₂ := (min_le_left _ _).trans (min_le_left _ _)
-  refine ⟨δ, hδ0, hδη, ψ, fun z hz => hcollar z (by change 1 - δ < _ at hz; linarith), ?_, ?_⟩
+  refine ⟨δ, hδ0, hδη, ψ, fun z hz => hcollar z (by change 1 - δ < ‖(z : E2)‖ at hz; linarith), ?_, ?_⟩
   · intro z hz
     change 1 - δ < ‖(z : E2)‖ at hz
     have hz1 : ‖(z : E2)‖ ≤ 1 := z.2
