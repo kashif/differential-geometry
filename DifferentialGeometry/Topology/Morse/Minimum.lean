@@ -216,6 +216,7 @@ private theorem exists_smooth_ball_of_morseChart_zero
       change c + r ^ 2 * ‖x.val‖ ^ 2 / 2 < _
       have hn2 : ‖x.val‖ ^ 2 < 1 := by nlinarith [x.property, norm_nonneg x.val]
       have hmul := mul_lt_mul_of_pos_left hn2 (sq_pos_of_pos hr)
+      show c + r ^ 2 * ‖x.val‖ ^ 2 / 2 < c + r ^ 2 / 2
       linarith only [hmul]
     · rintro ⟨hy, hfy⟩
       change f y < c + r ^ 2 / 2 at hfy
