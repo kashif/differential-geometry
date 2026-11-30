@@ -68,7 +68,8 @@ theorem backwardForward_time_jet_derivative
       ((a * (-a⁻¹) ^ (q + 1)) • A (q + 1) (1 - s / a)) forwardTimes s := by
   have htime : HasDerivAt (fun r : ℝ => 1 - r / a) (-a⁻¹) s := by
     simpa only [one_div, id_eq] using ((hasDerivAt_id s).div_const a).const_sub 1
-  have hd := ((hA q (1 - s / a) (hmap hs)).scomp s htime.hasDerivWithinAt hmap).const_smul
+  have hd := ((hA q (1 - s / a) (hmap hs)).scomp (h := fun r : ℝ => 1 - r / a) s
+    htime.hasDerivWithinAt hmap).const_smul
     (a * (-a⁻¹) ^ q)
   simpa only [Function.comp_def, Pi.smul_def, smul_smul, pow_succ, mul_assoc] using hd
 
