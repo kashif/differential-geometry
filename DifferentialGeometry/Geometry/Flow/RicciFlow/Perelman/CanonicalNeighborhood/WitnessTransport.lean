@@ -78,7 +78,7 @@ theorem witnessRiemannC_le {eps : ℝ} (h0 : 0 ≤ eps) (h1 : eps ≤ 1 / 4) :
 theorem witnessRiemannC_tendsto :
     Filter.Tendsto witnessRiemannC (nhdsWithin 0 (Set.Ioi (0 : ℝ))) (nhds 0) := by
   have hinv : ContinuousAt (fun e : ℝ => ((1 : ℝ) - e)⁻¹) 0 := by
-    refine ContinuousAt.inv₀ ?_ (by norm_num)
+    refine ContinuousAt.inv₀ ?_ (show (1 : ℝ) - 0 ≠ 0 by norm_num)
     exact continuousAt_const.sub continuousAt_id
   have hcont : ContinuousAt witnessRiemannC 0 := by
     unfold witnessRiemannC riemannDiffC witnessLambda
