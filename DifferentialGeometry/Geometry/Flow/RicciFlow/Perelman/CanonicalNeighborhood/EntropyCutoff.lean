@@ -253,7 +253,7 @@ theorem exists_normalized_cutoff_wform (g : SmoothRiemannianMetric I M) (x : M)
     exact hy (by change w y ^ 2 = 0; rw [hz]; norm_num)
   have hentropy := DifferentialGeometry.Analysis.Integration.entropy_support_le μ
     (hwcont.pow 2).measurable hw2.integrable_sq (fun y => sq_nonneg (w y)) hwmass hH hsqSupp
-  change -(∫ y, w y ^ 2 * Real.log (w y ^ 2) ∂μ) ≤ Real.log (μ U).toReal at hentropy
+  simp only [Pi.pow_apply] at hentropy
   refine ⟨w, G, hwcont, hw2, hwweak, hwgrad2, hwpos, hwmass, ?_⟩
   have hW : (∫ y, 4 * r ^ 2 * g.inner y (G y) (G y) + r ^ 2 * R y * w y ^ 2 -
       w y ^ 2 * Real.log (w y ^ 2) ∂μ) =
