@@ -521,7 +521,17 @@ theorem embeddedCellAttachingCompatibility_smoothEmbeddedClosedThreeCellWithColl
       (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.trans
         (a.trans CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.symm))
       d a :=
-  ⟨ballChartCellComplementHomeomorph d, fun _ => Subtype.ext rfl⟩
+  ⟨ballChartCellComplementHomeomorph d, fun b => by
+    have key : ∀ b' : CellBoundary 3,
+        ballChartCellComplementHomeomorph d
+          ((smoothEmbeddedClosedThreeCellWithCollarOfBallChart d).boundaryMap b') =
+        d.boundaryMap (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo b') :=
+      fun _ => Subtype.ext rfl
+    have h := key (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo.symm
+      (a (CellAttachment.cellBoundaryThreeHomeomorphSphereTwo b)))
+    rw [Homeomorph.apply_symm_apply] at h
+    rw [Homeomorph.trans_apply, Homeomorph.trans_apply]
+    exact h⟩
 
 theorem embeddedCellConnectedSum_homeomorph_connectedSumQuotient
     {M N : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
