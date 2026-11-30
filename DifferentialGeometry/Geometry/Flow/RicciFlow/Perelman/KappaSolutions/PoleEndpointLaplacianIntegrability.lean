@@ -413,7 +413,7 @@ theorem eventually_locallyIntegrableOn_poleEndpoint_redLength_chart_laplacian_rh
     apply (continuousOn_const.sub hlip.continuousOn).div
       (continuousOn_const.mul continuousOn_fst)
     intro p hp
-    exact mul_ne_zero (by norm_num) (ne_of_gt (lt_trans zero_lt_one (mem_Ioi.mp (hJpos hp.1))))
+    exact mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) (ne_of_gt (lt_trans zero_lt_one (mem_Ioi.mp (hJpos hp.1))))
   have hc : LocallyIntegrableOn c Ω (volume.prod μ) :=
     DifferentialGeometry.Analysis.locallyIntegrableOn_weak_log_coefficient
       hΩ hlip rho S qterm B hrho hS hqterm hB π (volume.prod μ)
