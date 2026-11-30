@@ -166,7 +166,7 @@ theorem fixed_deep_mem_modelWindow (A D : ℝ) (hD : 0 < D) :
     deepRegion A ⊆ modelWindow (D + 1) := by
   intro x hx
   have hd := (fixed_radii_bounds A).2.2.1.trans_le (min_le_left _ _)
-  exact hx.trans_lt (hd.trans (by linarith))
+  exact hx.trans_lt (hd.trans (by linarith : (1 : ℝ) < D + 1))
 
 theorem modelWindowMap_restrict {R S B : ℝ} (hB : 0 < B) (hRS : R ≤ S)
     (hfit : S ≤ transitionEnd + B) (x : modelWindow R) :
