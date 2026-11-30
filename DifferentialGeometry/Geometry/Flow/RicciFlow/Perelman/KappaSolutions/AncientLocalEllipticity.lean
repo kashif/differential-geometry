@@ -83,7 +83,7 @@ theorem exists_uniform_ancient_chart_ellipticity
   have hcont : ContinuousOn (fun q : (ℝ × E) × EuclideanSpace ℝ N => Q q.1 q.2)
       ((Icc a b ×ˢ K) ×ˢ univ) := by
     refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
-    exact (((hentry i j).comp continuous_fst.continuousOn (fun q hq => hq.1)).mul
+    exact (((hentry i j).comp continuous_fst.continuousOn (fun q hq => (Set.mem_prod.mp hq).1)).mul
       ((PiLp.continuous_apply (p := 2) (β := fun _ : N => ℝ) i).comp
         continuous_snd).continuousOn).mul
         ((PiLp.continuous_apply (p := 2) (β := fun _ : N => ℝ) j).comp
