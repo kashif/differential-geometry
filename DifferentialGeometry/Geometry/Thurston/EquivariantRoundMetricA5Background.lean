@@ -72,7 +72,7 @@ theorem flow_heat_subsolution_window_le
     contMDiff_const.mul (contMDiff_fst.sub contMDiff_const)
   have hsub : IsHeatPotSubsolutionOn (RealTimeInterval.closed t₁ t₂ h12) (flowG S)
       (fun _ _ => 0) w :=
-    { jointSmooth := (hu.mono (prod_mono (fun s hs =>
+    { jointSmooth := (hu.mono (prod_mono (fun s (hs : s ∈ Ioo t₁ t₂) =>
           (⟨ht₁.trans hs.1, hs.2.trans ht₂⟩ : s ∈ Ioo 0 T)) le_rfl)).sub hlin.contMDiffOn
       jointCont := (hu.continuousOn.mono (prod_mono (fun s hs => hIcc s hs) le_rfl)).sub
           hlin.continuous.continuousOn
