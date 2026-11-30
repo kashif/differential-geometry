@@ -30,9 +30,8 @@ theorem indicator_component_memLp
     (hg_memLp : MemLp g 2 (volume.restrict Ω)) :
     MemLp (fun x => if 0 < σ x then g x else 0) 2 (volume.restrict Ω) := by
   let h : ℝ × ℝ → ℝ := fun yz => if 0 < yz.1 then yz.2 else 0
-  have hh_meas : Measurable h := by
-    refine measurable_snd.piecewise ?_ measurable_const
-    exact measurableSet_lt measurable_const measurable_fst
+  have hh_meas : Measurable h :=
+    measurable_snd.ite (measurableSet_lt measurable_const measurable_fst) measurable_const
   have hpair_aemeas :
       AEMeasurable (fun x => (σ x, g x)) (volume.restrict Ω) :=
     hσ_aemeas.prodMk hg_memLp.aemeasurable

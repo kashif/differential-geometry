@@ -281,9 +281,8 @@ private theorem reg_comp_data
       exact ((((posReg_contDiff n).comp hf).fderiv_right
         (m := (⊤ : ℕ∞)) (by norm_cast)).clm_apply contDiff_const).continuous
         |>.aestronglyMeasurable.sub <| by
-          exact hdf_smooth.continuous.aestronglyMeasurable.piecewise
-            (measurableSet_lt continuous_const.measurable hf.continuous.measurable)
-            stronglyMeasurable_const.aestronglyMeasurable
+          exact (Measurable.ite (measurableSet_lt measurable_const hf.continuous.measurable)
+            hdf_smooth.continuous.measurable measurable_const).aestronglyMeasurable
     · intro n
       filter_upwards with x
       have hfdcomp :

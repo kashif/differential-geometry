@@ -332,7 +332,7 @@ private lemma ball_quarter_subset_threeQuarter_of_mem_halfBall
     ‖x‖ ≤ ‖x - x₀‖ + ‖x₀‖ := by simpa [sub_eq_add_neg, add_comm] using norm_add_le (x - x₀) x₀
     _ < 1 / 4 + 1 / 2 := by
           simpa [dist_eq_norm, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
-            add_lt_add_of_lt_of_le hx hx₀
+            add_lt_add_of_lt_of_le (show dist x x₀ < 1 / 4 from hx) hx₀
     _ = 3 / 4 := by ring
 
 omit [NeZero d] in

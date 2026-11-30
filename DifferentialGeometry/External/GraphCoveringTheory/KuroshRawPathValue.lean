@@ -38,8 +38,8 @@ theorem test_coverPathValue_rawTree {ι : Type v}
               rw [ih]
               have hloop := quotientEdgeLoop_tree_pos G H f he
               have hloop' :
-                  quotientEdgeLoop G H (coverBaseEdge G H f).2.2 = 𝟙 _ := by
-                change quotientEdgeLoop G H f = 𝟙 _
+                  quotientEdgeLoop G H (coverBaseEdge G H f).2.2 = 1 := by
+                change quotientEdgeLoop G H f = 1
                 exact hloop
               simp only [coverEdgeLetter]
               rw [hloop']
@@ -49,8 +49,8 @@ theorem test_coverPathValue_rawTree {ι : Type v}
               rw [ih]
               have hloop := quotientEdgeLoop_tree_neg G H f he
               have hloop' :
-                  quotientEdgeLoop G H (coverBaseEdge G H f).2.2 = 𝟙 _ := by
-                change quotientEdgeLoop G H f = 𝟙 _
+                  quotientEdgeLoop G H (coverBaseEdge G H f).2.2 = 1 := by
+                change quotientEdgeLoop G H f = 1
                 exact hloop
               simp only [coverEdgeLetter]
               rw [hloop']

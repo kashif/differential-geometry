@@ -28,12 +28,14 @@ def unitBallInnerShell : Set E := {x : E | (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ <
 omit [NeZero d] in
 lemma measurableSet_unitBallOuterShell : MeasurableSet (unitBallOuterShell (d := d)) := by
   unfold unitBallOuterShell
+  rw [Set.setOf_and]
   exact measurableSet_lt measurable_const measurable_norm
     |>.inter (measurableSet_lt measurable_norm measurable_const)
 
 omit [NeZero d] in
 lemma measurableSet_unitBallInnerShell : MeasurableSet (unitBallInnerShell (d := d)) := by
   unfold unitBallInnerShell
+  rw [Set.setOf_and]
   exact measurableSet_lt measurable_const measurable_norm
     |>.inter (measurableSet_lt measurable_norm measurable_const)
 
@@ -326,6 +328,7 @@ lemma norm_fderiv_inversion_le_one_of_mem_outerShell {x : E}
 omit [NeZero d] in
 lemma isOpen_unitBallOuterShell : IsOpen (unitBallOuterShell (d := d)) := by
   unfold unitBallOuterShell
+  rw [Set.setOf_and]
   exact isOpen_lt continuous_const continuous_norm |>.inter
     (isOpen_lt continuous_norm continuous_const)
 

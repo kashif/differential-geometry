@@ -28,11 +28,11 @@ private def radialExpansion (c : E) (r : ℝ) : C(unitInterval × ({c}ᶜ : Set 
     apply Continuous.smul
     · apply Continuous.add continuous_const
       apply Continuous.div
-      · fun_prop
-      · fun_prop
+      · exact (continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul continuous_const
+      · exact ((continuous_subtype_val.comp continuous_snd).sub continuous_const).norm
       · intro p
         exact norm_ne_zero_iff.mpr (sub_ne_zero.mpr p.2.property)
-    · fun_prop
+    · exact (continuous_subtype_val.comp continuous_snd).sub continuous_const
 
 private theorem radialExpansion_norm (c : E) (r : ℝ) (hr : 0 ≤ r)
     (t : unitInterval) (x : ({c}ᶜ : Set E)) :

@@ -264,7 +264,7 @@ private theorem closedRegion_subset_arrangementMesh_support :
   rw [P.arrangementMesh_support]
   exact P.closedRegion_subset_enclosingMesh_support
 
-private def arrangementTriangleCarrier (t : Finset P.arrangementMesh.Vertex) : Set Plane :=
+private noncomputable def arrangementTriangleCarrier (t : Finset P.arrangementMesh.Vertex) : Set Plane :=
   convexHull ℝ (P.arrangementMesh.position '' (t : Set _))
 
 private theorem convex_arrangementTriangleCarrier (t : Finset P.arrangementMesh.Vertex) :

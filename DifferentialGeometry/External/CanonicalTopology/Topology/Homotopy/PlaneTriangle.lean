@@ -43,9 +43,12 @@ theorem isBounded_planeTriangle : Bornology.IsBounded planeTriangle := by
 /-- Its interior contains the original barycenter. -/
 theorem planeTriangle_interior_nonempty : (interior planeTriangle).Nonempty := by
   let U : Set ℂ := {z | 0 < z.re ∧ 0 < z.im ∧ z.re + z.im < 1}
-  have hU : IsOpen U := (isOpen_lt continuous_const Complex.continuous_re).inter
-    ((isOpen_lt continuous_const Complex.continuous_im).inter
-      (isOpen_lt (Complex.continuous_re.add Complex.continuous_im) continuous_const))
+  have hU : IsOpen U := by
+    change IsOpen {z : ℂ | 0 < z.re ∧ 0 < z.im ∧ z.re + z.im < 1}
+    rw [Set.ofPred_and, Set.ofPred_and]
+    exact (isOpen_lt continuous_const Complex.continuous_re).inter
+      ((isOpen_lt continuous_const Complex.continuous_im).inter
+        (isOpen_lt (Complex.continuous_re.add Complex.continuous_im) continuous_const))
   have hsub : U ⊆ planeTriangle := fun _ h => ⟨h.1.le, h.2.1.le, h.2.2.le⟩
   let z : ℂ := ⟨1 / 3, 1 / 3⟩
   have hz : z ∈ U := by norm_num [U, z]

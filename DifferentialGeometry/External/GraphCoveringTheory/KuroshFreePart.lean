@@ -1101,7 +1101,7 @@ theorem testRawOrbitFreeGroupoidFunctor_map_path {ι : Type v}
 theorem testRawFreeGroupoid_end_subsingleton_at {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)]
     (x : Quiver.FreeGroupoid (RawBassSerreVertex G)) :
-    Subsingleton (End x) := by
+    Subsingleton (x ⟶ x) := by
   letI : Quiver.RootedConnected
       (show Quiver.Symmetrify (RawBassSerreVertex G) from
         RawBassSerreVertex.central 1) :=
@@ -1120,7 +1120,6 @@ theorem testRawFreeGroupoid_end_subsingleton_at {ι : Type v}
     exact @Subsingleton.elim _ (testRawFreeGroupoid_end_subsingleton G) _ _
   have hcancel := congrArg
     (fun z => Groupoid.inv p ≫ z ≫ p) hroot
-  unfold CategoryTheory.End at f g ⊢
   simpa [Category.assoc] using hcancel
 
 theorem test_homOfEq_id {C : Type*} [Category C]
@@ -1196,7 +1195,8 @@ theorem testQuotientFreePathHom_eq_one_of_value_one {ι : Type v}
         ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
           ((1 : H).1 • rawTreeRepresentative G H
             (rawBassSerreOrbitRoot G H)))) :=
-      testRawFreeGroupoid_end_subsingleton_at G _
+      ⟨fun a b => CategoryTheory.End.ext
+        (@Subsingleton.elim _ (testRawFreeGroupoid_end_subsingleton_at G _) _ _)⟩
     exact @Subsingleton.elim _
       (testRawFreeGroupoid_end_subsingleton_at G
         ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
@@ -1500,27 +1500,22 @@ theorem testKuroshFreePartHom_kernel
   obtain ⟨p, hp⟩ :=
     (CategoryTheory.Quotient.full_functor
       (@Quiver.FreeGroupoid.redStep
-        (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map_surjective x
+        (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map_surjective x.asHom
   have hvalue : quotientRawPathValue G H p = 1 := by
     have hq : quotientPathValue G H
         ((CategoryTheory.Quotient.functor
           (@Quiver.FreeGroupoid.redStep
             (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map p) = 1 := by
-      rw [← kuroshFreePartHom_apply G H]
-      rw [hp]
+      rw [hp, ← kuroshFreePartHom_apply G H]
       exact hx
     rw [testQuotientRawPathValue_testFreePathHom G H p,
       testOrbitFreePathHom_eq_quotient_map G H p]
     exact hq
   have hpath : testFreePathHom p = 𝟙 _ :=
     testQuotientFreePathHom_eq_one_of_value_one G H (p := p) hvalue
-  calc
-    x = (CategoryTheory.Quotient.functor
-      (@Quiver.FreeGroupoid.redStep
-        (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map p := hp.symm
-    _ = 𝟙 _ := by
-      rw [← testOrbitFreePathHom_eq_quotient_map G H p]
-      exact hpath
+  apply CategoryTheory.End.ext
+  rw [← hp, ← testOrbitFreePathHom_eq_quotient_map G H p]
+  exact hpath
 
 theorem testKuroshFreePartHom_injective
     {ι : Type v} (G : ι → Type u) [∀ i, Group (G i)]

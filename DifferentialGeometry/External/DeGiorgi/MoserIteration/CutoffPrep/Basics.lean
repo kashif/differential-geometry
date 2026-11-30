@@ -268,7 +268,7 @@ theorem sobolev_prepare_on_ball
   have hgrad_restrict :
       eLpNorm (fun x => ‖hwv_univ.weakGrad x‖) 2 volume =
         eLpNorm (fun x => ‖hwv_real.weakGrad x‖) 2 μ := by
-    rw [hgrad_ext, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas]
+    rw [hgrad_ext, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet]
   have hv_support_fun : Function.support v ⊆ Ω := by
     intro x hx
     exact hv_support (subset_tsupport _ hx)

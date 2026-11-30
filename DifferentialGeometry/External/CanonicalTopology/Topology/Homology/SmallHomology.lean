@@ -48,7 +48,6 @@ theorem integralSingularSmallInclusion_quasiIsoAt_zero (U : ι → Set X)
       Subtype.ext d.property⟩, 0, ?_⟩
     change (integralSingularChains X).d 1 0 0 = d.val - d.val
     rw [map_zero, sub_self]
-    rfl
 
 /-- The actual inclusion of original small chains for any open cover is
 a quasi-isomorphism of the original integral singular chain complexes. -/

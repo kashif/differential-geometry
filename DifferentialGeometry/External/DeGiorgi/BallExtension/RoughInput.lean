@@ -418,7 +418,7 @@ theorem zeroExtend_memW01p_p
         · have hφx : φ n x = 0 := zero_outside_of_tsupport_subset (Ω := Ω) (hφ_sub n) hx
           simp [hx, hφx]
       rw [hFn, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-        (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas]
+        (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet]
     rw [Measure.restrict_univ, hEq]
     simpa using hφ_fun
   · intro i
@@ -445,7 +445,7 @@ theorem zeroExtend_memW01p_p
               (hsub := hφ_sub n) hx i
           simp [hwExt, zeroExtendMemW1pWitnessP, hx, hdx]
       rw [hFn, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-        (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas]
+        (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet]
     rw [Measure.restrict_univ, hEq]
     simpa using hφ_grad i
 

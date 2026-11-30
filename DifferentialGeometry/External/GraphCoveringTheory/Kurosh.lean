@@ -1747,9 +1747,9 @@ noncomputable def quotientEdgeLoop {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     {a b : RawBassSerreOrbitVertex G H} (e : a ⟶ b) :
     KuroshFreePart G H :=
-  quotientTreePathHom G H a ≫
+  ⟨quotientTreePathHom G H a ≫
     (Quiver.FreeGroupoid.of (RawBassSerreOrbitVertex G H)).map e ≫
-      Groupoid.inv (quotientTreePathHom G H b)
+      Groupoid.inv (quotientTreePathHom G H b)⟩
 
 noncomputable def quotientPathValue {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
@@ -1847,12 +1847,12 @@ theorem quotientGraphFunctor_map_pos {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     {a b : RawBassSerreOrbitVertex G H} (e : a ⟶ b) :
     (SingleObj.toEnd H).symm
-        ((Quiver.FreeGroupoid.lift (quotientGraphLabelPrefunctor G H)).map
-          ((Quiver.FreeGroupoid.of (RawBassSerreOrbitVertex G H)).map e)) =
+        ⟨(Quiver.FreeGroupoid.lift (quotientGraphLabelPrefunctor G H)).map
+          ((Quiver.FreeGroupoid.of (RawBassSerreOrbitVertex G H)).map e)⟩ =
       quotientEdgeLabel G H e := by
   have hs := Prefunctor.congr_hom
     (Quiver.FreeGroupoid.lift_spec (quotientGraphLabelPrefunctor G H)) e
-  exact congrArg (fun z => (SingleObj.toEnd H).symm z) hs
+  exact congrArg (fun z => (SingleObj.toEnd H).symm ⟨z⟩) hs
 
 theorem rawBassSerreOrbitTree_root_eq {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G)) :
@@ -2042,7 +2042,7 @@ theorem quotientTreePathValue_one {ι : Type v}
 theorem kuroshFreePartHom_apply {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     (x : KuroshFreePart G H) :
-    kuroshFreePartHom G H x = quotientPathValue G H x := by
+    kuroshFreePartHom G H x = quotientPathValue G H x.asHom := by
   rfl
 
 theorem kuroshFreePartHom_quotientEdgeLoop {ι : Type v}
@@ -2050,8 +2050,9 @@ theorem kuroshFreePartHom_quotientEdgeLoop {ι : Type v}
     {a b : RawBassSerreOrbitVertex G H} (e : a ⟶ b) :
     kuroshFreePartHom G H (quotientEdgeLoop G H e) =
       quotientEdgeLabel G H e := by
-  rw [kuroshFreePartHom_apply, quotientEdgeLoop,
-    quotientPathValue_comp, quotientPathValue_comp,
+  rw [kuroshFreePartHom_apply, quotientEdgeLoop]
+  dsimp only
+  rw [quotientPathValue_comp, quotientPathValue_comp,
     quotientPathValue_inv, quotientTreePathValue_one,
     quotientTreePathValue_one, quotientPathValue_of]
   simp
@@ -2060,7 +2061,7 @@ theorem quotientEdgeLoop_tree_pos {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     {a b : RawBassSerreOrbitVertex G H} (e : a ⟶ b)
     (he : Quiver.Hom.toPos e ∈ rawBassSerreOrbitTree G H a b) :
-    quotientEdgeLoop G H e = 𝟙 _ := by
+    quotientEdgeLoop G H e = 1 := by
   let te : @Quiver.Hom (RawBassSerreOrbitVertex G H)
       (rawTreeQuiver G H) a b := ⟨Quiver.Hom.toPos e, he⟩
   letI : Unique (@Quiver.Path (RawBassSerreOrbitVertex G H)
@@ -2074,8 +2075,11 @@ theorem quotientEdgeLoop_tree_pos {ι : Type v}
         (rawTreeQuiver G H) (rawBassSerreOrbitRoot G H) a b
         (rawTreePathAtRoot G H a) te := by
     exact Subsingleton.elim _ _
-  rw [quotientEdgeLoop,
-    quotientTreePathHom_eq_rawTreePathAtRoot G H a,
+  apply CategoryTheory.End.ext
+  change (quotientEdgeLoop G H e).asHom = 𝟙 _
+  rw [quotientEdgeLoop]
+  dsimp only
+  rw [quotientTreePathHom_eq_rawTreePathAtRoot G H a,
     quotientTreePathHom_eq_rawTreePathAtRoot G H b, hp,
     rawTreePathMap_cons_raw]
   have hpath := @freeGroupoidPathHom_cons
@@ -2091,7 +2095,7 @@ theorem quotientEdgeLoop_tree_neg {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)] (H : Subgroup (FreeProduct G))
     {a b : RawBassSerreOrbitVertex G H} (e : a ⟶ b)
     (he : Quiver.Hom.toNeg e ∈ rawBassSerreOrbitTree G H b a) :
-    quotientEdgeLoop G H e = 𝟙 _ := by
+    quotientEdgeLoop G H e = 1 := by
   let te : @Quiver.Hom (RawBassSerreOrbitVertex G H)
       (rawTreeQuiver G H) b a := ⟨Quiver.Hom.toNeg e, he⟩
   letI : Unique (@Quiver.Path (RawBassSerreOrbitVertex G H)
@@ -2105,8 +2109,11 @@ theorem quotientEdgeLoop_tree_neg {ι : Type v}
         (rawTreeQuiver G H) (rawBassSerreOrbitRoot G H) b a
         (rawTreePathAtRoot G H b) te := by
     exact Subsingleton.elim _ _
-  rw [quotientEdgeLoop,
-    quotientTreePathHom_eq_rawTreePathAtRoot G H a,
+  apply CategoryTheory.End.ext
+  change (quotientEdgeLoop G H e).asHom = 𝟙 _
+  rw [quotientEdgeLoop]
+  dsimp only
+  rw [quotientTreePathHom_eq_rawTreePathAtRoot G H a,
     quotientTreePathHom_eq_rawTreePathAtRoot G H b, hp,
     rawTreePathMap_cons_raw]
   have hpath := @freeGroupoidPathHom_cons

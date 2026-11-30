@@ -848,7 +848,8 @@ theorem testBassPathHom_eq_tree {ι : Type v} (G : ι → Type u)
 
 theorem testBassFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] :
-    Subsingleton (End ((Quiver.FreeGroupoid.of (BassSerreVertex G)).obj
+    Subsingleton (((Quiver.FreeGroupoid.of (BassSerreVertex G)).obj
+      (BassSerreVertex.central Word.empty)) ⟶ ((Quiver.FreeGroupoid.of (BassSerreVertex G)).obj
       (BassSerreVertex.central Word.empty))) := by
   constructor
   intro f g
@@ -937,7 +938,7 @@ theorem testFreeGroupoid_isConnected_of_rootedConnected {V : Type u}
 theorem testBassFreeGroupoid_end_subsingleton_at {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)]
     (x : Quiver.FreeGroupoid (BassSerreVertex G)) :
-    Subsingleton (End x) := by
+    Subsingleton (x ⟶ x) := by
   letI : Quiver.RootedConnected
       (show Quiver.Symmetrify (BassSerreVertex G) from
         BassSerreVertex.central Word.empty) :=
@@ -956,15 +957,13 @@ theorem testBassFreeGroupoid_end_subsingleton_at {ι : Type v}
     exact @Subsingleton.elim _ (testBassFreeGroupoid_end_subsingleton G) _ _
   have hcancel := congrArg
     (fun z => Groupoid.inv p ≫ z ≫ p) hroot
-  unfold CategoryTheory.End at f g ⊢
   simpa [Category.assoc] using hcancel
 
 theorem testFunctor_map_injective_of_eq_id {C : Type u} [Category C]
     (F : C ⥤ C) (hF : F = CategoryTheory.Functor.id C) (x : C) :
-    Function.Injective (fun f : End x => F.map f) := by
+    Function.Injective (fun f : x ⟶ x => F.map f) := by
   intro f g h
   rw [hF] at h
-  unfold CategoryTheory.End at f g ⊢
   simpa only [CategoryTheory.Functor.id_obj, CategoryTheory.Functor.id_map] using h
 
 theorem testBass_factorCoset_append {ι : Type v} (G : ι → Type u)
@@ -1587,7 +1586,8 @@ theorem testRawBassRawFunctor_eq_id {ι : Type v} (G : ι → Type u)
 
 theorem testRawFreeGroupoid_end_subsingleton {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] :
-    Subsingleton (End ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
+    Subsingleton (((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
+      (RawBassSerreVertex.central 1)) ⟶ ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
       (RawBassSerreVertex.central 1))) := by
   constructor
   intro f g

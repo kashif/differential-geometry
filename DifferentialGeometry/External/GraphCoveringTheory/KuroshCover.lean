@@ -503,8 +503,8 @@ noncomputable def coverPathFreeLoop {ι : Type v} (G : ι → Type u)
         (rawBassSerreOrbitQuiver.inst G H))
       (rawBassSerreOrbitRoot G H) a) :
     KuroshFreePart G H :=
-  coverFreeGroupoidPathHom G H p ≫
-    Groupoid.inv (quotientTreePathHom G H a)
+  ⟨coverFreeGroupoidPathHom G H p ≫
+    Groupoid.inv (quotientTreePathHom G H a)⟩
 
 theorem coverQuotientTreePathHom_root {ι : Type v} (G : ι → Type u)
     [∀ i, Group (G i)] (H : Subgroup (FreeProduct G)) :
@@ -557,7 +557,8 @@ theorem coverPathValue_formula {ι : Type v} (G : ι → Type u)
         unfold coverPathFreeLoop
         rw [coverFreeGroupoidPathHom_cons]
         simp only [Sum.rec]
-        rw [quotientEdgeLoop, CategoryTheory.End.mul_def]
+        apply CategoryTheory.End.ext
+        rw [quotientEdgeLoop, CategoryTheory.End.mul_asHom]
         change
           (coverFreeGroupoidPathHom G H p ≫
               (Quiver.FreeGroupoid.of
@@ -580,7 +581,8 @@ theorem coverPathValue_formula {ι : Type v} (G : ι → Type u)
             (quotientEdgeLoop G H f)⁻¹ * coverPathFreeLoop G H p := by
         unfold coverPathFreeLoop
         rw [coverFreeGroupoidPathHom_cons]
-        rw [quotientEdgeLoop, CategoryTheory.End.mul_def]
+        apply CategoryTheory.End.ext
+        rw [quotientEdgeLoop, CategoryTheory.End.mul_asHom]
         change
           (coverFreeGroupoidPathHom G H p ≫
               Groupoid.inv

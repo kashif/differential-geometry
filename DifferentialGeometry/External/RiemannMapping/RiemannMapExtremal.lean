@@ -144,7 +144,7 @@ theorem exists_bijOn_unitBall_map_eq_zero {U : Set ℂ} (hUo : IsOpen U) (hUc : 
       norm_num [← this, hfx₀] at hz
     · exact eqOn_const_or_injOn_of_tendstoLocallyUniformlyOn hUo
         hUc.isPathConnected.isConnected.isPreconnected
-        (eventually_mem_nhdsWithin.mono fun g hg ↦ hg.2.1)
+        (eventually_mem_nhdsWithin.mono fun g (hg : g ∈ s) ↦ hg.2.1)
         (eventually_mem_nhdsWithin.mono hsd)
         htendsto
   have hcont : ContinuousOn (fun f ↦ ‖deriv (F f) x₀‖) (closure s) := by

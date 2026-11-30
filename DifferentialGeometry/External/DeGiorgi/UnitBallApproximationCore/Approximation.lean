@@ -222,7 +222,7 @@ private theorem exists_unitBallDilate_close_of_memLp
   have hf0 : MemLp f0 q volume := by
     exact
       (MeasureTheory.memLp_indicator_iff_restrict
-        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball).2 hf
+        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball.nullMeasurableSet).2 hf
   obtain ⟨g, hg_cont, hg_supp, hfg⟩ :=
     Lp_approx_by_continuous_compactly_supported
       (p := q) hq_ge_one hq_ne_top hf0 (δ := ENNReal.ofReal δr)
@@ -246,7 +246,7 @@ private theorem exists_unitBallDilate_close_of_memLp
   have ha0_aesm : AEStronglyMeasurable a0 μB := by
     dsimp [a0, DeGiorgi.unitBallDilate]
     have hqmp :
-        MeasureTheory.Measure.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
+        MeasureTheory.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
       exact
         (MeasureTheory.Measure.quasiMeasurePreserving_smul (μ := volume) (r := lam⁻¹)
           (inv_ne_zero (ne_of_gt hlam_pos))).mono_left
@@ -508,7 +508,7 @@ private theorem exists_delta_unitBallDilate_close_of_memLp
   have hf0 : MemLp f0 q volume := by
     exact
       (MeasureTheory.memLp_indicator_iff_restrict
-        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball).2 hf
+        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball.nullMeasurableSet).2 hf
   obtain ⟨g, hg_cont, hg_supp, hfg⟩ :=
     Lp_approx_by_continuous_compactly_supported
       (p := q) hq_ge_one hq_ne_top hf0 (δ := ENNReal.ofReal δr)
@@ -552,7 +552,7 @@ private theorem exists_delta_unitBallDilate_close_of_memLp
   have ha0_aesm : AEStronglyMeasurable a0 μB := by
     dsimp [a0, DeGiorgi.unitBallDilate]
     have hqmp :
-        MeasureTheory.Measure.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
+        MeasureTheory.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
       exact
         (MeasureTheory.Measure.quasiMeasurePreserving_smul (μ := volume) (r := lam⁻¹)
           (inv_ne_zero (ne_of_gt hlam_pos))).mono_left
@@ -790,7 +790,7 @@ private theorem exists_delta_unitBallDilate_scaled_close_of_memLp
   have hf0 : MemLp f0 q volume := by
     exact
       (MeasureTheory.memLp_indicator_iff_restrict
-        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball).2 hf
+        (μ := volume) (s := B) (f := f) (p := q) measurableSet_ball.nullMeasurableSet).2 hf
   have hEqAe :
       (fun x => DeGiorgi.unitBallDilate (d := d) lam f x) =ᵐ[μB]
         (fun x => DeGiorgi.unitBallDilate (d := d) lam f0 x) := by
@@ -803,7 +803,7 @@ private theorem exists_delta_unitBallDilate_scaled_close_of_memLp
     exact hf0_dil.symm
   have hdil_aesm : AEStronglyMeasurable (fun x => DeGiorgi.unitBallDilate (d := d) lam f x) μB := by
     have hqmp :
-        MeasureTheory.Measure.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
+        MeasureTheory.QuasiMeasurePreserving (fun x : E => lam⁻¹ • x) μB volume := by
       exact
         (MeasureTheory.Measure.quasiMeasurePreserving_smul (μ := volume) (r := lam⁻¹)
           (inv_ne_zero (ne_of_gt hlam_pos))).mono_left

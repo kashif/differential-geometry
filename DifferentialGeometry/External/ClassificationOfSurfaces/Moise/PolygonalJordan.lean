@@ -2190,8 +2190,8 @@ theorem isPathConnected_iUnion_of_reflTransGen {X ι : Type*} [TopologicalSpace 
         refine ⟨insert k p, Set.mem_insert_of_mem k hip, Set.mem_insert k p, ?_⟩
         rw [Set.biUnion_insert]
         refine (hs k).union hp ?_
-        exact hjk.mono fun x hx =>
-          ⟨hx.2, Set.mem_iUnion₂.mpr ⟨j, hjp, hx.1⟩⟩
+        exact hjk.mono (fun (x : _) (hx : x ∈ s j ∩ s k) =>
+          ⟨hx.2, Set.mem_iUnion₂.mpr ⟨j, hjp, hx.1⟩⟩)
   rw [isPathConnected_iff]
   constructor
   · exact Nonempty.elim ‹Nonempty ι› fun i =>

@@ -88,7 +88,7 @@ private theorem tendsto_eLpNorm_smoothUnitBallExtensionApprox_sub_unitBallExtens
     unfold H K
     rw [MeasureTheory.memLp_indicator_iff_restrict (μ := volume)
       (s := Metric.closedBall (0 : E) (9 / 4 : ℝ))
-      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet]
+      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
     let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : E) (9 / 4 : ℝ))) := by
       refine ⟨by simpa using (measure_closedBall_lt_top (x := (0 : E)) (r := (9 / 4 : ℝ)))⟩
     simpa using (memLp_const C : MemLp (fun _ : E => C) (ENNReal.ofReal p)
@@ -743,7 +743,7 @@ private theorem tendsto_eLpNorm_fderiv_smoothUnitBallExtensionApprox_sub_exactGr
     unfold H K
     rw [MeasureTheory.memLp_indicator_iff_restrict (μ := volume)
       (s := Metric.closedBall (0 : E) (9 / 4 : ℝ))
-      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet]
+      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
     let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : E) (9 / 4 : ℝ))) := by
       refine ⟨by simpa using measure_closedBall_lt_top (x := (0 : E)) (r := (9 / 4 : ℝ))⟩
     simpa using (memLp_const C : MemLp (fun _ : E => C) (ENNReal.ofReal p)
@@ -888,7 +888,7 @@ private theorem memLp_smoothUnitBallExtensionApprox_sub_unitBallExtension
     unfold H K
     rw [MeasureTheory.memLp_indicator_iff_restrict (μ := volume)
       (s := Metric.closedBall (0 : E) (9 / 4 : ℝ))
-      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet]
+      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
     let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : E) (9 / 4 : ℝ))) := by
       refine ⟨by
         simpa using (measure_closedBall_lt_top (x := (0 : E)) (r := (9 / 4 : ℝ)))⟩
@@ -969,7 +969,7 @@ private theorem memLp_fderiv_smoothUnitBallExtensionApprox_sub_exactGradApply
     unfold H K
     rw [MeasureTheory.memLp_indicator_iff_restrict (μ := volume)
       (s := Metric.closedBall (0 : E) (9 / 4 : ℝ))
-      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet]
+      (p := ENNReal.ofReal p) Metric.isClosed_closedBall.measurableSet.nullMeasurableSet]
     let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : E) (9 / 4 : ℝ))) := by
       refine ⟨by
         simpa using (measure_closedBall_lt_top (x := (0 : E)) (r := (9 / 4 : ℝ)))⟩

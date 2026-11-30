@@ -131,7 +131,7 @@ theorem crossover_estimate
             = (volume.real B)⁻¹ * ∫ x in B, |u x| ^ (-c) ∂volume := by
                 rw [MeasureTheory.setAverage_eq, smul_eq_mul]
         _ = (volume.real B)⁻¹ * (Real.exp (c * v_avg) * ∫ x in B, w_inv x ∂volume) := by
-              congr 1
+              apply congrArg (HMul.hMul _)
               calc
                 ∫ x in B, |u x| ^ (-c) ∂volume
                     = ∫ x in B, Real.exp (c * v_avg) * w_inv x ∂volume := by

@@ -28,13 +28,13 @@ theorem test_coverFreeFactorLoopPath {ι : Type v}
   let z : KuroshFreePart G H := x⁻¹
   obtain ⟨q, hq⟩ := test_coverFreePath_exists G H
     (a := rawBassSerreOrbitRoot G H)
-    (b := rawBassSerreOrbitRoot G H) z
+    (b := rawBassSerreOrbitRoot G H) z.asHom
   have hloop : coverPathFreeLoop G H q = x⁻¹ := by
     unfold coverPathFreeLoop
     rw [coverQuotientTreePathHom_root]
     simp only [Groupoid.inv_eq_inv]
     simp
-    exact hq
+    exact CategoryTheory.End.ext hq
   have hvalue : coverPathValue G H q =
       treeKuroshFreeInclusion G H x := by
     calc

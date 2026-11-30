@@ -788,7 +788,7 @@ noncomputable def MemW1pWitness.posPartOfAux
             (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i))
             2 μ ≤ _
           exact eLpNorm_indicator_le _
-            (isOpen_lt continuous_const (hψ_smooth n).continuous).measurableSet
+            (isOpen_lt continuous_const (hψ_smooth n).continuous).measurableSet.nullMeasurableSet
         have hnonneg :
             ∀ n,
               0 ≤ eLpNorm

@@ -260,7 +260,7 @@ theorem mem_openWindow_of_supDist_lt (hC : IsCompact C) (hCne : C.Nonempty)
   -- and `x` is within `d/8` of `b`.
   have hxb : Plane.supDist x b < d / 8 := by rwa [Plane.supDist_comm x b]
   have hdpos : 0 < d := by linarith [Plane.supDist_nonneg b x]
-  exact lt_trans hxb (by linarith)
+  exact lt_trans hxb (by linarith : d / 8 < windowRadius C ε b)
 
 /-! ### The two sequences the recursion fixes
 

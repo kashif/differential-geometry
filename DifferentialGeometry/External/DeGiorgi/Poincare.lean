@@ -852,7 +852,7 @@ theorem riesz_kernel_L1_bound
     intro y hy
     rw [Metric.mem_ball] at hy ⊢
     calc dist y x ≤ dist y 0 + dist 0 x := dist_triangle y 0 x
-      _ < R + R := by rw [dist_comm] at hx_dist; linarith [Metric.mem_ball.mp hy]
+      _ < R + R := by rw [dist_comm] at hx_dist; linarith [hy]
       _ = 2 * R := by ring
   calc ∫ y in Metric.ball (0 : E) R, ‖x - y‖ ^ (1 - (d : ℝ)) ∂volume
       ≤ ∫ z in Metric.ball (0 : E) (2 * R), ‖z‖ ^ (1 - (d : ℝ)) ∂volume := by
@@ -878,7 +878,7 @@ theorem riesz_kernel_L1_bound
             ≤ ∫ y in Metric.ball x (2 * R), ‖x - y‖ ^ (1 - (d : ℝ)) ∂volume := by
               apply setIntegral_mono_set hinteg
               · exact ae_of_all _ (fun y => Real.rpow_nonneg (norm_nonneg _) _)
-              · exact hBsub.eventuallyLE
+              · exact Filter.Eventually.of_forall hBsub
           _ = ∫ z in Metric.ball (0 : E) (2 * R), ‖z‖ ^ (1 - (d : ℝ)) ∂volume := htrans
     _ = ↑d * (volume (Metric.ball (0 : E) 1)).toReal * (2 * R) := by
         exact integral_norm_rpow_neg_ball (by linarith)
@@ -959,7 +959,7 @@ theorem representation_formula_smooth
     rw [Metric.mem_ball] at hy ⊢
     have hx_dist : dist x 0 < R := Metric.mem_ball.mp hx
     calc dist y x ≤ dist y 0 + dist 0 x := dist_triangle y 0 x
-      _ < R + R := by rw [dist_comm] at hx_dist; linarith [Metric.mem_ball.mp hy]
+      _ < R + R := by rw [dist_comm] at hx_dist; linarith [hy]
       _ = 2 * R := by ring
   have hk_big : IntegrableOn (fun y : E => ‖y - x‖ ^ (1 - (d : ℝ)))
       (Metric.ball x (2 * R)) volume := by
@@ -1098,7 +1098,7 @@ theorem representation_formula_smooth
             (integrableOn_radial_indicator_fderiv (d := d) hR hu x ω)
           · filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
             by_cases ht_ball : x + t • (ω : E) ∈ B <;> simp [B, ht_ball]
-          · exact hsubset_s.eventuallyLE
+          · exact Filter.Eventually.of_forall hsubset_s
         have hk_nonneg : 0 ≤ s ^ (d - 1 : ℕ) := pow_nonneg hs_pos.le _
         have hseg' : ‖u x - u (x + s • (ω : E))‖ ≤ Cω := by
           exact hseg.trans (by rw [hrad_eq]; exact hmono)

@@ -773,7 +773,7 @@ theorem exists_two_geometrically_free_triangles_of_jordan_support
       M.IsGeometricallyFreeTriangle T ∧ M.IsGeometricallyFreeTriangle U := by
   classical
   induction hcardM : M.triangles.card using Nat.strong_induction_on generalizing M C with
-  | h n ih =>
+  | ind n ih =>
     have hfrontier : IsJordanCurve (frontier M.toPlaneComplex.support) := by
       rw [hsupport, frontier_closure_inside_eq_curve (jordan_curve_theorem hC)]
       exact hC

@@ -18,11 +18,6 @@ namespace DeGiorgi
 
 variable {d : ℕ} [NeZero d]
 
-private theorem real_continuousENorm_eq :
-    (SeminormedAddGroup.toContinuousENorm : ContinuousENorm ℝ) =
-      (NormedAddCommGroup.toENormedAddCommMonoid.toContinuousENorm : ContinuousENorm ℝ) := by
-  congr
-
 local notation "E" => AmbientSpace d
 local notation "μhalf" => (volume.restrict (Metric.ball (0 : E) (1 / 2 : ℝ)))
 
@@ -31,8 +26,7 @@ private theorem integrable_half_mul_add_two_mul
     {μ : Measure α} {f g : α → ℝ} (Λ : ℝ)
     (hf : Integrable f μ) (hg : Integrable g μ) :
     Integrable (fun x => (1 / 2 : ℝ) * g x + 2 * Λ * f x) μ := by
-  rw [real_continuousENorm_eq]
-  convert (hg.const_mul (1 / 2 : ℝ)).add (hf.const_mul (2 * Λ)) using 1
+  exact (hg.const_mul (1 / 2 : ℝ)).fun_add (hf.const_mul (2 * Λ))
 
 private theorem integrable_of_ae_nonneg_le
     {α : Type*} [MeasurableSpace α]

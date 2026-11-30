@@ -854,6 +854,8 @@ theorem john_nirenberg_from_base
     exact hx.1
   have hF_meas : ∀ s, MeasurableSet (F s) := by
     intro s
+    dsimp only [F]
+    rw [Set.ofPred_and]
     refine hB_meas.inter ?_
     exact measurableSet_lt measurable_const ((hu_meas.sub_const avg).norm)
   have hF_anti : ∀ s₁ s₂, s₁ ≤ s₂ → F s₂ ⊆ F s₁ := by

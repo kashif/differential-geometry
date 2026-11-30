@@ -25,19 +25,19 @@ theorem planeTriangle_mem_frontier_iff (z : ℂ) :
     rcases he with hr | hi0 | hsum
     · have ho : IsOpenMap Complex.re := Complex.reLm.isOpenMap_of_finiteDimensional
         (fun r => ⟨(r : ℂ), by simp⟩)
-      have hm : z ∈ interior (Complex.re ⁻¹' Ici 0) := interior_mono (fun _ h => h.1) hi
+      have hm : z ∈ interior (Complex.re ⁻¹' Ici 0) := interior_mono (fun _ (h : _ ∈ planeTriangle) => h.1) hi
       have hc := ho.interior_preimage_subset_preimage_interior hm
       simp only [mem_preimage, interior_Ici, mem_Ioi, hr, lt_self_iff_false] at hc
     · have ho : IsOpenMap Complex.im := Complex.imLm.isOpenMap_of_finiteDimensional
         (fun r => ⟨(r : ℂ) * Complex.I, by simp⟩)
-      have hm : z ∈ interior (Complex.im ⁻¹' Ici 0) := interior_mono (fun _ h => h.2.1) hi
+      have hm : z ∈ interior (Complex.im ⁻¹' Ici 0) := interior_mono (fun _ (h : _ ∈ planeTriangle) => h.2.1) hi
       have hc := ho.interior_preimage_subset_preimage_interior hm
       simp only [mem_preimage, interior_Ici, mem_Ioi, hi0, lt_self_iff_false] at hc
     · have ho : IsOpenMap (fun z : ℂ => z.re + z.im) :=
         (Complex.reLm + Complex.imLm).isOpenMap_of_finiteDimensional
           (fun r => ⟨(r : ℂ), by simp⟩)
       have hm : z ∈ interior ((fun z : ℂ => z.re + z.im) ⁻¹' Iic 1) :=
-        interior_mono (fun _ h => h.2.2) hi
+        interior_mono (fun _ (h : _ ∈ planeTriangle) => h.2.2) hi
       have hc := ho.interior_preimage_subset_preimage_interior hm
       simp only [mem_preimage, interior_Iic, mem_Iio, hsum, lt_self_iff_false] at hc
 
