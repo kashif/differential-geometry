@@ -151,7 +151,9 @@ theorem fderiv_fderiv_inner_fst_chart_apply_self_of_unit
     simp only [hf, h1, κ.left_inv hsrc]
     exact hs
   have hK3 := DifferentialGeometry.Analysis.fderiv_fderiv_apply_self_eq_of_comp_affine
-    (Γ := MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y)) hfC2 hc hv haff
+    (Γ := MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y))
+    (c := fun s => (Z s).1) (v := fun s => (Z s).2) (t₀ := 0) (a := a) (b := b)
+    hfC2 hc hv haff
   rw [hZ0] at hK3
   exact hK3
 
