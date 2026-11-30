@@ -69,7 +69,7 @@ theorem interior_argmax_infDist_frontier_eq_empty [NeZero (Module.finrank ℝ E)
   intro x hx
   have hxA : x ∈ {x ∈ C | ∀ y ∈ C, infDist y (frontier C) ≤ infDist x (frontier C)} :=
     interior_subset hx
-  have hxC : x ∈ interior C := interior_mono (fun y hy => hy.1) hx
+  have hxC : x ∈ interior C := interior_mono (fun y (hy : y ∈ {x ∈ C | ∀ y ∈ C, infDist y (frontier C) ≤ infDist x (frontier C)}) => hy.1) hx
   have hl : 0 < infDist x (frontier C) :=
     (isClosed_frontier.notMem_iff_infDist_pos hB).1 (fun hf => hf.2 hxC)
   obtain ⟨u, hu, hfoot⟩ := exists_unit_foot_frontier g hr hnorm hB x
