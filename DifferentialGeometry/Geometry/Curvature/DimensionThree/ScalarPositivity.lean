@@ -45,7 +45,8 @@ theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
   obtain ⟨u, hu⟩ := e.surjective a
   have hpos := traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
     A hA ι.toContinuousLinearMap
-  have hp := curvatureOperatorPairingAt_pullback_musical hdim g x A ι hmetric u u
+  have hp := curvatureOperatorPairingAt_pullback_musical (F := TangentSpace I x)
+    hdim g x A ι hmetric u u
   rw [twoFormMetricData_inner_curvatureOperatorEndomorphismAt, ← hu]
   exact hp ▸ hpos.inner_nonneg_left u
 
