@@ -34,6 +34,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
+set_option maxHeartbeats 300000 in
 theorem HalfLineMetricConvergenceData.metric_inner_antitoneOn_of_poleEndpointRescaledFlowSeq
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
