@@ -63,7 +63,7 @@ theorem mem_closedCell_extChartAt_target_iff_of_norm_lt_one {m : ℕ}
     rwa [closedCell_extChartAt_symm_val_of_norm_lt_one α hα z hz] at hs
   · intro hz
     let x : ClosedCell (m + 1) :=
-      ⟨closedCellShiftSucc m (-1) z, hz.le⟩
+      ⟨closedCellShiftSucc m (-1) z, by rw [dist_zero_right]; exact hz.le⟩
     have hx : x ∈ (extChartAt (𝓡∂ (m + 1)) α).source := by
       rw [closedCell_extChartAt_source_of_norm_lt_one α hα]
       exact hz
