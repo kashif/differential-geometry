@@ -340,7 +340,7 @@ theorem finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric :
         ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
           hnontrivial).reparametrizeCaps B a hboundary) →
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => E.incoming.terminalRegularRegion x))
+          {x : M | x ∈ E.incoming.terminalRegularRegion})
         (c : ℝ) (hc : 4 ≤ c) (x₀ : ι → E.incoming.terminalRegularOpen) (order : ι → ℕ)
         (d₀ : ∀ i, normalizedDatum E.terminal.metric (x₀ i) (precision i) (order i))
         (hOriginal : ∀ i, f i = neckAmbientMap E.incoming.terminalRegularOpen (d₀ i))
@@ -455,7 +455,7 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
         ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos hδ hδ1 f hf hdisj R
           hnontrivial).reparametrizeCaps B a hboundary) →
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => E.incoming.terminalRegularRegion x))
+          {x : M | x ∈ E.incoming.terminalRegularRegion})
         (c : ℝ) (hc : 4 ≤ c) (x₀ : ι → E.incoming.terminalRegularOpen) (order : ι → ℕ)
         (d₀ : ∀ i, normalizedDatum E.terminal.metric (x₀ i) (precision i) (order i))
         (hOriginal : ∀ i, f i = neckAmbientMap E.incoming.terminalRegularOpen (d₀ i))
