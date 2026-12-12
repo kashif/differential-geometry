@@ -266,7 +266,7 @@ theorem modifiedNormalForm_cell_mem_lower {n k : ℕ} (hk : k ≤ n) (c ε δ : 
         rw [cellMap_negIdx]
       rw [hne]
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-      exact mul_le_of_le_one_right (Real.sqrt_nonneg _) x.2
+      exact mul_le_of_le_one_right (Real.sqrt_nonneg _) x.norm_le
     have hsq' : ‖negPart hk y‖ ^ 2 ≤ (Real.sqrt (2 * ε)) ^ 2 := by
       exact sq_le_sq.mpr (by
         rw [abs_of_nonneg (norm_nonneg _), abs_of_nonneg (Real.sqrt_nonneg _)]
@@ -1102,7 +1102,7 @@ theorem modifiedCollarHomotopy_mem_lowerCellUnion {n k : ℕ} (hk : k ≤ n) (c 
           simp [negPart, cellMap_negIdx]
         rw [hnp]
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-        have hxle : ‖(x : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := x.2
+        have hxle : ‖(x : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := x.norm_le
         have hsq : (Real.sqrt (2 * ε)) ^ 2 = 2 * ε := Real.sq_sqrt (by positivity)
         have hsq' : (Real.sqrt (2 * ε) * ‖(x : EuclideanSpace ℝ (Fin k))‖) ^ 2 =
             (Real.sqrt (2 * ε)) ^ 2 * ‖(x : EuclideanSpace ℝ (Fin k))‖ ^ 2 := by ring
@@ -2059,7 +2059,7 @@ theorem modifiedCollarHomotopy_fix_cell {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
         simp [negPart, cellMap_negIdx]
       rw [hnp]
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-      have hxle : ‖(x : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := x.2
+      have hxle : ‖(x : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := x.norm_le
       have hsq : (Real.sqrt (2 * ε)) ^ 2 = 2 * ε := Real.sq_sqrt (by positivity)
       have hsq' : (Real.sqrt (2 * ε) * ‖(x : EuclideanSpace ℝ (Fin k))‖) ^ 2 =
           (Real.sqrt (2 * ε)) ^ 2 * ‖(x : EuclideanSpace ℝ (Fin k))‖ ^ 2 := by ring
