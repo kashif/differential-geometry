@@ -22,9 +22,7 @@ local instance cutCapBridgeClosedCellIsManifold : IsManifold (𝓡∂ 3) ∞ (Cl
   Handle.closedCellIsManifold 2
 
 private theorem closedCell_three_preconnectedSpace : PreconnectedSpace (ClosedCell 3) := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (1 : ℝ))
+  have hconv := convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (1 : ℝ)
   exact Subtype.preconnectedSpace hconv.isPreconnected
 
 private theorem exists_isOpen_pairwiseDisjoint_of_isCompact
