@@ -43,7 +43,7 @@ private theorem exists_diffeomorph_eqOn_of_boundary_disk_charts
   have hCeq (x : E) (hx : x ∈ closedBall 0 R) : C (φ₀ x).val = F (φ₀ x).val := by
     let y : DifferentialGeometry.Topology.ClosedCell (m + 1) :=
       ⟨R⁻¹ • x, by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
+        rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
         rw [inv_mul_le_iff₀ hR, mul_one]
         exact mem_closedBall_zero_iff.mp hx⟩
     have hy : R • y.val = x := by
