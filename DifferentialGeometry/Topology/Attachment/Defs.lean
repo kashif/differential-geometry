@@ -16,11 +16,6 @@ abbrev CellBoundary (n : ℕ) : Type :=
 theorem CellBoundary.norm_eq {n : ℕ} (x : CellBoundary n) : ‖x.1‖ = 1 := by
   simpa only [dist_zero_right] using x.2
 
-/-- Build a point of `CellBoundary n` from a norm condition. -/
-def CellBoundary.mk' {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) (h : ‖x‖ = 1) :
-    CellBoundary n :=
-  ⟨x, by simpa only [dist_zero_right] using h⟩
-
 abbrev CellInterior (n : ℕ) : Type :=
   {x : EuclideanSpace ℝ (Fin n) // ‖x‖ < 1}
 
