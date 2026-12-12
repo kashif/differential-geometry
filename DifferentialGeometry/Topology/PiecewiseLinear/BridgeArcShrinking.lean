@@ -166,7 +166,7 @@ theorem IsBridgeDisk.exists_isPLHomeomorphOn_arc_subset_open
   have heAD : e '' A ⊆ D := by
     obtain ⟨qD, hqD, _, hbase, _, _, _⟩ := hbridge
     rw [← hbase]
-    exact (image_mono (fun _ hx => hx.1)).trans hqD.image_eq.subset
+    exact (image_mono (fun _ (hx : _ ∈ standardTriangleBase) => hx.1)).trans hqD.image_eq.subset
   exact ⟨D, e, hD, hDBU, hβD, hDnhds, he, hfix, hfront, heC,
     heAD.trans (hDBU.trans inter_subset_right), hbridge⟩
 
