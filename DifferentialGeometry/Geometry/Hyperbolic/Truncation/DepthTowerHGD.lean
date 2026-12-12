@@ -129,8 +129,8 @@ theorem exists_depth_tower_of_thick_thin_HGD (H : FiniteVolumeHyperbolicModel.{u
         rw [hlift]
         linarith
       · rw [hcusp₀]
-        congr 2
-        refine Prod.ext hu (Subtype.ext ?_)
+        refine congrArg e (congrArg (D.horoballCylinderMap hΓ (σ₀ i))
+          (Prod.ext hu (Subtype.ext ?_)))
         change 1 + (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
           (2 * (z.val - 1))).val 0 / 2 = z.val
         rw [hlift]
