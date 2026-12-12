@@ -283,7 +283,7 @@ theorem integrable_backward_flow_limit_perelmanDensity
     L.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier
   have hρc : Continuous (fun z : Icc (1 : ℝ) T × L.M =>
       riemannianVolumeDensity R (L.S.base.metric (1 - z.1)) z.2) :=
-    hρ.comp_continuous
+    hρ.comp_continuous (f := fun z : Icc (1 : ℝ) T × L.M => (1 - (z.1 : ℝ), z.2))
       ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).prodMk continuous_snd)
       (fun z => ⟨show 1 - (z.1 : ℝ) ≤ 0 from sub_nonpos.mpr z.1.property.1, mem_univ _⟩)
   have hu : Continuous (fun z : Icc (1 : ℝ) T × L.M =>
@@ -293,7 +293,7 @@ theorem integrable_backward_flow_limit_perelmanDensity
     · apply Continuous.rpow_const
         (continuous_const.mul (continuous_subtype_val.comp continuous_fst))
       intro z
-      exact Or.inl (mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero)
+      exact Or.inl (mul_ne_zero (mul_ne_zero (by norm_num : (4 : ℝ) ≠ 0) Real.pi_ne_zero)
         (ne_of_gt (zero_lt_one.trans_le z.1.property.1)))
     · exact Real.continuous_exp.comp (ell.continuous.comp continuous_swap).neg
   have hw := (hρc.mul hu).aestronglyMeasurable
