@@ -67,8 +67,9 @@ theorem exists_poleEndpoint_redLength_limit_chart_fderiv_bound
     locallyLipschitzOn_poleEndpoint_redLength_limit_chart
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
       rho hrho ell hconv x hWt hWJ
-  obtain ⟨K, hK⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
-    ((isCompact_closedBall z rOut).prod isCompact_Icc) hLL
+  have hcpt : IsCompact (Metric.closedBall z rOut ×ˢ Icc a c) :=
+    (isCompact_closedBall z rOut).prod isCompact_Icc
+  obtain ⟨K, hK⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact hcpt hLL
   refine ⟨K, ?_⟩
   intro t ht y hy
   have hslice : LipschitzOnWith K
