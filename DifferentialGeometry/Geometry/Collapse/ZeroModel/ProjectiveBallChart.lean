@@ -159,7 +159,7 @@ def bandChart : PartialDiffeomorph 𝓘(ℝ, E3) (𝓡 3) E3 projectiveThreeSpac
   source := univ
   target := {y | 0 < bandFn y}
   map_source' := fun v _ => by
-    change 0 < bandFn (bandChartMap v)
+    change 0 < bandFn.{u} (bandChartMap.{u} v)
     rw [bandFn_bandChartMap]
     positivity
   map_target' := fun _ _ => trivial
@@ -182,7 +182,7 @@ theorem bandChart_image_ball :
   ext y
   constructor
   · rintro ⟨v, hv, rfl⟩
-    change 1 / 2 < bandFn (bandChartMap v)
+    change 1 / 2 < bandFn.{u} (bandChartMap.{u} v)
     rw [bandFn_bandChartMap]
     rw [mem_ball_zero_iff] at hv
     have h1 : ‖v‖ ^ 2 < 1 := by nlinarith [norm_nonneg v]
@@ -206,7 +206,7 @@ theorem bandChart_image_sphere :
   ext y
   constructor
   · rintro ⟨v, hv, rfl⟩
-    change bandFn (bandChartMap v) = 1 / 2
+    change bandFn.{u} (bandChartMap.{u} v) = 1 / 2
     rw [bandFn_bandChartMap, mem_sphere_zero_iff_norm.mp hv]
     norm_num
   · intro hy
