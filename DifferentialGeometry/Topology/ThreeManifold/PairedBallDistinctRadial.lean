@@ -40,10 +40,10 @@ theorem left_radial_representative_of_factor_representatives
           (chart s false).chart '' ball (0 : E3) 1,
         B.chart v = ConnectedSumQuotient.inl (chart s false).toBallChart (chart s true).toBallChart
           a.1.toHomeomorph ⟨(remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart v, hv⟩)
-    {Z : Type*} {K : Set
+    {Z : Type*} {K :
       (smoothConnectedSum (N (endpoint s false)) (N (endpoint s true))
-        (chart s false) (chart s true) a).toConnectedClosedOrientedManifold.Carrier}
-    (H : Quot (seamRel N endpoint chart hdisj s a) → K ⊕ Z)
+        (chart s false) (chart s true) a).toConnectedClosedOrientedManifold.Carrier → Prop}
+    (H : Quot (seamRel N endpoint chart hdisj s a) → {x // K x} ⊕ Z)
     (hH : ∀ x : PuncturedFactor N endpoint chart (endpoint s false),
       ∃ y, H (Quot.mk _ ⟨endpoint s false,x⟩) = Sum.inl y ∧
         y.val = ConnectedSumQuotient.inl (chart s false).toBallChart (chart s true).toBallChart
@@ -87,10 +87,10 @@ theorem right_radial_representative_of_factor_representatives
           (chart s true).chart '' ball (0 : E3) 1,
         B.chart v = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
           a.1.toHomeomorph ⟨(remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart v, hv⟩)
-    {Z : Type*} {K : Set
+    {Z : Type*} {K :
       (smoothConnectedSum (N (endpoint s false)) (N (endpoint s true))
-        (chart s false) (chart s true) a).toConnectedClosedOrientedManifold.Carrier}
-    (H : Quot (seamRel N endpoint chart hdisj s a) → K ⊕ Z)
+        (chart s false) (chart s true) a).toConnectedClosedOrientedManifold.Carrier → Prop}
+    (H : Quot (seamRel N endpoint chart hdisj s a) → {x // K x} ⊕ Z)
     (hH : ∀ x : PuncturedFactor N endpoint chart (endpoint s true),
       ∃ y, H (Quot.mk _ ⟨endpoint s true,x⟩) = Sum.inl y ∧
         y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
