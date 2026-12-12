@@ -15,21 +15,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem IsBridgeDisk.subset (h : IsBridgeDisk C A B a b) : A ⊆ C := by
   obtain ⟨q, hq, hBC, hA, -, -, -⟩ := h
   rw [← hA]
-  exact (image_mono (fun _ hx => hx.1)).trans (hq.image_eq.subset.trans hBC)
+  exact (image_mono (fun x (hx : x ∈ standardTriangleBase) => hx.1)).trans (hq.image_eq.subset.trans hBC)
 
 theorem IsBridgeDisk.inter_frontier (h : IsBridgeDisk C A B a b) :
     A ∩ frontier C = {a, b} := by
   obtain ⟨q, hq, -, hA, hfr, hq0, hq1⟩ := h
   have hAB : A ⊆ B := by
     rw [← hA]
-    exact (image_mono (fun _ hx => hx.1)).trans hq.image_eq.subset
+    exact (image_mono (fun x (hx : x ∈ standardTriangleBase) => hx.1)).trans hq.image_eq.subset
   calc
     A ∩ frontier C = A ∩ (B ∩ frontier C) := by
       ext x
       exact ⟨fun hx => ⟨hx.1, hAB hx.1, hx.2⟩, fun hx => ⟨hx.1, hx.2.2⟩⟩
     _ = q '' standardTriangleBase ∩ q '' standardTriangleSides := by rw [hfr, hA]
     _ = q '' (standardTriangleBase ∩ standardTriangleSides) :=
-      (hq.bijOn.injOn.image_inter (fun _ hx => hx.1) (fun _ hx => hx.1)).symm
+      (hq.bijOn.injOn.image_inter (fun x (hx : x ∈ standardTriangleBase) => hx.1)
+        (fun x (hx : x ∈ standardTriangleSides) => hx.1)).symm
     _ = {a, b} := by rw [standardTriangleBase_inter_sides, image_pair, hq0, hq1]
 
 theorem IsBridgeDisk.sdiff_subset_interior (h : IsBridgeDisk C A B a b) :
