@@ -44,6 +44,11 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
   have hinv (t : ℝ) : MetricInverseInBasis (S.family.metric t) x basis (gInv t) :=
     coordInvReal S x t
   have hb : b ∈ D.carrier := hslab ⟨hab.le, le_rfl⟩
+  have hsum (s : Finset (CoordinateIdx (𝕜 := ℝ) E))
+      (F : CoordinateIdx (𝕜 := ℝ) E → ℝ → ℝ)
+      (h : ∀ i ∈ s, ContinuousWithinAt (F i) (Set.Iio b) b) :
+      ContinuousWithinAt (fun t => ∑ i ∈ s, F i t) (Set.Iio b) b :=
+    tendsto_finsetSum s h
   have hnear : D.carrier ∈ 𝓝[<] b :=
     Filter.mem_of_superset (Ioo_mem_nhdsLT hab) (Set.Ioo_subset_Icc_self.trans hslab)
   have hInv (i j : CoordinateIdx (𝕜 := ℝ) E) :
@@ -89,11 +94,17 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
       (S.family.metric t) basis (gInv t) (hinv t) (S.base.rm04 t) m
     simp only [component0S_apply] at heq
     simp_rw [heq]
-    refine ((ContinuousWithinAt.sub ?_ ?_).add ?_).sub ?_
-    all_goals
-      exact tendsto_finsetSum _ fun f _ => tendsto_finsetSum _ fun r _ =>
-        tendsto_finsetSum _ fun e _ => tendsto_finsetSum _ fun q _ =>
-          (((hInv f r).mul (hInv e q)).mul (hRm _)).mul (hRm _)
+    have hT (u v : CoordinateIdx (𝕜 := ℝ) E → CoordinateIdx (𝕜 := ℝ) E →
+        Fin 4 → CoordinateIdx (𝕜 := ℝ) E) :
+        ContinuousWithinAt (fun t => ∑ f, ∑ r, ∑ e, ∑ q, gInv t f r * gInv t e q *
+          S.base.rm04 t x (fun a => basis (u e f a)) *
+            S.base.rm04 t x (fun a => basis (v q r a))) (Set.Iio b) b :=
+      hsum _ _ fun f _ => hsum _ _ fun r _ => hsum _ _ fun e _ => hsum _ _ fun q _ =>
+        (((hInv f r).mul (hInv e q)).mul (hRm _)).mul (hRm _)
+    exact (((hT (fun e f => ![m 0, e, m 1, f]) (fun q r => ![m 2, q, m 3, r])).sub
+      (hT (fun e f => ![m 0, e, m 1, f]) (fun q r => ![m 3, q, m 2, r]))).add
+      (hT (fun e f => ![m 0, e, m 2, f]) (fun q r => ![m 1, q, m 3, r]))).sub
+      (hT (fun e f => ![m 0, e, m 3, f]) (fun q r => ![m 1, q, m 2, r]))
   have hDrift : ContinuousWithinAt (fun t => ricciDrift04 (S.family.metric t) x
       (fun q => basis (m q))) (Set.Iio b) b := by
     have hv : vec4 (basis (m 0)) (basis (m 1)) (basis (m 2)) (basis (m 3)) =
@@ -106,11 +117,17 @@ private theorem riemann_evolution_basis_rhs_continuousWithinAt_terminal
     change ContinuousWithinAt (fun t => Tensor0SSpace.eval
       (ricciDrift04 (S.family.metric t) x) (fun q => basis (m q))) (Set.Iio b) b
     simp_rw [heq]
-    refine ((ContinuousWithinAt.add ?_ ?_).add ?_).add ?_
-    all_goals
-      refine tendsto_finsetSum _ fun p _ => ContinuousWithinAt.mul ?_ ?_
-      · exact tendsto_finsetSum _ fun i _ => (hInv p i).mul (hRic _ _)
-      · exact hRm _
+    have hT (u : TangentSpace I x)
+        (w : CoordinateIdx (𝕜 := ℝ) E → Fin 4 → TangentSpace I x) :
+        ContinuousWithinAt (fun t => ∑ p, (∑ a, gInv t p a *
+          metricRicciAt (S.family.metric t) x (vec2 u (basis a))) *
+            metricRm04At (S.family.metric t) x (w p)) (Set.Iio b) b :=
+      hsum _ _ fun p _ => (hsum _ _ fun a _ => (hInv p a).mul (hRic _ _)).mul (hRm (w p))
+    exact (((hT (basis (m 0)) fun p =>
+        vec4 (basis p) (basis (m 1)) (basis (m 2)) (basis (m 3))).add
+      (hT (basis (m 1)) fun p => vec4 (basis (m 0)) (basis p) (basis (m 2)) (basis (m 3)))).add
+      (hT (basis (m 2)) fun p => vec4 (basis (m 0)) (basis (m 1)) (basis p) (basis (m 3)))).add
+      (hT (basis (m 3)) fun p => vec4 (basis (m 0)) (basis (m 1)) (basis (m 2)) (basis p))
   convert (hL.sub (continuousWithinAt_const.mul hQ)).sub hDrift using 1 <;> rfl
 
 theorem riemann_tensor_hasDerivWithinAt_terminal_of_solution
