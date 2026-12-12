@@ -21,6 +21,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace GC.LongTime.Ch12
 universe u
 
+set_option maxHeartbeats 300000 in
 theorem hpersist_same_O33 : ∀ (Q : OrientedThreeStage.{u}) (G : ℝ → Q.Metric) (a ε0 : ℝ) (ha : 0 < a),
       0 < ε0 → Q.MetricSmoothUpTo G (Icc a (a + ε0)) → ∀ w : ℝ, 0 < w →
       ∀ (p : Q.Carrier) (r : ℝ), 0 < r →
