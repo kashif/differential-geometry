@@ -276,6 +276,7 @@ theorem hasDerivAt_lRegularizedAction_exponential_reparametrization_of_ancient
     (Continuous.uncurry_left (f := fun u s => lRegularizedLagrangian F.S 0 (f u) s)
       u hlag).intervalIntegrable a d
   have h := DifferentialGeometry.Analysis.Calculus.hasDerivAt_parametric_integral_right
+    (F := fun u s => lRegularizedLagrangian F.S 0 (f u) s) (g := g) (a := c) (x₀ := 0)
     hlag.continuousAt
     (by simpa only [lRegularizedAction, hgzero] using hfixed)
     hg (Filter.Eventually.of_forall fun u => hint u c (g 0))
