@@ -32,9 +32,9 @@ private theorem interior_range_cell_chart
     constructor
     · rintro ⟨y, hy⟩
       have hxy : y.val = x := Ξ.injOn (hΞsource y) hx hy
-      exact hxy ▸ y.property
+      exact hxy ▸ y.norm_le
     · intro h
-      exact ⟨⟨x, h⟩, rfl⟩
+      exact ⟨⟨x, by rw [dist_zero_right]; exact h⟩, rfl⟩
   have hunit : interior {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} =
       {x : EuclideanSpace ℝ (Fin n) | ‖x‖ < 1} := by
     simpa only [Metric.closedBall, Metric.ball, dist_zero_right] using
@@ -117,7 +117,7 @@ private theorem exists_smooth_ball_of_morseChart_zero
     rw [hsource]
     change morseNorm n (j x) < 2 * r
     rw [hnorm]
-    have hn : ‖x.val‖ ≤ 1 := x.property
+    have hn : ‖x.val‖ ≤ 1 := x.norm_le
     nlinarith
   have hlocal : IsLocalDiffeomorphOn 𝓘(ℝ, MorseModel n) I ∞ Φ (Set.range j) := by
     rintro ⟨y, x, rfl⟩
@@ -159,7 +159,7 @@ private theorem exists_smooth_ball_of_morseChart_zero
       refine ⟨Φ.map_source (hjS x), ?_⟩
       change f (e x) ≤ _
       rw [hheight]
-      have hn : ‖x.val‖ ≤ 1 := x.property
+      have hn : ‖x.val‖ ≤ 1 := x.norm_le
       have hs : ‖x.val‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg x.val]
       nlinarith [sq_nonneg r]
     · rintro ⟨hy, hfy⟩
@@ -179,7 +179,7 @@ private theorem exists_smooth_ball_of_morseChart_zero
       have hA1 : ‖A.symm z‖ ≤ 1 := by
         rw [hAn, inv_mul_eq_div]
         exact (div_le_one hr).mpr hzn
-      refine ⟨⟨A.symm z, hA1⟩, ?_⟩
+      refine ⟨⟨A.symm z, by rw [dist_zero_right]; exact hA1⟩, ?_⟩
       change Φ (A (A.symm z)) = y
       rw [A.apply_symm_apply]
       exact hzy
@@ -192,7 +192,7 @@ private theorem exists_smooth_ball_of_morseChart_zero
       change f (e (cellBoundaryInclusion n x)) = _
       rw [hheight]
       change c + r ^ 2 * ‖x.val‖ ^ 2 / 2 = _
-      rw [x.property]
+      rw [x.norm_eq]
       ring
     · rintro ⟨hy, hfy⟩
       have hmem : y ∈ Set.range e := hrange.symm ▸ ⟨hy, hfy.le⟩
@@ -203,7 +203,7 @@ private theorem exists_smooth_ball_of_morseChart_zero
         have hprod : r ^ 2 * ‖x.val‖ ^ 2 = r ^ 2 * 1 := by linarith only [hfy]
         have hn2 := mul_left_cancel₀ (pow_ne_zero 2 hr.ne') hprod
         nlinarith [norm_nonneg x.val]
-      refine ⟨⟨x.val, hxnorm⟩, ?_⟩
+      refine ⟨⟨x.val, by rw [dist_zero_right]; exact hxnorm⟩, ?_⟩
       rfl
   have hinterior : Set.range (e ∘ cellInteriorInclusion n) =
       Φ.target ∩ {y | f y < c + r ^ 2 / 2} := by
@@ -361,9 +361,7 @@ theorem IsNondegenerateCriticalPointAt.exists_smooth_ball_sublevel_component_of_
       frontier (Set.range e) = Set.range (e ∘ cellBoundaryInclusion n) := by
   obtain ⟨ε, hε, e, he, hcenter, hheight, U, hU, hpU, hUW, hrange, hboundary, hinterior, hboundaryEmbedding, htopInterior⟩ :=
     hnd.exists_smooth_ball_sublevel_of_index_zero hf hindex hW hpW
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin n)) (1 : ℝ))
+  have hconv := convex_closedBall (0 : EuclideanSpace ℝ (Fin n)) (1 : ℝ)
   let _ : PreconnectedSpace (ClosedCell n) := Subtype.preconnectedSpace hconv.isPreconnected
   have hpre : IsPreconnected (Set.range e) := by
     simpa only [Set.image_univ] using isPreconnected_univ.image e he.isEmbedding.continuous.continuousOn
