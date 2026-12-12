@@ -82,9 +82,9 @@ theorem modelCylinder_diskChart_OED :
   · ext z
     constructor
     · rintro ⟨w, rfl⟩
-      exact ⟨mem_univ _, rfl, (hnorm _).mpr w.2⟩
+      exact ⟨mem_univ _, rfl, (hnorm _).mpr w.norm_le⟩
     · rintro ⟨-, h2, h3⟩
-      exact ⟨⟨z.1, (hnorm _).mp h3⟩, Prod.ext rfl h2.symm⟩
+      exact ⟨⟨z.1, by rw [dist_zero_right]; exact (hnorm _).mp h3⟩, Prod.ext rfl h2.symm⟩
   · intro w
     rw [sub_eq_zero, eq_comm, pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero]
 
