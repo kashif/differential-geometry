@@ -109,8 +109,9 @@ theorem exists_circle_sphere_of_endpoint
   ---------------------------------------------------------------- LFR02
   set U : Set M := {x | 1 / 2 < dist x z₀ ∧ dist x z₀ < 37 / 4} with hU
   set C : Set M := {x | 3 / 4 ≤ dist x z₀ ∧ dist x z₀ ≤ 91 / 10} with hC
-  have hUo : IsOpen U :=
-    (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
+  have hUo : IsOpen U := by
+    rw [hU, Set.setOf_and]
+    exact (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
       (isOpen_lt (continuous_id.dist continuous_const) continuous_const)
   have hUY : U ⊆ ({z₀} : Set M)ᶜ := fun x hx hxz => by
     rw [mem_singleton_iff] at hxz
