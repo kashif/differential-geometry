@@ -34,7 +34,7 @@ theorem IsPLHomeomorphOn.capped_prism_boundary
     change IsPLSphere 2 (K.space ×ˢ {a, b} ∪ J ×ˢ Icc a b)
     rw [← hboundary]
     exact isPLSphere_boundaryComplex_space_of_isPLBall T hT
-  have hJK : J ⊆ K.space := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJK : J ⊆ K.space := (image_mono (fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hAS : A ⊆ S := union_subset
     (fun _ hx => Or.inl ⟨hx.1, Or.inl hx.2⟩) subset_union_right
   have hdiff : S \ A = (K.space \ J) ×ˢ {b} := by
@@ -107,6 +107,6 @@ theorem exists_disk_of_lateral_returning_arc
   have hzside := (hFD hz).resolve_left hzC
   refine ⟨hzside.1, lt_of_le_of_ne hzside.2.1 ?_, hzside.2.2⟩
   intro heq
-  exact hzC ⟨(image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset hzside.1, heq.symm⟩
+  exact hzC ⟨(image_mono (fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset hzside.1, heq.symm⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear
