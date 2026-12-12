@@ -170,8 +170,8 @@ private theorem physicalWeightedCost_lsc_nonnegative_and_minima_on_stage
       have hZ := hshifted z L hL.symm
       have hargθ : arg z < θ := by
         by_contra hnot
-        have hp := DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hθ harg
-          (le_of_not_gt hnot)
+        have hp : phi θ ≤ phi (arg z) :=
+          DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hθ harg (le_of_not_gt hnot)
         have hp0 := DifferentialGeometry.Analysis.SingularBarrier.pos harg
         have hlow := mul_le_mul_of_nonneg_left hZ hp0.le
         have hmul := mul_le_mul_of_nonneg_right hp hρ.le
