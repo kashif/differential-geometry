@@ -78,14 +78,16 @@ private theorem cap_mfderiv_signed_scale_orientation (b : T.Boundary)
       rw [show (-r : ℝ) ^ 3 = -(r ^ 3) by ring]
       exact neg_lt_zero.mpr (pow_pos hr 3)
     rw [hs]
-    erw [Orientation.map_neg, h, neg_neg]
+    erw [Orientation.map_neg, h]
+    exact neg_neg (N.orientation.orientation _)
 
 theorem exists_orientedBallChart_cap (b : T.Boundary) :
     ∃ c : OrientedBallChart N,
       c.chart.source = Metric.ball 0 4 ∧
       c.chart.target = C.cap b '' {x : ClosedCell 3 | ‖x.val‖ < 1} ∧
       ∀ (x : E3) (hx : ‖(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x‖ < 1),
-        c.chart x = C.cap b ⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x, hx.le⟩ := by
+        c.chart x = C.cap b ⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x,
+          by rw [dist_zero_right]; exact hx.le⟩ := by
   obtain ⟨φ, hsource, htarget, hφ⟩ :=
     Manifold.exists_partialDiffeomorph_of_closedCell_embedding (C.cap b) (C.cap_embedding b)
   let r : ℝ := if b.2 then 1 / 4 else -(1 / 4)
@@ -104,7 +106,7 @@ theorem exists_orientedBallChart_cap (b : T.Boundary) :
   have ht : ψ.target = C.cap b '' {x : ClosedCell 3 | ‖x.val‖ < 1} := by
     change φ.target ∩ φ.symm ⁻¹' Set.univ = _
     rw [Set.preimage_univ, Set.inter_univ, htarget]
-  have hψ (x : E3) (hx : ‖r • x‖ < 1) : ψ x = C.cap b ⟨r • x, hx.le⟩ :=
+  have hψ (x : E3) (hx : ‖r • x‖ < 1) : ψ x = C.cap b ⟨r • x, by rw [dist_zero_right]; exact hx.le⟩ :=
     hφ (r • x) hx
   let c : BallChart 3 (𝓡 3) N.Carrier :=
     ⟨ψ, by rw [hs]; exact Metric.closedBall_subset_ball (by norm_num)⟩
@@ -122,7 +124,7 @@ theorem exists_orientedBallChart_cap (b : T.Boundary) :
       have habs : |r| = 1 / 4 := by dsimp only [r]; cases b.2 <;> norm_num
       rw [habs]
       linarith
-    let y : ClosedCell 3 := ⟨r • x, hx'.le⟩
+    let y : ClosedCell 3 := ⟨r • x, by rw [dist_zero_right]; exact hx'.le⟩
     obtain ⟨hj, hp⟩ := C.cap_mfderiv_signed_scale_orientation b y hx' (1 / 4) (by norm_num)
     have hder (v : E3) : mfderiv (𝓡 3) (𝓡 3) ψ x v =
         mfderiv (𝓡∂ 3) (𝓡 3) (C.cap b) y (r • v) :=
@@ -154,7 +156,8 @@ def capBallChart (b : T.Boundary) : OrientedBallChart N :=
 theorem capBallChart_apply (b : T.Boundary) (x : E3)
     (hx : ‖(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x‖ < 1) :
     (C.capBallChart b).chart x =
-      C.cap b ⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x, hx.le⟩ :=
+      C.cap b ⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x,
+        by rw [dist_zero_right]; exact hx.le⟩ :=
   (C.exists_orientedBallChart_cap b).choose_spec.2.2 x hx
 
 private theorem norm_cap_scale_lt_one (b : T.Boundary) (x : E3)
@@ -171,7 +174,8 @@ theorem capBallChart_closedBall_subset_range_cap (b : T.Boundary) :
     (C.capBallChart b).chart '' Metric.closedBall (0 : E3) 2 ⊆ Set.range (C.cap b) := by
   rintro y ⟨x, hx, rfl⟩
   exact ⟨⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x,
-    (norm_cap_scale_lt_one b x hx).le⟩, (C.capBallChart_apply b x (norm_cap_scale_lt_one b x hx)).symm⟩
+    by rw [dist_zero_right]; exact (norm_cap_scale_lt_one b x hx).le⟩,
+    (C.capBallChart_apply b x (norm_cap_scale_lt_one b x hx)).symm⟩
 
 theorem pairwise_disjoint_capBallChart_closedBall :
     Pairwise fun b b' : T.Boundary => Disjoint
@@ -186,7 +190,7 @@ theorem disjoint_capBallChart_closedBall_core (b : T.Boundary) :
   apply Set.disjoint_left.mpr
   rintro y ⟨x, hx, rfl⟩ hy
   let p : ClosedCell 3 := ⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x,
-    (norm_cap_scale_lt_one b x hx).le⟩
+    by rw [dist_zero_right]; exact (norm_cap_scale_lt_one b x hx).le⟩
   have hp : (C.capBallChart b).chart x = C.cap b p :=
     C.capBallChart_apply b x (norm_cap_scale_lt_one b x hx)
   rw [hp] at hy
