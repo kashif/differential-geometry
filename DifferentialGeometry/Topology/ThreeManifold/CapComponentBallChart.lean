@@ -58,7 +58,7 @@ theorem capComponentBallChart_image_closedBall (b : E.tubes.Boundary) :
 theorem capComponentBallChart_signed_apply (b : E.tubes.Boundary) (x : E3)
     (hx : ‖(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x‖ < 1) :
     ((E.capComponentBallChart b).chart x).val =
-      E.capping.cap b ⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x, hx.le⟩ := by
+      E.capping.cap b ⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • x, by rw [dist_zero_right]; exact hx.le⟩ := by
   have hx4 : x ∈ Metric.ball (0 : E3) 4 := by
     rw [mem_ball_zero_iff]
     rw [norm_smul, Real.norm_eq_abs] at hx
