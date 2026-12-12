@@ -33,13 +33,13 @@ private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (Euclidean
 def closedBallUnitHomeomorph {L : ℝ} (hL : 0 < L) :
     {x : E3 // ‖x‖ ≤ L} ≃ₜ ClosedCell 3 where
   toFun x := ⟨L⁻¹ • x.val, by
-    change ‖L⁻¹ • x.val‖ ≤ 1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hL)]
+    change dist (L⁻¹ • x.val) 0 ≤ 1
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hL)]
     calc L⁻¹ * ‖x.val‖ ≤ L⁻¹ * L := mul_le_mul_of_nonneg_left x.property (by positivity)
       _ = 1 := inv_mul_cancel₀ hL.ne'⟩
   invFun x := ⟨L • x.val, by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hL]
-    nlinarith [x.property]⟩
+    nlinarith [x.norm_le]⟩
   left_inv x := by apply Subtype.ext; simp [smul_smul, hL.ne']
   right_inv x := by apply Subtype.ext; simp [smul_smul, hL.ne']
   continuous_toFun := by fun_prop
