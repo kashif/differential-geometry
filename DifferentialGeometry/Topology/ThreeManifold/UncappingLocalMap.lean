@@ -169,7 +169,7 @@ private theorem uncappingMap_normalized_annulus
     (b : T.Boundary) (z : S2) (r : Icc (1 / 4 : ℝ) 1)
     (y : ((⋃ b, (C.capBallChart b).chart '' ball (0 : E3) 1)ᶜ : Set N.Carrier))
     (hy : y.val = C.cap b (B b ⟨r.val • z.val, by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [r.property.1]), norm_eq_of_mem_sphere,mul_one]
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [r.property.1]), norm_eq_of_mem_sphere,mul_one]
       exact r.property.2⟩)) :
     C.uncappingMap H y = T.cylinderMap b.1 (Ψ b.1 (z,
       ⟨(1 + (if b.2 then ρ r.val else -ρ r.val)) / 2, by
@@ -197,7 +197,7 @@ private theorem uncappingInteriorMap_eq_radialTube_at_outer
     (c : ℝ) (hc : 1 / 4 ≤ c)
     (hinner : ∀ (z : S2) (r : Icc (1 / 4 : ℝ) 1), c ≤ r.val →
       ∀ y : C.uncappingInterior, y.val = C.cap b (B b ⟨r.val • z.val, by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [r.property.1]),norm_eq_of_mem_sphere,mul_one]
+        rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [r.property.1]),norm_eq_of_mem_sphere,mul_one]
         exact r.property.2⟩) →
       C.uncappingInteriorMap H y = T.radialTube b.1 (C.attaching b) b.2 v (r.val • z.val))
     (y : C.uncappingInterior) (x : E3)
@@ -211,8 +211,8 @@ private theorem uncappingInteriorMap_eq_radialTube_at_outer
   · let r : Icc (1 / 4 : ℝ) 1 := ⟨‖x‖, hc.trans hxc, hin⟩
     have hxrad : r.val • z.val = x := Manifold.norm_smul_sphereDirection v hxne
     have hycap : y.val = C.cap b (B b ⟨r.val • z.val, by
-        rw [hxrad]; exact hin⟩) := by
-      have h := hcap ⟨x,hin⟩ hxV
+        rw [hxrad, dist_zero_right]; exact hin⟩) := by
+      have h := hcap ⟨x, by rw [dist_zero_right]; exact hin⟩ hxV
       rw [hy]
       exact h.symm.trans (congrArg (fun w : ClosedCell 3 => C.cap b (B b w))
         (Subtype.ext hxrad.symm))
@@ -268,7 +268,7 @@ private theorem isLocalDiffeomorphAt_uncappingInteriorMap_outer_of_eq
     (c : ℝ) (hc : 1 / 4 ≤ c) (hc1 : c < 1)
     (hinner : ∀ (z : S2) (r : Icc (1 / 4 : ℝ) 1), c ≤ r.val →
       ∀ y : C.uncappingInterior, y.val = C.cap b (B b ⟨r.val • z.val, by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [r.property.1]),norm_eq_of_mem_sphere,mul_one]
+        rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [r.property.1]),norm_eq_of_mem_sphere,mul_one]
         exact r.property.2⟩) →
       C.uncappingInteriorMap H y = T.radialTube b.1 (C.attaching b) b.2 v (r.val • z.val))
     (z : S2) (y : C.uncappingInterior) (hy : y.val = C.cap b (sphereToClosedCell z)) :
