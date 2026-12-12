@@ -27,8 +27,8 @@ open DifferentialGeometry.Topology
 
 /-- The closed unit disk and the closed cell of dimension `2` are homeomorphic (same set). -/
 def diskClosedCellHomeomorph_BCF : Disk 2 ≃ₜ ClosedCell 2 where
-  toFun x := ⟨x.1, mem_closedBall_zero_iff.mp x.2⟩
-  invFun x := ⟨x.1, mem_closedBall_zero_iff.mpr x.2⟩
+  toFun x := ⟨x.1, x.2⟩
+  invFun x := ⟨x.1, x.2⟩
   left_inv _ := rfl
   right_inv _ := rfl
   continuous_toFun := (continuous_subtype_val).subtype_mk _
