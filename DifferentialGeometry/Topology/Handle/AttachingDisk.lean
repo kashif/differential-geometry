@@ -212,12 +212,12 @@ theorem exists_diffeomorph_closedCell_boundary_product_collar (m : ℕ)
   · ext z
     constructor
     · rintro ⟨y, ⟨x, rfl⟩, rfl⟩
-      let w : ClosedCell ((m + 1) + 1) := ⟨C x.val, (hCnorm x.val).1 ▸ x.property⟩
+      let w : ClosedCell ((m + 1) + 1) := ⟨C x.val, by rw [dist_zero_right, (hCnorm x.val).1]; exact x.norm_le⟩
       refine ⟨w, ?_⟩
       rw [← hA₀ x, hD, ← hA₁ w]
     · rintro ⟨x, rfl⟩
       let w : ClosedCell ((m + 1) + 1) :=
-        ⟨C.symm x.val, (hCnorm x.val).2 ▸ x.property⟩
+        ⟨C.symm x.val, by rw [dist_zero_right, (hCnorm x.val).2]; exact x.norm_le⟩
       refine ⟨b₀ w, mem_range_self w, ?_⟩
       rw [← hA₀ w, hD, ← hA₁ x]
       exact congrArg A₁ (C.apply_symm_apply x.val)
