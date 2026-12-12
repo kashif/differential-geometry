@@ -23,7 +23,7 @@ theorem exists_capCollar (b : T.Boundary) :
       ∃ hwidth : d.radius ≤ 1 / 2,
         (∀ p : S2 × symmetricOpenInterval d.radius, ∀ hp : 0 ≤ p.2.val,
           d.toFun p = C.cap b ⟨(1 - p.2.val) • p.1.val, by
-            rw [norm_smul, Real.norm_eq_abs,
+            rw [dist_zero_right, norm_smul, Real.norm_eq_abs,
               abs_of_pos (by linarith [p.2.property.2] : 0 < 1 - p.2.val),
               norm_eq_of_mem_sphere, mul_one]
             linarith⟩) ∧
@@ -66,7 +66,7 @@ theorem exists_capCollar (b : T.Boundary) :
     have hpos : 0 < q.2.val := lt_of_not_ge hnot
     have heq := (hd q hpos.le).symm.trans hq
     let y : ClosedCell 3 := ⟨(1 - q.2.val) • q.1.val, by
-      rw [norm_smul, Real.norm_eq_abs,
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs,
         abs_of_pos (by linarith [q.2.property.2] : 0 < 1 - q.2.val),
         norm_eq_of_mem_sphere, mul_one]
       linarith⟩
