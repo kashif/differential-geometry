@@ -67,8 +67,8 @@ private theorem exists_product_chart_nonseparating {T G : Set E3}
     (by norm_num : (0 : ℝ) ≤ 3 / 4) (by norm_num : (3 / 4 : ℝ) < 1)
   obtain ⟨J, Q, f, γ, hJ, hQ, hf, hγQ, -, hfib⟩ := hg'.exists_prod_chart_of_eq_ends hends
   refine ⟨J, Q, f, γ (3 / 4), hJ, hQ, hRW ▸ hf, hγQ _ (by norm_num), ?_⟩
-  rw [hfib _ (by norm_num), image_congr fun z hz =>
-    hgg' z ⟨hz.1, by rw [mem_singleton_iff.mp hz.2]; norm_num⟩, hg34]
+  rw [hfib _ (by norm_num), image_congr fun z (hz : z ∈ _ ×ˢ _) =>
+    hgg' z ⟨(mem_prod.mp hz).1, by rw [mem_singleton_iff.mp (mem_prod.mp hz).2]; norm_num⟩, hg34]
 
 private theorem exists_homeomorph_pinned_product {T G J Q : Set E3}
     {f : E3 × E3 → E3} (hf : IsPLHomeomorphOn f (J ×ˢ Q) T)
