@@ -159,7 +159,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     (hOmega.preimage (continuous_const.prodMk continuous_id)).mem_nhds hqOmega
   have hAslice (y : (H.stage first).Carrier) (hy : (y, t0) ∈ Omega) :
       ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Aphys (y, t0)) y :=
-    (hA.contMDiffAt (hOmega.mem_nhds hy)).comp y
+    (hA.contMDiffAt (hOmega.mem_nhds hy)).comp (f := fun y => (y, t0)) y
       (contMDiffAt_id.prodMk contMDiffAt_const)
   have hZslice (y : (H.stage first).Carrier) (hy : (y, t0) ∈ Omega) :
       ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Z (y, t0)) y :=
@@ -327,7 +327,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
           Z (y, t0) • gradientFun g (fun y => phi (u (y, t0))) y)
     rw [hy]
   have hweightedTime : HasDerivAt (fun s => weighted (q, s)) _ t0 :=
-    (hphiDiff.hasDerivAt.comp t0 huTime).mul hZtime
+    (HasDerivAt.comp (h := fun s => u (q, s)) t0 hphiDiff.hasDerivAt huTime).mul hZtime
   have hdom (y : (H.stage first).Carrier) (s : ℝ)
       (hys : (y, s) ∈ Omega) (hds : 0 < dSup s y) (hus : u (y, s) < beta)
       (hzs : 0 ≤ Z (y, s))
@@ -412,6 +412,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     simp only [map_smul, smul_apply, smul_eq_mul, huNorm]
     ring
   have hPhiLap := laplacian_comp_of_eventually_differentiable
+    (phi := phi) (f := fun y => u (y, t0)) (x := q)
     (LeviCivita g) g hphiNear hphiDeriv huSpace huGrad
   have hweightedLap := laplacian_mul_at (LeviCivita g) g
     hPhiSpace hZspace hPhiGrad hZgrad
@@ -438,7 +439,7 @@ theorem weighted_physical_history_support_heat_lower_at_minimum
     rw [hheatIdentity]
     have hfirst := mul_le_mul_of_nonneg_left hZheat.le hphiPos.le
     have hsecond := mul_le_mul_of_nonneg_left huHeat (mul_nonneg hZpos.le hphiNonneg)
-    have hcutoff := mul_le_mul_of_nonneg_left (hphibound _ huBeta)
+    have hcutoff := mul_le_mul_of_nonneg_left (hphibound (u (q, t0)) huBeta)
       (div_nonneg hZpos.le (sq_nonneg r))
     calc
       -(C / r ^ 2) * weighted (q, t0) -
