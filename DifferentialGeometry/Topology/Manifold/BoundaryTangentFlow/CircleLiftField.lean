@@ -102,14 +102,18 @@ theorem mfderiv_rotation_circleExp_apply_one (c : ℝ) :
     funext t
     simp only [Function.comp_apply, Circle.exp_add]
   rw [hfun]
-  have hexp : HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡 1) Circle.exp ((0 : ℝ) + c)
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Circle.exp c) := by
-    rw [zero_add]
-    exact ((contMDiff_circleExp (m := 1)).mdifferentiableAt (x := c) one_ne_zero).hasMFDerivAt
+  have hexp := ((contMDiff_circleExp (m := 1)).mdifferentiableAt (x := (0 : ℝ) + c)
+    one_ne_zero).hasMFDerivAt
   have hadd : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => t + c) 0 (ContinuousLinearMap.id ℝ ℝ) :=
     ((hasFDerivAt_id (0 : ℝ)).add_const c).hasMFDerivAt
   have hcomp := hexp.comp (0 : ℝ) hadd
-  exact congrArg (fun L => L 1) hcomp.mfderiv
+  have h1 : (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (Circle.exp ∘ fun t : ℝ => t + c) 0 1 :
+        EuclideanSpace ℝ (Fin 1)) =
+      mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Circle.exp ((0 : ℝ) + c) 1 :=
+    congrArg (fun L => L 1) hcomp.mfderiv
+  refine h1.trans ?_
+  exact congrArg (fun a : ℝ => (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Circle.exp a 1 :
+    EuclideanSpace ℝ (Fin 1))) (zero_add c)
 
 /-- Through a local angle `θ` (`p = Circle.exp ∘ θ` near `y`), `dp = d(Circle.exp) ∘ dθ`. -/
 theorem mfderiv_apply_eq_of_local_angle {p : M → Circle} {θ : M → ℝ} {y : M}
