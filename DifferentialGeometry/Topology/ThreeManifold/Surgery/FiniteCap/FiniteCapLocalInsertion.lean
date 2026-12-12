@@ -17,7 +17,7 @@ private abbrev LocalAttachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
   AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB)
 private theorem radialSubset {L r B : ℝ} (h : r ≤ B) :
     finiteCapRestrictedBall L r ≤ finiteCapRestrictedBall L B :=
-  fun _ hx => (show ‖_‖ < L + r from hx).trans_le (add_le_add le_rfl h)
+  fun x hx => show ‖x‖ < L + B from (show ‖x‖ < L + r from hx).trans_le (add_le_add le_rfl h)
 private def radialInclusion {L r B : ℝ} (h : r ≤ B) :
     finiteCapRestrictedBall L r → finiteCapRestrictedBall L B := Opens.inclusion (radialSubset h)
 private theorem radialInclusion_smooth {L r B : ℝ} (h : r ≤ B) :
