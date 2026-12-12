@@ -447,7 +447,7 @@ theorem exists_diffeomorph_roundedHalfBall_disk (m : ℕ) {ε : ℝ}
   let u : ClosedCell (m + 1) → sphere (0 : EuclideanSpace ℝ (Fin ((m + 1) + 1))) 1 :=
     fun x => ψ x.val
   have hxsource (x : ClosedCell (m + 1)) : x.val ∈ ψ.source :=
-    hs (mem_closedBall_zero_iff.mpr x.property)
+    hs x.property
   have hi : _root_.Manifold.IsImmersion (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞ u := by
     apply (closedCellInclusion_isSmoothEmbedding m).isImmersion.isLocalDiffeomorphOn_comp
     intro y
