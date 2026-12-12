@@ -27,7 +27,7 @@ theorem IsCanonicalTower.bounds_disks_of_boundsDisk
       obtain ⟨Δ, r, hr, hΔT, hGr⟩ := hbound
       have hGΔ : G ⊆ Δ := by
         rw [hGr]
-        exact (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+        exact (image_mono (fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
       have hΔS : Δ ⊆ S'' j := hΔT.trans (htw.boundary_subset_solid j)
       have hS : IsCombinatorialSolidTorus (S'' j) := by
         simpa using (htw.config j).isPolyhedralSolidTorus 0
