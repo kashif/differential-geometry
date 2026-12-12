@@ -216,7 +216,7 @@ theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interv
   have hdistcont : ContinuousAt (fun z : J ×ˢ Icc a c ↦ dist z₀.val.1 z.val.1) z₀ := by
     fun_prop
   have hnear : ∀ᶠ z : J ×ˢ Icc a c in 𝓝 z₀, dist z₀.val.1 z.val.1 < 1 :=
-    hdistcont.tendsto (Iio_mem_nhds (by simpa only [dist_self] using zero_lt_one))
+    hdistcont.tendsto (Iio_mem_nhds (show dist z₀.val.1 z₀.val.1 < (1 : ℝ) by simp))
   filter_upwards [hnear] with z hz
   intro k
   have hxy : riemannianEDistOf R z₀.val.1 z.val.1 < ENNReal.ofReal 1 := by
