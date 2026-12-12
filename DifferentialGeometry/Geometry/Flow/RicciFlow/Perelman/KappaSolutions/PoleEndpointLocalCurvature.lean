@@ -72,6 +72,7 @@ variable (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
 
+set_option maxHeartbeats 400000 in
 theorem poleEndpointRescaledFlowSeq_rmNormSq_le_of_redLength_le
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i)
       ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i))
