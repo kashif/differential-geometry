@@ -54,8 +54,11 @@ theorem ancient_lCost_hamilton_jacobi_eq_of_mdifferentiableAt
   rw [hsqrt] at hend hcost
   have hlag : Continuous (fun a ↦ lRegularizedLagrangian F.S 0 alpha a) := by
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
-    exact h.comp_continuous (continuous_const.prodMk continuous_id)
-      (fun a ↦ by change 0 - a ^ 2 ≤ 0; nlinarith [sq_nonneg a])
+    exact h.comp_continuous (f := fun a : ℝ ↦ ((0 : ℝ), a))
+      (continuous_const.prodMk continuous_id) (fun a ↦ by
+        show (0 : ℝ) - a ^ 2 ∈ ancientTimeInterval.carrier
+        simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+          neg_nonpos.mpr (sq_nonneg a))
   have hact : HasDerivAt (fun a ↦ lRegularizedAction F.S 0 alpha 0 a)
       (lRegularizedLagrangian F.S 0 alpha b) b :=
     intervalIntegral.integral_hasDerivAt_right (hlag.intervalIntegrable 0 b)
@@ -148,7 +151,8 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
   have hHJ := ancient_lCost_hamilton_jacobi_eq_of_mdifferentiableAt F hF hb p q hcostMD
   have htime : HasDerivAt (fun a ↦ phi a q) (deriv (fun a ↦ phi a q) tau) tau := by
     have htmd : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun a ↦ phi a q) tau :=
-      hdiff.comp tau (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
+      hdiff.comp (f := fun a : ℝ ↦ (a, q)) tau
+        (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
     exact htmd.differentiableAt.hasDerivAt
   have hpsitime : HasDerivAt (fun a ↦ psi a q)
       (2 * phi tau q + 4 * tau * deriv (fun a ↦ phi a q) tau) b := by
