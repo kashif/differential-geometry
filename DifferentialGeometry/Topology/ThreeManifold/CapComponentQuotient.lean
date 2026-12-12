@@ -94,7 +94,9 @@ def puncturedCapComponentHomeomorph :
           ((capFlagMap_holes E ⟨K, x⟩).mp h)
     exact ⟨⟨K, ⟨x, hx⟩⟩, rfl⟩
   letI : ∀ K, CompactSpace (X K) := fun K => by
-    apply isCompact_iff_compactSpace.mp
+    refine (isCompact_iff_compactSpace (s := {x : (E.capped.component K).Carrier |
+        (⟨K, x⟩ : Σ K, (E.capped.component K).Carrier) ∈
+          ⋃ p, capFlagMap E p '' ball (0 : E3) 1}ᶜ)).mp ?_
     apply IsClosed.isCompact
     have hopen : IsOpen {x : (E.capped.component K).Carrier |
         (⟨K, x⟩ : Σ K, (E.capped.component K).Carrier) ∈
