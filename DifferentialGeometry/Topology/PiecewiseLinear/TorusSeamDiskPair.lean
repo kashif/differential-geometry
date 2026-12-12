@@ -41,7 +41,7 @@ theorem exists_disk_pair_of_crossing_torus_seam {X T Δ U : Set E3}
   let J := r '' stdSimplexBoundary 2
   let L := T \ interior X
   have hJ : IsPLSphere 1 J := hr.isPLSphere_image_stdSimplexBoundary
-  have hJΔ : J ⊆ Δ := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJΔ : J ⊆ Δ := (image_mono (fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hJT : J ⊆ T := hmeet.symm.subset.trans inter_subset_right
   have hJfr : J ⊆ frontier X := hJΔ.trans hΔX
   obtain ⟨x, hxJ⟩ := hJ.nonempty
