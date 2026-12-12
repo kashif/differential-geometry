@@ -360,7 +360,7 @@ theorem exists_capChart_of_radialCollar
   let projCB : EuclideanSpace ℝ (Fin 3) → ClosedCell 3 := fun v =>
     ⟨(max 1 ‖v‖)⁻¹ • v, by
       have hpos : 0 < max 1 ‖v‖ := lt_of_lt_of_le one_pos (le_max_left _ _)
-      rw [norm_smul, norm_inv, Real.norm_of_nonneg hpos.le, inv_mul_le_iff₀ hpos, mul_one]
+      rw [dist_zero_right, norm_smul, norm_inv, Real.norm_of_nonneg hpos.le, inv_mul_le_iff₀ hpos, mul_one]
       exact le_max_right _ _⟩
   have hprojC : Continuous projCB :=
     (((continuous_const.max continuous_norm).inv₀ fun v =>
@@ -382,12 +382,12 @@ theorem exists_capChart_of_radialCollar
   have hK1 : ∀ x ∈ C, κ x ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (1 + a) := by
     rintro _ (⟨b, rfl⟩ | ⟨m, hm, rfl⟩)
     · rw [mem_ball_zero_iff]
-      exact lt_of_le_of_lt (Ext b).2 (by linarith)
+      exact lt_of_le_of_lt (Ext b).norm_le (by linarith)
     · rw [mem_ball_zero_iff]
       exact (hθV m hm).2
   have hK2 : ∀ x ∈ C, κinv (κ x) = x := by
     rintro _ (⟨b, rfl⟩ | ⟨m, hm, rfl⟩)
-    · have hle : ‖(Ext b : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := (Ext b).2
+    · have hle : ‖(Ext b : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := (Ext b).norm_le
       dsimp only [κinv]
       rw [hκc, ite_eq_left hle]
       have hp : projCB (Ext b) = Ext b := Subtype.ext (hproj1 _ hle)
