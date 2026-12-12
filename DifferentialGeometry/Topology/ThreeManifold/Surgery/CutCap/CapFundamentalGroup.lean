@@ -157,13 +157,7 @@ private theorem isPathConnected_range_cap (b : T.Boundary) :
     IsPathConnected (range (C.cap b)) := by
   have : PathConnectedSpace (ClosedCell 3) := by
     apply (isPathConnected_iff_pathConnectedSpace
-      (F := ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _))).mp
-    have hcell : ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) =
-        Metric.closedBall 0 1 := by
-      ext x
-      simp
-    change IsPathConnected {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1}
-    rw [hcell]
+      (F := (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 : Set _))).mp
     exact (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1).isPathConnected ⟨0, by simp⟩
   exact isPathConnected_range (C.cap b).continuous
 
@@ -254,7 +248,7 @@ private theorem capPiece_attach (x : T.core) (s : Finset T.Boundary)
           rw [C.capPiece_insert] at hy
           rcases hy with hy | ⟨z, rfl⟩
           · exact hy
-          · have hz : ‖z.val‖ = 1 := le_antisymm z.2 (not_lt.mp fun h => hnot ⟨z, h, rfl⟩)
+          · have hz : ‖z.val‖ = 1 := le_antisymm z.norm_le (not_lt.mp fun h => hnot ⟨z, h, rfl⟩)
             let w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
               ⟨z.val, by simpa using hz⟩
             have hw : sphereToClosedCell w = z := Subtype.ext rfl
