@@ -44,12 +44,8 @@ theorem not_simplyConnectedSpace_adjunction_of_joined_feet {X : Type*} [Topologi
   intro hsimply
   let _ := hsimply
   let _ : PathConnectedSpace (ClosedCell 1) := by
-    have heq : {x : EuclideanSpace ℝ (Fin 1) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
-      ext x
-      simp only [Set.mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]
-    have hpc : IsPathConnected {x : EuclideanSpace ℝ (Fin 1) | ‖x‖ ≤ 1} := by
-      rw [heq]
-      exact Metric.isPathConnected_closedBall zero_le_one
+    have hpc : IsPathConnected {x : EuclideanSpace ℝ (Fin 1) | dist x 0 ≤ 1} :=
+      Metric.isPathConnected_closedBall zero_le_one
     exact isPathConnected_iff_pathConnectedSpace.mp hpc
   let η : Path (cellBoundaryInclusion 1 u) (cellBoundaryInclusion 1 v) :=
     PathConnectedSpace.somePath _ _
