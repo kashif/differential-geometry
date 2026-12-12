@@ -120,6 +120,7 @@ theorem deriv_nonneg_of_le_on_left {f : ℝ → ℝ} {f' : ℝ} (hf : HasDerivAt
   have h' : -f' ≤ 0 := by simpa using h
   linarith
 
+set_option maxHeartbeats 400000 in
 /-- **Orientation of sphere germs.** Let `F` be a germ of `ℝ³` mapping the unit sphere to itself
 and the closed unit ball into itself, with positive Jacobian at a sphere point `φ 0`. If two disk
 charts satisfy `ψ = F ∘ φ` near `0`, they have the same orientation in the stereographic chart from
