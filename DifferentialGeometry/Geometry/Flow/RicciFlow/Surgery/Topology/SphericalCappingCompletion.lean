@@ -160,8 +160,13 @@ theorem capClosedCell_positive (X : SmoothCutCapTransition P Q D N)
         (mfderiv (𝓡∂ 3) (𝓡 3)
           (Subtype.val : ThreeBall → EuclideanSpace ℝ (Fin 3))
           (X.closedCellBallDiffeomorph x)).comp
-          (mfderiv (𝓡∂ 3) (𝓡∂ 3) (⇑X.closedCellBallDiffeomorph) x) :=
-      mfderiv_comp x hmdψ hmde
+          (mfderiv (𝓡∂ 3) (𝓡∂ 3) (⇑X.closedCellBallDiffeomorph) x) := by
+      have hfun : ((Subtype.val : ThreeBall → EuclideanSpace ℝ (Fin 3)) ∘
+          ⇑X.closedCellBallDiffeomorph) =
+          (Subtype.val : DifferentialGeometry.Topology.ClosedCell 3 →
+            EuclideanSpace ℝ (Fin 3)) := funext fun _ => rfl
+      rw [← hfun]
+      exact mfderiv_comp x hmdψ hmde
     have hD : Function.Bijective (⇑(mfderiv (𝓡∂ 3) (𝓡∂ 3)
         (⇑X.closedCellBallDiffeomorph) x)) := by
       rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe (X.closedCellBallDiffeomorph) (by simp)]
