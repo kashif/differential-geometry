@@ -28,8 +28,8 @@ private local instance halfSmooth : IsManifold (𝓡∂ 1) ∞ Half :=
   halfClosedInterval_isManifold (by norm_num : (0 : ℝ) < 1 / 2)
 
 private theorem norm_radial_le (z : Sphere) {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) :
-    ‖(1 - t) • z.val‖ ≤ 1 := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr ht'), norm_eq_of_mem_sphere, mul_one]
+    dist ((1 - t) • z.val) 0 ≤ 1 := by
+  rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr ht'), norm_eq_of_mem_sphere, mul_one]
   linarith
 
 private def radialHalfCell (p : Sphere × Half) : ClosedCell (m + 1) :=
@@ -103,7 +103,7 @@ theorem exists_smoothTwoSidedCollar_of_closedCell_embedding
     (f : ClosedCell (m + 1) → N)
     (hf : IsSmoothEmbedding (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞ f) :
     ∃ d : SmoothTwoSidedCollar (𝓡 m) (𝓡 (m + 1))
-        (fun z : Sphere => f ⟨z.val, (norm_eq_of_mem_sphere z).le⟩),
+        (fun z : Sphere => f ⟨z.val, by rw [dist_zero_right]; exact (norm_eq_of_mem_sphere z).le⟩),
       ∃ hwidth : d.radius ≤ 1 / 2,
       ∀ (p : Sphere × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
         d.toFun p = f ⟨(1 - p.2.val) • p.1.val, by
@@ -125,7 +125,7 @@ theorem exists_smoothTwoSidedCollar_of_closedCell_embedding
     exact (bijective_mfderiv_of_isImmersionAt (𝓡∂ (m + 1)) (𝓡 (m + 1)) f _
       (hf.isImmersion.isImmersionAt _) rfl).comp (radialHalfCell_mfderiv_bijective _)
   have hzero : (fun z : Sphere => c (z, (⟨0, by constructor <;> norm_num⟩ : Half))) =
-      fun z : Sphere => f ⟨z.val, (norm_eq_of_mem_sphere z).le⟩ := by
+      fun z : Sphere => f ⟨z.val, by rw [dist_zero_right]; exact (norm_eq_of_mem_sphere z).le⟩ := by
     funext z
     change f ⟨(1 - 0) • z.val, _⟩ = _
     congr 1
@@ -133,7 +133,7 @@ theorem exists_smoothTwoSidedCollar_of_closedCell_embedding
   obtain ⟨d, hwidth, hd⟩ := exists_smoothTwoSidedCollar_of_halfClosedInterval
     (J := 𝓡 m) (I := 𝓡 (m + 1)) (by norm_num : (0 : ℝ) < 1 / 2) c hc hinj hderiv
   let d' : SmoothTwoSidedCollar (𝓡 m) (𝓡 (m + 1))
-      (fun z : Sphere => f ⟨z.val, (norm_eq_of_mem_sphere z).le⟩) :=
+      (fun z : Sphere => f ⟨z.val, by rw [dist_zero_right]; exact (norm_eq_of_mem_sphere z).le⟩) :=
     { radius := d.radius
       radius_pos := d.radius_pos
       neighborhood := d.neighborhood
