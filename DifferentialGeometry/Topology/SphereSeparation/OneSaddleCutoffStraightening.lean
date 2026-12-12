@@ -63,7 +63,7 @@ private theorem exists_regular_lower_graph_of_parabolic_lens
   let f : (ℝ × ℝ) → ℝ := fun p => ψ.symm (g (F p)) - ℓ
   have hf : ContinuousOn f (X \ V) :=
     (ψ.symm.continuous.comp_continuousOn (hg.continuousOn.comp F.continuous.continuousOn
-      (fun p hp => hFO (mem_image_of_mem F hp.1)))).sub continuousOn_const
+      (fun p (hp : p ∈ X \ V) => hFO (mem_image_of_mem F hp.1)))).sub continuousOn_const
   have hfp : ∀ p ∈ X \ V, a < f p := by
     intro p hp
     have hh : ℓ + a < ψ.symm (g (F p)) := hψ.lt_iff_lt.mp (by
@@ -264,8 +264,10 @@ private theorem isCompact_reference_circle_compl_selected_arc
       s + τ ≤ (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2) :
     IsCompact (G '' sphere 0 r \ B '' (saddleBandLevelCurve s τ σ '' Ioo (-k) k)) := by
   let O : Set (ℝ × ℝ) := V ∩ {z | z.1 ∈ Ioo (-k) k ∧ 0 < σ * z.2}
-  have hO : IsOpen O := hV.inter ((isOpen_Ioo.preimage continuous_fst).inter
-    (isOpen_lt continuous_const (continuous_const.mul continuous_snd)))
+  have hO : IsOpen O := hV.inter (by
+    rw [Set.setOf_and]
+    exact (isOpen_Ioo.preimage continuous_fst).inter
+      (isOpen_lt continuous_const (continuous_const.mul continuous_snd)))
   have hEq : (G '' sphere 0 r) ∩ (B '' O) = B '' (saddleBandLevelCurve s τ σ '' Ioo (-k) k) := by
     apply Subset.antisymm
     · rintro _ ⟨hzC, z, hzO, rfl⟩
@@ -317,8 +319,9 @@ private theorem exists_exp_projection_eq_imp_mem_reference_wall
           {w | |w.1| ≤ 7 * h / 8 ∧ h / 2 ≤ |w.1| ∧ w.2 ∈ Icc a b} := by
   let Oraw : Set (ℝ × ℝ) := V ∩ {z | |z.1| < 7 * h / 8 ∧ 0 < σ * z.2}
   let O : Set Schoenflies.Plane := B '' Oraw
-  have hOraw : IsOpen Oraw := hV.inter
-    ((isOpen_lt continuous_fst.abs continuous_const).inter
+  have hOraw : IsOpen Oraw := hV.inter (by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_fst.abs continuous_const).inter
       (isOpen_lt continuous_const (continuous_const.mul continuous_snd)))
   have hO : IsOpen O := B.toHomeomorph.isOpenMap _ hOraw
   let Kphys : Set (Schoenflies.Plane × ℝ) := (fun p : (ℝ × ℝ) × ℝ => (B p.1, p.2)) '' K
