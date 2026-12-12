@@ -480,7 +480,7 @@ theorem cellMap_mem_sublevel_upper {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
     cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) ∈
       sublevel (morseNormalForm hk c) (c + ε) := by
   change morseNormalForm hk c (cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k))) ≤ c + ε
-  have hnorm : ‖(x : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := x.2
+  have hnorm : ‖(x : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := x.norm_le
   have hf := morseNormalForm_cellMap hk c (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k))
   rw [hf]
   have hsq : (Real.sqrt (2 * ε)) ^ 2 = 2 * ε := by
@@ -737,7 +737,7 @@ theorem spineMap_mem_cell {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε)
           exact hy
         have habs := (sq_le_sq.mp hsq)
         simpa [abs_of_nonneg] using habs
-      rw [norm_smul]
+      rw [dist_zero_right, norm_smul]
       have habs : |(Real.sqrt (2 * ε))⁻¹| = (Real.sqrt (2 * ε))⁻¹ := by
         rw [abs_of_pos]
         positivity
@@ -1124,7 +1124,7 @@ instance closedCellCompactSpace (k : ℕ) : CompactSpace (ClosedCell k) := by
       have hy : ‖(y : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := by
         have hmem : dist (y : EuclideanSpace ℝ (Fin k)) 0 ≤ 1 := y.2
         simpa [dist_eq_norm] using hmem
-      exact hy⟩
+      rw [dist_zero_right]; exact hy⟩
   let e : ClosedCell k ≃ₜ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 :=
     { toEquiv :=
         { toFun := f
@@ -1637,7 +1637,7 @@ theorem negPart_cellMap_injective {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0
       (cellMap (Real.sqrt (2 * ε)) (v : EuclideanSpace ℝ (Fin k)) : MorseModel n) := by
     funext i
     exact hcore i
-  have hu : (⟨u, le_of_eq u.norm_eq⟩ : ClosedCell k) = ⟨v, le_of_eq v.norm_eq⟩ := by
+  have hu : (⟨u, le_of_eq u.2⟩ : ClosedCell k) = ⟨v, le_of_eq v.2⟩ := by
     exact (cellMap_injective hk ε hε) hcellmap
   apply Subtype.ext
   simpa [cellBoundaryInclusion] using congrArg (fun z : ClosedCell k => (z : EuclideanSpace ℝ (Fin k))) hu
@@ -2254,11 +2254,11 @@ theorem modelHandleMap_negPart_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ
   have h1sq : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
     have hneg : -1 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := by
       linarith [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k))]
-    exact (sq_le_sq' hneg p.1.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+    exact (sq_le_sq' hneg p.1.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
   have h2sq : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
     have hneg : -1 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := by
       linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
-    exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+    exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
   calc
     ‖negPart hk (modelHandleMap hk ε r p)‖ ^ 2
         = (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) *
@@ -2325,7 +2325,7 @@ theorem modelHandleMap_f_ge {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 �
   have hle : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
     have hneg : -1 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := by
       linarith [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k))]
-    exact (sq_le_sq' hneg p.1.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+    exact (sq_le_sq' hneg p.1.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
   nlinarith only [hnonneg, hle]
 
 theorem modelHandleMap_f_le {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 ≤ ε)
@@ -2336,7 +2336,7 @@ theorem modelHandleMap_f_le {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 �
   have hw : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
     have hneg : -1 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := by
       linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
-    exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+    exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
   have hnonneg : 0 ≤ (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) *
       ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 := by positivity
   have hwle : r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ r ^ 2 := by
@@ -2393,11 +2393,11 @@ theorem modelHandleMap_norm_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 
       have hx : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
         have hneg : -1 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := by
           linarith [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k))]
-        exact (sq_le_sq' hneg p.1.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+        exact (sq_le_sq' hneg p.1.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
       have hw : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
         have hneg : -1 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := by
           linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
-        exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+        exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
       have hcore : (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) *
           ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤
           2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 := by
@@ -2414,7 +2414,7 @@ theorem modelHandleMap_norm_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 
       have hw : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
         have hneg : -1 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := by
           linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
-        exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+        exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
       nlinarith only [hw]
     have hR2 : 2 * ε + 2 * r ^ 2 ≤ (Real.sqrt (2 * ε + 2 * r ^ 2)) ^ 2 := by
       rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε + 2 * r ^ 2)]
@@ -2491,7 +2491,7 @@ theorem modelHandleMap_mem {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ 
     have hw : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
       have hneg : -1 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := by
         linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
-      exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+      exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
     nlinarith only [hw]
   · rw [modelHandleMap_posPart, modelHandleMap_negPart]
     rw [norm_smul]
@@ -2505,11 +2505,11 @@ theorem modelHandleMap_mem {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ 
     have hx : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
       have hneg : -1 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := by
         linarith [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k))]
-      exact (sq_le_sq' hneg p.1.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+      exact (sq_le_sq' hneg p.1.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
     have hw : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
       have hneg : -1 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := by
         linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
-      exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+      exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
     have hcore : (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) *
         ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤
         2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 := by
@@ -2586,7 +2586,7 @@ theorem mem_modelHandle {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < ε) (
     have hsmul2 : r • (r⁻¹ • b) = b := by
       rw [smul_smul]
       rw [mul_inv_cancel₀ hr, one_smul]
-    refine ⟨(⟨x, hxle⟩, ⟨w, hwle⟩), ?_⟩
+    refine ⟨(⟨x, by rw [dist_zero_right]; exact hxle⟩, ⟨w, by rw [dist_zero_right]; exact hwle⟩), ?_⟩
     dsimp [modelHandleMap, x, w]
     rw [hcore_eq]
     rw [hsmul1, hsmul2]
@@ -2718,7 +2718,7 @@ theorem modelFlow_modelHandle_mem_attachingRegion {n k : ℕ} (hk : k ≤ n) (c 
     have hle : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
       have hneg : -1 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := by
         linarith [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k))]
-      exact (sq_le_sq' hneg p.1.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+      exact (sq_le_sq' hneg p.1.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
     nlinarith only [hnonneg, hle]
   have hf : morseNormalForm hk c (modelFlow hk t y) = c - ε := by
     rw [modelFlow_f_sub hk c t y ht0 hflow]
@@ -4676,7 +4676,7 @@ theorem modelHandleMap_range {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < 
         rw [← div_eq_mul_inv]
         exact (div_le_one hs0).2 (by simpa using hsq3)
       exact hs
-    refine ⟨((⟨u, hule⟩ : ClosedCell k), (⟨w, hwle⟩ : ClosedCell (n - k))), ?_⟩
+    refine ⟨((⟨u, by rw [dist_zero_right]; exact hule⟩ : ClosedCell k), (⟨w, by rw [dist_zero_right]; exact hwle⟩ : ClosedCell (n - k))), ?_⟩
     dsimp [modelHandleMap]
     rw [← recombine_decompose hk y]
     congr 1
@@ -5301,7 +5301,7 @@ theorem mem_ballLowerUnion_iff {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ)
   · rintro (h | ⟨x, hx⟩)
     · exact ⟨Or.inl h.1, h.2⟩
     · rw [← hx]
-      exact ⟨Or.inr ⟨x, rfl⟩, norm_cellMap_le hk ε R hR (x : EuclideanSpace ℝ (Fin k)) x.2⟩
+      exact ⟨Or.inr ⟨x, rfl⟩, norm_cellMap_le hk ε R hR (x : EuclideanSpace ℝ (Fin k)) x.norm_le⟩
 
 theorem norm_le_of_mem_ballLowerUnion {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ)
     (hR : Real.sqrt (2 * ε) ≤ R) {y : MorseModel n}
@@ -5311,7 +5311,7 @@ theorem norm_le_of_mem_ballLowerUnion {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ)
   rcases h with h | ⟨x, hx⟩
   · exact h.2
   · rw [← hx]
-    exact norm_cellMap_le hk ε R hR (x : EuclideanSpace ℝ (Fin k)) x.2
+    exact norm_cellMap_le hk ε R hR (x : EuclideanSpace ℝ (Fin k)) x.norm_le
 
 def ballCellAttachmentMap {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε)
     (y : ballUpperSublevel hk c ε R) : ballLowerUnion hk c ε R :=
@@ -7620,14 +7620,14 @@ theorem modelHandleRoundMap_mem_attached {n k : ℕ} (hk : k ≤ n) (ε r δ θ 
   let t : ℝ := (2 * ε + r ^ 2 * b) * a
   have ha1 : a ≤ 1 := by
     dsimp [a]
-    nlinarith only [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k)), p.1.2]
+    nlinarith only [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k)), p.1.norm_le]
   have hb0 : 0 ≤ b := by
     dsimp [b]
     exact sq_nonneg _
   have hb1 : b ≤ 1 := by
     dsimp [b]
     have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p.2.2
+    have hle := sq_le_sq' (by linarith [hnon]) p.2.norm_le
     simpa using hle
   have hφ0 : 0 ≤ modelRoundCapInterp ε r a b := by
     exact modelRoundCapInterp_nonneg hε ha1 hb0 hb1
@@ -8768,12 +8768,12 @@ theorem modelHandleRoundMap_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ 
   have ha0 : 0 ≤ a := by dsimp [a]; exact sq_nonneg _
   have ha1 : a ≤ 1 := by
     dsimp [a]
-    nlinarith only [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k)), p.1.2]
+    nlinarith only [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k)), p.1.norm_le]
   have hb0 : 0 ≤ b := by dsimp [b]; exact sq_nonneg _
   have hb1 : b ≤ 1 := by
     dsimp [b]
     have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p.2.2
+    have hle := sq_le_sq' (by linarith [hnon]) p.2.norm_le
     simpa using hle
   have hq0 : 0 ≤ modelRoundCapQ ε r δ θ a b :=
     modelRoundCapQ_nonneg hε hδ hθ hδr hθr hr ha0 ha1 hb0 hb1
@@ -8818,11 +8818,11 @@ theorem modelHandleRoundMap_norm_le {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ
       Real.sq_sqrt (by nlinarith only [hε, sq_nonneg r])
     have ha1 : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
       have hnon : 0 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := norm_nonneg _
-      have hle : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := p.1.2
+      have hle : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := p.1.norm_le
       simpa using sq_le_sq' (by linarith [hnon]) hle
     have hb1 : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
       have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-      have hle : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ≤ 1 := p.2.2
+      have hle : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ≤ 1 := p.2.norm_le
       simpa using sq_le_sq' (by linarith [hnon]) hle
     have hneg : (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) *
         ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 2 * ε + r ^ 2 := by
@@ -8903,7 +8903,7 @@ theorem modelHandleRoundMap_attachedFunction_lt_c_of_cocore_lt_one {n k : ℕ} (
   have ha1 : a ≤ 1 := by
     dsimp [a]
     have hnon : 0 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p.1.2
+    have hle := sq_le_sq' (by linarith [hnon]) p.1.norm_le
     simpa using hle
   have hb0 : 0 ≤ b := by dsimp [b]; exact sq_nonneg _
   have hb_lt : b < 1 := by
@@ -9225,13 +9225,13 @@ theorem modelHandleRoundMap_mem_lowerRound_iff {n k : ℕ} (hk : k ≤ n)
   have ha1 : a ≤ 1 := by
     dsimp [a]
     have hnon : 0 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p.1.2
+    have hle := sq_le_sq' (by linarith [hnon]) p.1.norm_le
     simpa using hle
   have hb0 : 0 ≤ b := by dsimp [b]; exact sq_nonneg _
   have hb1 : b ≤ 1 := by
     dsimp [b]
     have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p.2.2
+    have hle := sq_le_sq' (by linarith [hnon]) p.2.norm_le
     simpa using hle
   constructor
   · intro hy
@@ -9408,7 +9408,7 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_gt {n k : ℕ} (hk : k �
     dsimp [sb]
     rw [← Real.sqrt_one]
     exact Real.sqrt_le_sqrt hb1
-  let p : StandardHandle k (n - k) := (⟨u, hunorm_le⟩, ⟨w, hwnorm_le⟩)
+  let p : StandardHandle k (n - k) := (⟨u, by rw [dist_zero_right]; exact hunorm_le⟩, ⟨w, by rw [dist_zero_right]; exact hwnorm_le⟩)
   refine ⟨p, ?_⟩
   have hneg : negPart hk (modelHandleRoundMap hk ε r δ θ p) = negPart hk y := by
     rw [modelHandleRoundMap_negPart]
@@ -9540,7 +9540,7 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_le {n k : ℕ} (hk : k �
     dsimp [sb]
     rw [← Real.sqrt_one]
     exact Real.sqrt_le_sqrt hb1
-  let p : StandardHandle k (n - k) := (⟨u, hunorm_le⟩, ⟨w, hwnorm_le⟩)
+  let p : StandardHandle k (n - k) := (⟨u, by rw [dist_zero_right]; exact hunorm_le⟩, ⟨w, by rw [dist_zero_right]; exact hwnorm_le⟩)
   refine ⟨p, ?_⟩
   have hneg : negPart hk (modelHandleRoundMap hk ε r δ θ p) = negPart hk y := by
     rw [modelHandleRoundMap_negPart]
@@ -9662,13 +9662,13 @@ theorem modelHandleRoundMap_posPart_eq_of_scalar {n k : ℕ} (ε r δ θ : ℝ)
   have hb1 : b ≤ 1 := by
     dsimp [b]
     have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p.2.2
+    have hle := sq_le_sq' (by linarith [hnon]) p.2.norm_le
     simpa using hle
   have hb0' : 0 ≤ b' := by dsimp [b']; exact sq_nonneg _
   have hb1' : b' ≤ 1 := by
     dsimp [b']
     have hnon : 0 ≤ ‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p'.2.2
+    have hle := sq_le_sq' (by linarith [hnon]) p'.2.norm_le
     simpa using hle
   have hb : 0 < b := by
     have hwpos : 0 < ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ :=
@@ -9680,7 +9680,7 @@ theorem modelHandleRoundMap_posPart_eq_of_scalar {n k : ℕ} (ε r δ θ : ℝ)
       (by
         dsimp [a]
         have hnon : 0 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := norm_nonneg _
-        have hle := sq_le_sq' (by linarith [hnon]) p.1.2
+        have hle := sq_le_sq' (by linarith [hnon]) p.1.norm_le
         simpa using hle) hb0 hb1 hb
   have hnorm : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ = ‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := by
     have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
@@ -9758,13 +9758,13 @@ theorem modelHandleRoundMap_injective_cocore {n k : ℕ} (hk : k ≤ n) (ε r δ
   have hb1 : b ≤ 1 := by
     dsimp [b]
     have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p.2.2
+    have hle := sq_le_sq' (by linarith [hnon]) p.2.norm_le
     simpa using hle
   have hb0' : 0 ≤ b' := by dsimp [b']; exact sq_nonneg _
   have hb1' : b' ≤ 1 := by
     dsimp [b']
     have hnon : 0 ≤ ‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p'.2.2
+    have hle := sq_le_sq' (by linarith [hnon]) p'.2.norm_le
     simpa using hle
   have hq : modelRoundCapQ ε r δ θ 0 b = modelRoundCapQ ε r δ θ 0 b' := by
     have hnorms : ‖posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
@@ -10019,20 +10019,20 @@ theorem modelHandleRoundMap_injective {n k : ℕ} (hk : k ≤ n) (ε r δ θ : �
   have ha1 : a ≤ 1 := by
     dsimp [a]
     have hnon : 0 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := norm_nonneg _
-    have hle := sq_le_sq' (by linarith [hnon]) p.1.2
+    have hle := sq_le_sq' (by linarith [hnon]) p.1.norm_le
     simpa using hle
   have ha0' : 0 ≤ a' := by dsimp [a']; exact sq_nonneg _
   have ha1' : a' ≤ 1 := by
     dsimp [a']
-    nlinarith only [norm_nonneg (p'.1 : EuclideanSpace ℝ (Fin k)), p'.1.2]
+    nlinarith only [norm_nonneg (p'.1 : EuclideanSpace ℝ (Fin k)), p'.1.norm_le]
   have hb0 : 0 ≤ b := by dsimp [b]; exact sq_nonneg _
   have hb1 : b ≤ 1 := by
     dsimp [b]
-    nlinarith only [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k))), p.2.2]
+    nlinarith only [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k))), p.2.norm_le]
   have hb0' : 0 ≤ b' := by dsimp [b']; exact sq_nonneg _
   have hb1' : b' ≤ 1 := by
     dsimp [b']
-    nlinarith only [norm_nonneg (p'.2 : EuclideanSpace ℝ (Fin (n - k))), p'.2.2]
+    nlinarith only [norm_nonneg (p'.2 : EuclideanSpace ℝ (Fin (n - k))), p'.2.norm_le]
   have hc0 : 0 < 2 * ε + r ^ 2 * b := by nlinarith only [hε, hb0, sq_nonneg r]
   have hc0' : 0 < 2 * ε + r ^ 2 * b' := by nlinarith only [hε, hb0', sq_nonneg r]
   have ht : t = t' := by
