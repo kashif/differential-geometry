@@ -101,7 +101,7 @@ theorem IsPLHomeomorphOn.exists_outermost_crosscut_disk_avoiding_hole
   let R := closure (Schoenflies.inside J)
   have hR : IsPLBall 2 R := isPLBall_closure_inside_of_isPLSphere_one hJ
   have hrimD : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hσrim : σ '' (r '' stdSimplexBoundary 2) = frontier R := by
     rw [← image_comp]
     exact (hr.trans hσ).image_stdSimplexBoundary
