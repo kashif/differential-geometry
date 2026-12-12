@@ -48,7 +48,9 @@ theorem exists_tubeSector_param (k : Fin 4) :
     ∃ u : (Fin 3 → ℝ) → (ℝ × ℝ) × ℝ, IsPLHomeomorphOn u (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (tubeSector k) ∧
       u '' stdSimplexBoundary 2 = tubeCellArc k ∪ tubeCellArc (k + 1) := by
   have hO : IsOpen {p : (ℝ × ℝ) × ℝ | 0 < tubeLeafCoord k p.1 ∧ 0 < tubeLeafCoord (k + 1) p.1} :=
-    (isOpen_lt continuous_const ((continuous_tubeLeafCoord k).comp continuous_fst)).inter
+    by
+    simp only [Set.setOf_and]
+    exact (isOpen_lt continuous_const ((continuous_tubeLeafCoord k).comp continuous_fst)).inter
       (isOpen_lt continuous_const ((continuous_tubeLeafCoord (k + 1)).comp continuous_fst))
   have hc := tubeLeafCoord_leaf_combination k 1 (1 / 2)
   refine exists_param_of_sdiff_eq_inter_isOpen isPLSphere_tubeCellSphere
@@ -71,7 +73,7 @@ theorem exists_tubeSector_param (k : Fin 4) :
       mem_tubeCellSphere_iff.mpr (Or.inr ⟨fourSpokeModelLeaf_mem_spliceSquareBoundary _,
         by norm_num, by norm_num⟩), notMem_tubeSector_of_add_two k _⟩
 
-def tubeUpperArc (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
+noncomputable def tubeUpperArc (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
   tubeMeridianParam (fourSpokeModelLeaf k) '' Icc (1 / 4) 1
 
 noncomputable def tubeUpperArcParam (k : Fin 4) (t : ℝ) : (ℝ × ℝ) × ℝ :=
@@ -270,7 +272,9 @@ theorem exists_tubeSectorUpper_param (k : Fin 4) :
         u '' stdSimplexBoundary 2 = tubeUpperArc k ∪ (tubeEdge k 0 ∪ tubeUpperArc (k + 1)) := by
   have hO : IsOpen {p : (ℝ × ℝ) × ℝ |
       0 < tubeLeafCoord k p.1 ∧ 0 < tubeLeafCoord (k + 1) p.1 ∧ 0 < p.2} :=
-    (isOpen_lt continuous_const ((continuous_tubeLeafCoord k).comp continuous_fst)).inter
+    by
+    simp only [Set.setOf_and]
+    exact (isOpen_lt continuous_const ((continuous_tubeLeafCoord k).comp continuous_fst)).inter
       ((isOpen_lt continuous_const ((continuous_tubeLeafCoord (k + 1)).comp continuous_fst)).inter
         (isOpen_lt continuous_const continuous_snd))
   have hc := tubeLeafCoord_leaf_combination k 1 (1 / 2)
@@ -379,7 +383,9 @@ theorem subset_tubeSectorUpper_of_isPreconnected {k : Fin 4} {U : Set ((ℝ × �
   have c2 : Continuous fun q : (ℝ × ℝ) × ℝ => q.1.2 := continuous_snd.comp continuous_fst
   have hO₂ : IsOpen {q : (ℝ × ℝ) × ℝ |
       -1 < q.1.1 ∧ q.1.1 < 1 ∧ -1 < q.1.2 ∧ q.1.2 < 1 ∧ q.2 < 1 / 2} :=
-    (isOpen_lt continuous_const c1).inter ((isOpen_lt c1 continuous_const).inter
+    by
+    simp only [Set.setOf_and]
+    exact (isOpen_lt continuous_const c1).inter ((isOpen_lt c1 continuous_const).inter
       ((isOpen_lt continuous_const c2).inter ((isOpen_lt c2 continuous_const).inter
         (isOpen_lt continuous_snd continuous_const))))
   have hcover : U ⊆ {q : (ℝ × ℝ) × ℝ | 0 < q.2} ∪
