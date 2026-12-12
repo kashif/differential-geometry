@@ -38,7 +38,7 @@ theorem mem_ellDom_of_norm_lt_FXC1 (j : Tor_FXC1 Λ) {y : E3}
     (hy : ‖y - torLift_FXC1 Λ j‖ < 4 * 10 ^ 7 * R) :
     y ∈ ellDom_FXC1 Λ (torLift_FXC1 Λ j) := by
   have hLp' := torLp_ge_FXC1 Λ hR hβ2 hβ2s hLp
-  change ‖planeL_FXC1 (y - torLift_FXC1 Λ j)‖ < _
+  show ‖planeL_FXC1 (y - torLift_FXC1 Λ j)‖ < planePeriod_FXC1 Λ / 2
   have := norm_planeL_le_FXC1 (y - torLift_FXC1 Λ j)
   linarith
 
