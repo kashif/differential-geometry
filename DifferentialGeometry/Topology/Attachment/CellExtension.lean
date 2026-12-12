@@ -14,14 +14,14 @@ noncomputable def closedCellHomeomorphExtension {n m : ℕ}
     (f : CellBoundary n ≃ₜ CellBoundary m) : ClosedCell n ≃ₜ ClosedCell m := by
   let e₁ : CellBoundary n ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin n)) 1 :=
     Homeomorph.setCongr
-      (s := {x : EuclideanSpace ℝ (Fin n) | ‖x‖ = 1})
+      (s := {x : EuclideanSpace ℝ (Fin n) | dist x 0 = 1})
       (t := sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
-      (by ext x; exact mem_sphere_zero_iff_norm.symm)
+      (by ext x; exact Iff.rfl)
   let e₂ : CellBoundary m ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin m)) 1 :=
     Homeomorph.setCongr
-      (s := {x : EuclideanSpace ℝ (Fin m) | ‖x‖ = 1})
+      (s := {x : EuclideanSpace ℝ (Fin m) | dist x 0 = 1})
       (t := sphere (0 : EuclideanSpace ℝ (Fin m)) 1)
-      (by ext x; exact mem_sphere_zero_iff_norm.symm)
+      (by ext x; exact Iff.rfl)
   exact (sphereRadialHomeomorph ((e₁.symm.trans f).trans e₂)).subtype fun x => by
     rw [norm_sphereRadialHomeomorph]
 
@@ -38,7 +38,7 @@ theorem closedCellHomeomorphExtension_boundary {n m : ℕ}
       cellBoundaryInclusion m (f x) := by
   apply Subtype.ext
   exact sphereRadialHomeomorph_apply_sphere _
-    ⟨x.val, mem_sphere_zero_iff_norm.mpr x.property⟩
+    ⟨x.val, x.property⟩
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
