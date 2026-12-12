@@ -62,15 +62,14 @@ theorem range_toAmbient (k l : ℕ) :
   · rintro ⟨q, rfl⟩
     rw [show toAmbient q =
       ((q.1 : EuclideanSpace ℝ (Fin k)), (q.2 : EuclideanSpace ℝ (Fin l))) by rfl]
-    exact mem_prod.mpr ⟨by simp [Metric.closedBall, dist_zero_right],
-      by simp [Metric.closedBall, dist_zero_right]⟩
+    exact mem_prod.mpr ⟨q.1.2, q.2.2⟩
   · intro hp
     rcases (show p.1 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧
         p.2 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1 from by simpa [mem_prod] using hp)
       with ⟨h1, h2⟩
     have h1' : ‖p.1‖ ≤ (1 : ℝ) := by simpa [Metric.closedBall, dist_zero_right] using h1
     have h2' : ‖p.2‖ ≤ (1 : ℝ) := by simpa [Metric.closedBall, dist_zero_right] using h2
-    refine ⟨(⟨p.1, h1'⟩, ⟨p.2, h2'⟩), ?_⟩
+    refine ⟨(⟨p.1, h1⟩, ⟨p.2, h2⟩), ?_⟩
     ext <;> rfl
 
 theorem toAmbient_attachingRegion (k l : ℕ) :
@@ -83,15 +82,14 @@ theorem toAmbient_attachingRegion (k l : ℕ) :
     have hq' : ‖(q.1 : EuclideanSpace ℝ (Fin k))‖ = 1 := by simpa [attachingRegion] using hq
     rw [show toAmbient q =
       ((q.1 : EuclideanSpace ℝ (Fin k)), (q.2 : EuclideanSpace ℝ (Fin l))) by rfl]
-    exact mem_prod.mpr ⟨by simp [Metric.sphere, dist_zero_right, hq'],
-      by simp [Metric.closedBall, dist_zero_right]⟩
+    exact mem_prod.mpr ⟨by simp [Metric.sphere, dist_zero_right, hq'], q.2.2⟩
   · intro hp
     rcases (show p.1 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 ∧
         p.2 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1 from by simpa [mem_prod] using hp)
       with ⟨hp1, hp2⟩
     have hp1' : ‖p.1‖ = (1 : ℝ) := by simpa [Metric.sphere, dist_zero_right] using hp1
     have hp2' : ‖p.2‖ ≤ (1 : ℝ) := by simpa [Metric.closedBall, dist_zero_right] using hp2
-    refine ⟨(⟨p.1, le_of_eq hp1'⟩, ⟨p.2, hp2'⟩), ?_, ?_⟩
+    refine ⟨(⟨p.1, le_of_eq hp1⟩, ⟨p.2, hp2⟩), ?_, ?_⟩
     · change ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ = 1
       exact hp1'
     · ext <;> rfl
@@ -106,15 +104,14 @@ theorem toAmbient_beltRegion (k l : ℕ) :
     have hq' : ‖(q.2 : EuclideanSpace ℝ (Fin l))‖ = 1 := by simpa [beltRegion] using hq
     rw [show toAmbient q =
       ((q.1 : EuclideanSpace ℝ (Fin k)), (q.2 : EuclideanSpace ℝ (Fin l))) by rfl]
-    exact mem_prod.mpr ⟨by simp [Metric.closedBall, dist_zero_right],
-      by simp [Metric.sphere, dist_zero_right, hq']⟩
+    exact mem_prod.mpr ⟨q.1.2, by simp [Metric.sphere, dist_zero_right, hq']⟩
   · intro hp
     rcases (show p.1 ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ∧
         p.2 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin l)) 1 from by simpa [mem_prod] using hp)
       with ⟨hp1, hp2⟩
     have hp1' : ‖p.1‖ ≤ (1 : ℝ) := by simpa [Metric.closedBall, dist_zero_right] using hp1
     have hp2' : ‖p.2‖ = (1 : ℝ) := by simpa [Metric.sphere, dist_zero_right] using hp2
-    refine ⟨(⟨p.1, hp1'⟩, ⟨p.2, le_of_eq hp2'⟩), ?_, ?_⟩
+    refine ⟨(⟨p.1, hp1⟩, ⟨p.2, le_of_eq hp2⟩), ?_, ?_⟩
     · change ‖(p.2 : EuclideanSpace ℝ (Fin l))‖ = 1
       exact hp2'
     · ext <;> rfl
@@ -138,7 +135,7 @@ theorem toAmbient_corner (k l : ℕ) :
       with ⟨hp1, hp2⟩
     have hp1' : ‖p.1‖ = (1 : ℝ) := by simpa [Metric.sphere, dist_zero_right] using hp1
     have hp2' : ‖p.2‖ = (1 : ℝ) := by simpa [Metric.sphere, dist_zero_right] using hp2
-    refine ⟨(⟨p.1, le_of_eq hp1'⟩, ⟨p.2, le_of_eq hp2'⟩), ?_, ?_⟩
+    refine ⟨(⟨p.1, le_of_eq hp1⟩, ⟨p.2, le_of_eq hp2⟩), ?_, ?_⟩
     · change ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ = 1 ∧ ‖(p.2 : EuclideanSpace ℝ (Fin l))‖ = 1
       exact And.intro hp1' hp2'
     · ext <;> rfl
