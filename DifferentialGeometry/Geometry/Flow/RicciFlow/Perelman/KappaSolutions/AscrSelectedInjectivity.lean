@@ -211,7 +211,7 @@ theorem exists_terminalCurvatureNormalizedFlowSeq_three_baseInjBound_tail
       (terminalCurvatureNormalizedFlowSeq F hK (fun i => x (N + i))
         (fun i => hQ (N + i)))) := by
   have hevent : ∀ᶠ i in atTop, 1 / 4 < r i * Real.sqrt (F.S.scalar 0 (x i)) :=
-    hexpand (eventually_gt_atTop (1 / 4))
+    hexpand.eventually_gt_atTop (1 / 4)
   obtain ⟨N, hN⟩ := eventually_atTop.mp hevent
   refine ⟨N, ⟨terminalCurvatureNormalizedFlowSeq_three_baseInjBound F hF hK hdim
     (fun i => x (N + i)) (fun i => r (N + i)) (fun i => hQ (N + i))
