@@ -78,7 +78,7 @@ private theorem ancient_lCost_terminal_upper_test_deriv_le
   let _ : PseudoMetricSpace F.M := TopologicalSpace.pseudoMetrizableSpacePseudoMetric F.M
   have hlag : Continuous (fun a ↦ lRegularizedLagrangian F.S 0 alpha a) := by
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
-    exact h.comp_continuous (continuous_const.prodMk continuous_id)
+    exact h.comp_continuous (f := fun a : ℝ ↦ ((0 : ℝ), a)) (continuous_const.prodMk continuous_id)
       (fun a ↦ by change 0 - a ^ 2 ≤ 0; nlinarith [sq_nonneg a])
   apply deriv_le_of_eventually_integral_upper_bound hphi hlag
   filter_upwards [hupper.filter_mono nhdsWithin_le_nhds,
@@ -162,7 +162,7 @@ theorem ancient_lCost_hamilton_jacobi_lower_test_terminal
   let g := F.S.base.metric (-(b ^ 2))
   have hlag : Continuous (fun a ↦ lRegularizedLagrangian F.S 0 alpha a) := by
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
-    exact h.comp_continuous (continuous_const.prodMk continuous_id)
+    exact h.comp_continuous (f := fun a : ℝ ↦ ((0 : ℝ), a)) (continuous_const.prodMk continuous_id)
       (fun a ↦ by change 0 - a ^ 2 ≤ 0; nlinarith [sq_nonneg a])
   have haction : HasDerivAt (fun a => lRegularizedAction F.S 0 alpha 0 a)
       (lRegularizedLagrangian F.S 0 alpha b) b :=
