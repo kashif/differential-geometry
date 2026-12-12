@@ -143,8 +143,8 @@ theorem cellInteriorMap_injective {X : Type u} (n : ℕ)
 
 theorem continuous_cellInteriorInclusion (n : ℕ) :
     Continuous (cellInteriorInclusion n) := by
-  exact Continuous.subtype_mk (p := fun x : EuclideanSpace ℝ (Fin n) => ‖x‖ ≤ 1)
-    continuous_subtype_val (fun d => le_of_lt d.2)
+  exact Continuous.subtype_mk (p := fun x : EuclideanSpace ℝ (Fin n) => dist x 0 ≤ 1)
+    continuous_subtype_val (fun d => by rw [dist_zero_right]; exact le_of_lt d.2)
 
 theorem continuous_cellInteriorMap {X : Type u} [TopologicalSpace X] (n : ℕ)
     (φ : CellBoundary n → X) : Continuous (cellInteriorMap n φ) :=
@@ -528,7 +528,7 @@ noncomputable def outerPushCell (n : ℕ) (t : I) (d : ClosedCell n) : ClosedCel
       (d : EuclideanSpace ℝ (Fin n)), by
     let r : ℝ := ‖(d : EuclideanSpace ℝ (Fin n))‖
     have hr0 : 0 ≤ r := norm_nonneg _
-    have hr1 : r ≤ 1 := d.2
+    have hr1 : r ≤ 1 := d.norm_le
     have ht0 : (0 : ℝ) ≤ t := t.2.1
     have ht1 : (t : ℝ) ≤ 1 := t.2.2
     have hmpos : (0 : ℝ) < max r (1 / 3 : ℝ) :=
@@ -536,7 +536,7 @@ noncomputable def outerPushCell (n : ℕ) (t : I) (d : ClosedCell n) : ClosedCel
     have hratio : r * (max r (1 / 3 : ℝ))⁻¹ ≤ 1 := by
       rw [← div_eq_mul_inv, div_le_one hmpos]
       exact le_max_left _ _
-    rw [norm_smul, Real.norm_eq_abs,
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg (outerRadialScale_nonneg t r)]
     change outerRadialScale t r * r ≤ 1
     unfold outerRadialScale
@@ -673,7 +673,7 @@ theorem outerPush_mem_outer {X : Type u} (n : ℕ)
   | inl d =>
       change (1 / 3 : ℝ) < ‖(d : EuclideanSpace ℝ (Fin n))‖ at hz
       have hstay : 0 ≤ (t : ℝ) * (1 - ‖(d : EuclideanSpace ℝ (Fin n))‖) :=
-        mul_nonneg t.2.1 (sub_nonneg.mpr d.2)
+        mul_nonneg t.2.1 (sub_nonneg.mpr d.norm_le)
       change (1 / 3 : ℝ) < ‖(outerPushCell n t d : EuclideanSpace ℝ (Fin n))‖
       rw [outerPushCell_norm_of_gt n t d hz]
       have heq : (1 - (t : ℝ)) * ‖(d : EuclideanSpace ℝ (Fin n))‖ + (t : ℝ) =
