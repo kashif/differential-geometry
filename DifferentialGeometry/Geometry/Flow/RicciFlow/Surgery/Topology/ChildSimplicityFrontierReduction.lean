@@ -137,7 +137,7 @@ private theorem simplyConnected_coverMembers_aux {X : Type u} [TopologicalSpace 
     have hA'pc : PathConnectedSpace ↥A' := pathConnectedSpace_of_subtypePreimage_aux hAZ hApc
     have hY'pc : PathConnectedSpace ↥Y' := pathConnectedSpace_of_subtypePreimage_aux hYZ hYpc
     have hIntSC : SimplyConnectedSpace ↥{x : ↥B | x.1 ∈ U ∩ Y} :=
-      simplyConnectedSpace_of_subtypePreimage_aux (fun x hx => Or.inl (Or.inl hx.1)) hYint
+      simplyConnectedSpace_of_subtypePreimage_aux (fun x (hx : x ∈ U ∩ Y) => Or.inl (Or.inl hx.1)) hYint
     have hIntSC' : SimplyConnectedSpace ↥(A' ∩ Y') := by
       have hset : A' ∩ Y' = {x : ↥B | x.1 ∈ U ∩ Y} := by
         rw [show A' ∩ Y' = {x : ↥B | x.1 ∈ (U ∪ ⋃ i : Fin n, W i) ∩ Y} from rfl,
