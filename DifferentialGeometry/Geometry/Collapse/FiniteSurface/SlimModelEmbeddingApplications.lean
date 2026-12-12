@@ -73,7 +73,7 @@ theorem eventually_interpolation_preimage_subset_compact [CompactSpace W]
     hexh hconv hdist hcover Φ hΔ hσ hσ1 hD α c hpt hU
   refine ⟨isCompact_splitting_cylinder Φ _, fun x hx => ?_, ?_⟩
   · change |(Φ x).fst| ≤ _ at hx
-    change |(Φ x).fst| < _
+    show |(Φ x).fst| < 95 / 100 * (10 ^ 6 * Δ)
     linarith
   · filter_upwards [hev] with i hi u hu x hx hFa
     have h := ((hi.1 x hx).2.2.2 u hu).2 hFa
