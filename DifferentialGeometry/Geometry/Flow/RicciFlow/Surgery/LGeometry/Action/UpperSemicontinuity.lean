@@ -42,7 +42,8 @@ private theorem continuousOn_chartTangent (p : M) :
     le_rfl ho.uniqueMDiffOn
   have hmk : Continuous (fun q : E × E => (TotalSpace.mk' E q.1 q.2 : TangentBundle 𝓘(ℝ, E) E)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, E)).symm.continuous
-  refine (htm.comp hmk.continuousOn fun q hq => hq.1).congr fun q hq => ?_
+  refine (htm.comp hmk.continuousOn fun q (hq : q ∈ (extChartAt I p).target ×ˢ (univ : Set E)) =>
+    hq.1).congr fun q hq => ?_
   simp only [Function.comp_apply, tangentMapWithin, mfderivWithin_of_isOpen ho hq.1]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
@@ -758,7 +759,7 @@ theorem upperSemicontinuous_regularizedCost {first last : Fin (H.eventCount + 1)
       (lRegularizedAction S T α' a₀ v : WithTop ℝ) + (r : WithTop ℝ) := by
     unfold regularizedExtendedAction
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ j₀), hr]
-    congr 1
+    refine congrArg₂ (· + ·) ?_ ?_
     · change H.stageRegularizedExtendedAction first T B (α'' j₀) a₀
         (H.regularizedStageEnd T v first) = _
       rw [hα'', Function.update_self]
