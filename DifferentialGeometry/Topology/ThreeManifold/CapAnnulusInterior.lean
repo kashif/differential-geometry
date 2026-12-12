@@ -28,7 +28,7 @@ private theorem exists_capInteriorChart (b : T.Boundary)
     ∃ φ : _root_.PartialDiffeomorph (𝓡 3) (𝓡 3) E3 N.Carrier ∞,
       φ.source = ball 0 1 ∧
       φ.target = (C.cap b ∘ B) '' {x : ClosedCell 3 | ‖x.val‖ < 1} ∧
-      ∀ (x : E3) (hx : ‖x‖ < 1), φ x = C.cap b (B ⟨x, hx.le⟩) :=
+      ∀ (x : E3) (hx : ‖x‖ < 1), φ x = C.cap b (B ⟨x, by rw [dist_zero_right]; exact hx.le⟩) :=
   Manifold.exists_partialDiffeomorph_of_closedCell_embedding (C.cap b ∘ B)
     (Manifold.isSmoothEmbedding_diffeomorph_precomp (C.cap b) (C.cap_embedding b) B)
 
@@ -49,7 +49,7 @@ def capInteriorChart (b : T.Boundary)
 
 theorem capInteriorChart_apply (b : T.Boundary)
     (B : ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) {x : E3} (hx : ‖x‖ < 1) :
-    C.capInteriorChart b B x = C.cap b (B ⟨x, hx.le⟩) :=
+    C.capInteriorChart b B x = C.cap b (B ⟨x, by rw [dist_zero_right]; exact hx.le⟩) :=
   (C.exists_capInteriorChart b B).choose_spec.2.2 x hx
 
 private theorem norm_sphere_smul (q : Sphere × ℝ) (hq : 0 < q.2) :
@@ -81,7 +81,7 @@ theorem capAnnulusInteriorChart_apply (b : T.Boundary)
     (B : ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (v : Sphere)
     (q : Sphere × ℝ) (hq : q.2 ∈ Ioo (0 : ℝ) 1) :
     C.capAnnulusInteriorChart b B v q = C.cap b (B ⟨q.2 • q.1.val, by
-      rw [norm_sphere_smul q hq.1]
+      rw [dist_zero_right, norm_sphere_smul q hq.1]
       exact hq.2.le⟩) :=
   by
     change C.capInteriorChart b B (q.2 • q.1.val) = _
@@ -108,7 +108,7 @@ theorem cap_comp_homeomorph_notMem_iUnion_capBallChart_closedBall
     rw [norm_smul, Real.norm_eq_abs, habs]
     have hy' : ‖y‖ ≤ 1 := mem_closedBall_zero_iff.mp hy
     linarith
-  let z : ClosedCell 3 := ⟨r • y, by linarith⟩
+  let z : ClosedCell 3 := ⟨r • y, by rw [dist_zero_right]; linarith⟩
   have hz : ‖z.val‖ ≤ 1 / 4 := hyn
   have hc : (C.capBallChart b').chart y = C.cap b' z :=
     C.capBallChart_apply b' y (by change ‖r • y‖ < 1; linarith)
