@@ -13,7 +13,7 @@ private noncomputable def restrictClosedCell {m : ℕ}
     Diffeomorph (𝓡∂ (m + 1)) (𝓡∂ (m + 1)) (ClosedCell (m + 1))
       (ClosedCell (m + 1)) ∞ := by
   let e : ClosedCell (m + 1) ≃ ClosedCell (m + 1) :=
-    F.toEquiv.subtypeEquiv (fun x => by change ‖x‖ ≤ 1 ↔ ‖F x‖ ≤ 1; rw [hF x])
+    F.toEquiv.subtypeEquiv (fun x => by rw [dist_zero_right, dist_zero_right]; change ‖x‖ ≤ 1 ↔ ‖F x‖ ≤ 1; rw [hF x])
   refine { toEquiv := e, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
   · apply (ContMDiff.iff_comp_isImmersion
       (closedCellInclusion_isSmoothEmbedding m).isImmersion).mpr
