@@ -28,8 +28,9 @@ theorem exists_subset_tubeSector_of_isPreconnected {U : Set ((ℝ × ℝ) × ℝ
   obtain ⟨p, hp⟩ := hne
   obtain ⟨m, hm1, hm2⟩ := exists_tubeLeafCoord_pos_of_notMem (hU hp)
     (fun k hk => disjoint_left.mp (hUa k) hp hk)
-  have hu : IsOpen {q : (ℝ × ℝ) × ℝ | 0 < tubeLeafCoord m q.1 ∧ 0 < tubeLeafCoord (m + 1) q.1} :=
-    (isOpen_lt continuous_const ((continuous_tubeLeafCoord m).comp continuous_fst)).inter
+  have hu : IsOpen {q : (ℝ × ℝ) × ℝ | 0 < tubeLeafCoord m q.1 ∧ 0 < tubeLeafCoord (m + 1) q.1} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const ((continuous_tubeLeafCoord m).comp continuous_fst)).inter
       (isOpen_lt continuous_const ((continuous_tubeLeafCoord (m + 1)).comp continuous_fst))
   have hv : IsOpen {q : (ℝ × ℝ) × ℝ | tubeLeafCoord m q.1 < 0 ∨ tubeLeafCoord (m + 1) q.1 < 0} :=
     (isOpen_lt ((continuous_tubeLeafCoord m).comp continuous_fst) continuous_const).union
