@@ -69,9 +69,10 @@ theorem injective_fundamentalGroup_retainedCoreAmbientInclusion
   intro p q hpq
   apply he
   apply hi
-  change (Path.Homotopic.Quotient.map p emap).map (VanKampen.subsetToAmbient K) =
-    (Path.Homotopic.Quotient.map q emap).map (VanKampen.subsetToAmbient K)
+  apply CategoryTheory.End.ext
+  change (Path.Homotopic.Quotient.map p.asHom emap).map (VanKampen.subsetToAmbient K) =
+    (Path.Homotopic.Quotient.map q.asHom emap).map (VanKampen.subsetToAmbient K)
   rw [← Path.Homotopic.Quotient.map_comp, ← Path.Homotopic.Quotient.map_comp]
-  exact hpq
+  exact congrArg CategoryTheory.End.asHom hpq
 
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
