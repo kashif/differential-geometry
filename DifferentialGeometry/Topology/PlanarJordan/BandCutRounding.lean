@@ -450,9 +450,9 @@ private theorem exists_smooth_rounding_of_band_corner_curve
         · have he : e x = q := by
             rw [← hqx]
             exact e.right_inv hq.1
-          change (e x) ∈ {p | p.2.1 + p.2.2 ≤ Real.smoothAbs δ (p.2.1 - p.2.2)}
-          rw [he]
-          exact hq.2
+          have hq2 := hq.2
+          rw [← he] at hq2
+          exact hq2
   obtain ⟨γ, hγ, hrange⟩ := exists_circle_embedding_of_corner_rounding e hJ
     (fun p hp hps => hreg p hp (fun h => hps (hpoints h))) H hK.isClosed hKs hfixi himage
   exact ⟨H, _, hK, hsource ▸ hKs, hfix, hfixi, e, hsource, htarget, hleft, hright, hzero,
