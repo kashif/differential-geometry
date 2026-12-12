@@ -55,9 +55,9 @@ theorem exists_closedCell_dilation (m : ℕ)
   · intro r hr
     let S : ClosedCell (m + 1) → ClosedCell (m + 1) := fun x =>
       ⟨r • x.val, by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr.1]
+        rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos hr.1]
         exact (mul_le_mul_of_nonneg_right hr.2 (norm_nonneg x.val)).trans
-          (by simpa only [one_mul] using x.property)⟩
+          (by simpa only [one_mul] using x.norm_le)⟩
     let e : EuclideanSpace ℝ (Fin (m + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (m + 1)) :=
       ContinuousLinearEquiv.smulLeft (Units.mk0 r hr.1.ne')
     have he := (closedCellInclusion_isSmoothEmbedding m).continuousLinearEquiv_comp e
@@ -124,9 +124,9 @@ theorem exists_compact_ambient_isotopy_closedCell_dilation (m : ℕ)
     rintro _ ⟨⟨t, x⟩, ht, rfl⟩
     have hr := hcrange t ht.1
     let y : ClosedCell (m + 1) := ⟨c t • x.val, by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr.1]
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos hr.1]
       exact (mul_le_mul_of_nonneg_right hr.2 (norm_nonneg x.val)).trans
-        (by simpa only [one_mul] using x.property)⟩
+        (by simpa only [one_mul] using x.norm_le)⟩
     have hy : e (t, x) = u y := hread (c t) x y rfl
     rw [hy]
     exact huU ⟨y, rfl⟩
