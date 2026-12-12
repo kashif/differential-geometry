@@ -568,7 +568,8 @@ theorem inner_of_acute [NeZero (Module.finrank ℝ E)]
     rw [hid] at h
     exact h
   have hslope : Tendsto (fun s : ℝ => s⁻¹ • U s) (𝓝[>] (0 : ℝ)) (𝓝 z) := by
-    have h := hUd.tendsto_slope.mono_left (nhdsWithin_mono _ fun t (ht : 0 < t) => ne_of_gt ht)
+    have h := hUd.tendsto_slope.mono_left (nhdsWithin_mono _ fun t ht =>
+      Set.mem_compl_singleton_iff.mpr (ne_of_gt (Set.mem_Ioi.mp ht)))
     refine h.congr' (Eventually.of_forall fun s => ?_)
     rw [slope_def_module, hU0, sub_zero, sub_zero]
   -- normalisation
