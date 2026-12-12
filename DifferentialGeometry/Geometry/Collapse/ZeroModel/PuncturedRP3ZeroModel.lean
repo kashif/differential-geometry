@@ -100,7 +100,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
       {y | bandFn y < 1} := by
     intro y hy
     obtain ⟨x, rfl⟩ := exists_rpUp y
-    have h := contMDiffAt_projInvMap ν hν hνneg (e4Head_ne_zero_of_bandFn_lt hy)
+    have h := contMDiffAt_projInvMap ν hν hνneg (e4Head_ne_zero_of_bandFn_lt.{u} hy)
     exact (e.contMDiffAt_transContinuousLinearEquiv_left.mpr
       ((bundleRadiusBoundaryEquiv hd).contMDiffAt_transContinuousLinearEquiv_right.mpr
         h)).contMDiffWithinAt
@@ -112,7 +112,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
   have hfwdbwd : ∀ y, bandFn y ≤ 1 / 2 → fwd (bwd y) = y := by
     intro y hy
     obtain ⟨x, rfl⟩ := exists_rpUp y
-    have hne := e4Head_ne_zero_of_bandFn_lt (by linarith : bandFn (rpUp (rpGroup.projection x)) < 1)
+    have hne := e4Head_ne_zero_of_bandFn_lt.{u} (by linarith : bandFn (rpUp (rpGroup.projection x)) < 1)
     change fwd (projInvMap ν hνneg (rpUp (rpGroup.projection x))) = _
     rw [projInvMap_rpUp, projSphereMap_of_ne ν hne, hfwd]
     exact projTheta_coords hne
@@ -128,7 +128,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
   have hbwdS : ∀ y, bandFn y ≤ 1 / 2 → fiberRadiusSquared (bwd y) ≤ 1 ^ 2 := by
     intro y hy
     obtain ⟨x, rfl⟩ := exists_rpUp y
-    have hne := e4Head_ne_zero_of_bandFn_lt (by linarith : bandFn (rpUp (rpGroup.projection x)) < 1)
+    have hne := e4Head_ne_zero_of_bandFn_lt.{u} (by linarith : bandFn (rpUp (rpGroup.projection x)) < 1)
     change fiberRadiusSquared (projInvMap ν hνneg (rpUp (rpGroup.projection x))) ≤ 1 ^ 2
     rw [projInvMap_rpUp, projSphereMap_of_ne ν hne, fiberRadiusSquared_eq_norm_sq,
       norm_rankOneParam ν hνS, sq_abs, one_pow, sq_le_one_iff_abs_le_one]
