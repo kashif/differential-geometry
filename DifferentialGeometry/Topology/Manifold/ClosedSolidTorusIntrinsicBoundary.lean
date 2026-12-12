@@ -28,6 +28,6 @@ theorem closedSolidTorus_interior :
   rw [← ModelWithCorners.compl_boundary, closedSolidTorus_boundary]
   ext x
   change ¬‖x.1.val‖ = 1 ↔ ‖x.1.val‖ < 1
-  exact (lt_iff_le_and_ne.trans (and_iff_right x.1.property)).symm
+  exact (lt_iff_le_and_ne.trans (and_iff_right x.1.norm_le)).symm
 
 end DifferentialGeometry.Topology.Manifold
