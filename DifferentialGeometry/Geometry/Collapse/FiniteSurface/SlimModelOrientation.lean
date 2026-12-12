@@ -160,7 +160,9 @@ theorem SlimProductModel.exists_localDiffeomorph_to_source_SSTD
       ((mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j (C x)).comp ((mfderiv 𝓘P 𝓘(ℝ, E3) Ψ (S (Ψ.symm x))).comp
         (((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) s (Ψ.symm x).1).prodMap
           (mfderiv 𝓘P2 𝓘P2 id (Ψ.symm x).2)).comp (mfderiv 𝓘(ℝ, E3) 𝓘P Ψ.symm x)))) :=
-    hjd.hasMFDerivAt.comp x (hΨd.hasMFDerivAt.comp x (hSD.comp x hΨsd.hasMFDerivAt))
+    hjd.hasMFDerivAt.comp (g := P.j) (f := fun y => Ψ (S (Ψ.symm y))) x
+      (hΨd.hasMFDerivAt.comp (g := Ψ) (f := fun y => S (Ψ.symm y)) x
+        (hSD.comp (g := S) (f := Ψ.symm) x hΨsd.hasMFDerivAt))
   have hb1 : Bijective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, E3) P.j (C x)) :=
     ((P.j.isLocalDiffeomorphAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (K : ℕ∞ω) (hsrc x)).mfderivToContinuousLinearEquiv
       (by exact_mod_cast (show K ≠ 0 by omega))).bijective
