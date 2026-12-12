@@ -71,8 +71,10 @@ theorem locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
     exact le_of_eq (max_comm _ _)
   have hmap : MapsTo (Prod.swap : ℝ × E → E × ℝ)
       (Icc a c ×ˢ W) (W ×ˢ Icc a c) := fun _ hz => ⟨hz.2, hz.1⟩
+  have h2 := hlip.restrict.comp
+    ((hswap.lipschitzOnWith (s := Icc a c ×ˢ W)).mapsToRestrict hmap).locallyLipschitz
   apply locallyLipschitzOn_iff_restrict.mpr
-  exact hlip.restrict.comp (hswap.lipschitzOnWith.mapsToRestrict hmap).locallyLipschitz
+  exact h2
 
 theorem ae_locallyLipschitzOn_poleEndpoint_redLength_limit_time_slice
     [ConnectedSpace P.M]
@@ -103,9 +105,10 @@ theorem ae_locallyLipschitzOn_poleEndpoint_redLength_limit_time_slice
   have hmap : MapsTo (fun t : ℝ => (t, y)) (Icc a' c') (Icc a c ×ˢ W) := by
     intro t ht
     exact ⟨⟨haa.trans ht.1, ht.2.trans hcc⟩, hy⟩
-  apply locallyLipschitzOn_iff_restrict.mpr
-  exact hlip.restrict.comp
+  have h2 := hlip.restrict.comp
     ((LipschitzWith.prodMk_right y).lipschitzOnWith.mapsToRestrict hmap).locallyLipschitz
+  apply locallyLipschitzOn_iff_restrict.mpr
+  exact h2
 
 theorem ae_differentiableAt_poleEndpoint_redLength_limit_slices
     [ConnectedSpace P.M]
@@ -156,3 +159,5 @@ theorem ae_differentiableAt_poleEndpoint_redLength_limit_slices
 end HalfLineMetricConvergenceData
 
 end DifferentialGeometry.CheegerGromovCompactness
+
+
