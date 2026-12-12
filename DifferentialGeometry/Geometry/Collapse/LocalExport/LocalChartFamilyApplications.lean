@@ -385,6 +385,7 @@ theorem support_multiplicity
       refine ⟨hj, mem_ball.mpr ?_⟩
       have hb' := mem_closedBall.mp hb
       have hr := hρ j
+      show dist x j < 2000000 * (Δ * ρ j)
       nlinarith
     exact_mod_cast Set.ncard_le_ncard hsub (L.slim.finite_centres.subset inter_subset_left)
   have hed : ((L.edge.centres ∩ {j | x ∈ tsupport (L.edge.cutoff j)}).ncard : ℝ) ≤
@@ -400,6 +401,7 @@ theorem support_multiplicity
       refine ⟨hj, mem_ball.mpr ?_⟩
       have hb' := mem_closedBall.mp hb
       have hr := hρ j
+      show dist x j < 2000000 * (Δ * ρ j)
       nlinarith
     exact_mod_cast Set.ncard_le_ncard hsub (L.edge.finite_centres.subset inter_subset_left)
   linarith
