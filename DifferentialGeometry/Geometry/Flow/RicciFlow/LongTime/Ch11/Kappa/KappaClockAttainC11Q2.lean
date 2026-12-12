@@ -157,7 +157,7 @@ theorem physicalWeightedCost_exists_min_at_clock_C11Q2
       have hZ := hshifted z L hL.symm
       have hargθ : arg z < θ := by
         by_contra hnot
-        have hp := DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hθ harg
+        have hp : phi θ ≤ phi (arg z) := DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hθ harg
           (le_of_not_gt hnot)
         have hp0 := DifferentialGeometry.Analysis.SingularBarrier.pos harg
         have hlow := mul_le_mul_of_nonneg_left hZ hp0.le
