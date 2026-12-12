@@ -89,7 +89,7 @@ theorem exists_isotopy_eqOn_closedCell_sphere (m : ℕ)
     rw [hHeq]
     have hx : r • x.val ∈ closedBall (0 : E) r := by
       rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hr]
-      exact (mul_le_mul_of_nonneg_left x.property hr.le).trans (by simp)
+      exact (mul_le_mul_of_nonneg_left x.norm_le hr.le).trans (by simp)
     have heq := hJ1 (r • x.val) hx
     rw [map_smul] at heq
     rw [heq]
@@ -128,7 +128,7 @@ theorem exists_isotopy_image_closedCell_sphere (m : ℕ)
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr), Q.symm.norm_map]
       rw [inv_mul_le_iff₀ hr]
       simpa only [mul_one] using mem_closedBall_zero_iff.mp hw
-    let x : ClosedCell (m + 1) := ⟨r⁻¹ • Q.symm w, hnorm⟩
+    let x : ClosedCell (m + 1) := ⟨r⁻¹ • Q.symm w, by rw [dist_zero_right]; exact hnorm⟩
     refine ⟨x, ?_⟩
     have hx : r • Q x.val = w := by
       simp [x, map_smul, smul_smul, hr.ne']
@@ -137,6 +137,6 @@ theorem exists_isotopy_image_closedCell_sphere (m : ℕ)
     refine ⟨(stereographic' (m + 1) p).symm (r • Q x.val), ?_, hH1 x⟩
     refine ⟨r • Q x.val, ?_, rfl⟩
     rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hr, Q.norm_map]
-    exact (mul_le_mul_of_nonneg_left x.property hr.le).trans (by simp)
+    exact (mul_le_mul_of_nonneg_left x.norm_le hr.le).trans (by simp)
 
 end DifferentialGeometry.Topology.Handle
