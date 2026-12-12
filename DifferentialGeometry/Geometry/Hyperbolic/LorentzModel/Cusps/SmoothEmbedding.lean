@@ -70,7 +70,7 @@ theorem isSmoothEmbedding_horoballCylinderMap_at_depth
     D.exists_partialDiffeomorph_horoballCylinderMap_at_depth ξ e he F R hR
   have hgΦ (p : (Circle × Circle) × EuclideanHalfSpace 1) : g p ∈ Φ.source := by
     rw [hΦs]
-    exact add_pos_of_pos_of_nonneg hR (div_nonneg p.2.property (by norm_num))
+    exact add_pos_of_pos_of_nonneg hR (div_nonneg p.2.property (by norm_num : (0:ℝ) ≤ 2))
   have hfg : Φ ∘ g = f := by
     funext p
     apply hΦf (g p)
