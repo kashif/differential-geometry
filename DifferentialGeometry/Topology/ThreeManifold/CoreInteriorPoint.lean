@@ -26,7 +26,7 @@ private theorem exists_coreInclusion_mem_component (K : ConnectedComponents N.Ca
   · obtain ⟨b,x,hx⟩ := mem_iUnion.mp hc
     have hpre : IsPreconnected (range (C.cap b)) := by
       let _ : PreconnectedSpace (ClosedCell 3) := isPreconnected_iff_preconnectedSpace.mp
-        (show IsPreconnected {x : E3 | ‖x‖ ≤ 1} from by
+        (show IsPreconnected {x : E3 | dist x 0 ≤ 1} from by
           simpa only [closedBall,dist_zero_right] using (convex_closedBall (0:E3) 1).isPreconnected)
       exact isPreconnected_range (C.cap b).continuous
     let z : S2 := ⟨EuclideanSpace.single 0 1,by simp⟩
