@@ -62,7 +62,7 @@ theorem exists_polarEndDisk_GRIM {g T : Y → ℝ} (hg : ContMDiff I 𝓘(ℝ, �
     rw [hCD w hw]
     have hz : |‖(w : EuclideanSpace ℝ (Fin 2))‖ - 1| < δ := by
       rw [abs_lt]
-      exact ⟨by linarith, by linarith [w.2]⟩
+      exact ⟨by linarith, by linarith [w.norm_le]⟩
     exact (hCT _ hz).2
 
 end GC.GraphManifold.Assembly.FC39P0
