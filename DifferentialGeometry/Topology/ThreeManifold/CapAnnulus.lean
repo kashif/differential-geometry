@@ -22,7 +22,7 @@ local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellI
 
 private def capAnnulusPoint (q : A) : ClosedCell 3 :=
   ⟨q.2.val • q.1.val, by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
       mem_sphere_zero_iff_norm.mp q.1.property, mul_one]
     exact q.2.property.2⟩
 
@@ -75,7 +75,7 @@ theorem range_capAnnulusMap (b : T.Boundary) :
     change 1 / 4 ≤ ‖x.val‖ at hx
     have hxn : x.val ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt (by linarith : 0 < ‖x.val‖))
     let z : S2 := ⟨‖x.val‖⁻¹ • x.val, mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm hxn)⟩
-    refine ⟨(z, ⟨‖x.val‖, hx, x.property⟩), ?_⟩
+    refine ⟨(z, ⟨‖x.val‖, hx, x.norm_le⟩), ?_⟩
     change C.cap b (capAnnulusPoint _) = C.cap b x
     apply congrArg (C.cap b)
     apply Subtype.ext
@@ -201,7 +201,7 @@ theorem capAnnulusHomeomorph_apply (b : T.Boundary) (B : ClosedCell 3 ≃ₜ Clo
     (hsmall : ∀ x : ClosedCell 3, ‖x.val‖ ≤ 1 / 4 → B x = x) (q : A) :
     C.capAnnulusMap b (C.capAnnulusHomeomorph b B hsmall q) =
       C.cap b (B ⟨q.2.val • q.1.val, by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
+        rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
           norm_eq_of_mem_sphere, mul_one]
         exact q.2.property.2⟩) :=
   C.capAnnulusMapHomeomorph_equation b B hsmall q
@@ -210,7 +210,7 @@ theorem capAnnulusHomeomorph_symm_apply (b : T.Boundary) (B : ClosedCell 3 ≃�
     (hsmall : ∀ x : ClosedCell 3, ‖x.val‖ ≤ 1 / 4 → B x = x) (q : A) :
     C.capAnnulusMap b ((C.capAnnulusHomeomorph b B hsmall).symm q) =
       C.cap b (B.symm ⟨q.2.val • q.1.val, by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
+        rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
           norm_eq_of_mem_sphere, mul_one]
         exact q.2.property.2⟩) :=
   C.capAnnulusMapHomeomorph_equation b B.symm (symm_fixes_small B hsmall) q
