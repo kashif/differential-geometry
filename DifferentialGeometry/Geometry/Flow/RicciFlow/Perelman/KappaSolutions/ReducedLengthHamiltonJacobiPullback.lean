@@ -51,7 +51,8 @@ private theorem hamiltonian_rescaled_pullback
     have houter : HasDerivAt (fun a => phi a x) (deriv (fun a => phi a x) theta)
         (c * theta / c) := hcancel.symm ▸ htime.hasDerivAt
     simpa only [one_div, div_eq_mul_inv, Function.comp_def, id_eq, one_mul] using
-      (houter.comp (c * theta) ((hasDerivAt_id (c * theta)).div_const c)).deriv
+      (houter.comp (h := fun a : ℝ => a / c) (c * theta)
+        ((hasDerivAt_id' (c * theta)).div_const c)).deriv
   have hspace : MDifferentiableAt J 𝓘(ℝ, ℝ) (phi theta) x :=
     hphi.comp x (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
   have hinv := Φ.symm.mdifferentiableAt (by simp) (Φ.map_source' hx)
