@@ -198,9 +198,8 @@ theorem edgeCompactDomain_of_actual_faces74 (O : TopologicalSpace.Opens Y)
   have hconn : ∀ c, IsPreconnected (Subtype.val '' {x : O | proj x = c ∧ height x ≤ L}) := by
     intro c
     obtain ⟨φ, hφ, hr⟩ := hdisk c
-    have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
-      simpa only [Metric.closedBall, dist_zero_right] using
-        (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
+    have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | dist x 0 ≤ 1} : Set _) := by
+      exact convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ)
     let _ : PreconnectedSpace (ClosedCell 2) := Subtype.preconnectedSpace hconv.isPreconnected
     rw [← hr]
     exact isPreconnected_range hφ
