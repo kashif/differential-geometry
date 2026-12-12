@@ -152,7 +152,7 @@ theorem not_exists_partialDiffeomorph_eqOn_zero_closedCell :
     zero_le_one
   have hnorm : ‖u‖ = 1 := by simpa [Metric.mem_sphere, dist_eq_norm] using hu
   let x₀ : ClosedCell 3 := ⟨0, by simp⟩
-  let x₁ : ClosedCell 3 := ⟨u, le_of_eq hnorm⟩
+  let x₁ : ClosedCell 3 := ⟨u, by rw [dist_zero_right]; exact le_of_eq hnorm⟩
   have hx₀ : (0 : ℝ³) ∈ φ.source := by
     refine hsub (mem_closedBall_zero_iff.mpr ?_)
     simp
