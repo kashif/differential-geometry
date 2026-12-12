@@ -429,7 +429,7 @@ theorem attachedTwoCellBoundaryLoop_range_eq_inter
     have hedy : (e d : Y) = y := congrArg Subtype.val (e.apply_symm_apply ⟨y, hy.2⟩)
     have hd : ‖(d : EuclideanSpace ℝ (Fin 2))‖ = 1 :=
       (hboundary d).1 (hedy.symm ▸ hy.1)
-    let b : CellBoundary 2 := ⟨d, hd⟩
+    let b : CellBoundary 2 := ⟨d, by rw [dist_zero_right]; exact hd⟩
     let z := VanKampen.overlapBasepoint
       (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀
     obtain ⟨θ, hθ⟩ :=
