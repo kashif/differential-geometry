@@ -128,7 +128,7 @@ theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_final_
     (((hsqrt.sub hcut).mul hcore).div hsqrt hsqrt_ne).add
       (continuousOn_const.div (continuousOn_const.mul hsqrt) (by
         intro tau htau
-        exact mul_ne_zero (by norm_num) (hsqrt_ne tau htau)))
+        exact mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) (hsqrt_ne tau htau)))
   obtain ⟨D, hD⟩ := (isCompact_Icc : IsCompact (Icc δ T)).bddAbove_image hD₀
   refine ⟨max D 0, le_max_right _ _, ?_⟩
   intro tau htauInterval E _ _ _ H _ I _ F kappa hF g p K L hcapture hcost
