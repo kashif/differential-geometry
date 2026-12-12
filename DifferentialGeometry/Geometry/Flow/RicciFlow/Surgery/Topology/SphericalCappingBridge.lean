@@ -262,9 +262,8 @@ private theorem cap_mem_connectedComponent_boundary (b : T.Boundary)
     C.cap b z ∈ connectedComponent
       (C.coreInclusion (T.coreBoundarySphere b (C.attaching b q))) := by
   let _ : PreconnectedSpace (ClosedCell 3) := by
-    have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) := by
-      simpa only [Metric.closedBall, dist_zero_right] using
-        (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (1 : ℝ))
+    have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 3) | dist x 0 ≤ 1} : Set _) := by
+      exact convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) (1 : ℝ)
     exact Subtype.preconnectedSpace hconv.isPreconnected
   have hconn : IsPreconnected (range (C.cap b)) := by
     apply isPreconnected_range
