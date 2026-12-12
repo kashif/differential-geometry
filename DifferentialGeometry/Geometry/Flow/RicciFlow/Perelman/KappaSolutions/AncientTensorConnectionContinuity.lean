@@ -49,6 +49,8 @@ theorem solution_nabla0S_eval_continuousWithinAt
     exact nabla0SFun_eval_smooth_slots (S.family.connection s) X V α x
   rw [heq]
   apply continuousWithinAt_const.sub
+  show ContinuousWithinAt (fun s => ∑ i : Fin n, α x (Function.update (fun j => V j x) i
+    (S.family.connection s (fun p => V i p) x (X x)))) (Iic b) t
   refine tendsto_finsetSum _ fun i _ => ?_
   apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) n x (α x)).cont.continuousAt.comp_continuousWithinAt
   apply continuousWithinAt_pi.mpr
