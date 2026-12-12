@@ -88,19 +88,19 @@ private def puncturedSpherePoint (x : PuncturedClosedCell) : Sphere 2 :=
 private def puncturedHeight (x : PuncturedClosedCell) : Icc (-2 : ℝ) 2 :=
   ⟨4 * ‖(x.1 : ThreeSpace)‖ - 2, by
     have h0 : 0 < ‖(x.1 : ThreeSpace)‖ := norm_pos_iff.mpr x.2
-    have h1 : ‖(x.1 : ThreeSpace)‖ ≤ 1 := x.1.2
+    have h1 : ‖(x.1 : ThreeSpace)‖ ≤ 1 := x.1.norm_le
     constructor <;> linarith⟩
 
 private def puncturedOf (v : ThreeSpace) (hv : ‖v‖ ≤ 1) (hv0 : v ≠ 0) :
     PuncturedClosedCell :=
-  ⟨⟨v, hv⟩, hv0⟩
+  ⟨⟨v, by rw [dist_zero_right]; exact hv⟩, hv0⟩
 
 private theorem coe_puncturedOf (v : ThreeSpace) (hv : ‖v‖ ≤ 1) (hv0 : v ≠ 0) :
     ((puncturedOf v hv hv0).1 : ThreeSpace) = v := rfl
 
 def collarPolarCoordinates (x : PuncturedClosedCell) : Sphere 2 × Icc (0 : ℝ) 1 :=
   (puncturedSpherePoint x,
-    ⟨‖(x.1 : ThreeSpace)‖, Set.mem_Icc.mpr ⟨norm_nonneg _, x.1.2⟩⟩)
+    ⟨‖(x.1 : ThreeSpace)‖, Set.mem_Icc.mpr ⟨norm_nonneg _, x.1.norm_le⟩⟩)
 
 private theorem coe_puncturedSpherePoint (x : PuncturedClosedCell) :
     ((puncturedSpherePoint x : Sphere 2) : ThreeSpace) =
@@ -220,7 +220,7 @@ theorem range_collarFilling :
   constructor
   · rintro ⟨x, rfl⟩
     have h0 : 0 < ‖(x.1 : ThreeSpace)‖ := norm_pos_iff.mpr x.2
-    have h1 : ‖(x.1 : ThreeSpace)‖ ≤ 1 := x.1.2
+    have h1 : ‖(x.1 : ThreeSpace)‖ ≤ 1 := x.1.norm_le
     change ((collarFilling x).2 : ℝ) ∈ Ioc (-2 : ℝ) 2
     rw [collarFilling_snd]
     constructor <;> linarith
@@ -371,7 +371,7 @@ private theorem tendsto_rayParam : Tendsto rayParam atTop (𝓝 rayBase) := by
 private def rayPoint (u : ThreeSpace) (hu : ‖u‖ = 1) (n : ℕ) :
     DifferentialGeometry.Topology.ClosedCell 3 :=
   ⟨(rayParam n : ℝ) • u, by
-    rw [norm_smul, Real.norm_of_nonneg (rayParam n).2.1, hu, mul_one]
+    rw [dist_zero_right, norm_smul, Real.norm_of_nonneg (rayParam n).2.1, hu, mul_one]
     exact (rayParam n).2.2⟩
 
 private theorem norm_rayPoint (u : ThreeSpace) (hu : ‖u‖ = 1) (n : ℕ) :
