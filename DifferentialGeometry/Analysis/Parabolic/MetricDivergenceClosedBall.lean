@@ -391,8 +391,7 @@ private theorem exists_local_contDiffOn_ae_eq_on_closedCell
       ∃ u : ℝ × EuStd → ℝ, ContDiffOn ℝ (⊤ : ℕ∞) u (Ioo c d ×ˢ Ω₀) ∧
         (fun p => U (p.1, s p.2)) =ᵐ[(volume.restrict (Ioo c d)).prod (volume.restrict Ω₀)] u := by
   intro s μ ν ρ A U K hU hK hKw hV hw
-  have hcell : IsCompact {x : EuN | ‖x‖ ≤ 1} := by
-    simpa only [Metric.closedBall, dist_zero_right] using isCompact_closedBall (0 : EuN) 1
+  have hcell : IsCompact {x : EuN | dist x 0 ≤ 1} := isCompact_closedBall (0 : EuN) 1
   let : CompactSpace (ClosedCell (m + 1)) := isCompact_iff_compactSpace.mp hcell
   let h : ℝ → SmoothRiemannianMetric (𝓡∂ (m + 1)) (ClosedCell (m + 1)) :=
     fun t => (g t).pullback (I := 𝓡∂ (m + 1)) (J := I)
