@@ -233,8 +233,9 @@ theorem exists_normalFlowField [NeZero (Module.finrank ℝ E)]
   have hXout : ∀ q, 3 * ε / 4 ≤ infDist q S → X q = Yo q := by
     intro q hq
     simp only [hXdef, hθ0 _ hq, zero_mul, zero_smul, zero_add, sub_zero, one_smul]
-  have hopen : IsOpen {x : M | 0 < infDist x S ∧ infDist x S < ε} :=
-    (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
+  have hopen : IsOpen {x : M | 0 < infDist x S ∧ infDist x S < ε} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const hdc).inter (isOpen_lt hdc continuous_const)
   have hGs := contMDiffOn_tubeGradField g hr hnorm hψs hψ hdS
   refine ⟨X, max (A₁ + 1) (A₀ + ε), prof, lt_max_of_lt_left (by linarith), ?_, ?_, ?_, ?_,
     fun q hq0 hq => hXin q hq, hXzero, hprofC, hprof0, hprof1, hprofpos, hprofI⟩
