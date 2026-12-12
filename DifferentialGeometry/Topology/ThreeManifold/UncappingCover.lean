@@ -21,7 +21,7 @@ variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
 private theorem capAnnulusMap_mem_uncappingInterior (b : T.Boundary) (q : Annulus)
     (hq : 1 / 4 < q.2.val) : C.capAnnulusMap b q ∈ C.uncappingInterior := by
   let x : ClosedCell 3 := ⟨q.2.val • q.1.val, by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
       norm_eq_of_mem_sphere, mul_one]
     exact q.2.property.2⟩
   have hx : 1 / 4 < ‖x.val‖ := by
