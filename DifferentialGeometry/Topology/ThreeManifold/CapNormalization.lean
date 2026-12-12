@@ -31,7 +31,7 @@ private theorem radialPartialDiffeomorph_eq_cap
   let z := Manifold.sphereDirection v x.val
   have h := d.radialPartialDiffeomorph_apply v z ‖x.val‖ (norm_pos_iff.mpr hxne) ht
   rw [Manifold.norm_smul_sphereDirection v hxne] at h
-  obtain ⟨y, hy, hd⟩ := hdin (z, ⟨1 - ‖x.val‖, ht⟩) (sub_nonneg.mpr x.property)
+  obtain ⟨y, hy, hd⟩ := hdin (z, ⟨1 - ‖x.val‖, ht⟩) (sub_nonneg.mpr x.norm_le)
   have hyx : y = x := by
     apply Subtype.ext
     rw [hy]
