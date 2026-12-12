@@ -19,13 +19,7 @@ namespace DifferentialGeometry.Topology.Surface
 open DifferentialGeometry.Topology
 
 instance compactSpace_closedCell (n : ℕ) : CompactSpace (ClosedCell n) := by
-  have hset : {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
-    ext x
-    simp
-  have h : IsCompact {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact isCompact_closedBall _ _
-  exact isCompact_iff_compactSpace.mp h
+  exact isCompact_iff_compactSpace.mp (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)
 
 /-- The open cell `{‖x‖ < 1}` of `ClosedCell n` is connected. -/
 theorem isConnected_cellInteriorSet (n : ℕ) :
@@ -39,7 +33,7 @@ theorem isConnected_cellInteriorSet (n : ℕ) :
     · rintro ⟨x, hx, rfl⟩
       exact hx
     · intro hy
-      exact ⟨⟨y, hy.le⟩, hy, rfl⟩
+      exact ⟨⟨y, by rw [dist_zero_right]; exact hy.le⟩, hy, rfl⟩
   have hne : {x : ClosedCell n | ‖(x : EuclideanSpace ℝ (Fin n))‖ < 1}.Nonempty :=
     ⟨⟨0, by simp⟩, by simp⟩
   refine ⟨hne, ?_⟩
@@ -57,15 +51,15 @@ theorem range_diff_eq_image_cellInterior {n : ℕ} {X : Type*} {b : ClosedCell n
   constructor
   · rintro ⟨⟨x, rfl⟩, hy⟩
     refine ⟨x, ?_, rfl⟩
-    rcases lt_or_eq_of_le x.2 with h | h
+    rcases lt_or_eq_of_le x.norm_le with h | h
     · exact h
-    · exact absurd ⟨⟨x, h⟩, rfl⟩ (hC ▸ hy)
+    · exact absurd ⟨⟨x.1, by rw [dist_zero_right]; exact h⟩, rfl⟩ (hC ▸ hy)
   · rintro ⟨x, hx, rfl⟩
     refine ⟨⟨x, rfl⟩, fun hy => ?_⟩
     rw [← hC] at hy
     obtain ⟨z, hz⟩ := hy
     have := hb hz
-    have hz1 : ‖(z : EuclideanSpace ℝ (Fin n))‖ = 1 := z.2
+    have hz1 : ‖(z : EuclideanSpace ℝ (Fin n))‖ = 1 := z.norm_eq
     rw [← this] at hx
     change ‖(z : EuclideanSpace ℝ (Fin n))‖ < 1 at hx
     linarith
