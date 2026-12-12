@@ -128,7 +128,7 @@ theorem isSmoothEmbedding_scaled_closedCell_sphere_chart (m : ℕ)
   have hb := (closedCellInclusion_isSmoothEmbedding m).continuousLinearEquiv_comp L
   have hball (x : ClosedCell (m + 1)) : R • x.val ∈ closedBall (0 : E) R := by
     rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hR]
-    exact (mul_le_mul_of_nonneg_left x.property hR.le).trans_eq (mul_one R)
+    exact (mul_le_mul_of_nonneg_left x.norm_le hR.le).trans_eq (mul_one R)
   have hi : _root_.Manifold.IsImmersion (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞
       (fun x : ClosedCell (m + 1) => φ (R • x.val)) := by
     apply hb.isImmersion.isLocalDiffeomorphOn_comp
