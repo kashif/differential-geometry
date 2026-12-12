@@ -66,7 +66,7 @@ theorem uncappingInterior_cover
       have hz : sphereToClosedCell z = x' := Subtype.ext rfl
       refine Or.inr (Or.inl ⟨b,z,?_⟩)
       rw [← hx',← hz,hboundary]
-    · have hlt : ‖x'.val‖ < 1 := lt_of_le_of_ne x'.property hone
+    · have hlt : ‖x'.val‖ < 1 := lt_of_le_of_ne x'.norm_le hone
       have hxne : x'.val ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt (by linarith : 0 < ‖x'.val‖))
       let z := Manifold.sphereDirection v x'.val
       refine Or.inr (Or.inr ⟨b,(z,‖x'.val‖),⟨hquarter,hlt⟩,?_⟩)
