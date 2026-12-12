@@ -14,8 +14,8 @@ def stdSimplexClosedCellHomeomorph (n : ℕ) : coordinateSet ℝ (Fin (n + 1)) �
   (DifferentialGeometry.Simplex.stdSimplexNormedBallHomeomorph (EuclideanSpace.equiv (Fin n) ℝ).symm).trans
     (Homeomorph.setCongr
       (s := Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)
-      (t := {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1})
-      (by ext x; change dist x 0 ≤ 1 ↔ ‖x‖ ≤ 1; rw [dist_zero_right]))
+      (t := {x : EuclideanSpace ℝ (Fin n) | dist x 0 ≤ 1})
+      (by ext x; exact Iff.rfl))
 
 
 def stdSimplexCellBoundaryHomeomorph (n : ℕ) :
