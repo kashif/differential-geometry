@@ -327,7 +327,7 @@ theorem exists_diskDiffeomorph_polar_twoSided {m : ℕ} {N : Type*} [Topological
     rw [hCapp, hFfix (mem_sphere_zero_iff_norm.mpr hz)]
     rfl
   · intro z hz
-    have hz1 : ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := z.2
+    have hz1 : ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := z.norm_le
     have hzA : (z : EuclideanSpace ℝ (Fin (m + 1))) ∈ A := by
       change |‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ - 1| < δ
       rw [abs_sub_comm, abs_of_nonneg (by linarith)]
