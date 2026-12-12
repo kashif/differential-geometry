@@ -300,8 +300,9 @@ theorem hasMFDerivAt_infDist_tubeGradField
       {x | 0 < infDist x S ∧ infDist x S < ε})
     {x : M} (hx0 : 0 < infDist x S) (hxε : infDist x S < ε) :
     HasMFDerivAt I 𝓘(ℝ, ℝ) (fun y => infDist y S) x (g.inner x (tubeGradField g S ψ x)) := by
-  have hopen : IsOpen {x : M | 0 < infDist x S ∧ infDist x S < ε} :=
-    (isOpen_lt continuous_const (continuous_infDist_pt S)).inter
+  have hopen : IsOpen {x : M | 0 < infDist x S ∧ infDist x S < ε} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const (continuous_infDist_pt S)).inter
       (isOpen_lt (continuous_infDist_pt S) continuous_const)
   have hdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => infDist y S) x :=
     ((hdS x ⟨hx0, hxε⟩).contMDiffAt (hopen.mem_nhds ⟨hx0, hxε⟩)).mdifferentiableAt
@@ -389,8 +390,9 @@ theorem contMDiffOn_tubeGradField
       {x | 0 < infDist x S ∧ infDist x S < ε} := by
   have hr1 : 1 ≤ r := one_le_two.trans hr
   have hle : ((r - 1 : ℕ∞) : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast tsub_le_self
-  have hopen : IsOpen {x : M | 0 < infDist x S ∧ infDist x S < ε} :=
-    (isOpen_lt continuous_const (continuous_infDist_pt S)).inter
+  have hopen : IsOpen {x : M | 0 < infDist x S ∧ infDist x S < ε} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const (continuous_infDist_pt S)).inter
       (isOpen_lt (continuous_infDist_pt S) continuous_const)
   have hopenT : IsOpen {x : M | infDist x S < ε} :=
     isOpen_lt (continuous_infDist_pt S) continuous_const
