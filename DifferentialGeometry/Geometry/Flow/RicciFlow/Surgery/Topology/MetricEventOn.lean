@@ -127,7 +127,7 @@ theorem exists_metricCutCapEvent_boundaryFrameReversing_of_metricCutCapEventOn :
     G.terminalLimitMetricOfIsTerminalLimitMetric_metric_heq gBar hTerminal
   have hU := G.terminalRegularOpen_eq
   have hRet' : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-      (fun x : M => G.terminalRegularRegion x) := by
+      {x : M | x ∈ G.terminalRegularRegion} := by
     intro p hp
     change p.val ∈ G.terminalRegularOpen
     rw [hU]
