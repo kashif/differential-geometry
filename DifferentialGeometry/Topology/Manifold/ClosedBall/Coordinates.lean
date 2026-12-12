@@ -77,7 +77,7 @@ theorem extChartAt_closedCell_target {α : ClosedCell (m + 1)} (hα : ‖α.val�
     change ‖((extChartAt (𝓡∂ (m + 1)) α).symm y).val‖ < 1 at hs
     rwa [extChartAt_closedCell_symm_val hα hy] at hs
   · intro hy
-    let x : ClosedCell (m + 1) := ⟨closedCellShiftSucc m (-1) y, hy.le⟩
+    let x : ClosedCell (m + 1) := ⟨closedCellShiftSucc m (-1) y, by rw [dist_zero_right]; exact hy.le⟩
     have hx : x ∈ (extChartAt (𝓡∂ (m + 1)) α).source := by
       rw [extChartAt_source, hc]
       exact hy
