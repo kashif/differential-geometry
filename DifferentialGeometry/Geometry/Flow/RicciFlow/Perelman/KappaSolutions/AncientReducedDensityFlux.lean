@@ -70,6 +70,7 @@ private theorem ancient_cutoff_flux_integrable_and_tendsto
   have hρc : Continuous ρ :=
     (riemannianVolumeDensity_family_continuousOn g F.S.base.metric
       F.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier).comp_continuous
+      (f := fun z : Icc a b × F.M => (-(z.1 : ℝ), z.2))
       ((continuous_subtype_val.comp continuous_fst).neg.prodMk continuous_snd)
       (fun z => ⟨show -(z.1 : ℝ) ≤ 0 from neg_nonpos.mpr (ha.le.trans z.1.property.1), mem_univ _⟩)
   have hl : Continuous (fun z : Icc a b × F.M => redLength F.S 0 p z.2 z.1) :=
@@ -81,13 +82,14 @@ private theorem ancient_cutoff_flux_integrable_and_tendsto
     apply Continuous.mul
     · apply Continuous.rpow_const (continuous_const.mul (continuous_subtype_val.comp continuous_fst))
       intro z
-      exact Or.inl (mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero)
+      exact Or.inl (mul_ne_zero (mul_ne_zero (by norm_num : (4 : ℝ) ≠ 0) Real.pi_ne_zero)
         (ne_of_gt (ha.trans_le z.1.property.1)))
     · exact Real.continuous_exp.comp hl.neg
   have hhc : Continuous (fun z : Icc a b × F.M => (⟨z.2, (h z.1).inner z.2⟩ :
       TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))) :=
     F.isSolution.smoothMetric.metricCLMSection_continuousOn_carrier.comp_continuous
+      (f := fun z : Icc a b × F.M => (-(z.1 : ℝ), z.2))
       ((continuous_subtype_val.comp continuous_fst).neg.prodMk continuous_snd)
       (fun z => ⟨show -(z.1 : ℝ) ≤ 0 from neg_nonpos.mpr (ha.le.trans z.1.property.1), mem_univ _⟩)
   have hv := (hρc.mul (ψ.continuous.comp continuous_fst)).measurable
