@@ -24,7 +24,8 @@ variable (D : EuclideanSpace ℝ (Fin (m + 1)) ≃ₘ⟮𝓡 (m + 1), 𝓡 (m + 
     Metric.closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1)
 
 include hD in
-private theorem norm_le_one_iff (x : EuclideanSpace ℝ (Fin (m + 1))) : ‖x‖ ≤ 1 ↔ ‖D x‖ ≤ 1 := by
+private theorem norm_le_one_iff (x : EuclideanSpace ℝ (Fin (m + 1))) :
+    dist x 0 ≤ 1 ↔ dist (D x) 0 ≤ 1 := by
   have h : x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ↔
       D x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 := by
     constructor
@@ -35,7 +36,7 @@ private theorem norm_le_one_iff (x : EuclideanSpace ℝ (Fin (m + 1))) : ‖x‖
       rw [← hD] at hx
       obtain ⟨y, hy, hxy⟩ := hx
       exact D.injective hxy ▸ hy
-  simpa only [Metric.mem_closedBall, dist_zero_right] using h
+  simpa only [Metric.mem_closedBall] using h
 
 def closedCellDiffeomorph :
     ClosedCell (m + 1) ≃ₘ⟮𝓡∂ (m + 1), 𝓡∂ (m + 1)⟯ ClosedCell (m + 1) where
@@ -74,6 +75,6 @@ theorem closedCellDiffeomorph_boundary_eq_self
     (hfix : ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ‖y‖ = 1 → D y = y) (z : CellBoundary (m + 1)) :
     closedCellDiffeomorph D hD (cellBoundaryInclusion (m + 1) z) =
       cellBoundaryInclusion (m + 1) z :=
-  Subtype.ext (hfix z.val z.property)
+  Subtype.ext (hfix z.val z.norm_eq)
 
 end DifferentialGeometry.Topology.Manifold
