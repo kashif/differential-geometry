@@ -314,8 +314,9 @@ theorem finiteSurface_edge_model_core (o : ManifoldOrientation (𝓡 2) Z 2) {r 
   ---------------------------------------------------------------- LFR02 with `ε` and `μ`
   set U : Set Z := {x | 1 / 2 < dist x z₀ ∧ dist x z₀ < 37 / 4} with hU
   set C : Set Z := {x | 3 / 4 ≤ dist x z₀ ∧ dist x z₀ ≤ 91 / 10} with hC
-  have hUo : IsOpen U :=
-    (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
+  have hUo : IsOpen U := by
+    rw [hU, Set.setOf_and]
+    exact (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
       (isOpen_lt (continuous_id.dist continuous_const) continuous_const)
   have hUY : U ⊆ ({z₀} : Set Z)ᶜ := fun x hx hxz => by
     rw [mem_singleton_iff] at hxz
