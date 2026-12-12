@@ -5,8 +5,13 @@ namespace DifferentialGeometry.Topology
 
 universe u v w
 
+/-- The closed unit ball, with membership stated as `dist x 0 ≤ 1` so that it agrees
+definitionally (and cheaply, for the kernel) with `Metric.closedBall 0 1`. -/
 abbrev ClosedCell (n : ℕ) : Type :=
-  {x : EuclideanSpace ℝ (Fin n) // ‖x‖ ≤ 1}
+  {x : EuclideanSpace ℝ (Fin n) // dist x 0 ≤ 1}
+
+theorem ClosedCell.norm_le {n : ℕ} (x : ClosedCell n) : ‖x.1‖ ≤ 1 := by
+  simpa only [dist_zero_right] using x.2
 
 /-- The unit sphere, with membership stated as `dist x 0 = 1` so that it agrees
 definitionally (and cheaply, for the kernel) with `Metric.sphere 0 1`. -/
@@ -20,13 +25,13 @@ abbrev CellInterior (n : ℕ) : Type :=
   {x : EuclideanSpace ℝ (Fin n) // ‖x‖ < 1}
 
 def cellBoundaryInclusion (n : ℕ) : CellBoundary n → ClosedCell n :=
-  fun x => ⟨x, le_of_eq x.norm_eq⟩
+  fun x => ⟨x, le_of_eq x.2⟩
 
 def closedCellCenter (n : ℕ) : ClosedCell n :=
   ⟨0, by simp⟩
 
 def cellInteriorInclusion (n : ℕ) : CellInterior n → ClosedCell n :=
-  fun x => ⟨x, le_of_lt x.2⟩
+  fun x => ⟨x, by rw [dist_zero_right]; exact le_of_lt x.2⟩
 
 def adjunctionRel {A : Type v} {B : Type w} {X : Type u} (i : A → B) (φ : A → X) :
     B ⊕ X → B ⊕ X → Prop :=
