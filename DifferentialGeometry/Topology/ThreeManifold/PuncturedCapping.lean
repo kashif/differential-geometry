@@ -65,8 +65,8 @@ private theorem capAnnulusMap_mem_core_iff (b : T.Boundary) (q : Annulus) :
   constructor
   · intro h
     let x : ClosedCell 3 := ⟨q.2.val • q.1.val, by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith [q.2.property.1]),
-        norm_eq_of_mem_sphere, mul_one]
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs,
+        abs_of_nonneg (by linarith [q.2.property.1]), norm_eq_of_mem_sphere, mul_one]
       exact q.2.property.2⟩
     have hx : C.cap b x ∈ range C.coreInclusion := h
     obtain ⟨z, hz⟩ := C.eq_sphereToClosedCell_of_cap_mem_coreImage b hx
@@ -130,7 +130,7 @@ theorem capBallChart_image_ball (b : T.Boundary) :
       rw [hnorm]
       have h := mem_ball_zero_iff.mp hx
       linarith
-    refine ⟨⟨r • x, by linarith⟩, hsmall, ?_⟩
+    refine ⟨⟨r • x, by rw [dist_zero_right]; linarith⟩, hsmall, ?_⟩
     exact (C.capBallChart_apply b x (by change ‖r • x‖ < 1; linarith)).symm
   · rintro ⟨x, hx, rfl⟩
     change ‖x.val‖ < 1 / 4 at hx
