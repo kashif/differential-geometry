@@ -184,8 +184,10 @@ private theorem eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
     nlinarith
   let U : Set ℝ := {s | 0 < s ∧ s₀ < s ∧
     T - s ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first)}
-  have hU : IsOpen U := isOpen_Ioi.inter
-    (isOpen_Ioi.inter (isOpen_Ioo.preimage (continuous_const.sub (continuous_id.pow 2))))
+  have hU : IsOpen U := by
+    simp only [U, Set.setOf_and]
+    exact (isOpen_lt' 0).inter ((isOpen_lt' s₀).inter
+      (isOpen_Ioo.preimage (continuous_const.sub (continuous_id.pow 2))))
   obtain ⟨c₀, d₀, hvc₀d₀, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp
     (hU.mem_nhds ⟨hv0, hs₀v, hvclock⟩)
   let c : ℝ := (c₀ + v) / 2
