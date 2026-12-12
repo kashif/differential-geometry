@@ -414,8 +414,9 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   have hPopen : IsOpen (Ψ '' (jφ '' diskInterior 2)) := by
     have hcS : Continuous (fun p : S => f p.1.1) :=
       hf.comp (continuous_subtype_val.comp (continuous_fst.comp continuous_subtype_val))
-    have hopen : IsOpen {p : S | f p.1.1 < s ∧ 0 < p.1.2} :=
-      (isOpen_lt hcS continuous_const).inter
+    have hopen : IsOpen {p : S | f p.1.1 < s ∧ 0 < p.1.2} := by
+      rw [Set.setOf_and]
+      exact (isOpen_lt hcS continuous_const).inter
         (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val))
     rw [hP₀]
     exact Ψ.toHomeomorph.isOpenMap _ hopen
