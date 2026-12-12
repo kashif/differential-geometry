@@ -48,6 +48,7 @@ private local instance : BorelSpace P.M := ⟨rfl⟩
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
+set_option maxHeartbeats 400000 in
 theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
