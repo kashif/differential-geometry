@@ -40,7 +40,7 @@ theorem HasFiniteCollaredTrace.exists_innermost_disk_neighborhood {L T O : Set E
     (fun G J hne => pairwiseDisjoint_traceCircles L T G.property J.property
       (fun heq => hne (Subtype.ext heq))) hseed
   have hGΔ : (G : Set E3) ⊆ Δ := hrG ▸
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hdis' : ∀ J ∈ traceCircles L T, J ≠ (G : Set E3) → Disjoint Δ J := by
     intro J hJ hJG
     exact hdis ⟨J, hJ⟩ (fun heq => hJG (congrArg Subtype.val heq))
