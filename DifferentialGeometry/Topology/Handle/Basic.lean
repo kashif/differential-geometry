@@ -193,7 +193,7 @@ theorem range_attachingInclusion (k l : ℕ) :
   · rintro ⟨q, rfl⟩
     simpa [attachingInclusion, attachingRegion, cellBoundaryInclusion] using q.1.2
   · intro hp
-    refine ⟨(⟨(p.1 : EuclideanSpace ℝ (Fin k)), hp⟩, p.2), ?_⟩
+    refine ⟨(⟨(p.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hp⟩, p.2), ?_⟩
     apply Prod.ext
     · simp [attachingInclusion, cellBoundaryInclusion]
     · rfl
@@ -205,7 +205,7 @@ theorem range_beltInclusion (k l : ℕ) :
   · rintro ⟨q, rfl⟩
     simpa [beltInclusion, beltRegion, cellBoundaryInclusion] using q.2.2
   · intro hp
-    refine ⟨(p.1, ⟨(p.2 : EuclideanSpace ℝ (Fin l)), hp⟩), ?_⟩
+    refine ⟨(p.1, ⟨(p.2 : EuclideanSpace ℝ (Fin l)), by rw [dist_zero_right]; exact hp⟩), ?_⟩
     apply Prod.ext
     · rfl
     · simp [beltInclusion, cellBoundaryInclusion]
@@ -215,9 +215,9 @@ theorem range_cornerInclusion (k l : ℕ) :
   ext p
   constructor
   · rintro ⟨q, rfl⟩
-    simpa [cornerInclusion, corner, cellBoundaryInclusion] using ⟨q.1.2, q.2.2⟩
+    simpa [cornerInclusion, corner, cellBoundaryInclusion] using ⟨q.1.norm_eq, q.2.norm_eq⟩
   · intro hp
-    refine ⟨(⟨(p.1 : EuclideanSpace ℝ (Fin k)), hp.1⟩, ⟨(p.2 : EuclideanSpace ℝ (Fin l)), hp.2⟩), ?_⟩
+    refine ⟨(⟨(p.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hp.1⟩, ⟨(p.2 : EuclideanSpace ℝ (Fin l)), by rw [dist_zero_right]; exact hp.2⟩), ?_⟩
     apply Prod.ext
     · simp [cornerInclusion, cellBoundaryInclusion]
     · simp [cornerInclusion, cellBoundaryInclusion]
@@ -230,7 +230,7 @@ theorem range_attachingCornerInclusion (k l : ℕ) :
   · rintro ⟨q, rfl⟩
     simpa [attachingCornerInclusion, cellBoundaryInclusion] using q.2.2
   · intro hp
-    refine ⟨(p.1, ⟨(p.2 : EuclideanSpace ℝ (Fin l)), hp⟩), ?_⟩
+    refine ⟨(p.1, ⟨(p.2 : EuclideanSpace ℝ (Fin l)), by rw [dist_zero_right]; exact hp⟩), ?_⟩
     apply Prod.ext
     · rfl
     · simp [attachingCornerInclusion, cellBoundaryInclusion]
@@ -243,7 +243,7 @@ theorem range_beltCornerInclusion (k l : ℕ) :
   · rintro ⟨q, rfl⟩
     simpa [beltCornerInclusion, cellBoundaryInclusion] using q.1.2
   · intro hp
-    refine ⟨(⟨(p.1 : EuclideanSpace ℝ (Fin k)), hp⟩, p.2), ?_⟩
+    refine ⟨(⟨(p.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hp⟩, p.2), ?_⟩
     apply Prod.ext
     · simp [beltCornerInclusion, cellBoundaryInclusion]
     · rfl
@@ -282,7 +282,7 @@ theorem range_attachingSphereInclusion (k l : ℕ) :
     simpa [attachingSphereInclusion, attachingSphere, cellBoundaryInclusion] using
       And.intro x.2 (rfl : closedCellCenter l = closedCellCenter l)
   · intro hp
-    refine ⟨⟨(p.1 : EuclideanSpace ℝ (Fin k)), hp.1⟩, ?_⟩
+    refine ⟨⟨(p.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hp.1⟩, ?_⟩
     apply Prod.ext
     · simp [attachingSphereInclusion, cellBoundaryInclusion]
     · simp [attachingSphereInclusion, hp.2]
@@ -295,7 +295,7 @@ theorem range_beltSphereInclusion (k l : ℕ) :
     simpa [beltSphereInclusion, beltSphere, cellBoundaryInclusion] using
       And.intro (rfl : closedCellCenter k = closedCellCenter k) x.2
   · intro hp
-    refine ⟨⟨(p.2 : EuclideanSpace ℝ (Fin l)), hp.2⟩, ?_⟩
+    refine ⟨⟨(p.2 : EuclideanSpace ℝ (Fin l)), by rw [dist_zero_right]; exact hp.2⟩, ?_⟩
     apply Prod.ext
     · simp [beltSphereInclusion, hp.1]
     · simp [beltSphereInclusion, cellBoundaryInclusion]
