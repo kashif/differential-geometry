@@ -94,7 +94,8 @@ theorem ancient_lCost_continuousOn
       dsimp only [k]
       fun_prop
     have hlo : ContinuousAt (fun t ↦ f a / (k a t) ^ 2) a :=
-      continuousAt_const.div (hrightK.pow 2) (by rw [hkdiag]; norm_num)
+      continuousAt_const.div (hrightK.pow 2)
+        (show (k a a) ^ 2 ≠ 0 by rw [hkdiag]; norm_num)
     have hhi : ContinuousAt (fun t ↦ t ^ 3 * f a / a ^ 3) a := by fun_prop
     have hloValue : f a / (k a a) ^ 2 = f a := by rw [hkdiag]; norm_num
     have hhiValue : a ^ 3 * f a / a ^ 3 = f a := by field_simp [ha.ne']
@@ -121,7 +122,7 @@ theorem ancient_redLength_continuousOn_time
     ContinuousOn (fun tau ↦ redLength F.S 0 p q tau) (Ioi 0) := by
   have hcost : ContinuousOn (fun tau ↦ lCost F.S 0 p q tau) (Ioi 0) := by
     have hcomp := (ancient_lCost_continuousOn F hF p q).comp
-      Real.continuous_sqrt.continuousOn (fun t ht ↦ Real.sqrt_pos.mpr ht)
+      Real.continuous_sqrt.continuousOn (fun t (ht : t ∈ Ioi 0) ↦ Real.sqrt_pos.mpr ht)
     apply hcomp.congr
     intro t ht
     have htpos : 0 < t := ht
