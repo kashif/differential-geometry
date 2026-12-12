@@ -94,7 +94,7 @@ def embeddedCellBoundaryMap {M : Type u}
       simpa [cellInteriorInclusion, cellBoundaryInclusion] using
         congrArg (fun z : ClosedCell 3 => (z : EuclideanSpace ℝ (Fin 3))) hcell
     have := a.2
-    rw [hval, b.2] at this
+    rw [hval, b.norm_eq] at this
     exact (lt_irrefl (1 : ℝ)) this⟩
 
 
@@ -126,7 +126,7 @@ theorem cellBoundary_of_image_mem_embeddedCellComplement {M : Type u}
       (⟨d, hlt⟩ : CellInterior 3), ⟨⟨d, hlt⟩, rfl⟩, rfl⟩
   have hEq : ‖(d : EuclideanSpace ℝ (Fin 3))‖ = 1 :=
     le_antisymm d.2 (le_of_not_gt hnot)
-  exact ⟨⟨d, hEq⟩, by ext; rfl⟩
+  exact ⟨⟨d, by rw [dist_zero_right]; exact hEq⟩, by ext; rfl⟩
 
 
 noncomputable def cellAdjunctionHomeomorphOfEmbeddedCell
