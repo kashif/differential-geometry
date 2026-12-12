@@ -74,7 +74,7 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
   have hSU : sphere (0 : E2) 1 ⊆ U := by
     intro x hx
     have hx1 : ‖x‖ = 1 := mem_sphere_zero_iff_norm.mp hx
-    have hmem : (⟨x, hx1.le⟩ : ClosedCell 2) ∈ g.source := hsrc hx1
+    have hmem : (⟨x, by rw [dist_zero_right]; exact hx1.le⟩ : ClosedCell 2) ∈ g.source := hsrc hx1
     rw [← hUs] at hmem
     exact hmem
   obtain ⟨δ₀', hδ₀', hthick⟩ := (isCompact_sphere (0 : E2) 1).exists_thickening_subset_open hUo hSU
@@ -83,7 +83,7 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
   have hδ₀1 : δ₀ ≤ 1 / 2 := min_le_right _ _
   have hcollar : ∀ z : ClosedCell 2, 1 - δ₀ < ‖(z : E2)‖ → z ∈ g.source := by
     intro z hz
-    have hz1 : ‖(z : E2)‖ ≤ 1 := z.2
+    have hz1 : ‖(z : E2)‖ ≤ 1 := z.norm_le
     have hz0 : (z : E2) ≠ 0 := by
       intro h
       rw [h, norm_zero] at hz
@@ -137,7 +137,7 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
     rw [Subtype.isCompact_iff, image_univ, Subtype.range_coe_subtype]
     convert isCompact_closedBall (0 : E2) 1 using 1
     ext x
-    simp only [mem_ofPred_eq, mem_closedBall_zero_iff]
+    simp only [mem_ofPred_eq, mem_closedBall_zero_iff, dist_zero_right]
   obtain ⟨G, hG, -, -, hGu⟩ :=
     (Handle.closedCellInclusion_isSmoothEmbedding (m := 1)).exists_contDiff_compact_extension_halfspace
       hu hKc isOpen_univ (subset_univ _)
@@ -149,7 +149,7 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
   -- the derivative of `G` on the circle
   have hbij : ∀ x : E2, ‖x‖ = 1 → Bijective (fderiv ℝ G x) := by
     intro x hx
-    let xc : ClosedCell 2 := ⟨x, hx.le⟩
+    let xc : ClosedCell 2 := ⟨x, by rw [dist_zero_right]; exact hx.le⟩
     have hxs : xc ∈ g.source := hsrc hx
     have hev : (G ∘ (Subtype.val : ClosedCell 2 → E2)) =ᶠ[𝓝 xc]
         ((Subtype.val : ClosedCell 2 → E2) ∘ g) := by
@@ -188,8 +188,8 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
     exact ⟨(LinearMap.injective_iff_surjective (f := (fderiv ℝ G x).toLinearMap)).mpr hGs, hGs⟩
   have hGfix : ∀ x : E2, ‖x‖ = 1 → G x = x := by
     intro x hx
-    have h := hGg ⟨x, hx.le⟩ (by rw [hx, hbdef]; linarith)
-    rw [hfix ⟨x, hx.le⟩ hx] at h
+    have h := hGg ⟨x, by rw [dist_zero_right]; exact hx.le⟩ (by rw [hx, hbdef]; linarith)
+    rw [hfix ⟨x, by rw [dist_zero_right]; exact hx.le⟩ hx] at h
     exact h
   have hloc : IsLocalDiffeomorphOn (𝓡 2) (𝓡 2) ∞ G (sphere (0 : E2) 1) := by
     intro x
@@ -222,8 +222,8 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
     intro x hx
     have hx1 : ‖x‖ ≤ 1 := mem_closedBall_zero_iff.mp hx.1
     have hxb : b < ‖x‖ := by rw [hFsrc] at hx; exact hx.2.2
-    rw [hFapp, hGg ⟨x, hx1⟩ hxb.le, mem_closedBall_zero_iff]
-    exact (g ⟨x, hx1⟩).2
+    rw [hFapp, hGg ⟨x, by rw [dist_zero_right]; exact hx1⟩ hxb.le, mem_closedBall_zero_iff]
+    exact ClosedCell.norm_le (g ⟨x, by rw [dist_zero_right]; exact hx1⟩)
   -- 3. the ambient isotopy, supported in `{‖x‖ > 1 - η}`
   have hOo : IsOpen {x : E2 | 1 - η < ‖x‖} := isOpen_lt continuous_const continuous_norm
   have hSO : sphere (0 : E2) 1 ⊆ {x : E2 | 1 - η < ‖x‖} := fun x hx => by
@@ -242,7 +242,7 @@ theorem exists_diskDiffeomorph_eq_boundaryGerm
   refine ⟨δ, hδ0, hδη, ψ, fun z hz => hcollar z (by change 1 - δ < ‖(z : E2)‖ at hz; linarith), ?_, ?_⟩
   · intro z hz
     change 1 - δ < ‖(z : E2)‖ at hz
-    have hz1 : ‖(z : E2)‖ ≤ 1 := z.2
+    have hz1 : ‖(z : E2)‖ ≤ 1 := z.norm_le
     have hz0 : (z : E2) ≠ 0 := by
       intro h
       rw [h, norm_zero] at hz
