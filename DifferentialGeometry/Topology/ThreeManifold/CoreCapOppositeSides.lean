@@ -103,7 +103,7 @@ theorem SphericalCapping.compl_coreImage_subset_iUnion_capInteriorImage
     refine hy ?_
     have hw : sphereToClosedCell
         (⟨z.1, Metric.mem_sphere.mpr
-          (by rw [dist_eq_norm, sub_zero]; exact le_antisymm z.2 (not_lt.mp hz))⟩ :
+          (by rw [dist_eq_norm, sub_zero]; exact le_antisymm (ClosedCell.norm_le z) (not_lt.mp hz))⟩ :
           Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) = z := Subtype.ext rfl
     have hsphere : K.cap b z ∈ Set.range (K.coreInclusion.comp (T.coreBoundarySphere b)) := by
       rw [← K.cap_sphereImage_eq_coreBoundarySphere b]
