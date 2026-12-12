@@ -58,7 +58,7 @@ theorem lRegularizedLagrangian_mul_le_three_mul_action_of_ancientKappa
   have hregular : ∀ s ∈ Ioo 0 b, Iic ((0 : ℝ) - s ^ 2) ⊆ ancientTimeInterval.regular := by
     intro s hs t ht
     rw [ancientTimeInterval_regular]
-    exact lt_of_le_of_lt (mem_Iic.mp ht) (by nlinarith [sq_pos_of_pos hs.1])
+    exact lt_of_le_of_lt (mem_Iic.mp ht) (show (0 : ℝ) - s ^ 2 < 0 by nlinarith [sq_pos_of_pos hs.1])
   have hLag := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
   have hcont : ContinuousOn (lRegularizedLagrangian F.S 0 alpha) (Icc 0 b) := by
     apply hLag.comp (continuous_const.prodMk continuous_id).continuousOn
