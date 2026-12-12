@@ -39,9 +39,9 @@ theorem range_closedDiskBoundary : Set.range closedDiskBoundary = {x | ‖x.val�
   · rintro ⟨z, rfl⟩
     exact closedDiskBoundary_norm z
   · intro hx
-    refine ⟨cellBoundaryTwoHomeomorphCircle ⟨x.val, hx⟩, ?_⟩
+    refine ⟨cellBoundaryTwoHomeomorphCircle ⟨x.val, by rw [dist_zero_right]; exact hx⟩, ?_⟩
     change cellBoundaryInclusion 2
-      (cellBoundaryTwoHomeomorphCircle.symm (cellBoundaryTwoHomeomorphCircle ⟨x.val, hx⟩)) = x
+      (cellBoundaryTwoHomeomorphCircle.symm (cellBoundaryTwoHomeomorphCircle ⟨x.val, by rw [dist_zero_right]; exact hx⟩)) = x
     rw [Homeomorph.symm_apply_apply]
     rfl
 
