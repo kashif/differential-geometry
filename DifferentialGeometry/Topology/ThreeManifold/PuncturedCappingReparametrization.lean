@@ -163,7 +163,7 @@ theorem puncturedCappingComplementReparametrization_apply_of_eq_capAnnulusMap
     (hx : x.val = C.capAnnulusMap b q) :
     (C.puncturedCappingComplementReparametrization B hsmall hboundary x).val =
       C.cap b (B b ⟨q.2.val • q.1.val, by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
+        rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
           norm_eq_of_mem_sphere, mul_one]
         exact q.2.property.2⟩) := by
   have heq : C.puncturedCappingHomeomorph (adjunctionCell
