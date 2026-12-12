@@ -37,13 +37,13 @@ theorem range_stereographic_symm_closedCell (m : ℕ)
   · rintro ⟨x, rfl⟩
     refine ⟨r • x.val, ?_, rfl⟩
     rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hr]
-    simpa only [mul_one] using mul_le_mul_of_nonneg_left x.property hr.le
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left x.norm_le hr.le
   · rintro ⟨x, hx, rfl⟩
     have hx' : ‖r⁻¹ • x‖ ≤ 1 := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr)]
       simpa only [inv_mul_cancel₀ hr.ne'] using
         mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.mp hx) (inv_nonneg.mpr hr.le)
-    refine ⟨⟨r⁻¹ • x, hx'⟩, ?_⟩
+    refine ⟨⟨r⁻¹ • x, by rw [dist_zero_right]; exact hx'⟩, ?_⟩
     simp only [smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
 
 theorem exists_isSmoothEmbedding_closedCell_complement_sphere (m : ℕ)
