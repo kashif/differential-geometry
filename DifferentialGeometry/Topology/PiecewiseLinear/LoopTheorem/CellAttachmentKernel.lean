@@ -210,7 +210,7 @@ noncomputable def puncturedClosedCellRadialExpansion (n : ℕ)
       abs_of_nonneg (puncturedClosedCellRadialScale_nonneg t hr),
       puncturedClosedCellRadialScale_mul t hr]
   have hle : (1 - (t : ℝ)) * r + (t : ℝ) ≤ 1 := by
-    have hrle : r ≤ 1 := x.1.2
+    have hrle : r ≤ 1 := x.1.norm_le
     nlinarith [t.2.1, t.2.2]
   have hpos : 0 < (1 - (t : ℝ)) * r + (t : ℝ) := by
     by_cases ht : (t : ℝ) = 1
@@ -218,7 +218,7 @@ noncomputable def puncturedClosedCellRadialExpansion (n : ℕ)
     · exact add_pos_of_pos_of_nonneg
         (mul_pos (sub_pos.mpr (lt_of_le_of_ne t.2.2 ht)) hr) t.2.1
   have hne : (⟨puncturedClosedCellRadialScale t r •
-      (x.1 : EuclideanSpace ℝ (Fin n)), hnorm.trans_le hle⟩ : ClosedCell n) ≠
+      (x.1 : EuclideanSpace ℝ (Fin n)), by rw [dist_zero_right]; exact hnorm.trans_le hle⟩ : ClosedCell n) ≠
       closedCellCenter n := by
     intro hx
     have hzero : ‖puncturedClosedCellRadialScale t r •
@@ -226,7 +226,7 @@ noncomputable def puncturedClosedCellRadialExpansion (n : ℕ)
       simpa [closedCellCenter] using congrArg norm (congrArg Subtype.val hx)
     exact (ne_of_gt hpos) (hnorm.symm.trans hzero)
   exact ⟨⟨puncturedClosedCellRadialScale t r •
-    (x.1 : EuclideanSpace ℝ (Fin n)), hnorm.trans_le hle⟩,
+    (x.1 : EuclideanSpace ℝ (Fin n)), by rw [dist_zero_right]; exact hnorm.trans_le hle⟩,
       hne⟩
 
 @[simp]
@@ -306,7 +306,7 @@ noncomputable def puncturedClosedCellStrongDeformationRetract (n : ℕ) :
 noncomputable def puncturedClosedCellBoundaryHomeomorph (n : ℕ) :
     puncturedClosedCellBoundary n ≃ₜ CellBoundary n where
   toFun x := ⟨(x.1.1 : EuclideanSpace ℝ (Fin n)), by rw [dist_zero_right]; exact x.2⟩
-  invFun x := ⟨⟨⟨x, x.norm_eq.le⟩, by
+  invFun x := ⟨⟨⟨x, x.2.le⟩, by
     intro h
     have hzero : ‖(x : EuclideanSpace ℝ (Fin n))‖ = 0 := by
       simpa [closedCellCenter] using congrArg norm (congrArg Subtype.val h)
@@ -543,9 +543,9 @@ noncomputable def attachedCellInnerHomeomorphCellInterior
       have heq : (e d : Y) = y.1 :=
         congrArg Subtype.val (e.apply_symm_apply ⟨y.1, hyD⟩)
       exact y.2 (heq ▸ hdX)
-    exact ⟨d, lt_of_le_of_ne d.2 hdne⟩
+    exact ⟨d, lt_of_le_of_ne d.norm_le hdne⟩
   invFun d := by
-    let c : ClosedCell n := ⟨d, d.2.le⟩
+    let c : ClosedCell n := ⟨d, by rw [dist_zero_right]; exact d.2.le⟩
     have hcX : (e c : Y) ∉ X := by
       intro h
       have hnorm := (hboundary c).1 h
@@ -560,7 +560,7 @@ noncomputable def attachedCellInnerHomeomorphCellInterior
   right_inv d := by
     apply Subtype.ext
     dsimp
-    let c : ClosedCell n := ⟨d, d.2.le⟩
+    let c : ClosedCell n := ⟨d, by rw [dist_zero_right]; exact d.2.le⟩
     have harg : (⟨(e c : Y), (e c).2⟩ : D) = e c := Subtype.ext rfl
     rw [harg, e.symm_apply_apply]
   continuous_toFun := by
@@ -620,11 +620,11 @@ noncomputable def attachedCellOverlapHomeomorphPuncturedCellInterior
     let y : attachedCellInner X D := h.symm z.1
     have hyouter : y.1 ∈ attachedCellOuter (X := X) e := by
       intro hy
-      have heq : (e (⟨z.1, z.1.2.le⟩ : ClosedCell n) : Y) =
+      have heq : (e (⟨z.1, by rw [dist_zero_right]; exact z.1.2.le⟩ : ClosedCell n) : Y) =
           e (closedCellCenter n) := by
         simpa [h, y, attachedCellInnerHomeomorphCellInterior,
           attachedCellCenter] using congrArg Subtype.val hy
-      have hc : (⟨z.1, z.1.2.le⟩ : ClosedCell n) = closedCellCenter n := by
+      have hc : (⟨z.1, by rw [dist_zero_right]; exact z.1.2.le⟩ : ClosedCell n) = closedCellCenter n := by
         apply e.injective
         exact Subtype.ext heq
       exact z.2 (congrArg Subtype.val hc)
