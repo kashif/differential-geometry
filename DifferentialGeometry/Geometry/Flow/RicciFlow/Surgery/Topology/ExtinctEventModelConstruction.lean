@@ -165,7 +165,7 @@ theorem OrientedThreeStage.MetricSmoothUpTo.of_jointSmoothOn {P : OrientedThreeS
       (E₃ := fun _ : P.Carrier => ℝ) (b := Prod.snd)
       (ψ := fun q : ℝ × P.Carrier => (g q.1).inner q.2) (v := fun q => e.localFrame b i q.2)
       (w := fun q => e.localFrame b j q.2)
-      (hsm.mono (fun q hq => ⟨hq.1, mem_univ q.2⟩)) hv hw
+      (hsm.mono (fun q (hq : q ∈ V ×ˢ e.baseSet) => ⟨hq.1, mem_univ q.2⟩)) hv hw
     intro z hz
     exact (contMDiffWithinAt_totalSpace.mp (hsec z hz)).2
   · intro s _ x hx i j
