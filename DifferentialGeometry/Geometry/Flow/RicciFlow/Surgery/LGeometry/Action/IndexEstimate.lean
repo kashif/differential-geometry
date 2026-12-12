@@ -663,7 +663,7 @@ private theorem isLocalMin_collar_action_of_action_minimum
         (hold i) (hnew i) (hcross i) T (hcw i) (hwd i) (hclock i)
         (hmetricOld i) (hmetricNew i) (eta e i) (heta i)
       rw [← hh]
-      congr 1
+      refine congrArg₂ (· + ·) ?_ ?_
       · apply H.stageRegularizedAction_congr
         intro r hr
         rw [uIoo_of_le (hcw i)] at hr
@@ -678,7 +678,7 @@ private theorem isLocalMin_collar_action_of_action_minimum
         hleftInt hmidInt hrightInt hmatchL hmatchR W F D S (eta e) hcross
         (fun i => hprojOld i ⟨le_rfl, hwd i⟩)
         (fun i => hprojNew i ⟨hcw i, le_rfl⟩) hseam
-    have hlo0 : 0 ≤ lo jl := by simpa only [jl, hstart] using (hbounds jl).1
+    have hlo0 : 0 ≤ lo jl := hstart.symm.le.trans (hbounds jl).1
     refine ⟨delta, hAC, hint, hpieces, hrecent.trans (hprefix ⟨le_rfl, hlo0⟩), hnodes, ?_⟩
     have hprefixAction : H.stageRegularizedAction last T (left e jl) 0 (lo jl) = headAction := by
       apply H.stageRegularizedAction_congr
@@ -1044,7 +1044,7 @@ private theorem isLocalMin_smooth_piece_action_of_action_minimum
           (∑ i : E, lRegularizedAction (SS i) T (survivor i epsilon) (hi (jn i)) (lo (jo i))) +
           lRegularizedAction ST T (tail epsilon) (hi jf) v := by
     rw [hrightFirst, (hT epsilon).2.2]
-    congr 2
+    refine congrArg (· + _) (congrArg (· + _) ?_)
     exact Finset.sum_congr rfl (fun j _ => (hO epsilon j).2.2)
   change ∀ᶠ epsilon in 𝓝 (0 : ℝ), _ ≤ _
   filter_upwards [hmin] with epsilon he
