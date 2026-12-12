@@ -66,7 +66,7 @@ theorem cap_eq_radial (b : T.Boundary)
     (hdin : ∀ (p : S2 × symmetricOpenInterval d.radius), 0 ≤ p.2.val →
       ∃ x : ClosedCell 3, x.val = (1 - p.2.val) • p.1.val ∧ d.toFun p = C.cap b x)
     (v : S2) {y : E3} (hy : y ∈ (d.radialPartialDiffeomorph v).source) (hy1 : ‖y‖ ≤ 1) :
-    d.radialPartialDiffeomorph v y = C.cap b ⟨y, hy1⟩ := by
+    d.radialPartialDiffeomorph v y = C.cap b ⟨y, by rw [dist_zero_right]; exact hy1⟩ := by
   obtain ⟨hy0, ht⟩ := (d.mem_radialPartialDiffeomorph_source_iff v y).mp hy
   set z := Manifold.sphereDirection v y with hz
   have hyz : ‖y‖ • (z : E3) = y := Manifold.norm_smul_sphereDirection v hy0
@@ -138,9 +138,9 @@ theorem exists_capBall_twisted (b : T.Boundary) :
     exact mem_closedBall_zero_iff.mp this
   let P := e.reverse.radialPartialDiffeomorph poleS2
   let Φ : E3 → N.Carrier := fun x =>
-    if hx : ‖x‖ ≤ 1 then C.cap b ⟨D x, hDle x hx⟩ else P x
+    if hx : ‖x‖ ≤ 1 then C.cap b ⟨D x, by rw [dist_zero_right]; exact hDle x hx⟩ else P x
   have hr := e.radius_pos
-  have hΦin : ∀ x (hx : ‖x‖ ≤ 1), Φ x = C.cap b ⟨D x, hDle x hx⟩ := fun x hx => by
+  have hΦin : ∀ x (hx : ‖x‖ ≤ 1), Φ x = C.cap b ⟨D x, by rw [dist_zero_right]; exact hDle x hx⟩ := fun x hx => by
     simp only [Φ, dite_eq_left hx]
   have hΦout : ∀ x, 1 < ‖x‖ → Φ x = P x := fun x hx => by
     simp only [Φ, dite_eq_right (not_le.mpr hx)]
@@ -221,7 +221,7 @@ theorem exists_capBall_twisted (b : T.Boundary) :
       intro x' y' hx1 hy1 hy2 hne
       obtain ⟨z, hz, hΦz⟩ := hcore poleS2 y' hy1.le hy2
       rw [hΦin x' hx1, hΦz] at hne
-      have hmem : C.cap b ⟨D x', hDle x' hx1⟩ ∈ range C.coreInclusion ∩ range (C.cap b) :=
+      have hmem : C.cap b ⟨D x', by rw [dist_zero_right]; exact hDle x' hx1⟩ ∈ range C.coreInclusion ∩ range (C.cap b) :=
         ⟨⟨z, hne.symm⟩, ⟨_, rfl⟩⟩
       rw [C.core_cap_intersection b] at hmem
       obtain ⟨w, hw⟩ := hmem
@@ -258,7 +258,7 @@ theorem exists_capBall_twisted (b : T.Boundary) :
   · intro w
     have hw : w.val ∈ D '' closedBall (0 : E3) 1 := by
       rw [hball]
-      exact mem_closedBall_zero_iff.mpr w.property
+      exact w.property
     obtain ⟨x, hx, hDx⟩ := hw
     refine ⟨x, mem_closedBall_zero_iff.mp hx, ?_⟩
     rw [hΦin x (mem_closedBall_zero_iff.mp hx)]
