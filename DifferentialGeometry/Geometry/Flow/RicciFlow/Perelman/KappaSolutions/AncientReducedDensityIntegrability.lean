@@ -30,7 +30,8 @@ theorem integrable_ancient_perelmanDensity
     F.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier
   have hρc : Continuous (fun z : Icc a b × F.M =>
       riemannianVolumeDensity R (F.S.base.metric (-z.1)) z.2) :=
-    hρ.comp_continuous ((continuous_subtype_val.comp continuous_fst).neg.prodMk continuous_snd)
+    hρ.comp_continuous (f := fun z : Icc a b × F.M => (-(z.1 : ℝ), z.2))
+      ((continuous_subtype_val.comp continuous_fst).neg.prodMk continuous_snd)
       (fun z => ⟨show -(z.1 : ℝ) ≤ 0 from neg_nonpos.mpr (ha.le.trans z.1.property.1), mem_univ _⟩)
   have hl : Continuous (fun z : Icc a b × F.M => redLength F.S 0 p z.2 z.1) :=
     (continuousOn_redLength_space_time_of_ancient F hF p).comp_continuous
@@ -42,7 +43,7 @@ theorem integrable_ancient_perelmanDensity
     apply Continuous.mul
     · apply Continuous.rpow_const (continuous_const.mul (continuous_subtype_val.comp continuous_fst))
       intro z
-      exact Or.inl (mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero)
+      exact Or.inl (mul_ne_zero (mul_ne_zero (by norm_num : (4 : ℝ) ≠ 0) Real.pi_ne_zero)
         (ne_of_gt (ha.trans_le z.1.property.1)))
     · exact Real.continuous_exp.comp hl.neg
   have hw := (hρc.mul hu).aestronglyMeasurable
