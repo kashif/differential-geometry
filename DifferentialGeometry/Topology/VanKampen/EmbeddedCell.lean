@@ -125,7 +125,7 @@ theorem cellBoundary_of_image_mem_embeddedCellComplement {M : Type u}
     exact hd ⟨cellInteriorInclusion 3
       (⟨d, hlt⟩ : CellInterior 3), ⟨⟨d, hlt⟩, rfl⟩, rfl⟩
   have hEq : ‖(d : EuclideanSpace ℝ (Fin 3))‖ = 1 :=
-    le_antisymm d.2 (le_of_not_gt hnot)
+    le_antisymm d.norm_le (le_of_not_gt hnot)
   exact ⟨⟨d, by rw [dist_zero_right]; exact hEq⟩, by ext; rfl⟩
 
 
