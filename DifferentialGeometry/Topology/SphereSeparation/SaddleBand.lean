@@ -135,12 +135,14 @@ theorem exists_ambient_isotopy_saddle_band {e : SphereTwo → EuclideanThree}
         chartHessianAt (fun y => e ((extChartAt I x).symm y) 2) (extChartAt I x x) := by
     by_cases hxp : x = p
     · subst x
-      exact DifferentialGeometry.Morse.chartHessianAt_eq_of_eventuallyEq_add_const
+      exact DifferentialGeometry.Morse.chartHessianAt_eq_of_eventuallyEq_add_const (I := I)
+        (f := fun y => e y 2) (g := fun y => Φ 1 (e y) 2)
         BoundarylessManifold.isInteriorPoint hpgerm'
     · have hgerm0 : (fun y => Φ 1 (e y) 2) =ᶠ[𝓝 x] (fun y => e y 2 + 0) := by
         simpa only [add_zero] using hgerm' x hx hxp
-      exact DifferentialGeometry.Morse.chartHessianAt_eq_of_eventuallyEq_add_const
-        (I := I) BoundarylessManifold.isInteriorPoint hgerm0
+      exact DifferentialGeometry.Morse.chartHessianAt_eq_of_eventuallyEq_add_const (I := I)
+        (f := fun y => e y 2) (g := fun y => Φ 1 (e y) 2)
+        BoundarylessManifold.isInteriorPoint hgerm0
   have hregular (x : SphereTwo) (hx : Φ 1 (e x) 2 = e p 2) :
       mfderiv I 𝓘(ℝ, ℝ) (fun y => Φ 1 (e y) 2) x ≠ 0 := by
     intro hc
