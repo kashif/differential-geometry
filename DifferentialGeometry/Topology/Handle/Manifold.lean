@@ -2173,37 +2173,15 @@ theorem standardHandleIsManifold (m n : ℕ) :
 
 noncomputable def cellBoundarySphereHomeomorph (k : ℕ) :
     CellBoundary k ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 where
-  toFun := fun x => ⟨x.1, by
-    change dist (x.1 : EuclideanSpace ℝ (Fin k)) 0 = 1
-    rw [dist_eq_norm, sub_zero]
-    exact x.2⟩
-  invFun := fun x => ⟨x.1, by
-    have hx := x.2
-    change dist (x.1 : EuclideanSpace ℝ (Fin k)) 0 = 1 at hx
-    rw [dist_eq_norm, sub_zero] at hx
-    exact hx⟩
-  left_inv := by
-    intro x
-    apply Subtype.ext
-    rfl
-  right_inv := by
-    intro x
-    apply Subtype.ext
-    rfl
-  continuous_toFun := by
-    exact Continuous.subtype_mk continuous_subtype_val (fun x => by
-      change dist (x.1 : EuclideanSpace ℝ (Fin k)) 0 = 1
-      rw [dist_eq_norm, sub_zero]
-      exact x.2)
-  continuous_invFun := by
-    exact Continuous.subtype_mk continuous_subtype_val (fun x => by
-      have hx := x.2
-      change dist (x.1 : EuclideanSpace ℝ (Fin k)) 0 = 1 at hx
-      rw [dist_eq_norm, sub_zero] at hx
-      exact hx)
+  toFun := fun x => ⟨x.1, x.2⟩
+  invFun := fun x => ⟨x.1, x.2⟩
+  left_inv := fun _ => rfl
+  right_inv := fun _ => rfl
+  continuous_toFun := Continuous.subtype_mk continuous_subtype_val (fun x => x.2)
+  continuous_invFun := Continuous.subtype_mk continuous_subtype_val (fun x => x.2)
 
 instance (k : ℕ) : Neg (CellBoundary k) :=
-  ⟨fun x => ⟨-x.1, by simp [x.2]⟩⟩
+  ⟨fun x => ⟨-x.1, by simp [x.norm_eq]⟩⟩
 
 instance (k : ℕ) [NeZero k] :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin k)) = (k - 1) + 1) := by
@@ -2244,7 +2222,7 @@ noncomputable def cellBoundaryChartedSpace (k : ℕ)
             simp
           simpa [two_smul] using hplus
         exact smul_eq_zero.mp h2 |>.resolve_left (by norm_num)
-      have hnorm : ‖(v : EuclideanSpace ℝ (Fin k))‖ = 1 := v.2
+      have hnorm : ‖(v : EuclideanSpace ℝ (Fin k))‖ = 1 := v.norm_eq
       rw [h0] at hnorm
       norm_num at hnorm
     change v ∈ (cellBoundaryChart k (-v)).source
@@ -2382,8 +2360,7 @@ theorem cellBoundaryInclusion_contMDiff (k : ℕ)
         EuclideanSpace ℝ (Fin k)) =
       ((s₀.symm y : Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1) :
         EuclideanSpace ℝ (Fin k))
-    rw [OpenPartialHomeomorph.coe_trans]
-    simp [h, cellBoundarySphereHomeomorph]
+    rfl
   have hg : ContMDiffOn (𝓡 (k - 1)) (𝓘(ℝ, EuclideanSpace ℝ (Fin k))) (⊤ : ℕ∞)
       (fun y : EuclideanSpace ℝ (Fin (k - 1)) =>
         ((cellBoundaryChart k (-u)).symm y : EuclideanSpace ℝ (Fin k)))

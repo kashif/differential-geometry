@@ -8,14 +8,24 @@ universe u v w
 abbrev ClosedCell (n : ℕ) : Type :=
   {x : EuclideanSpace ℝ (Fin n) // ‖x‖ ≤ 1}
 
+/-- The unit sphere, with membership stated as `dist x 0 = 1` so that it agrees
+definitionally (and cheaply, for the kernel) with `Metric.sphere 0 1`. -/
 abbrev CellBoundary (n : ℕ) : Type :=
-  {x : EuclideanSpace ℝ (Fin n) // ‖x‖ = 1}
+  {x : EuclideanSpace ℝ (Fin n) // dist x 0 = 1}
+
+theorem CellBoundary.norm_eq {n : ℕ} (x : CellBoundary n) : ‖x.1‖ = 1 := by
+  simpa only [dist_zero_right] using x.2
+
+/-- Build a point of `CellBoundary n` from a norm condition. -/
+def CellBoundary.mk' {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) (h : ‖x‖ = 1) :
+    CellBoundary n :=
+  ⟨x, by simpa only [dist_zero_right] using h⟩
 
 abbrev CellInterior (n : ℕ) : Type :=
   {x : EuclideanSpace ℝ (Fin n) // ‖x‖ < 1}
 
 def cellBoundaryInclusion (n : ℕ) : CellBoundary n → ClosedCell n :=
-  fun x => ⟨x, le_of_eq x.2⟩
+  fun x => ⟨x, le_of_eq x.norm_eq⟩
 
 def closedCellCenter (n : ℕ) : ClosedCell n :=
   ⟨0, by simp⟩
