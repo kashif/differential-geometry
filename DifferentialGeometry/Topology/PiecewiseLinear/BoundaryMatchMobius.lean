@@ -128,7 +128,8 @@ theorem IsTube.exists_isOrientable_frontier (ht : IsTube K N C D Dbd h N')
   have hNc : IsCombinatorialManifoldWithBoundary 3 Nc := hA.derivedNeighborhood K
   let BN := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) Nc
   have hFr : frontier Nc.space = BN.space := frontier_space_eq_boundaryComplex_space hNc
-  let _ : Finite BN.faces := ((Set.toFinite Nc.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BN.faces := ((Set.toFinite Nc.faces).subset
+    fun s (hs : s ∈ BN.faces) => hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BN := isCombinatorialManifold_boundaryComplex Nc hNc
   have hconnB : IsConnected BN.space := by
     rw [← hFr]
@@ -151,7 +152,8 @@ theorem exists_isOrientable_frontier_of_isCombinatorialManifoldWithBoundary
   let _ : Finite XK.faces := hfin.to_subtype
   let BX := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) XK
   have hFr : frontier XK.space = BX.space := frontier_space_eq_boundaryComplex_space hX
-  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset
+    fun s (hs : s ∈ BX.faces) => hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BX := isCombinatorialManifold_boundaryComplex XK hX
   have hconnB : IsConnected BX.space := hFr ▸ hc
   exact ⟨BX, inferInstance, hBman.isCombinatorialManifoldWithBoundary,
