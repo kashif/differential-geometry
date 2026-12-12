@@ -44,7 +44,7 @@ private theorem closedCellChartMap_argument_mem_source
   apply hsource
   change dist (c + r • x.val) c ≤ r
   rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr]
-  exact (mul_le_mul_of_nonneg_left x.property hr).trans_eq (mul_one r)
+  exact (mul_le_mul_of_nonneg_left x.norm_le hr).trans_eq (mul_one r)
 
 theorem contMDiff_closedCellChartMap
     (Φ : PartialDiffeomorph (𝓡 (m + 1)) I
