@@ -35,7 +35,8 @@ theorem IsPLHomeomorphOn.exists_lateral_map_matching_rim_collars
   let S := P ×ˢ {a, b} ∪ A
   have hP : IsPLBall 2 P := ⟨r, hr⟩
   have hJ : IsPLSphere 1 J := hr.isPLSphere_image_stdSimplexBoundary
-  have hJP : J ⊆ P := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJP : J ⊆ P :=
+    (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hS : IsPLSphere 2 S := hr.isPLSphere_prism_boundary hab
   have hA : IsPolyhedron A := hJ.isPolyhedron.prod isHPolytope_Icc.isPolyhedron
   have hAS : A ⊆ S := subset_union_right
