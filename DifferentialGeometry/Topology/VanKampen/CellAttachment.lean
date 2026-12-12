@@ -29,9 +29,9 @@ theorem radiusRaw_related {X : Type u} (n : ℕ)
     radiusRaw n a = radiusRaw n b := by
   rcases hab with ⟨x, hx | hx⟩
   · rcases hx with ⟨rfl, rfl⟩
-    exact x.2
+    exact x.norm_eq
   · rcases hx with ⟨rfl, rfl⟩
-    exact x.2.symm
+    exact x.norm_eq.symm
 
 noncomputable def radius {X : Type u} (n : ℕ) (φ : CellBoundary n → X) :
     CellAdjunctionSpace n φ → ℝ :=
@@ -105,12 +105,12 @@ theorem interiorCodeRaw_related {X : Type u} (n : ℕ)
     change (if h : ‖(x : EuclideanSpace ℝ (Fin n))‖ < 1 then
       some (⟨cellBoundaryInclusion n x, h⟩ : CellInterior n) else none) = none
     rw [dite_eq_right]
-    simp [x.2]
+    simp [x.norm_eq]
   · rcases hx with ⟨rfl, rfl⟩
     change none = if h : ‖(x : EuclideanSpace ℝ (Fin n))‖ < 1 then
       some (⟨cellBoundaryInclusion n x, h⟩ : CellInterior n) else none
     rw [dite_eq_right]
-    simp [x.2]
+    simp [x.norm_eq]
 
 noncomputable def interiorCode {X : Type u} (n : ℕ)
     (φ : CellBoundary n → X) : CellAdjunctionSpace n φ → Option (CellInterior n) :=
@@ -410,12 +410,12 @@ noncomputable def boundaryIntervalToOverlapDomain
     CellBoundary n × shellInterval → overlapDomain n φ :=
   fun p => ⟨⟨(p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n)), by
     have hp0 : (0 : ℝ) < p.2 := (by norm_num : (0 : ℝ) < 1 / 3).trans p.2.2.1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, p.1.2, mul_one]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, p.1.norm_eq, mul_one]
     exact p.2.2.2.trans (by norm_num)⟩, by
       have hp0 : (0 : ℝ) < p.2 := (by norm_num : (0 : ℝ) < 1 / 3).trans p.2.2.1
       change (1 / 3 : ℝ) < ‖(p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n))‖ ∧
         ‖(p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n))‖ < (2 / 3 : ℝ)
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, p.1.2, mul_one]
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, p.1.norm_eq, mul_one]
       exact ⟨p.2.2.1, p.2.2.2⟩⟩
 
 theorem continuous_boundaryIntervalToOverlapDomain
@@ -446,12 +446,12 @@ theorem boundaryIntervalToOverlapDomain_rightInverse
     change ‖(p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n))‖⁻¹ •
         ((p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n))) = p.1
     have hp0 : (0 : ℝ) < p.2 := (by norm_num : (0 : ℝ) < 1 / 3).trans p.2.2.1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, p.1.2, mul_one,
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, p.1.norm_eq, mul_one,
       smul_smul, inv_mul_cancel₀ hp0.ne', one_smul]
   · apply Subtype.ext
     simp only [overlapDomainToBoundaryInterval, boundaryIntervalToOverlapDomain]
     have hp0 : (0 : ℝ) < p.2 := (by norm_num : (0 : ℝ) < 1 / 3).trans p.2.2.1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, p.1.2, mul_one]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hp0, p.1.norm_eq, mul_one]
 
 noncomputable def overlapDomainHomeomorphBoundaryInterval
     {X : Type u} (n : ℕ) (φ : CellBoundary n → X) :
@@ -560,7 +560,7 @@ theorem outerPushCell_boundary (n : ℕ) (t : I) (b : CellBoundary n) :
   apply Subtype.ext
   change outerRadialScale t ‖(b : EuclideanSpace ℝ (Fin n))‖ •
       (b : EuclideanSpace ℝ (Fin n)) = b
-  rw [b.2]
+  rw [b.norm_eq]
   norm_num [outerRadialScale, max_eq_left]
 
 theorem continuous_outerPushCell (n : ℕ) :
@@ -725,7 +725,7 @@ theorem outerPushCell_one_of_gt (n : ℕ) (d : ClosedCell n)
 noncomputable def lowerCodeRaw {X : Type u} (n : ℕ)
     (φ : CellBoundary n → X) : ClosedCell n ⊕ X → Option X
   | Sum.inl d => if h : ‖(d : EuclideanSpace ℝ (Fin n))‖ = 1 then
-      some (φ ⟨d, h⟩) else none
+      some (φ ⟨d, by rw [dist_zero_right]; exact h⟩) else none
   | Sum.inr x => some x
 
 theorem lowerCodeRaw_related {X : Type u} (n : ℕ)
@@ -735,13 +735,13 @@ theorem lowerCodeRaw_related {X : Type u} (n : ℕ)
   rcases hab with ⟨x, hx | hx⟩
   · rcases hx with ⟨rfl, rfl⟩
     change (if h : ‖(x : EuclideanSpace ℝ (Fin n))‖ = 1 then
-      some (φ ⟨cellBoundaryInclusion n x, h⟩) else none) = some (φ x)
-    rw [dite_eq_left x.2]
+      some (φ ⟨cellBoundaryInclusion n x, by rw [dist_zero_right]; exact h⟩) else none) = some (φ x)
+    rw [dite_eq_left x.norm_eq]
     congr 2
   · rcases hx with ⟨rfl, rfl⟩
     change some (φ x) = if h : ‖(x : EuclideanSpace ℝ (Fin n))‖ = 1 then
-      some (φ ⟨cellBoundaryInclusion n x, h⟩) else none
-    rw [dite_eq_left x.2]
+      some (φ ⟨cellBoundaryInclusion n x, by rw [dist_zero_right]; exact h⟩) else none
+    rw [dite_eq_left x.norm_eq]
     congr 2
 
 noncomputable def lowerCode {X : Type u} (n : ℕ)
