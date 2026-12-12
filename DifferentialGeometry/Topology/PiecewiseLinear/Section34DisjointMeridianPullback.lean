@@ -56,7 +56,7 @@ theorem IsCylindricalDiagram.exists_essential_lateral_pullback_of_disjoint_seam
     ⟨(hKR hx).1, ha.trans_le (hKR hx).2.1, (hKR hx).2.2.trans_lt hb⟩, hfK, ?_⟩
   rintro ⟨Q, q, hq, hQA, hqK⟩
   have hKQ : K ⊆ Q := hqK ▸
-    (image_mono (fun _ hx => hx.1)).trans hq.image_eq.subset
+    (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hq.image_eq.subset
   have hnull := (show IsPLBall 2 Q from ⟨q, hq⟩).nullhomotopic_inclusion hKQ hQA
   let φ : C(A, f '' A) := ⟨fun x => ⟨f x, ⟨x, x.2, rfl⟩⟩,
     (hside.isPiecewiseAffineOn.continuousOn.comp_continuous continuous_subtype_val
