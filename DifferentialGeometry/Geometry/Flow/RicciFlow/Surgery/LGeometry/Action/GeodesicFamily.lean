@@ -387,7 +387,8 @@ private theorem exists_recent_family_patch
       exact lRegularizedData_congr G.flow T q hgerm (hαgeo z (hUV hz) q ⟨hqK.1, hq.2⟩)
     · have hgeo := (show IsLRegularizedGeodesicOn S T (fun x => θ (z, x)) (L ∩ Ioo c w) from
           fun x hx => hθgeo z hz x hx.1).comp_of_localPullMetric (S' := G.flow) hg
-          (fun x hx => hmetric x hx.2) (fun x hx _ => hclock x hx.2) (fun x hx => by
+          (fun x (hx : x ∈ L ∩ Ioo c w) => hmetric x hx.2)
+          (fun x (hx : x ∈ L ∩ Ioo c w) _ => hclock x hx.2) (fun x hx => by
             filter_upwards [hL.mem_nhds hx.1] with v hv
             exact (hθgeo z hz v hv).2.1)
       have hgerm : (fun x => δ (z, x)) =ᶠ[𝓝 q] (fun x => g (θ (z, x))) := by
@@ -829,7 +830,7 @@ private theorem exists_stage_family_step
       (Kβ ∩ Ioo (H.regularizedStageStart T u i.castSucc) (H.regularizedStageEnd T v i.castSucc)) := by
     intro z hz
     apply IsLRegularizedGeodesicOn.congr_metric (by simpa only [hstart] using hβgeo z hz)
-      (fun r hr => H.mapsTo_regularizedStage_Ioo_Ioo T u v i.castSucc hr.2)
+      (fun r (hr : r ∈ Kβ ∩ _) => H.mapsTo_regularizedStage_Ioo_Ioo T u v i.castSucc hr.2)
     intro r _
     rw [hGmetric]
     simp only [jo, stageMetric, Fin.lastCases_castSucc]
@@ -837,7 +838,7 @@ private theorem exists_stage_family_step
       (Kδ ∩ Ioo (H.regularizedStageStart T u i.succ) (H.regularizedStageEnd T v i.succ)) := by
     intro z hz
     apply IsLRegularizedGeodesicOn.congr_metric (by simpa only [hend] using hδgeo z hz)
-      (fun r hr => H.mapsTo_regularizedStage_Ioo_Ioo T u v i.succ hr.2)
+      (fun r (hr : r ∈ Kδ ∩ _) => H.mapsTo_regularizedStage_Ioo_Ioo T u v i.succ hr.2)
     intro r _
     exact (hG₁ _).trans (hGmetric jn _).symm
   have hδuniform : ∀ᶠ r in 𝓝 (H.regularizedStageStart T u i.succ),
