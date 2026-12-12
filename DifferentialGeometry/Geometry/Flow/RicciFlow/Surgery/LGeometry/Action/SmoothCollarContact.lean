@@ -223,7 +223,7 @@ theorem smooth_collar_action_eq_sum_stage_action
       (hold i) (hnew i) (hcross i) T (hcw i) (hwd i) (hclockS i)
       (hmetricOld i) (hmetricNew i) (survivor i) (hsurvivor i)
     rw [← hactions]
-    congr 1
+    refine congrArg₂ (· + ·) ?_ ?_
     · apply H.stageRegularizedAction_congr
       intro r hr
       rw [uIoo_of_le (hcw i)] at hr
