@@ -84,7 +84,7 @@ theorem threeBall_boundary_eq_sphere :
     exact hy
   · intro hx
     change ‖(x : E3)‖ = 1 at hx
-    exact ⟨⟨x.1, by rw [hx]⟩, hx, Subtype.ext rfl⟩
+    exact ⟨⟨x.1, by rw [dist_zero_right, hx]⟩, hx, Subtype.ext rfl⟩
 
 variable {M Q : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}
 
