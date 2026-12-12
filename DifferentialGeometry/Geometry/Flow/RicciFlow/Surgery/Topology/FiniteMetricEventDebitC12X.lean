@@ -71,7 +71,7 @@ theorem exists_uniform_metricCutCapEvent_volume_bound_C12X (c δrec : ℝ) (hc :
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => G.terminalRegularRegion x))
+          G.terminalRegularRegion)
         (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ)),
       let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
@@ -223,7 +223,7 @@ private theorem exists_uniform_oriented_metricCutCapEvent_volume_debit_with_cap_
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => G.terminalRegularRegion x))
+          G.terminalRegularRegion)
         (hSingular : G.SingularEndpoint)
         (_ : ∀ i, cuttingSphereComponent hδ f hf hdisj (i, true) ∈ R ∧
           cuttingSphereComponent hδ f hf hdisj (i, false) ∉ R)
@@ -418,7 +418,7 @@ theorem exists_uniform_metricCutCapEvent_volume_debit_with_recenter_data_C12X
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → P.Carrier) (retainedCore f R)
-          (fun x : P.Carrier => G.terminalRegularRegion x))
+          G.terminalRegularRegion)
         (hSingular : G.SingularEndpoint)
         (_ : ∀ i, cuttingSphereComponent hδ f hf hdisj (i, true) ∈ R ∧
           cuttingSphereComponent hδ f hf hdisj (i, false) ∉ R)
