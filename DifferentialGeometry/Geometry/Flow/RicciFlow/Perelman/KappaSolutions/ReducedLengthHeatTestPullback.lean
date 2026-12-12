@@ -70,7 +70,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_pullback
     have hout : HasDerivAt (fun t => phi (t, x)) (deriv (fun t => phi (t, x)) theta) (c * theta / c) :=
       hcancel.symm ▸ ht.hasDerivAt
     simpa only [psi, hleft, Function.comp_def, id_eq, one_div, div_eq_mul_inv, one_mul] using
-      (hout.comp (c * theta) ((hasDerivAt_id (c * theta)).div_const c)).deriv
+      (hout.comp (h := fun t : ℝ => t / c) (c * theta) ((hasDerivAt_id (c * theta)).div_const c)).deriv
   have hs : ContMDiffAt J 𝓘(ℝ, ℝ) 2 (fun y => phi (theta, y)) x :=
     hphi.comp x (contMDiffAt_const.prodMk contMDiffAt_id)
   have hg' : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace J y,
