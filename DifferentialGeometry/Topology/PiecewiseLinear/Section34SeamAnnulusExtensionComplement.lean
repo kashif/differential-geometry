@@ -35,7 +35,7 @@ theorem IsPLHomeomorphOn.exists_lateral_complement_of_rim_collar
   let L := ρ '' (J₀ ×ˢ {d})
   let S := P ×ˢ {a, b} ∪ A
   have hP : IsPLBall 2 P := ⟨r, hr⟩
-  have hJP : J ⊆ P := (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+  have hJP : J ⊆ P := (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hS : IsPLSphere 2 S := hr.isPLSphere_prism_boundary hab
   have hr₀ := hr.trans (hP.isPolyhedron.isPLHomeomorphOn_prod_const a)
   have hr₁ := hr.trans (hP.isPolyhedron.isPLHomeomorphOn_prod_const b)
