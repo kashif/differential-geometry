@@ -28,7 +28,7 @@ private def collarUnit {n k : ℕ} (hk : k ≤ n) [NeZero k]
     (y : MorseModel n) : CellBoundary k :=
   if h : negPart hk y = 0 then collarPole k else
     ⟨‖negPart hk y‖⁻¹ • negPart hk y, by
-      rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_nonneg (norm_nonneg _),
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_nonneg (norm_nonneg _),
         inv_mul_cancel₀ (norm_ne_zero_iff.mpr h)]⟩
 
 private def collarModelInverse {n k : ℕ} (hk : k ≤ n) [NeZero k]
@@ -59,7 +59,7 @@ private theorem continuous_collarModelPoint {n k : ℕ} (hk : k ≤ n) (ε r : �
 private theorem collarModelPoint_neg_norm {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : CollarDomain k (n - k)) :
     ‖negPart hk (collarModelPoint hk ε r p)‖ = Real.sqrt (collarRadicand ε r p) := by
-  rw [collarModelPoint, negPart_recombine, norm_smul, p.1.1.property, mul_one,
+  rw [collarModelPoint, negPart_recombine, norm_smul, p.1.1.norm_eq, mul_one,
     Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
 
 private theorem collarModelPoint_neg_ne_zero {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
@@ -303,7 +303,7 @@ private theorem modelHandleRoundMap_eq_modelHandleMap_of_flat
     modelHandleRoundMap hk ε r δ θ p = modelHandleMap hk ε r p := by
   have hnorm : ‖p.1.val‖ ^ 2 ≤ 1 := by
     have hneg : -1 ≤ ‖p.1.val‖ := by linarith [norm_nonneg p.1.val]
-    simpa using sq_le_sq' hneg p.1.property
+    simpa using sq_le_sq' hneg p.1.norm_le
   have hq := modelRoundCapQ_eq_r2b_of_flat hε hδ hθ hr hnorm
     (sq_nonneg ‖p.2.val‖) hflatδ hflatθ
   have hpos : (Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1.val‖ ^ 2) (‖p.2.val‖ ^ 2)) /
@@ -390,7 +390,7 @@ private theorem handleRoundEmbedding_attachingCollar_eq_cocore_collar_of_flat
   have hq₂ : q.2 = p.2 := by rw [hq]
   have hb1 : ‖p.2.val‖ ^ 2 ≤ 1 := by
     have hneg : -1 ≤ ‖p.2.val‖ := by linarith [norm_nonneg p.2.val]
-    simpa using sq_le_sq' hneg p.2.property
+    simpa using sq_le_sq' hneg p.2.norm_le
   have hτ := flat_collar_time_mem hε hΔ (sq_nonneg ‖p.2.val‖) hb1 s hs
   have hsource := hwidth p τ hτ
   have hB : 0 ≤ 2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 := by positivity
