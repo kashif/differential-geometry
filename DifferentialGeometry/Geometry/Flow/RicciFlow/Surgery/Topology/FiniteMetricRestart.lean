@@ -131,7 +131,7 @@ theorem exists_uniform_metricCutCapEvent_controlled_restart :
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
         (R : Set (ConnectedComponents (cutCore f)))
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => G.terminalRegularRegion x))
+          G.terminalRegularRegion)
         (_ : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ)),
       let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
