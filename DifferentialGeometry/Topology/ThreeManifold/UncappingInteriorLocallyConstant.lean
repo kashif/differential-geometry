@@ -49,7 +49,7 @@ theorem eq_of_uncappingInterior_core {Y : Type*} (f : C.uncappingInterior → Y)
     exact hall _
   · let R := Icc q.2 (1 : ℝ)
     let radial : R → ClosedCell 3 := fun r => ⟨r.val • q.1.val, by
-      rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (by linarith [r.property.1,hq.1]),
+      rw [dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_nonneg (by linarith [r.property.1,hq.1]),
         norm_eq_of_mem_sphere,mul_one]
       exact r.property.2⟩
     have hnorm (r : R) : ‖(radial r).val‖ = r.val := by
