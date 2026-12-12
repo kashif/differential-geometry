@@ -18,21 +18,21 @@ variable {n k : ℕ} {H M : Type} [TopologicalSpace H] [TopologicalSpace M]
 
 theorem cellEmbedding_value (z : ClosedCell k) :
     f (cellEmbedding hk c data z) = c - data.ε * ‖(z : EuclideanSpace ℝ (Fin k))‖ ^ 2 := by
-  rw [cellEmbedding, data.normalForm_on _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ z.2),
+  rw [cellEmbedding, data.normalForm_on _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ z.norm_le),
     morseNormalForm_cellMap, Real.sq_sqrt (mul_nonneg (by norm_num) data.epsilon_pos.le)]
   ring
 
 private theorem cellEmbedding_continuous : Continuous (cellEmbedding hk c data) := by
   apply continuousOn_univ.mp
   exact data.χ.continuousOn_toFun.comp (continuous_cellMap _).continuousOn
-    (fun z _ ↦ data.closedBall_subset_source _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ z.2))
+    (fun z _ ↦ data.closedBall_subset_source _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ z.norm_le))
 
 private theorem cellEmbedding_injective : Function.Injective (cellEmbedding hk c data) := by
   intro x y hxy
   apply cellMap_injective hk data.ε data.epsilon_pos
   exact data.χ.injOn
-    (data.closedBall_subset_source _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ x.2))
-    (data.closedBall_subset_source _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ y.2)) hxy
+    (data.closedBall_subset_source _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ x.norm_le))
+    (data.closedBall_subset_source _ (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius _ y.norm_le)) hxy
 
 variable [T2Space M]
 
