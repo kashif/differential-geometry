@@ -99,8 +99,8 @@ theorem exists_diffeomorph_eqOn_neighborhood_of_corner_curve
       · rintro (⟨_, hn⟩ | ⟨q, hq, hqx⟩)
         · exact (hn hx).elim
         · have he : e x = q := by rw [← hqx]; exact e.right_inv hq.1
-          change (e x) ∈ {p | p.2.1 + p.2.2 ≤ Real.smoothAbs δ (p.2.1 - p.2.2)}
-          rw [he]
+          have he' : e.toOpenPartialHomeomorph x = q := he
+          rw [he']
           exact hq.2
   obtain ⟨η₀, hη₀, hη₀range⟩ := exists_circle_embedding_of_corner_rounding e hJ₀ hreg₀ R₀ hK₀.isClosed hKs₀ hfixi₀ hprofile₀
   have hηsource : range η₀ ⊆ c.source := by
