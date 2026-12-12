@@ -96,10 +96,14 @@ private theorem contDiffOn_fixed_clock_action
     ContDiffOn ℝ 2
       (fun z : P × ℝ => lRegularizedAction S T (fun r => f (z.1, r)) a b)
       (V ×ˢ Kout) := by
-  have hh := contDiffOn_lRegularizedAction_joint S hS T a hV hK hKconn ha
-    hf.contMDiffOn hreg
-  exact hh.comp (contDiffOn_fst.prodMk contDiffOn_const)
-    (fun _ hz => ⟨hz.1, hb⟩)
+  have hh : ContDiffOn ℝ 2
+      (fun p : P × ℝ ↦ lRegularizedAction S T (fun r ↦ f (p.1, r)) a p.2) (V ×ˢ K) :=
+    contDiffOn_lRegularizedAction_joint S hS T a (alpha := f) hV hK hKconn ha
+      hf.contMDiffOn hreg
+  have hg : ContDiffOn ℝ 2 (fun z : P × ℝ => (z.1, b)) (V ×ˢ Kout) :=
+    contDiffOn_fst.prodMk contDiffOn_const
+  exact hh.comp (f := fun z : P × ℝ => (z.1, b)) hg
+    (fun z (hz : z ∈ V ×ˢ Kout) => Set.mk_mem_prod (Set.mem_prod.mp hz).1 hb)
 
 private theorem exists_joint_action_endpoint_branch
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
