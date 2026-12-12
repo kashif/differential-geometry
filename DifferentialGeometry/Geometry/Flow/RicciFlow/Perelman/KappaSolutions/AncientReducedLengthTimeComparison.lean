@@ -366,8 +366,11 @@ private theorem redLength_le_of_backward_time_ge_of_innerProductSpace
     exact (hC (-s) (neg_nonpos.mpr hs.le) q).1.trans hR
   have hlag : Continuous (lRegularizedLagrangian F.S 0 alpha) := by
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
-    exact h.comp_continuous (continuous_const.prodMk continuous_id)
-      (fun r => by change (0 : ℝ) - r ^ 2 ≤ 0; nlinarith [sq_nonneg r])
+    exact h.comp_continuous (f := fun r : ℝ => ((0 : ℝ), r))
+      (continuous_const.prodMk continuous_id)
+      (fun r => by
+        show (0 : ℝ) - r ^ 2 ∈ ancientTimeInterval.carrier
+        rw [ancientTimeInterval_carrier, Set.mem_Iic]; nlinarith [sq_nonneg r])
   have hupper (r : ℝ) (hr : r ∈ Icc a b) :
       lRegularizedLagrangian F.S 0 alpha r ≤ 2 * tau * (3 * redLength F.S 0 p q s / s) := by
     have hr0 : 0 ≤ r := ha.le.trans hr.1
