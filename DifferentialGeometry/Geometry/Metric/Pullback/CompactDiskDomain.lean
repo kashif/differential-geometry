@@ -29,7 +29,7 @@ private theorem mem_closedCell_two_interior_iff (x : C) :
   rw [← ModelWithCorners.compl_boundary (I := 𝓡∂ 2) (M := C),
     DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 1]
   change ‖x.val‖ ≠ 1 ↔ ‖x.val‖ < 1
-  exact ⟨fun hx => lt_of_le_of_ne x.property hx, ne_of_lt⟩
+  exact ⟨fun hx => lt_of_le_of_ne x.norm_le hx, ne_of_lt⟩
 
 /-- A compact ball for the original metric lies in the interior of a scaled
 closed disk carrying the literal pullback of that same metric. -/
@@ -69,7 +69,7 @@ theorem exists_closedCell_pullback_containing_riemannianClosedBallOf
     rw [← he_norm, e.apply_symm_apply]
   have he_mem (x : C) : e x.val ∈ Metric.ball (0 : ℂ) 1 := by
     rw [Metric.mem_ball, dist_zero_right, he_norm]
-    exact ((mul_le_mul_of_nonneg_left x.property hρ.1.le).trans_eq (mul_one ρ)).trans_lt
+    exact ((mul_le_mul_of_nonneg_left x.norm_le hρ.1.le).trans_eq (mul_one ρ)).trans_lt
       hρ.2
   let j : C → D := fun x => ⟨e x.val, he_mem x⟩
   have he_chart (x : C) :
@@ -109,13 +109,13 @@ theorem exists_closedCell_pullback_containing_riemannianClosedBallOf
     · rintro ⟨x, rfl⟩
       change ‖e x.val‖ ≤ ρ
       rw [he_norm]
-      exact (mul_le_mul_of_nonneg_left x.property hρ.1.le).trans_eq (mul_one ρ)
+      exact (mul_le_mul_of_nonneg_left x.norm_le hρ.1.le).trans_eq (mul_one ρ)
     · intro hz
       change ‖(z : ℂ)‖ ≤ ρ at hz
       have hy : ‖e.symm (z : ℂ)‖ ≤ 1 := by
         exact le_of_mul_le_mul_left (a := ρ)
           (by simpa only [he_inv_norm, mul_one] using hz) hρ.1
-      refine ⟨⟨e.symm (z : ℂ), hy⟩, ?_⟩
+      refine ⟨⟨e.symm (z : ℂ), by rw [dist_zero_right]; exact hy⟩, ?_⟩
       apply Subtype.ext
       exact e.apply_symm_apply (z : ℂ)
   have hinterior :
@@ -132,7 +132,7 @@ theorem exists_closedCell_pullback_containing_riemannianClosedBallOf
       have hy : ‖e.symm (z : ℂ)‖ < 1 := by
         exact lt_of_mul_lt_mul_left (a := ρ)
           (by simpa only [he_inv_norm, mul_one] using hz) hρ.1.le
-      let x : C := ⟨e.symm (z : ℂ), hy.le⟩
+      let x : C := ⟨e.symm (z : ℂ), by rw [dist_zero_right]; exact hy.le⟩
       refine ⟨x, (mem_closedCell_two_interior_iff x).mpr hy, ?_⟩
       apply Subtype.ext
       exact e.apply_symm_apply (z : ℂ)
