@@ -50,7 +50,8 @@ theorem radialStep_norm (n : ℕ) (t : I) (x : ClosedCell n) :
 noncomputable def boundaryNormalize {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) (hx : x ≠ 0) :
     CellBoundary n :=
   ⟨‖x‖⁻¹ • x, by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg x))]
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg (inv_nonneg.mpr (norm_nonneg x))]
     exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx)⟩
 
 @[simp]
