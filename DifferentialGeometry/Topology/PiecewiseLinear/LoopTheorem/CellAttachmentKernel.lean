@@ -305,12 +305,12 @@ noncomputable def puncturedClosedCellStrongDeformationRetract (n : ℕ) :
 
 noncomputable def puncturedClosedCellBoundaryHomeomorph (n : ℕ) :
     puncturedClosedCellBoundary n ≃ₜ CellBoundary n where
-  toFun x := ⟨(x.1.1 : EuclideanSpace ℝ (Fin n)), x.2⟩
-  invFun x := ⟨⟨⟨x, x.2.le⟩, by
+  toFun x := ⟨(x.1.1 : EuclideanSpace ℝ (Fin n)), by rw [dist_zero_right]; exact x.2⟩
+  invFun x := ⟨⟨⟨x, x.norm_eq.le⟩, by
     intro h
     have hzero : ‖(x : EuclideanSpace ℝ (Fin n))‖ = 0 := by
       simpa [closedCellCenter] using congrArg norm (congrArg Subtype.val h)
-    exact one_ne_zero (x.2.symm.trans hzero)⟩, x.2⟩
+    exact one_ne_zero (x.norm_eq.symm.trans hzero)⟩, x.norm_eq⟩
   left_inv x := by
     apply Subtype.ext
     apply Subtype.ext
@@ -332,18 +332,18 @@ noncomputable def cellBoundaryTwoHomeomorphCircle : CellBoundary 2 ≃ₜ Circle
   exact {
     toFun := fun x => ⟨e x, by
       change dist (e x) 0 = 1
-      rw [dist_zero_right, e.norm_map, x.2]⟩
+      rw [dist_zero_right, e.norm_map, x.norm_eq]⟩
     invFun := fun x => ⟨e.symm x, by
-      exact (e.symm.norm_map x).trans (Circle.norm_coe x)⟩
+      rw [dist_zero_right]; exact (e.symm.norm_map x).trans (Circle.norm_coe x)⟩
     left_inv := fun x => Subtype.ext (e.symm_apply_apply x)
     right_inv := fun x => Subtype.ext (e.apply_symm_apply x)
     continuous_toFun := Continuous.subtype_mk
       (e.continuous.comp continuous_subtype_val) (fun x => by
         change dist (e x) 0 = 1
-        rw [dist_zero_right, e.norm_map, x.2])
+        rw [dist_zero_right, e.norm_map, CellBoundary.norm_eq (n := 2) x])
     continuous_invFun := Continuous.subtype_mk
       (e.symm.continuous.comp continuous_subtype_val) (fun x => by
-        exact (e.symm.norm_map x).trans (Circle.norm_coe x))
+        rw [dist_zero_right]; exact (e.symm.norm_map x).trans (Circle.norm_coe x))
   }
 
 noncomputable def puncturedClosedCellTwoHomotopyEquivCircle :
@@ -412,7 +412,7 @@ theorem continuous_puncturedCellInteriorToBoundaryRadius (n : ℕ) :
 noncomputable def boundaryRadiusToPuncturedCellInterior (n : ℕ) :
     CellBoundary n × cellRadiusInterval → PuncturedCellInterior n :=
   fun p => ⟨⟨(p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n)), by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos p.2.2.1, p.1.2, mul_one]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos p.2.2.1, p.1.norm_eq, mul_one]
     exact p.2.2.2⟩, by
       rw [smul_ne_zero_iff]
       exact ⟨p.2.2.1.ne', fun h => one_ne_zero (p.1.2.symm.trans (by
@@ -441,11 +441,11 @@ theorem boundaryRadiusToPuncturedCellInterior_rightInverse (n : ℕ) :
   · apply Subtype.ext
     change ‖(p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n))‖⁻¹ •
         ((p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n))) = p.1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos p.2.2.1, p.1.2,
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos p.2.2.1, p.1.norm_eq,
       mul_one, smul_smul, inv_mul_cancel₀ p.2.2.1.ne', one_smul]
   · apply Subtype.ext
     change ‖(p.2 : ℝ) • (p.1 : EuclideanSpace ℝ (Fin n))‖ = p.2
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos p.2.2.1, p.1.2, mul_one]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos p.2.2.1, p.1.norm_eq, mul_one]
 
 noncomputable def puncturedCellInteriorHomeomorphBoundaryRadius (n : ℕ) :
     PuncturedCellInterior n ≃ₜ CellBoundary n × cellRadiusInterval where
