@@ -175,7 +175,7 @@ theorem incoming_component_integrated_width (G : P.IncomingSlab a b)
       ring
     rw [hexp]
     unfold componentFactor
-    congr 1
+    refine congrArg Real.exp ?_
     apply intervalIntegral.integral_congr
     intro r hr
     rw [uIcc_of_le ht.1] at hr
@@ -324,8 +324,7 @@ theorem incoming_component_smooth_width (G : P.IncomingSlab a b)
           Width.componentWidth P (G.flow.base.metric t) c hSC + epsilon := by
       have hc := hclose ⟨hball, hwindow⟩
       change slope f t (t + h) < _ at hc
-      simpa only [slope, vsub_eq_sub, add_sub_cancel_left, smul_eq_mul,
-        div_eq_mul_inv, mul_comm] using hc
+      rwa [slope_def_field, add_sub_cancel_left] at hc
     have hup := (hcmp t ht (t + h) ⟨by linarith [hh.1], htb⟩).2.1
     have heq : f t = Width.componentWidth P (G.flow.base.metric t) c hSC := hself _ _
     calc
