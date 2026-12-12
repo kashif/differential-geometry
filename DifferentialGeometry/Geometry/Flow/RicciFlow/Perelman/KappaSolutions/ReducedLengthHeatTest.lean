@@ -153,11 +153,34 @@ private theorem reducedLengthHeatOperatorInChart_continuousOn (a : F.M) :
             ∑ k : Fin (Module.finrank ℝ E),
               chartChristoffel (I := I) (F.S.base.metric (w.1 - w.2.1.1)) a i j k w.2.1.2 *
                 w.2.2.2.1 (0, chartModelBasis E k))) V
-  refine ContinuousOn.sub (ContinuousOn.sub ?_ (by dsimp only [Z]; fun_prop)) ?_
-  · exact ContinuousOn.div (by dsimp only [Z]; fun_prop) (by dsimp only [Z]; fun_prop) (fun w hw => hw.2.1.1.ne')
-  · refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
-    refine (hA i j).mul (ContinuousOn.sub (by dsimp only [Z]; fun_prop) ?_)
-    exact continuousOn_finsetSum _ fun k _ => (hC i j k).mul (by dsimp only [Z]; fun_prop)
+  have hP (v : ℝ × E) : ContinuousOn (fun w : ℝ × Z => w.2.2.2.1 v) V :=
+    ((ContinuousLinearMap.apply ℝ ℝ v).continuous.comp
+      (by dsimp only [Z]; fun_prop : Continuous fun w : ℝ × Z => w.2.2.2.1)).continuousOn
+  have hQ (v u : ℝ × E) : ContinuousOn (fun w : ℝ × Z => w.2.2.2.2 v u) V :=
+    ((ContinuousLinearMap.apply ℝ ℝ u).continuous.comp
+      ((ContinuousLinearMap.apply ℝ ((ℝ × E) →L[ℝ] ℝ) v).continuous.comp
+        (by dsimp only [Z]; fun_prop : Continuous fun w : ℝ × Z => w.2.2.2.2))).continuousOn
+  have hnum : ContinuousOn (fun w : ℝ × Z => (Module.finrank ℝ E : ℝ) / 2 - w.2.2.1) V := by
+    dsimp only [Z]; fun_prop
+  have hden : ContinuousOn (fun w : ℝ × Z => w.2.1.1) V := by dsimp only [Z]; fun_prop
+  have h1 : ContinuousOn (fun w : ℝ × Z => ((Module.finrank ℝ E : ℝ) / 2 - w.2.2.1) / w.2.1.1) V :=
+    hnum.div hden (fun w hw => (show (0 : ℝ) < w.2.1.1 from
+      (Set.mem_prod.mp (Set.mem_prod.mp (Set.mem_prod.mp hw).2).1).1).ne')
+  have hk (i j : Fin (Module.finrank ℝ E)) : ContinuousOn (fun w : ℝ × Z =>
+      ∑ k : Fin (Module.finrank ℝ E),
+        chartChristoffel (I := I) (F.S.base.metric (w.1 - w.2.1.1)) a i j k w.2.1.2 *
+          w.2.2.2.1 (0, chartModelBasis E k)) V :=
+    continuousOn_finsetSum Finset.univ fun k _ => (hC i j k).mul (hP _)
+  have h3 : ContinuousOn (fun w : ℝ × Z =>
+      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+        chartInvGramOnE (I := I) (F.S.base.metric (w.1 - w.2.1.1)) a i j w.2.1.2 *
+          (w.2.2.2.2 (0, chartModelBasis E i) (0, chartModelBasis E j) -
+            ∑ k : Fin (Module.finrank ℝ E),
+              chartChristoffel (I := I) (F.S.base.metric (w.1 - w.2.1.1)) a i j k w.2.1.2 *
+                w.2.2.2.1 (0, chartModelBasis E k))) V :=
+    continuousOn_finsetSum Finset.univ fun i _ => continuousOn_finsetSum Finset.univ fun j _ =>
+      (hA i j).mul ((hQ _ _).sub (hk i j))
+  exact (h1.sub (hP (1, 0))).sub h3
 
 
 theorem ancient_redLength_time_deriv_add_laplacian_lower_test_in_chart
