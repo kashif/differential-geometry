@@ -44,10 +44,10 @@ variable {t₀ t₁ : ℝ}
   (gLimit : G.TerminalLimitMetric)
 
 local notation "U" => (TopologicalSpace.Opens.mk
-  (fun x : M => OrientedThreeStage.IncomingSlab.terminalRegularRegion G x)
+  (OrientedThreeStage.IncomingSlab.terminalRegularRegion G)
   (OrientedThreeStage.IncomingSlab.terminalRegularRegion_isOpen G) : TopologicalSpace.Opens M)
 variable (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-  (fun x : M => G.terminalRegularRegion x))
+  G.terminalRegularRegion)
 
 include hs in
 omit [Nonempty M] in
