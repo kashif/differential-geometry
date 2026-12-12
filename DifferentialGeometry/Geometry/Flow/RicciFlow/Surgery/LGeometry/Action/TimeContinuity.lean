@@ -62,7 +62,7 @@ theorem exists_uniform_regularizedC1ActionValues_const_extension_le
         2 * z.1 ^ 2 * metricScalarAt (H.stageMetric first (T - z.1 ^ 2)) z.2)
       (Icc a b ×ˢ univ) := by
     apply ContinuousOn.mul
-    · fun_prop
+    · exact (continuous_const.mul (continuous_fst.pow 2)).continuousOn
     · apply (H.continuousOn_stage_scalar_prod first).comp
         (f := fun z : ℝ × (H.stage first).Carrier => (T - z.1 ^ 2, z.2)) (by fun_prop)
       intro z hz
@@ -76,8 +76,9 @@ theorem exists_uniform_regularizedC1ActionValues_const_extension_le
   have htail : ContinuousOn (H.stageRegularizedLagrangian first T (fun _ => q)) (Icc w v) := by
     have hh : ContinuousOn
         (fun s => 2 * s ^ 2 * metricScalarAt (H.stageMetric first (T - s ^ 2)) q) (Icc w v) :=
-      hcont.comp (continuousOn_id.prodMk continuousOn_const)
-        (fun s hs => ⟨⟨hw.1.trans hs.1, hs.2.trans hv.2⟩, mem_univ q⟩)
+      hcont.comp (f := fun s : ℝ => (s, q)) (continuousOn_id.prodMk continuousOn_const)
+        (fun s (hs : s ∈ Icc w v) => show (s, q) ∈ Icc a b ×ˢ univ from
+          ⟨⟨hw.1.trans hs.1, hs.2.trans hv.2⟩, mem_univ q⟩)
     rw [show H.stageRegularizedLagrangian first T (fun _ => q) =
       (fun s => 2 * s ^ 2 * metricScalarAt (H.stageMetric first (T - s ^ 2)) q) from
         funext (H.stage_const_lagrangian_eq first T q)]
