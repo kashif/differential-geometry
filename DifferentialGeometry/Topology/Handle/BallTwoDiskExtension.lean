@@ -259,8 +259,9 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
       (DifferentialGeometry.Topology.Manifold.contMDiffOn_sphereDirection (n := 2) p₀).continuousOn
     have h1 : IsOpen ({0}ᶜ ∩ DifferentialGeometry.Topology.Manifold.sphereDirection p₀ ⁻¹' U) :=
       hdir.isOpen_inter_preimage isOpen_compl_singleton hU
-    have h2 : IsOpen {z : E3 | 1 / 2 < ‖z‖ ∧ ‖z‖ < 3 / 2} :=
-      (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
+    have h2 : IsOpen {z : E3 | 1 / 2 < ‖z‖ ∧ ‖z‖ < 3 / 2} := by
+      rw [Set.setOf_and]
+      exact (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
     convert h1.inter h2 using 1
     ext z
     simp only [V₀', mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_compl_iff, mem_singleton_iff]
