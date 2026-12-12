@@ -31,7 +31,7 @@ private theorem half_height_smooth : ContMDiff (𝓡∂ 1) 𝓘(ℝ) ∞
 private def radialPunctured (p : Sphere × EuclideanHalfSpace 1) : puncturedCell m :=
   ⟨⟨(1 + p.2.val 0)⁻¹ • p.1.val, by
     have hpos : 0 < 1 + p.2.val 0 := by linarith [p.2.property]
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hpos),
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hpos),
       norm_eq_of_mem_sphere, mul_one]
     exact (inv_le_one₀ hpos).mpr (by linarith [p.2.property])⟩,
     smul_ne_zero (inv_ne_zero (by linarith [p.2.property]))
@@ -47,7 +47,7 @@ private def puncturedRadial (x : puncturedCell m) : Sphere × EuclideanHalfSpace
   (⟨‖x.val.val‖⁻¹ • x.val.val, mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm x.property)⟩,
     ⟨halfScalar.symm (‖x.val.val‖⁻¹ - 1), by
       change 0 ≤ ‖x.val.val‖⁻¹ - 1
-      exact sub_nonneg.mpr ((one_le_inv₀ (norm_pos_iff.mpr x.property)).mpr x.val.property)⟩)
+      exact sub_nonneg.mpr ((one_le_inv₀ (norm_pos_iff.mpr x.property)).mpr x.val.norm_le)⟩)
 
 private theorem radialPunctured_contMDiff :
     ContMDiff PI (𝓡∂ (m + 1)) ∞ (radialPunctured m) := by
