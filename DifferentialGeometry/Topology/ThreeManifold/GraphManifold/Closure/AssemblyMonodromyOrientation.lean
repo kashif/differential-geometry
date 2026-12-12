@@ -203,7 +203,7 @@ theorem fibre_monodromyDiffeomorph {p : M → Circle} {Φ : ℝ → (M ≃ₘ⟮
 /-! ## Brouwer on the closed disk and connectedness -/
 
 theorem closedCell_two_preconnectedSpace : PreconnectedSpace (ClosedCell 2) := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
+  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | dist x 0 ≤ 1} : Set _) := by
     simpa only [Metric.closedBall, dist_zero_right] using
       (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
   exact Subtype.preconnectedSpace hconv.isPreconnected
@@ -212,13 +212,12 @@ theorem exists_fixedPoint_closedCell_two {f : ClosedCell 2 → ClosedCell 2} (hf
     ∃ x, f x = x := by
   let g : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 →
       Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 := fun y =>
-    ⟨(f ⟨y.1, mem_closedBall_zero_iff.mp y.2⟩).1,
-      mem_closedBall_zero_iff.mpr (f ⟨y.1, mem_closedBall_zero_iff.mp y.2⟩).2⟩
+    ⟨(f ⟨y.1, y.2⟩).1, (f ⟨y.1, y.2⟩).2⟩
   have hg : Continuous g :=
     (continuous_subtype_val.comp (hf.comp (continuous_subtype_val.subtype_mk _))).subtype_mk _
   obtain ⟨y, hy⟩ :=
     DifferentialGeometry.Topology.FixedPoint.exists_fixedPoint_closedBall_of_continuous g hg
-  refine ⟨⟨y.1, mem_closedBall_zero_iff.mp y.2⟩, Subtype.ext ?_⟩
+  refine ⟨⟨y.1, y.2⟩, Subtype.ext ?_⟩
   have h := congrArg Subtype.val hy
   exact h
 
