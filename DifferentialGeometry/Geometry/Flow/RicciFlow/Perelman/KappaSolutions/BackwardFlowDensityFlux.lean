@@ -107,6 +107,7 @@ private theorem backward_flow_limit_cutoff_flux_integrable_and_tendsto
   have hρc : Continuous ρ :=
     (riemannianVolumeDensity_family_continuousOn g L.S.base.metric
       L.isSolution.smoothMetric.chartGramMatrix_continuousOn_carrier).comp_continuous
+      (f := fun z : Icc (1 : ℝ) T × L.M => (1 - (z.1 : ℝ), z.2))
       ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).prodMk continuous_snd)
       (fun z => ⟨show 1 - (z.1 : ℝ) ≤ 0 from sub_nonpos.mpr z.1.property.1, mem_univ _⟩)
   have huc : Continuous u.uncurry := by
@@ -115,13 +116,14 @@ private theorem backward_flow_limit_cutoff_flux_integrable_and_tendsto
     · apply Continuous.rpow_const
         (continuous_const.mul (continuous_subtype_val.comp continuous_fst))
       intro z
-      exact Or.inl (mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero)
+      exact Or.inl (mul_ne_zero (mul_ne_zero (by norm_num : (4 : ℝ) ≠ 0) Real.pi_ne_zero)
         (ne_of_gt (zero_lt_one.trans_le z.1.property.1)))
     · exact Real.continuous_exp.comp (ell.continuous.comp continuous_swap).neg
   have hhc : Continuous (fun z : Icc (1 : ℝ) T × L.M => (⟨z.2, (h z.1).inner z.2⟩ :
       TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ))) :=
     L.isSolution.smoothMetric.metricCLMSection_continuousOn_carrier.comp_continuous
+      (f := fun z : Icc (1 : ℝ) T × L.M => (1 - (z.1 : ℝ), z.2))
       ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).prodMk continuous_snd)
       (fun z => ⟨show 1 - (z.1 : ℝ) ≤ 0 from sub_nonpos.mpr z.1.property.1, mem_univ _⟩)
   have hw' : Integrable (fun z => |ρ z * ψ z.1| * u z.1 z.2)
