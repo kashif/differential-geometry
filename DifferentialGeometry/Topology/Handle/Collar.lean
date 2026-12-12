@@ -88,7 +88,7 @@ private theorem radialStep_boundaryNormalize {k : ℕ} (x : EuclideanSpace ℝ (
       constructor
       · linarith
       · have hlt : 0 < ‖x‖ := norm_pos_iff.mpr hx
-        linarith⟩) (cellBoundaryInclusion k (boundaryNormalize x hx)) = ⟨x, hle⟩ := by
+        linarith⟩) (cellBoundaryInclusion k (boundaryNormalize x hx)) = ⟨x, by rw [dist_zero_right]; exact hle⟩ := by
   apply Subtype.ext
   change (1 - (1 - ‖x‖)) • (‖x‖⁻¹ • x) = x
   have hsub : 1 - (1 - ‖x‖) = ‖x‖ := by ring
@@ -186,7 +186,7 @@ noncomputable def attachingCollar (k l : ℕ) :
     · apply Subtype.ext
       exact congrArg (fun z : ClosedCell k => (z : EuclideanSpace ℝ (Fin k)))
         (radialStep_boundaryNormalize (q.1 : EuclideanSpace ℝ (Fin k))
-          (ne_zero_of_not_mem_cocore k l hq) q.1.2)
+          (ne_zero_of_not_mem_cocore k l hq) q.1.norm_le)
     · rfl
   continuous_toFun := by
     have h₁ : Continuous (fun z : AttachingRegion k l × Set.Ico (0 : ℝ) 1 =>
@@ -291,7 +291,7 @@ noncomputable def beltCollar (k l : ℕ) :
     · apply Subtype.ext
       exact congrArg (fun z : ClosedCell l => (z : EuclideanSpace ℝ (Fin l)))
         (radialStep_boundaryNormalize (q.2 : EuclideanSpace ℝ (Fin l))
-          (ne_zero_of_not_mem_core k l hq) q.2.2)
+          (ne_zero_of_not_mem_core k l hq) q.2.norm_le)
   continuous_toFun := by
     have h₁ : Continuous (fun z : BeltRegion k l × Set.Ico (0 : ℝ) 1 =>
         radialStep l (icoToI z.2) (cellBoundaryInclusion l z.1.2)) := by
@@ -437,11 +437,11 @@ noncomputable def bicollar (k l : ℕ) :
     · apply Subtype.ext
       exact congrArg (fun z : ClosedCell k => (z : EuclideanSpace ℝ (Fin k)))
         (radialStep_boundaryNormalize (q.1 : EuclideanSpace ℝ (Fin k))
-          (ne_zero_of_not_mem_cocore k l hq.2) q.1.2)
+          (ne_zero_of_not_mem_cocore k l hq.2) q.1.norm_le)
     · apply Subtype.ext
       exact congrArg (fun z : ClosedCell l => (z : EuclideanSpace ℝ (Fin l)))
         (radialStep_boundaryNormalize (q.2 : EuclideanSpace ℝ (Fin l))
-          (ne_zero_of_not_mem_core k l hq.1) q.2.2)
+          (ne_zero_of_not_mem_core k l hq.1) q.2.norm_le)
   continuous_toFun := by
     have h₁ : Continuous (fun z : Corner k l × Set.Ico (0 : ℝ) 1 × Set.Ico (0 : ℝ) 1 =>
         radialStep k (icoToI z.2.1) (cellBoundaryInclusion k z.1.1)) := by
