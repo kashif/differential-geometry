@@ -61,13 +61,13 @@ theorem isConnected_superlevel_of_no_critical_values_above_minimum (m : ℕ)
     · rintro ⟨z, rfl⟩
       refine ⟨r₀ • z.val, ?_, rfl⟩
       rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_pos hr₀]
-      exact (mul_le_mul_of_nonneg_left z.property hr₀.le).trans_eq (mul_one _)
+      exact (mul_le_mul_of_nonneg_left z.norm_le hr₀.le).trans_eq (mul_one _)
     · rintro ⟨z, hz, rfl⟩
       have hn : ‖r₀⁻¹ • z‖ ≤ 1 := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr₀)]
         simpa only [inv_mul_cancel₀ hr₀.ne'] using
           mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.mp hz) (inv_nonneg.mpr hr₀.le)
-      refine ⟨⟨r₀⁻¹ • z, hn⟩, ?_⟩
+      refine ⟨⟨r₀⁻¹ • z, by rw [dist_zero_right]; exact hn⟩, ?_⟩
       change χ₀ (r₀ • (r₀⁻¹ • z)) = χ₀ z
       rw [smul_smul, mul_inv_cancel₀ hr₀.ne', one_smul]
   have hlow : IsConnected {x | b < f x} := by
