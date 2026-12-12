@@ -43,7 +43,7 @@ theorem exists_partialDiffeomorph_extension_closedCell
     have heq := d.radialPartialDiffeomorph_apply v z ‖x.val‖ (norm_pos_iff.mpr hne) ht
     rw [norm_smul_sphereDirection v hne] at heq
     change φ₁ x.val = d.toFun (z, ⟨1 - ‖x.val‖, ht⟩) at heq
-    refine heq.trans ((hd (z, ⟨1 - ‖x.val‖, ht⟩) (sub_nonneg.mpr x.property)).trans ?_)
+    refine heq.trans ((hd (z, ⟨1 - ‖x.val‖, ht⟩) (sub_nonneg.mpr x.norm_le)).trans ?_)
     apply congrArg f
     apply Subtype.ext
     dsimp only
@@ -75,16 +75,17 @@ theorem exists_partialDiffeomorph_extension_closedCell
       · exact mem_ball_zero_iff.mp (h₀source ▸ hx.1)
       · exact mem_ball_zero_iff.mp (h₀source ▸ hx.2)
       · exact (hij rfl).elim
-    exact (heq i ⟨x, hlt.le⟩ hx.1).trans (heq j ⟨x, hlt.le⟩ hx.2).symm
+    exact (heq i ⟨x, mem_closedBall_zero_iff.mpr hlt.le⟩ hx.1).trans
+      (heq j ⟨x, mem_closedBall_zero_iff.mpr hlt.le⟩ hx.2).symm
   have himage (i j : Bool) :
       φ i '' (Metric.closedBall (0 : V) 1 ∩ (φ i).source) ∩
         φ j '' (Metric.closedBall (0 : V) 1 ∩ (φ j).source) ⊆
         φ i '' (Metric.closedBall (0 : V) 1 ∩ (φ i).source ∩ (φ j).source) := by
     rintro y ⟨⟨x, hx, rfl⟩, ⟨z, hz, hzx⟩⟩
-    have hfx : f ⟨x, mem_closedBall_zero_iff.mp hx.1⟩ =
-        f ⟨z, mem_closedBall_zero_iff.mp hz.1⟩ :=
-      (heq i ⟨x, mem_closedBall_zero_iff.mp hx.1⟩ hx.2).symm.trans
-        (hzx.symm.trans (heq j ⟨z, mem_closedBall_zero_iff.mp hz.1⟩ hz.2))
+    have hfx : f ⟨x, hx.1⟩ =
+        f ⟨z, hz.1⟩ :=
+      (heq i ⟨x, hx.1⟩ hx.2).symm.trans
+        (hzx.symm.trans (heq j ⟨z, hz.1⟩ hz.2))
     have hxz : x = z := congrArg Subtype.val (hf.isEmbedding.injective hfx)
     exact ⟨x, ⟨hx, hxz ▸ hz.2⟩, rfl⟩
   obtain ⟨ψ, hs, hψ⟩ := PartialDiffeomorph.exists_gluing_of_isCompact φ
@@ -92,7 +93,7 @@ theorem exists_partialDiffeomorph_extension_closedCell
     (fun i => (φ i).open_source) (fun _ => subset_rfl) hcover hover himage
   refine ⟨ψ, hs, ?_⟩
   intro x
-  have hx : x.val ∈ Metric.closedBall (0 : V) 1 := mem_closedBall_zero_iff.mpr x.property
+  have hx : x.val ∈ Metric.closedBall (0 : V) 1 := x.property
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover hx)
   exact (hψ i ⟨hs hx, hi⟩).trans (heq i x hi)
 
