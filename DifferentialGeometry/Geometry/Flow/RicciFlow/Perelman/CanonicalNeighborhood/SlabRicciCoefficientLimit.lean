@@ -36,8 +36,11 @@ private theorem slabOpenPullback_ricci
   let : SigmaCompactSpace V :=
     isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen I3 V.isOpen)
   rw [openPullbackMetric, CheegerGromovCompactness.ricciTensor_pullback]
-  erw [DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen g V (PartialDiffeomorph.toOpensDiffeo F hU y),
-    mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
+  refine (DifferentialGeometry.CheegerGromovCompactness.ricciTensor_restrictOpen g V
+    (PartialDiffeomorph.toOpensDiffeo F hU y)
+    (mfderiv I3 I3 (PartialDiffeomorph.toOpensDiffeo F hU) y v)
+    (mfderiv I3 I3 (PartialDiffeomorph.toOpensDiffeo F hU) y w)).trans ?_
+  erw [mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
     PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y v,
     PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y w]
   rfl
