@@ -1312,8 +1312,9 @@ private theorem saddle_cutoff_outer_level_germ
       T (B (saddleBandLevelCurve s p.1 σ p.2), c + s + p.1) =
         (B (saddleBandLevelCurve s τ σ p.2), c + s + p.1) := by
   intro O
-  have hO : IsOpen O :=
-    (isOpen_lt continuous_const continuous_fst).inter
+  have hO : IsOpen O := by
+    simp only [O, Set.setOf_and]
+    exact (isOpen_lt continuous_const continuous_fst).inter
       ((isOpen_lt continuous_fst continuous_const).inter
         ((isOpen_lt continuous_const continuous_snd.abs).inter
           ((isOpen_lt continuous_snd.abs continuous_const).inter
@@ -1625,8 +1626,9 @@ private theorem negative_saddle_level_second_endpoint_data
   have hnegunit : -u₀ ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith only [hu₀1], by linarith only [hu₀]⟩
   have hneg : -u₀ ∈ V := ⟨hnegunit, by simpa only [neg_sq] using hrad⟩
   have hpos : u₀ ∈ V := ⟨huunit, hrad⟩
-  have hV : IsOpen V := isOpen_Ioo.inter
-    (isOpen_lt continuous_const (show Continuous (fun u : ℝ => a + s * u ^ 2) by fun_prop))
+  have hV : IsOpen V := by
+    simp only [V, Set.setOf_and, Set.setOf_mem_eq]
+    exact isOpen_Ioo.inter (isOpen_lt continuous_const (show Continuous (fun u : ℝ => a + s * u ^ 2) by fun_prop))
   have hdenV : ∀ u ∈ V, 0 < 1 - u ^ 2 := by
     intro u hu
     nlinarith only [hu.1.1, hu.1.2]
@@ -1700,11 +1702,11 @@ private theorem exists_smooth_bottom_arc_eq_negative_level
       hV haV hbV hf (hfa.trans hD₀.symm) (hfb.trans hD₁.symm) hd₀ hd₁ hg₀ hg₁
   refine ⟨β, hβ, hβd, hβinj, hβimage, ?_, ?_⟩
   · filter_upwards [hβa, hV.mem_nhds haV,
-      (isOpen_Iio.mem_nhds (show -u₀ < (0 : ℝ) by linarith only [hu₀]))] with x hx hVx hneg
+      (Iio_mem_nhds (show -u₀ < (0 : ℝ) by linarith only [hu₀]))] with x hx hVx hneg
     exact hx.trans (congrArg P (negative_saddle_level_eq_bottom_arm hs (by norm_num)
       hσ hVx.1 hVx.2 (by simpa only [neg_one_mul, neg_pos, mem_Iio] using hneg)).symm)
   · filter_upwards [hβb, hV.mem_nhds hbV,
-      (isOpen_Ioi.mem_nhds hu₀)] with x hx hVx hpos
+      (Ioi_mem_nhds hu₀)] with x hx hVx hpos
     exact hx.trans (congrArg P (negative_saddle_level_eq_bottom_arm hs (by norm_num)
       hσ hVx.1 hVx.2 (by simpa only [one_mul, mem_Ioi] using hpos)).symm)
 private theorem actual_saddle_cutoff_bottom_collar
