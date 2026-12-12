@@ -196,9 +196,12 @@ theorem ObservedHistory.exists_physicalWeightedCost_lt_after_event_of_outside_ca
     have hargLe : argV ≤ (Dreal + e) / r - A * (1 - 2 * v ^ 2 / r ^ 2) :=
       sub_le_sub_right (div_le_div_of_nonneg_right hdistReal hr.le) _
     have hargV : argV < 1 / 10 := hargLe.trans_lt hargUpper
-    have hphiPos := DifferentialGeometry.Analysis.SingularBarrier.pos hargV
-    have hphiLe := DifferentialGeometry.Analysis.SingularBarrier.monotoneOn
-      hargV hargUpper hargLe
+    have hphiPos : 0 < DifferentialGeometry.Analysis.SingularBarrier.value argV :=
+      DifferentialGeometry.Analysis.SingularBarrier.pos hargV
+    have hphiLe : DifferentialGeometry.Analysis.SingularBarrier.value argV ≤
+        DifferentialGeometry.Analysis.SingularBarrier.value
+          ((Dreal + e) / r - A * (1 - 2 * v ^ 2 / r ^ 2)) :=
+      DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hargV hargUpper hargLe
     have hcostLt := haction v hvaction
     have hcostFinite : H.regularizedCost i.castSucc last
         (i.castSucc_le_succ.trans hl) T B 0 v p z.val.val ≠ ⊤ :=
