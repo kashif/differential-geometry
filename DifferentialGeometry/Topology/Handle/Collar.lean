@@ -50,7 +50,7 @@ private theorem norm_smul_cellBoundary {k : ℕ} (t : Set.Ico (0 : ℝ) 1) (u : 
   have ht : 0 ≤ (t : ℝ) := t.2.1
   have ht1 : (t : ℝ) ≤ 1 := le_of_lt t.2.2
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
-  have hb : ‖(u : EuclideanSpace ℝ (Fin k))‖ = 1 := u.2
+  have hb : ‖(u : EuclideanSpace ℝ (Fin k))‖ = 1 := u.norm_eq
   rw [hb]
   ring
 
@@ -140,8 +140,9 @@ private theorem continuous_attachingCollarInvFun (k l : ℕ) :
   have hregion : Continuous (fun p : {p : StandardHandle k l // p ∉ cocoreDisk k l} =>
       (boundaryNormalize ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
         (ne_zero_of_not_mem_cocore k l p.2), (p : StandardHandle k l).2)) := by
-    exact (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin k) => ‖z‖ = 1)
+    exact (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin k) => dist z 0 = 1)
       hsmul (fun p => by
+        rw [dist_zero_right]
         exact normalize_norm ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
           (ne_zero_of_not_mem_cocore k l p.2))).prodMk h₃
   exact hregion.prodMk hJ
@@ -243,8 +244,9 @@ private theorem continuous_beltCollarInvFun (k l : ℕ) :
       ((p : StandardHandle k l).1,
         boundaryNormalize ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
           (ne_zero_of_not_mem_core k l p.2))) := by
-    exact h₃.prodMk (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin l) => ‖z‖ = 1)
+    exact h₃.prodMk (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin l) => dist z 0 = 1)
       hsmul (fun p => by
+        rw [dist_zero_right]
         exact normalize_norm ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
           (ne_zero_of_not_mem_core k l p.2)))
   exact hregion.prodMk hJ
@@ -362,12 +364,14 @@ private theorem continuous_bicollarInvFun (k l : ℕ) :
         one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2.1)⟩ : Set.Ico (0 : ℝ) 1)) := by
     exact Continuous.subtype_mk (p := fun r : ℝ => r ∈ Set.Ico (0 : ℝ) 1)
       (continuous_const.sub hn₂) (fun p => one_minus_norm_mem_Ico (ne_zero_of_not_mem_core k l p.2.1))
-  exact ((Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin k) => ‖z‖ = 1)
+  exact ((Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin k) => dist z 0 = 1)
       hsmul₁ (fun p => by
+        rw [dist_zero_right]
         exact normalize_norm ((p : StandardHandle k l).1 : EuclideanSpace ℝ (Fin k))
           (ne_zero_of_not_mem_cocore k l p.2.2))).prodMk
-    (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin l) => ‖z‖ = 1)
+    (Continuous.subtype_mk (p := fun z : EuclideanSpace ℝ (Fin l) => dist z 0 = 1)
       hsmul₂ (fun p => by
+        rw [dist_zero_right]
         exact normalize_norm ((p : StandardHandle k l).2 : EuclideanSpace ℝ (Fin l))
           (ne_zero_of_not_mem_core k l p.2.1)))).prodMk
     (hJ₁.prodMk hJ₂)
