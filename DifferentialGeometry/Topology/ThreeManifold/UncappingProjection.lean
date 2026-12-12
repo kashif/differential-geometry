@@ -96,7 +96,7 @@ theorem uncappingProjection_reparametrization
 theorem uncappingProjection_cap_reparametrization (b : T.Boundary) (q : Annulus)
     (x : ((⋃ b, (C.capBallChart b).chart '' Metric.ball (0 : E3) 1)ᶜ : Set N.Carrier))
     (hx : x.val = C.cap b (B b ⟨q.2.val • q.1.val, by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
         norm_eq_of_mem_sphere, mul_one]
       exact q.2.property.2⟩)) :
     C.uncappingProjection x = C.uncappingQuotientReparametrization B hsmall hboundary
