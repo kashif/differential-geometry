@@ -49,12 +49,12 @@ private theorem local_extension_closedCell_POLAR2 {m : ℕ} {E' H' N : Type*}
     ∃ U : EuclideanSpace ℝ (Fin (m + 1)) → N, ∃ V : Set (EuclideanSpace ℝ (Fin (m + 1))),
       IsOpen V ∧ (x : EuclideanSpace ℝ (Fin (m + 1))) ∈ V ∧ ContMDiffOn (𝓡 (m + 1)) I ∞ U V ∧
       ∀ y : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1,
-        (y : EuclideanSpace ℝ (Fin (m + 1))) ∈ V → U y = h ⟨y, mem_closedBall_zero_iff.mp y.2⟩ := by
+        (y : EuclideanSpace ℝ (Fin (m + 1))) ∈ V → U y = h ⟨y, y.2⟩ := by
   have hval : ContMDiff (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞
       (Subtype.val : ClosedCell (m + 1) → EuclideanSpace ℝ (Fin (m + 1))) :=
     Handle.closedCellInclusion_contMDiff m
   -- the chart of `N` at `h x` and a ball of the cell mapped into its source
-  let xc : ClosedCell (m + 1) := ⟨x, mem_closedBall_zero_iff.mp x.2⟩
+  let xc : ClosedCell (m + 1) := ⟨x, x.2⟩
   let p : N := h xc
   have hW : IsOpen (h ⁻¹' (chartAt H' p).source) :=
     (chartAt H' p).open_source.preimage hh.continuous
@@ -115,7 +115,7 @@ private theorem local_extension_closedCell_POLAR2 {m : ℕ} {E' H' N : Type*}
   · exact (contMDiffOn_extChartAt_symm p).comp
       ((hG₀.mono (inter_subset_left.trans inter_subset_left)).contMDiffOn) (fun y hy => hy.2)
   · intro y hy
-    let yc : ClosedCell (m + 1) := ⟨y, mem_closedBall_zero_iff.mp y.2⟩
+    let yc : ClosedCell (m + 1) := ⟨y, y.2⟩
     have hyd : dist (y : EuclideanSpace ℝ (Fin (m + 1))) x < r / 4 := mem_ball.mp hy.1.2
     have h1 := hG₀g yc hy.1.1
     change G₀ y = χ y • extChartAt I p (h yc) at h1
@@ -140,7 +140,7 @@ theorem exists_contMDiffOn_extension_of_closedCell {m : ℕ} {E' H' N : Type*}
         closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ⊆ O ∧
         ContMDiffOn (𝓡 (m + 1)) I ∞ G O := by
   let u : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 → N :=
-    fun y => h ⟨y, mem_closedBall_zero_iff.mp y.2⟩
+    fun y => h ⟨y, y.2⟩
   have hloc : ∀ x : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1,
       ∃ U : EuclideanSpace ℝ (Fin (m + 1)) → N, ∃ V : Set (EuclideanSpace ℝ (Fin (m + 1))),
         IsOpen V ∧ (x : EuclideanSpace ℝ (Fin (m + 1))) ∈ V ∧ ContMDiffOn (𝓡 (m + 1)) I ∞ U V ∧
@@ -151,7 +151,7 @@ theorem exists_contMDiffOn_extension_of_closedCell {m : ℕ} {E' H' N : Type*}
   obtain ⟨G, -, hGu, O, hO, hBO, hGO⟩ :=
     DifferentialGeometry.Topology.exists_contMDiffOn_extension_closedBall (I := I) (n := ⊤)
       (0 : EuclideanSpace ℝ (Fin (m + 1))) zero_le_one u hloc
-  exact ⟨G, fun z => hGu ⟨z, mem_closedBall_zero_iff.mpr z.2⟩, O, hO, hBO, hGO⟩
+  exact ⟨G, fun z => hGu ⟨z, z.2⟩, O, hO, hBO, hGO⟩
 
 /-- **The chart of a disk model extended across the rim.** Let `D₀ : ClosedCell (m + 1) ≃ₘ S` be
 a disk model and `ι : S → N` an injective immersion into a boundaryless `(m + 1)`-manifold. Then a
@@ -179,7 +179,7 @@ theorem exists_partialDiffeomorph_extend_diskModel {m : ℕ} {N S : Type*} [Topo
   have hbij : ∀ x : EuclideanSpace ℝ (Fin (m + 1)), ‖x‖ ≤ 1 →
       Bijective (mfderiv (𝓡 (m + 1)) (𝓡 (m + 1)) G x) := by
     intro x hx
-    let xc : ClosedCell (m + 1) := ⟨x, hx⟩
+    let xc : ClosedCell (m + 1) := ⟨x, by rw [dist_zero_right]; exact hx⟩
     have hxO : x ∈ O := hBO (mem_closedBall_zero_iff.mpr hx)
     have hvd : MDifferentiableAt (𝓡∂ (m + 1)) (𝓡 (m + 1))
         (Subtype.val : ClosedCell (m + 1) → EuclideanSpace ℝ (Fin (m + 1))) xc :=
@@ -226,10 +226,8 @@ theorem exists_partialDiffeomorph_extend_diskModel {m : ℕ} {N S : Type*} [Topo
       (hGd x (hBO x.2)).hasMFDerivAt
   have hinj : InjOn G (closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) := by
     intro x hx y hy hxy
-    have hx' : ‖x‖ ≤ 1 := mem_closedBall_zero_iff.mp hx
-    have hy' : ‖y‖ ≤ 1 := mem_closedBall_zero_iff.mp hy
-    have h1 : ι (D₀ ⟨x, hx'⟩) = ι (D₀ ⟨y, hy'⟩) :=
-      (hG ⟨x, hx'⟩).symm.trans (hxy.trans (hG ⟨y, hy'⟩))
+    have h1 : ι (D₀ ⟨x, hx⟩) = ι (D₀ ⟨y, hy⟩) :=
+      (hG ⟨x, hx⟩).symm.trans (hxy.trans (hG ⟨y, hy⟩))
     exact congrArg Subtype.val (D₀.injective (hιinj h1))
   obtain ⟨φ, hφs, hφG⟩ :=
     DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hloc
@@ -275,10 +273,10 @@ theorem exists_diskModel_polar_twoSided_of_immersion {m : ℕ} {N S : Type*} [To
       (𝓡∂ (m + 1)).IsBoundaryPoint z ↔ ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ = 1 :=
     fun z => Set.ext_iff.mp (closedCell_boundary_eq_sphere m) z
   have hbdD : ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ∀ hy : ‖y‖ = 1,
-      (𝓡∂ (m + 1)).IsBoundaryPoint (D₀ ⟨y, hy.le⟩) := fun y hy =>
-    ((D₀.isLocalDiffeomorph _).isBoundaryPoint_iff (by simp)).mp ((hbd ⟨y, hy.le⟩).mpr hy)
-  have hjy : ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ∀ hy : ‖y‖ ≤ 1, j y = ι (D₀ ⟨y, hy⟩) :=
-    fun y hy => hjD ⟨y, hy⟩
+      (𝓡∂ (m + 1)).IsBoundaryPoint (D₀ ⟨y, by rw [dist_zero_right]; exact hy.le⟩) := fun y hy =>
+    ((D₀.isLocalDiffeomorph _).isBoundaryPoint_iff (by simp)).mp ((hbd ⟨y, by rw [dist_zero_right]; exact hy.le⟩).mpr hy)
+  have hjy : ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ∀ hy : ‖y‖ ≤ 1, j y = ι (D₀ ⟨y, by rw [dist_zero_right]; exact hy⟩) :=
+    fun y hy => hjD ⟨y, by rw [dist_zero_right]; exact hy⟩
   obtain ⟨δ, hδ0, hδη, D, C, hCs, hCT, hCS, hCD, hDS, hDη⟩ :=
     exists_diskModel_polar_twoSided D₀ ι j
       (fun y hy => hjs (mem_closedBall_zero_iff.mpr hy.le)) (fun z => hjD z) hV
