@@ -349,7 +349,7 @@ noncomputable def cellAdjunctionHomeomorphUnionImage {n : ℕ} {X₀ : Set Y}
     exact (Set.disjoint_left.mp hinterior)
       ⟨cellInteriorInclusion n (⟨d, hlt⟩ : CellInterior n),
         ⟨⟨(⟨d, hlt⟩ : CellInterior n), rfl⟩, congrArg c (by ext; rfl)⟩⟩ hd
-  have hEq : ‖(d : EuclideanSpace ℝ (Fin n))‖ = 1 := le_antisymm d.2 (le_of_not_gt hnot)
+  have hEq : ‖(d : EuclideanSpace ℝ (Fin n))‖ = 1 := le_antisymm d.norm_le (le_of_not_gt hnot)
   exact ⟨⟨d, by rw [dist_zero_right]; exact hEq⟩, by ext; rfl⟩
 
 noncomputable def adjunctionHomeoOfLowerEquiv {A : Type v} {B : Type w} [TopologicalSpace B]
