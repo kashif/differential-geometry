@@ -177,11 +177,10 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
           (ENNReal.continuousAt_toReal hfinG) hmetricCont
       simpa only [hGmetric] using hcomp
     have hargCont : ContinuousAt
-        (fun z : ℝ × (H.stage first).Carrier => actualArg z.1 z.2) (t0, q) :=
-      (hdistCont.div_const r).sub
-        (continuousAt_const.mul
-          (continuousAt_const.sub
-            (continuousAt_const.mul ((continuousAt_const.sub continuousAt_fst).div_const (r ^ 2)))))
+        (fun z : ℝ × (H.stage first).Carrier => actualArg z.1 z.2) (t0, q) := by
+      have htau : ContinuousAt (fun z : ℝ × (H.stage first).Carrier =>
+          A * (1 - 2 * ((T - z.1) / r ^ 2))) (t0, q) := by fun_prop
+      exact (hdistCont.div_const r).sub htau
     have hone : ∀ᶠ z : ℝ × (H.stage first).Carrier in 𝓝 (t0, q),
         phi (actualArg z.1 z.2) = 1 := by
       filter_upwards [hargCont.eventually (Iio_mem_nhds hplateauAt)] with z hz
@@ -207,7 +206,7 @@ private theorem exists_weighted_physical_history_support_at_core_fraction
       (hOmega.preimage (continuous_const.prodMk continuous_id)).mem_nhds hqOmega
     have hAslice (y : (H.stage first).Carrier) (hy : (y, t0) ∈ Omega) :
         ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Aphys (y, t0)) y :=
-      (hAphys.contMDiffAt (hOmega.mem_nhds hy)).comp y
+      (hAphys.contMDiffAt (hOmega.mem_nhds hy)).comp (f := fun y => (y, t0)) y
         (contMDiffAt_id.prodMk contMDiffAt_const)
     have hZslice (y : (H.stage first).Carrier) (hy : (y, t0) ∈ Omega) :
         ContMDiffAt ThreeModel 𝓘(ℝ, ℝ) 2 (fun y => Z (y, t0)) y :=
