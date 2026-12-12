@@ -128,7 +128,8 @@ theorem mfderiv_vertical_eq_zero_of_const_on_lines
       ((fun s => Φ.symm (toLp 2 ((Φ x).fst + s, (Φ x).snd))) 0) := by
     simp only [h0x]
     exact hpr
-  have hcomp := hpr'.hasMFDerivAt.comp 0 hline
+  have hcomp := HasMFDerivAt.comp (g := pr)
+    (f := fun s => Φ.symm (toLp 2 ((Φ x).fst + s, (Φ x).snd))) 0 hpr'.hasMFDerivAt hline
   have hfun : (pr ∘ fun s => Φ.symm (toLp 2 ((Φ x).fst + s, (Φ x).snd))) = fun _ => pr x :=
     funext fun s => hconst _
   rw [hfun] at hcomp
