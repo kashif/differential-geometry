@@ -64,7 +64,7 @@ private theorem norm_cap_radial_lt_one (b : T.Boundary) (q : S2 × ℝ)
 theorem capShellMap_eq_cap (b : T.Boundary) (q : S2 × ℝ) (hq : q.2 ∈ Ioo (0 : ℝ) 4) :
     C.capShellMap b q = C.cap b
       ⟨(if b.2 then (1 / 4 : ℝ) else -(1 / 4 : ℝ)) • (q.2 • (q.1 : E3)),
-        (norm_cap_radial_lt_one b q hq).le⟩ :=
+        by rw [dist_zero_right]; exact (norm_cap_radial_lt_one b q hq).le⟩ :=
   C.capBallChart_apply b _ (norm_cap_radial_lt_one b q hq)
 
 @[simp] theorem capShellMap_one (b : T.Boundary) (z : S2) :
