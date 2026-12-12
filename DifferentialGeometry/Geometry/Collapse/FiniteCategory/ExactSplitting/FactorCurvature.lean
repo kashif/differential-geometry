@@ -42,16 +42,20 @@ coercivity on the chart target. -/
 theorem chartCoefficient_properties
     (h : ContMDiffRiemannianMetric J m E (TangentSpace J : N → Type _)) (hm : (2 : ℕ∞ω) ≤ m)
     (ψ : PartialDiffeomorph 𝓘(ℝ, E) J E N 3) :
-    ContDiffOn ℝ 2 (fun z => (h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp
-        (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)) ψ.source ∧
+    ContDiffOn ℝ 2 (fun z => (show E →L[ℝ] E →L[ℝ] ℝ from h.inner (ψ z)).bilinearComp
+        (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) J ψ z)
+        (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) J ψ z)) ψ.source ∧
       (∀ z ∈ ψ.source, ∀ u v : E,
-        (h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
-          (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E) u v =
-        (h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
-          (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E) v u) ∧
+        (show E →L[ℝ] E →L[ℝ] ℝ from h.inner (ψ z)).bilinearComp
+          (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) J ψ z)
+          (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) J ψ z) u v =
+        (show E →L[ℝ] E →L[ℝ] ℝ from h.inner (ψ z)).bilinearComp
+          (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) J ψ z)
+          (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) J ψ z) v u) ∧
       ∀ z ∈ ψ.source, IsCoercive
-        ((h.inner (ψ z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)
-          (mfderiv 𝓘(ℝ, E) J ψ z : E →L[ℝ] E)) := by
+        ((show E →L[ℝ] E →L[ℝ] ℝ from h.inner (ψ z)).bilinearComp
+          (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) J ψ z)
+          (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) J ψ z)) := by
   refine ⟨h.contDiffOn_pullback_inner hm (by norm_num) ψ.open_source ψ.contMDiffOn, ?_, ?_⟩
   · intro z hz u v
     exact h.symm (ψ z) _ _
@@ -66,7 +70,7 @@ theorem chartCoefficient_properties
     have hLv : L v = 0 := by
       rw [← ContinuousLinearEquiv.coe_coe, hL]
       exact h0
-    simpa using congrArg L.symm hLv
+    exact L.injective (hLv.trans (map_zero L).symm)
 
 /-- **Naturality of the finite-order sectional curvature across model spaces.** -/
 theorem sectionalCurvature_eq_of_partialDiffeomorph_pullback_cross
