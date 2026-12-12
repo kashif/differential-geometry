@@ -28,18 +28,18 @@ def closedCellDiffeomorphOfImageEq
     (Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3))
     (hQ : Q '' closedBall 0 1 = closedBall 0 1) :
     Diffeomorph (𝓡∂ 3) (𝓡∂ 3) (ClosedCell 3) (ClosedCell 3) ∞ := by
-  have hmem (x : EuclideanSpace ℝ (Fin 3)) : ‖x‖ ≤ 1 ↔ ‖Q x‖ ≤ 1 := by
+  have hmem (x : EuclideanSpace ℝ (Fin 3)) : dist x 0 ≤ 1 ↔ dist (Q x) 0 ≤ 1 := by
     constructor
     · intro hx
-      have h : Q x ∈ Q '' closedBall 0 1 := ⟨x, mem_closedBall_zero_iff.mpr hx, rfl⟩
+      have h : Q x ∈ Q '' closedBall 0 1 := ⟨x, hx, rfl⟩
       rw [hQ] at h
-      exact mem_closedBall_zero_iff.mp h
+      exact h
     · intro hx
-      have h : Q x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 := mem_closedBall_zero_iff.mpr hx
+      have h : Q x ∈ closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 := hx
       rw [← hQ] at h
       obtain ⟨y, hy, hyx⟩ := h
       rw [← Q.injective hyx]
-      exact mem_closedBall_zero_iff.mp hy
+      exact hy
   let e : ClosedCell 3 ≃ ClosedCell 3 := Q.toEquiv.subtypeEquiv (fun x => hmem x)
   refine { toEquiv := e, contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
   · apply (ContMDiff.iff_comp_isImmersion
