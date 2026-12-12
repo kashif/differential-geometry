@@ -25,7 +25,7 @@ theorem closedCell_interior_eq_ball :
   rw [← ModelWithCorners.compl_boundary, closedCell_boundary_eq_sphere m]
   ext x
   change ¬‖x.val‖ = 1 ↔ ‖x.val‖ < 1
-  exact (lt_iff_le_and_ne.trans (and_iff_right x.property)).symm
+  exact (lt_iff_le_and_ne.trans (and_iff_right x.norm_le)).symm
 
 private def interiorToBall (x : inside m) : openBall m :=
   ⟨x.val.val, mem_ball_zero_iff.mpr (by
@@ -33,8 +33,8 @@ private def interiorToBall (x : inside m) : openBall m :=
     rwa [closedCell_interior_eq_ball] at h)⟩
 
 private def ballToInterior (x : openBall m) : inside m :=
-  ⟨⟨x.val, (mem_ball_zero_iff.mp x.property).le⟩, by
-    change (⟨x.val, (mem_ball_zero_iff.mp x.property).le⟩ : ClosedCell (m + 1)) ∈
+  ⟨⟨x.val, (Metric.mem_ball.mp x.property).le⟩, by
+    change (⟨x.val, (Metric.mem_ball.mp x.property).le⟩ : ClosedCell (m + 1)) ∈
       (𝓡∂ (m + 1)).interior (ClosedCell (m + 1))
     rw [closedCell_interior_eq_ball]
     exact mem_ball_zero_iff.mp x.property⟩
