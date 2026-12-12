@@ -463,7 +463,7 @@ theorem morseNormalForm_cellMap {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
 def attachMap {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤ ε) (x : CellBoundary k) :
     sublevel (morseNormalForm hk c) (c - ε) :=
   ⟨cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)), by
-    have hnorm : ‖(x : EuclideanSpace ℝ (Fin k))‖ = 1 := x.2
+    have hnorm : ‖(x : EuclideanSpace ℝ (Fin k))‖ = 1 := x.norm_eq
     have hf : morseNormalForm hk c (cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k))) =
         c + (1 / 2) * (-((Real.sqrt (2 * ε)) ^ 2) * ‖(x : EuclideanSpace ℝ (Fin k))‖ ^ 2) := by
       rw [morseNormalForm_cellMap]
@@ -1637,7 +1637,7 @@ theorem negPart_cellMap_injective {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0
       (cellMap (Real.sqrt (2 * ε)) (v : EuclideanSpace ℝ (Fin k)) : MorseModel n) := by
     funext i
     exact hcore i
-  have hu : (⟨u, le_of_eq u.2⟩ : ClosedCell k) = ⟨v, le_of_eq v.2⟩ := by
+  have hu : (⟨u, le_of_eq u.norm_eq⟩ : ClosedCell k) = ⟨v, le_of_eq v.norm_eq⟩ := by
     exact (cellMap_injective hk ε hε) hcellmap
   apply Subtype.ext
   simpa [cellBoundaryInclusion] using congrArg (fun z : ClosedCell k => (z : EuclideanSpace ℝ (Fin k))) hu
@@ -2368,7 +2368,7 @@ theorem modelHandleMap_f_boundary {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
     morseNormalForm hk c (modelHandleMap hk ε r (cellBoundaryInclusion k u, w)) = c - ε := by
   rw [modelHandleMap_f_value hk c ε r hε]
   simp only [cellBoundaryInclusion]
-  rw [u.2]
+  rw [u.norm_eq]
   ring
 
 theorem modelHandleMap_norm_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ ε)
@@ -2688,8 +2688,8 @@ theorem modelHandle_meets_lower_sublevel {n k : ℕ} (hk : k ≤ n) (c ε r : �
     have hx : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ = 1 := by
       have hpf := modelHandleMap_f_eq_lower_iff hk c ε r hε p
       exact hpf.1 (by simpa [hp] using hf)
-    refine ⟨(⟨(p.1 : EuclideanSpace ℝ (Fin k)), hx⟩, p.2), ?_⟩
-    have hpi : (cellBoundaryInclusion k ⟨(p.1 : EuclideanSpace ℝ (Fin k)), hx⟩ : ClosedCell k) = p.1 := by
+    refine ⟨(⟨(p.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hx⟩, p.2), ?_⟩
+    have hpi : (cellBoundaryInclusion k ⟨(p.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hx⟩ : ClosedCell k) = p.1 := by
       apply Subtype.ext
       rfl
     simpa [hpi] using hp
@@ -5493,12 +5493,12 @@ def ballAttachMap {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε) (hR
     · change morseNormalForm hk c (cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k))) ≤ c - ε
       have hf := morseNormalForm_cellMap hk c (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k))
       rw [hf]
-      have hnorm : ‖(x : EuclideanSpace ℝ (Fin k))‖ = 1 := x.2
+      have hnorm : ‖(x : EuclideanSpace ℝ (Fin k))‖ = 1 := x.norm_eq
       have hsq : (Real.sqrt (2 * ε)) ^ 2 = 2 * ε := by
         rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε)]
       rw [hsq, hnorm]
       linarith
-    · exact norm_cellMap_le hk ε R hR (x : EuclideanSpace ℝ (Fin k)) (le_of_eq x.2)⟩
+    · exact norm_cellMap_le hk ε R hR (x : EuclideanSpace ℝ (Fin k)) (le_of_eq x.norm_eq)⟩
 
 noncomputable def ballCellAdjunctionHomeo {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε)
     (hR : Real.sqrt (2 * ε) ≤ R) :
