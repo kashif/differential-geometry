@@ -19,7 +19,7 @@ private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (Clos
   Handle.closedCellIsManifold m
 
 private def closedCellInsertion (x : EuN) : ClosedCell (m + 1) :=
-  if hx : ‖x‖ ≤ 1 then ⟨x, hx⟩ else ⟨0, by simp⟩
+  if hx : ‖x‖ ≤ 1 then ⟨x, by rw [dist_zero_right]; exact hx⟩ else ⟨0, by simp⟩
 
 private theorem closedCellInsertion_val {x : EuN} (hx : ‖x‖ < 1) :
     (closedCellInsertion x).val = x := by
@@ -37,7 +37,7 @@ private theorem closedCellInsertion_contMDiffAt {x : EuN} (hx : ‖x‖ < 1) :
     ((isSmoothEmbedding_closedCell_inclusion m).isImmersion.isImmersionAt
       (closedCellInsertion x))).mpr
   refine ⟨?_, hi.contMDiffAt_iff.mpr contMDiffAt_id⟩
-  exact (⟨rfl⟩ : _root_.Topology.IsInducing (Subtype.val : {x : EuN // ‖x‖ ≤ 1} → EuN)).continuousAt_iff.mpr
+  exact (⟨rfl⟩ : _root_.Topology.IsInducing (Subtype.val : {x : EuN // dist x 0 ≤ 1} → EuN)).continuousAt_iff.mpr
     (continuousAt_id.congr hi.symm)
 
 private theorem closedCellInsertion_injective_mfderiv {x : EuN} (hx : ‖x‖ < 1) :
@@ -64,7 +64,7 @@ theorem exists_partialDiffeomorph_of_closedCell_embedding
     ∃ φ : PartialDiffeomorph (𝓡 (m + 1)) (𝓡 (m + 1)) EuN N ∞,
       φ.source = Metric.ball 0 1 ∧
       φ.target = f '' {x : ClosedCell (m + 1) | ‖x.val‖ < 1} ∧
-      ∀ (x : EuN) (hx : ‖x‖ < 1), φ x = f ⟨x, hx.le⟩ := by
+      ∀ (x : EuN) (hx : ‖x‖ < 1), φ x = f ⟨x, by rw [dist_zero_right]; exact hx.le⟩ := by
   let g : EuN → N := f ∘ closedCellInsertion
   have hs : ContMDiffOn (𝓡 (m + 1)) (𝓡 (m + 1)) ∞ g (Metric.ball 0 1) := by
     intro x hx
@@ -112,7 +112,7 @@ theorem exists_partialDiffeomorph_of_closedCell_embedding
       exact Subtype.ext (closedCellInsertion_val hx)
   · intro x hx
     rw [hφ]
-    change f (closedCellInsertion x) = f ⟨x, hx.le⟩
+    change f (closedCellInsertion x) = f ⟨x, by rw [dist_zero_right]; exact hx.le⟩
     congr 1
     exact Subtype.ext (closedCellInsertion_val hx)
 
@@ -123,7 +123,7 @@ theorem exists_partialDiffeomorph_smul_of_closedCell_embedding
     ∃ φ : PartialDiffeomorph (𝓡 (m + 1)) (𝓡 (m + 1)) EuN N ∞,
       φ.source = Metric.ball 0 r⁻¹ ∧
       φ.target = f '' {x : ClosedCell (m + 1) | ‖x.val‖ < 1} ∧
-      ∀ (x : EuN) (hx : ‖r • x‖ < 1), φ x = f ⟨r • x, hx.le⟩ := by
+      ∀ (x : EuN) (hx : ‖r • x‖ < 1), φ x = f ⟨r • x, by rw [dist_zero_right]; exact hx.le⟩ := by
   obtain ⟨φ, hsource, htarget, hφ⟩ := exists_partialDiffeomorph_of_closedCell_embedding f hf
   let A : EuN ≃L[ℝ] EuN :=
     (LinearEquiv.smulOfNeZero ℝ EuN r hr.ne').toContinuousLinearEquiv
@@ -147,7 +147,7 @@ theorem exists_ballChart_of_closedCell_embedding
     ∃ c : BallChart (m + 1) (𝓡 (m + 1)) N,
       c.chart.source = Metric.ball 0 r⁻¹ ∧
       c.chart.target = f '' {x : ClosedCell (m + 1) | ‖x.val‖ < 1} ∧
-      ∀ (x : EuN) (hx : ‖r • x‖ < 1), c.chart x = f ⟨r • x, hx.le⟩ := by
+      ∀ (x : EuN) (hx : ‖r • x‖ < 1), c.chart x = f ⟨r • x, by rw [dist_zero_right]; exact hx.le⟩ := by
   obtain ⟨φ, hs, ht, hφ⟩ := exists_partialDiffeomorph_smul_of_closedCell_embedding f hf r hr
   have hR : (2 : ℝ) < r⁻¹ := by
     rw [← one_div, lt_div_iff₀ hr]
@@ -165,7 +165,7 @@ theorem exists_ballChart_quarter_of_closedCell_embedding
       c.chart.source = Metric.ball 0 4 ∧
       c.chart.target = f '' {x : ClosedCell (m + 1) | ‖x.val‖ < 1} ∧
       ∀ (x : EuN) (hx : ‖(1 / 4 : ℝ) • x‖ < 1),
-        c.chart x = f ⟨(1 / 4 : ℝ) • x, hx.le⟩ := by
+        c.chart x = f ⟨(1 / 4 : ℝ) • x, by rw [dist_zero_right]; exact hx.le⟩ := by
   simpa only [one_div, inv_inv] using
     exists_ballChart_of_closedCell_embedding f hf (1 / 4) (by norm_num) (by norm_num)
 
@@ -191,12 +191,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem mfderiv_eq_of_eq_closedCell_smul
     {f : ClosedCell (m + 1) → N} {F : EuN → N} {r : ℝ} {x : EuN}
     (hx : ‖r • x‖ < 1)
-    (hf : MDifferentiableAt (𝓡∂ (m + 1)) I f ⟨r • x, hx.le⟩)
-    (hF : ∀ (y : EuN) (hy : ‖r • y‖ < 1), F y = f ⟨r • y, hy.le⟩)
+    (hf : MDifferentiableAt (𝓡∂ (m + 1)) I f ⟨r • x, by rw [dist_zero_right]; exact hx.le⟩)
+    (hF : ∀ (y : EuN) (hy : ‖r • y‖ < 1), F y = f ⟨r • y, by rw [dist_zero_right]; exact hy.le⟩)
     (v : EuN) :
     mfderiv (𝓡 (m + 1)) I F x v =
-      mfderiv (𝓡∂ (m + 1)) I f ⟨r • x, hx.le⟩ (r • v) := by
-  have hins : closedCellInsertion (r • x) = (⟨r • x, hx.le⟩ : ClosedCell (m + 1)) :=
+      mfderiv (𝓡∂ (m + 1)) I f ⟨r • x, by rw [dist_zero_right]; exact hx.le⟩ (r • v) := by
+  have hins : closedCellInsertion (r • x) = (⟨r • x, by rw [dist_zero_right]; exact hx.le⟩ : ClosedCell (m + 1)) :=
     Subtype.ext (closedCellInsertion_val hx)
   have hf' : MDifferentiableAt (𝓡∂ (m + 1)) I f (closedCellInsertion (r • x)) := by
     rw [hins]
