@@ -79,6 +79,7 @@ theorem continuous_radialStep (n : ℕ) :
       have hnorm : ‖(1 - (p.1 : ℝ)) • (p.2 : EuclideanSpace ℝ (Fin n))‖ =
           (1 - (p.1 : ℝ)) * ‖(p.2 : EuclideanSpace ℝ (Fin n))‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht₀]
+      rw [dist_zero_right]
       exact hnorm.trans_le
         ((mul_le_of_le_one_left (norm_nonneg _)
           (sub_le_self 1 p.1.2.1)).trans (ClosedCell.norm_le p.2)))
