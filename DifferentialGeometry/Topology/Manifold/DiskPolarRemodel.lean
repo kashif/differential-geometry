@@ -240,7 +240,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
   have hSU : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ⊆ U := by
     intro x hx
     have hx1 : ‖x‖ = 1 := mem_sphere_zero_iff_norm.mp hx
-    have hmem : (⟨x, hx1.le⟩ : ClosedCell (m + 1)) ∈ W := hSW _ hx1
+    have hmem : (⟨x, mem_closedBall_zero_iff.mpr hx1.le⟩ : ClosedCell (m + 1)) ∈ W := hSW _ hx1
     rw [← hUs] at hmem
     exact hmem
   obtain ⟨δ₀', hδ₀', hthick⟩ := (isCompact_sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1).exists_thickening_subset_open hUo hSU
@@ -250,7 +250,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
   have hcollar : ∀ z : ClosedCell (m + 1), 1 - δ₀ < ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ →
       z ∈ W := by
     intro z hz
-    have hz1 : ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := z.2
+    have hz1 : ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := z.norm_le
     have hz0 : (z : EuclideanSpace ℝ (Fin (m + 1))) ≠ 0 := by
       intro h
       rw [h, norm_zero] at hz
@@ -305,7 +305,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     rw [Subtype.isCompact_iff, image_univ, Subtype.range_coe_subtype]
     convert isCompact_closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 using 1
     ext x
-    simp only [mem_ofPred_eq, mem_closedBall_zero_iff]
+    simp only [mem_ofPred_eq, mem_closedBall]
   obtain ⟨G, hG, -, -, hGu⟩ :=
     (Handle.closedCellInclusion_isSmoothEmbedding m).exists_contDiff_compact_extension_halfspace
       hũ hKc isOpen_univ (subset_univ _)
@@ -317,13 +317,14 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     rw [h, hχ1 _ hz, one_smul]
   have hGc : ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ‖y‖ = 1 → G y = c := by
     intro y hy
-    have h1 := hGeq ⟨y, hy.le⟩ (by change b ≤ ‖y‖; rw [hy, hbdef]; linarith)
-    rw [huc ⟨y, hy.le⟩ hy] at h1
+    have h1 := hGeq ⟨y, mem_closedBall_zero_iff.mpr hy.le⟩
+      (by change b ≤ ‖y‖; rw [hy, hbdef]; linarith)
+    rw [huc ⟨y, mem_closedBall_zero_iff.mpr hy.le⟩ hy] at h1
     exact h1
   -- 3. regularity of `G` on the sphere
   have hGne : ∀ x : EuclideanSpace ℝ (Fin (m + 1)), ‖x‖ = 1 → fderiv ℝ G x ≠ 0 := by
     intro x hx h0
-    let xc : ClosedCell (m + 1) := ⟨x, hx.le⟩
+    let xc : ClosedCell (m + 1) := ⟨x, mem_closedBall_zero_iff.mpr hx.le⟩
     apply hreg xc hx
     have hev : u =ᶠ[𝓝 xc] (G ∘ (Subtype.val : ClosedCell (m + 1) → EuclideanSpace ℝ (Fin (m + 1)))) := by
       have hop : IsOpen {w : ClosedCell (m + 1) | b < ‖(w : EuclideanSpace ℝ (Fin (m + 1)))‖} :=
@@ -443,10 +444,11 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       by_contra hcon
       exact hw1 (mem_ball_zero_iff.mpr (lt_of_not_ge hcon))
     obtain ⟨hz0, -, hzb'⟩ := hAnnp _ hzA
-    have hzW : (⟨F w, hz1.le⟩ : ClosedCell (m + 1)) ∈ W :=
+    have hzW : (⟨F w, mem_closedBall_zero_iff.mpr hz1.le⟩ : ClosedCell (m + 1)) ∈ W :=
       hcollar _ (by change 1 - δ₀ < ‖F w‖; rw [hbdef] at hzb'; linarith)
     have hGz : G (F w) ≤ c := by
-      rw [show G (F w) = u ⟨F w, hz1.le⟩ from hGeq ⟨F w, hz1.le⟩ hzb']
+      rw [show G (F w) = u ⟨F w, mem_closedBall_zero_iff.mpr hz1.le⟩
+        from hGeq ⟨F w, mem_closedBall_zero_iff.mpr hz1.le⟩ hzb']
       exact hule _ hzW
     have hnw : ‖w‖ = 1 + κ⁻¹ * (G (F w) - c) := by
       have h1 := norm_boundaryPolarMap (κ := κ) hz0 (hpos _ hzA)
@@ -490,7 +492,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
   have hδ2 : δ ≤ δ₂ := min_le_left _ _
   refine ⟨δ, hδ0, hδη, ψ, ?_, ?_, ?_⟩
   · intro z hz
-    have hz1 : ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := z.2
+    have hz1 : ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := z.norm_le
     have hz0 : (z : EuclideanSpace ℝ (Fin (m + 1))) ≠ 0 := by
       intro h0
       rw [h0, norm_zero] at hz
