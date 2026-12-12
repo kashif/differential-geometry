@@ -111,7 +111,8 @@ theorem eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBil
   rw [htime] at hk
   have hslice : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun w => redLength ((U).term i).S 0 p w z.2) y :=
-    hdiff.comp y (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
+    hdiff.comp (f := fun w : F.M => (z.2, w)) y
+      (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
   have hmetric : ((Y).term i).S.base.metric (1 - z.2) =
       ((U).term i).S.base.metric (-z.2) := by
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
