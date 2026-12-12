@@ -23,7 +23,7 @@ noncomputable def closedCellHomeomorphExtension {n m : ℕ}
       (t := sphere (0 : EuclideanSpace ℝ (Fin m)) 1)
       (by ext x; exact Iff.rfl)
   exact (sphereRadialHomeomorph ((e₁.symm.trans f).trans e₂)).subtype fun x => by
-    rw [norm_sphereRadialHomeomorph]
+    rw [dist_zero_right, dist_zero_right, norm_sphereRadialHomeomorph]
 
 @[simp]
 theorem norm_closedCellHomeomorphExtension {n m : ℕ}
