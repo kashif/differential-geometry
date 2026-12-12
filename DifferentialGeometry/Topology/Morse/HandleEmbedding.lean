@@ -38,7 +38,7 @@ private theorem morseNormalForm_cocoreParametrization {n k : ℕ} (hk : k ≤ n)
     rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
   have hn : ‖Real.sqrt (2 * ε + r ^ 2 * ‖v‖ ^ 2) • u.val‖ ^ 2 =
       2 * ε + r ^ 2 * ‖v‖ ^ 2 := by
-    rw [norm_smul, u.property, mul_one, Real.norm_eq_abs,
+    rw [norm_smul, u.norm_eq, mul_one, Real.norm_eq_abs,
       abs_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt (by positivity)]
   rw [cocoreParametrization, morseNormalForm_split, posPart_recombine,
     negPart_recombine, hn, hs]
@@ -131,8 +131,8 @@ private theorem cellBoundaryChart_target (k : ℕ) [NeZero k] (u : CellBoundary 
 private theorem cellBoundaryChart_source_iff (k : ℕ) [NeZero k]
     (u v : CellBoundary k) :
     v ∈ (cellBoundaryChart k u).source ↔ inner ℝ u.val v.val ≠ 1 := by
-  have hu : ‖u.val‖ = 1 := u.property
-  have hv : ‖v.val‖ = 1 := v.property
+  have hu : ‖u.val‖ = 1 := u.norm_eq
+  have hv : ‖v.val‖ = 1 := v.norm_eq
   simp only [cellBoundaryChart, OpenPartialHomeomorph.trans_source,
     Homeomorph.toOpenPartialHomeomorph_source, Set.univ_inter, Set.mem_preimage,
     stereographic'_source, Set.mem_compl_iff, Set.mem_singleton_iff]
@@ -319,7 +319,7 @@ private theorem cocoreLevelChart_forward_inverse (hε : 0 < ε) (hr : r ≠ 0)
     exact x.property
   let u : CellBoundary k :=
     ⟨(cocoreCoordinates hk ε r (data.χ.symm x.val)).1,
-      cocoreCoordinates_norm_fst hk c ε r hε hn⟩
+      by rw [dist_zero_right]; exact cocoreCoordinates_norm_fst hk c ε r hε hn⟩
   have hu : u ∈ (cellBoundaryChart k pole).source :=
     (cellBoundaryChart_source_iff k pole u).mpr hx.2.2.2.1
   change cocoreParametrization hk ε r
@@ -467,7 +467,7 @@ private theorem continuousOn_cocoreLevelChartInverse (hε : 0 < ε)
     (hb : ContDiffOn ℝ ∞ b.symm b.target) (x₀ : LevelSetSpace f (c - ε)) :
     ContinuousOn (cocoreLevelChartInverse hk c ε r data pole b x₀)
       (cocoreLevelChartTarget hk c ε r data pole b) := by
-  apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  apply Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr
   have hi : ContinuousOn (cocoreLevelChartInvPoint hk ε r pole b)
       (cocoreLevelChartTarget hk c ε r data pole b) :=
     (contDiffOn_cocoreLevelChartInvPoint hk ε r pole b hε hb).continuousOn.mono
