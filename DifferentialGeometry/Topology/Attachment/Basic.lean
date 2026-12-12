@@ -10,22 +10,16 @@ universe u v w t
 
 open Filter Function Set
 
-instance (n : ℕ) : CompactSpace (ClosedCell n) := by
-  have h : IsCompact ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} : Set (EuclideanSpace ℝ (Fin n))) := by
-    have heq : ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} : Set _) =
-        Metric.closedBall 0 1 := by
-      ext x
-      simp only [Set.mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]
-    rw [heq]
-    exact isCompact_closedBall (x := (0 : EuclideanSpace ℝ (Fin n))) (r := 1)
-  exact isCompact_iff_compactSpace.mp h
+instance (n : ℕ) : CompactSpace (ClosedCell n) :=
+  isCompact_iff_compactSpace.mp
+    (isCompact_closedBall (x := (0 : EuclideanSpace ℝ (Fin n))) (r := 1))
 
 instance (n : ℕ) : CompactSpace (CellBoundary n) :=
   isCompact_iff_compactSpace.mp (isCompact_sphere (x := (0 : EuclideanSpace ℝ (Fin n))) (r := 1))
 
 theorem continuous_cellBoundaryInclusion (n : ℕ) : Continuous (cellBoundaryInclusion n) := by
-  exact continuous_subtype_val.subtype_mk (p := fun y : EuclideanSpace ℝ (Fin n) => ‖y‖ ≤ 1)
-    (fun x : CellBoundary n => le_of_eq x.norm_eq)
+  exact continuous_subtype_val.subtype_mk (p := fun y : EuclideanSpace ℝ (Fin n) => dist y 0 ≤ 1)
+    (fun x : CellBoundary n => le_of_eq x.2)
 
 theorem injective_cellBoundaryInclusion (n : ℕ) : Function.Injective (cellBoundaryInclusion n) := by
   intro x y h
@@ -41,9 +35,9 @@ theorem range_closedCell (n : ℕ) :
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    simp [Metric.closedBall]
+    exact y.2
   · intro hx
-    exact ⟨⟨x, by simpa [Metric.closedBall] using hx⟩, rfl⟩
+    exact ⟨⟨x, hx⟩, rfl⟩
 
 theorem range_cellBoundary (n : ℕ) :
     Set.range (fun x : CellBoundary n => (x : EuclideanSpace ℝ (Fin n))) =
