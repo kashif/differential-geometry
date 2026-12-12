@@ -410,7 +410,7 @@ theorem curvature_bound_normalized_backwardSurvivor_chart_of_initial_fixedHamilt
   have hregion : InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) (a₀ + t) y := by
     simpa only [stageMetric, Fin.lastCases_castSucc] using (hp.1 j.castSucc t hstage y).1
   apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ y).mpr
-  exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
+  exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith : a₀ ≤ a₀ + t)
     ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) y).mp hregion)
 
 open DifferentialGeometry.Tensor.Coordinates in
@@ -713,7 +713,7 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_initial_fix
     have hregion : InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) (a₀ + t) y := by
       simpa only [stageMetric, Fin.lastCases_castSucc] using (hp.1 j.castSucc t hstage y).1
     apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ y).mpr
-    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
+    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith : a₀ ≤ a₀ + t)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) y).mp hregion)
   · intro x t ht
     have ht0 : 0 ≤ t := (H.time_nonneg last).trans ht.1
@@ -721,7 +721,7 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_initial_fix
       simpa only [show a₀ + H.time last + t - H.time last = a₀ + t by ring] using
         (hfuture t ht (Ξ x).val.val).1
     apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ (Ξ x).val.val).mpr
-    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
+    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith : a₀ ≤ a₀ + t)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) (Ξ x).val.val).mp hregion)
 
 theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound
@@ -1063,7 +1063,7 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_boun
     have hregion : InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) (a₀ + t) y := by
       simpa only [stageMetric, Fin.lastCases_castSucc] using (hp.1 j.castSucc t hstage y).1
     apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ y).mpr
-    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
+    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith : a₀ ≤ a₀ + t)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) y).mp hregion)
   · intro x t ht
     have ht0 : 0 ≤ t := (H.time_nonneg last).trans ht.1
@@ -1071,7 +1071,7 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_boun
       simpa only [show a₀ + H.time last + t - H.time last = a₀ + t by ring] using
         (hfuture t ht (Ξ x).val.val).1
     apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ (Ξ x).val.val).mpr
-    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
+    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith : a₀ ≤ a₀ + t)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) (Ξ x).val.val).mp hregion)
 
 
@@ -1208,7 +1208,7 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scala
     simpa only [show a₀+H.time last+t-H.time last = a₀+t by ring] using
       (hfuture t hbefore (Ξ x).val.val).1
   apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ (Ξ x).val.val).mpr
-  exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀+t) (by linarith)
+  exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀+t) (by linarith : a₀ ≤ a₀+t)
     ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀+t) (Ξ x).val.val).mp hregion)
 
 
