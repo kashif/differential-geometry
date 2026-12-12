@@ -37,10 +37,10 @@ private theorem closedCell_mem_closure_ballInterior (z : DifferentialGeometry.To
       have h : ‖x‖ < 1 := by
         rw [Metric.mem_ball, dist_eq_norm, sub_zero] at hx
         exact hx
-      exact ⟨⟨x, h.le⟩, h, rfl⟩
+      exact ⟨⟨x, by rw [dist_zero_right]; exact h.le⟩, h, rfl⟩
   rw [he, closure_ball (0 : EuclideanSpace ℝ (Fin 3)) one_ne_zero, mem_preimage,
     Metric.mem_closedBall, dist_eq_norm, sub_zero]
-  exact z.property
+  exact z.norm_le
 
 theorem SmoothCutCapCompletion.retained_complement_of_sphericalCapping
     {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
