@@ -134,13 +134,13 @@ theorem exists_closedCell_diffeomorph_normClosedDisc_of_norm_eq [FiniteDimension
   have hTinv : 0 < T⁻¹ := inv_pos.mpr hT
   let fwd : {z : TotalSpace F V // ‖z.2‖ ≤ T} → ClosedCell (m + 1) := fun z =>
     ⟨T⁻¹ • Φ z.val, by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hTinv, hΦ]
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos hTinv, hΦ]
       calc T⁻¹ * ‖z.val.2‖ ≤ T⁻¹ * T := mul_le_mul_of_nonneg_left z.property hTinv.le
         _ = 1 := inv_mul_cancel₀ hT.ne'⟩
   let bwd : ClosedCell (m + 1) → {z : TotalSpace F V // ‖z.2‖ ≤ T} := fun x =>
     ⟨Φ.symm (T • x.val), by
       rw [hΦs, norm_smul, Real.norm_eq_abs, abs_of_pos hT]
-      have hx : ‖x.val‖ ≤ 1 := x.property
+      have hx : ‖x.val‖ ≤ 1 := x.norm_le
       nlinarith⟩
   have hemb := DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion m
   have hval : ContMDiff (morseModelWithCornersHalfSpace m) (IB.prod 𝓘(ℝ, F)) ∞
