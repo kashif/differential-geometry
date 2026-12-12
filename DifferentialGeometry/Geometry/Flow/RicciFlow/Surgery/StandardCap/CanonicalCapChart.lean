@@ -68,6 +68,10 @@ theorem standardCapCore_induced :
       (Subtype.val : standardCapClosedCore → ThreeSpace) := by
   let := standardCapCoreChartedSpace
   let := standardCapCore_isManifold
+  have h : (Subtype.val ∘ standardCapCoreDiffeomorph :
+      standardCapClosedCore → ThreeSpace) = Subtype.val :=
+    funext fun x => by obtain ⟨v, hv⟩ := x; rfl
+  rw [← h]
   exact isSmoothEmbedding_diffeomorph_precomp Subtype.val
     (isSmoothEmbedding_closedBall_inclusion StandardCap.transitionEnd_pos)
     standardCapCoreDiffeomorph
