@@ -54,7 +54,7 @@ theorem MetricCutCapEvent.exists_compact_volume_debit_of_finiteFullPreparedMetri
         (E : MetricCutCapEvent (OrientedThreeStage.ofSmoothOrientation M o)
           (OrientedThreeStage.ofSmoothOrientation Ret oRet) a s)
         (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => E.incoming.terminalRegularRegion x))
+          E.incoming.terminalRegularRegion)
         (c : ℝ) (hc : 4 ≤ c) (x₀ : ι → E.incoming.terminalRegularOpen) (order : ι → ℕ)
         (d₀ : ∀ i, normalizedDatum E.terminal.metric (x₀ i) (precision i) (order i))
         (hOriginal : ∀ i, f i = neckAmbientMap E.incoming.terminalRegularOpen (d₀ i))
