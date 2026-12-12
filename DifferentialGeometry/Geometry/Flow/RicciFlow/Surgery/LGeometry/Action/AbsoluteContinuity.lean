@@ -1331,7 +1331,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action_free_
       (hgamma : ∀ j, Continuous (gamma j)),
       StrictMono phi ∧
       (∀ j, Tendsto (fun n => (⟨fun r => alpha (phi n) j r.val,
-        (halpha (phi n) j).continuousOn.domRestrict⟩ :
+        by exact (halpha (phi n) j).continuousOn.domRestrict⟩ :
         C(Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
           (H.stage j.val).Carrier))) atTop
         (𝓝 ⟨fun r => gamma j r.val, (hgamma j).comp continuous_subtype_val⟩)) ∧
@@ -1467,7 +1467,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action
       (hgamma : ∀ j, Continuous (gamma j)),
       StrictMono phi ∧
       (∀ j, Tendsto (fun n => (⟨fun r => alpha (phi n) j r.val,
-        (halpha (phi n) j).continuousOn.domRestrict⟩ :
+        by exact (halpha (phi n) j).continuousOn.domRestrict⟩ :
         C(Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
           (H.stage j.val).Carrier))) atTop
         (𝓝 ⟨fun r => gamma j r.val, (hgamma j).comp continuous_subtype_val⟩)) ∧
