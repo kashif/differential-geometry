@@ -51,8 +51,9 @@ theorem exists_regularizedC1ActionValues_extend_at_event
     constructor <;> linarith
   let f : ℝ → ℝ := fun r => 2 * r ^ 2 * S.scalar (T - r ^ 2) y
   have hcont : ContinuousOn f (Icc w d) := by
-    apply ContinuousOn.mul
-    · fun_prop
+    refine ContinuousOn.mul (f := fun r : ℝ => 2 * r ^ 2)
+      (g := fun r : ℝ => S.scalar (T - r ^ 2) y) ?_ ?_
+    · exact ((continuous_pow 2).const_smul (2 : ℝ)).continuousOn
     · exact hS.scalarCont.comp
         (f := fun r : ℝ => (T - r ^ 2, y)) (by fun_prop)
         (fun r hr => ⟨hclock r hr, mem_univ y⟩)
