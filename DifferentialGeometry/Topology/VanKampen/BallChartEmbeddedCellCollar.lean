@@ -23,7 +23,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem norm_smul_cellBoundary (b : CellBoundary 3) (r : ℝ) (hr : 0 ≤ r) :
     ‖r • (b : E3)‖ = r := by
-  rw [norm_smul, Real.norm_of_nonneg hr, b.2, mul_one]
+  rw [norm_smul, Real.norm_of_nonneg hr, b.norm_eq, mul_one]
 
 private theorem mem_ball_zero_one_iff (x : E3) :
     x ∈ Metric.ball (0 : E3) 1 ↔ ‖x‖ < 1 := by
@@ -56,7 +56,8 @@ private def radialHomeomorph :
     (CellBoundary 3 × Set.Ioo (-1 : ℝ) 1) ≃ₜ puncturedBallTwo where
   toFun p := ⟨(1 + (p.2 : ℝ)) • (p.1 : E3), radialHomeomorph_mem p⟩
   invFun x :=
-    (⟨‖(x : E3)‖⁻¹ • (x : E3), radialHomeomorph_direction_norm x x.2⟩,
+    (⟨‖(x : E3)‖⁻¹ • (x : E3), by
+        rw [dist_zero_right]; exact radialHomeomorph_direction_norm x x.2⟩,
       ⟨‖(x : E3)‖ - 1, radialHomeomorph_radius_mem x x.2⟩)
   left_inv p := by
     have hpos : 0 < 1 + (p.2 : ℝ) := by linarith [p.2.2.1]
@@ -85,7 +86,8 @@ private def radialHomeomorph :
         continuous_norm.comp hx
       have hinv : Continuous (fun x : puncturedBallTwo => (‖(x : E3)‖)⁻¹) :=
         hnorm.inv₀ (fun x => ne_of_gt x.2.1)
-      exact (hinv.smul hx).subtype_mk (fun x => radialHomeomorph_direction_norm x x.2)
+      exact (hinv.smul hx).subtype_mk (fun x => by
+        rw [dist_zero_right]; exact radialHomeomorph_direction_norm x x.2)
     · exact ((continuous_norm.comp continuous_subtype_val).sub continuous_const).subtype_mk
         (fun x => radialHomeomorph_radius_mem x x.2)
 
@@ -163,7 +165,7 @@ private theorem closedCellOfBallChart_mem_chart_source {M : Type u} [Topological
     (d : E3) ∈ c.chart.source := by
   apply c.closedBall_subset_source
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
-  linarith [d.2]
+  linarith [d.norm_le]
 
 private theorem closedCellOfBallChart_injective {M : Type u} [TopologicalSpace M]
     [ChartedSpace E3 M] (c : BallChart 3 (𝓡 3) M) :
@@ -197,7 +199,7 @@ private theorem embeddedCellInteriorImage_closedCellOfBallChart {M : Type u}
   · rintro ⟨d, hd, rfl⟩
     exact ⟨(d : E3), (mem_ball_zero_one_iff _).mpr hd, rfl⟩
   · rintro ⟨x, hx, rfl⟩
-    exact ⟨⟨x, le_of_lt ((mem_ball_zero_one_iff x).mp hx)⟩,
+    exact ⟨⟨x, by rw [dist_zero_right]; exact le_of_lt ((mem_ball_zero_one_iff x).mp hx)⟩,
       (mem_ball_zero_one_iff x).mp hx, rfl⟩
 
 private theorem chart_mem_chart_ball_iff {M : Type u} [TopologicalSpace M]
@@ -349,11 +351,7 @@ theorem BallChart.simplyConnectedSpace_iff_punctured
     let _ : Nonempty (CellBoundary 3) := ⟨CellAttachment.cellBoundaryThreeNorth⟩
     let _ : PathConnectedSpace (ClosedCell 3) := by
       apply (isPathConnected_iff_pathConnectedSpace
-        (F := {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1})).mp
-      have hcell : ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) =
-          Metric.closedBall 0 1 := by ext x; simp
-      change IsPathConnected {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1}
-      rw [hcell]
+        (F := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1)).mp
       exact (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1).isPathConnected
         ⟨0, by simp⟩
     let _ : PathConnectedSpace (CellAdjunctionSpace 3
