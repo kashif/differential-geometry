@@ -278,7 +278,7 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
         (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁),
       E.incoming = G → HEq E.terminal L →
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R)
-          (fun x : M => G.terminalRegularRegion x))
+          G.terminalRegularRegion)
         (c : ℝ) (hc : 4 ≤ c) (x₀ : ι → G.terminalRegularOpen) (order : ι → ℕ)
         (d₀ : ∀ i, normalizedDatum L.metric (x₀ i) (precision i) (order i))
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
@@ -374,7 +374,7 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_stage_C12X
         (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁),
       E.incoming = G → HEq E.terminal L →
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → P.Carrier) (retainedCore f R)
-          (fun x : P.Carrier => G.terminalRegularRegion x))
+          G.terminalRegularRegion)
         (c : ℝ) (hc : 4 ≤ c) (x₀ : ι → G.terminalRegularOpen) (order : ι → ℕ)
         (d₀ : ∀ i, normalizedDatum L.metric (x₀ i) (precision i) (order i))
         (hOriginal : ∀ i, f i = neckAmbientMap G.terminalRegularOpen (d₀ i))
