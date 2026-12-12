@@ -59,17 +59,17 @@ theorem exists_partialDiffeomorph_extension_of_fix_boundary
   refine ⟨F, hsrc, hF, ?_, ?_⟩
   · intro y hy
     have hy1 : ‖y‖ = 1 := by simpa using hy
-    have h1 := hF ⟨y, hy1.le⟩
-    have h2 := hμ ⟨y, hy1.le⟩ hy1
+    have h1 := hF ⟨y, by rw [dist_zero_right]; exact hy1.le⟩
+    have h2 := hμ ⟨y, by rw [dist_zero_right]; exact hy1.le⟩ hy1
     simp only [comp_apply, h2] at h1
     exact h1
   · intro y hy
     have hy1 : ‖y‖ ≤ 1 := by simpa using hy.1
-    have h1 := hF ⟨y, hy1⟩
+    have h1 := hF ⟨y, by rw [dist_zero_right]; exact hy1⟩
     simp only [comp_apply] at h1
     change F y ∈ closedBall 0 1
     rw [h1, mem_closedBall_zero_iff]
-    exact (μ ⟨y, hy1⟩).property
+    exact ClosedCell.norm_le (μ ⟨y, by rw [dist_zero_right]; exact hy1⟩)
 
 /-- A family of self-maps of the closed cell, indexed by `ℝ`, whose ambient values are given by a
 smooth map `G` of `ℝ × ℝ^(m+1)` is jointly smooth. -/
