@@ -380,7 +380,7 @@ theorem closedCellShiftSucc_neg_right_inv (n : ℕ) (c : ℝ) (x : EuclideanSpac
     exact closedCellShiftSucc_apply_of_ne (-c) x hnot
 
 noncomputable def closedCellProject {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) : ClosedCell n :=
-  if h : ‖x‖ ≤ 1 then ⟨x, h⟩ else ⟨(1 / ‖x‖) • x, by
+  if h : ‖x‖ ≤ 1 then ⟨x, by rw [dist_zero_right]; exact h⟩ else ⟨(1 / ‖x‖) • x, by
     have hxpos : 0 < ‖x‖ := lt_of_not_ge (fun hle0 : ‖x‖ ≤ 0 => h (le_trans hle0 (by norm_num)))
     have hnorm : ‖(1 / ‖x‖) • x‖ = 1 := by
       rw [norm_smul]
@@ -388,10 +388,10 @@ noncomputable def closedCellProject {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
       rw [div_eq_mul_inv]
       rw [one_mul]
       exact inv_mul_cancel₀ (ne_of_gt hxpos)
-    rw [hnorm]⟩
+    rw [dist_zero_right, hnorm]⟩
 
 theorem closedCellProject_of_mem {n : ℕ} {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ ≤ 1) :
-    closedCellProject x = ⟨x, hx⟩ := by
+    closedCellProject x = ⟨x, by rw [dist_zero_right]; exact hx⟩ := by
   simp [closedCellProject, hx]
 
 noncomputable def closedCellInteriorChartValue (n : ℕ) (x : ClosedCell (n + 1)) :
@@ -401,7 +401,7 @@ noncomputable def closedCellInteriorChartValue (n : ℕ) (x : ClosedCell (n + 1)
     have hle : ‖x.1 (0)‖ ≤ 1 :=
       le_trans (PiLp.norm_apply_le x.1 (0)) (by
         change ‖x.1‖ ≤ 1
-        exact x.2)
+        exact x.norm_le)
     have hlt : -1 ≤ x.1 (0) := (abs_le.mp (by simpa using hle)).1
     linarith⟩
 
@@ -477,7 +477,7 @@ noncomputable def closedCellInteriorChart (n : ℕ) :
         have hle : ‖x.1 (0)‖ ≤ 1 :=
           le_trans (PiLp.norm_apply_le x.1 (0)) (by
             change ‖x.1‖ ≤ 1
-            exact x.2)
+            exact x.norm_le)
         have hlt : -1 ≤ x.1 (0) :=
           (abs_le.mp (by simpa using hle)).1
         linarith)
@@ -495,8 +495,9 @@ noncomputable def closedCellInteriorChart (n : ℕ) :
         closedCellShiftSucc n (-1) (Subtype.val (Subtype.val y))) :=
       hlin.comp (continuous_subtype_val.comp continuous_subtype_val)
     simpa using! Continuous.congr (Continuous.subtype_mk hlin' (fun y => by
-      exact le_of_lt y.2)) (fun y => by
-      change ⟨closedCellShiftSucc n (-1) (Subtype.val (Subtype.val y)), le_of_lt y.2⟩ =
+      rw [dist_zero_right]; exact le_of_lt y.2)) (fun y => by
+      change ⟨closedCellShiftSucc n (-1) (Subtype.val (Subtype.val y)),
+          by rw [dist_zero_right]; exact le_of_lt y.2⟩ =
         closedCellProject (closedCellShiftSucc n (-1) (Subtype.val (Subtype.val y)))
       exact (closedCellProject_of_mem (le_of_lt y.2)).symm)
   open_source := by
@@ -532,7 +533,7 @@ noncomputable def closedCellBoundaryChartValue (n : ℕ) (e : Fin (n + 1) ≃ Fi
   ⟨closedCellCons n (1 - ‖x.1‖ ^ 2) (closedCellTail n (closedCellPermute e x.1)), by
     rw [closedCellCons_apply_zero]
     have hsq : ‖x.1‖ ^ 2 ≤ 1 := by
-      nlinarith [norm_nonneg x.1, x.2]
+      nlinarith [norm_nonneg x.1, x.norm_le]
     linarith⟩
 
 theorem closedCellBoundaryChartValue_coe (n : ℕ) (e : Fin (n + 1) ≃ Fin (n + 1))
@@ -679,7 +680,7 @@ noncomputable def closedCellBoundaryChart (n : ℕ) (i : Fin (n + 1)) (σ : Bool
             ‖closedCellTail n (closedCellPermute e x.1)‖ ^ 2)) ^ 2 +
             ‖closedCellTail n (closedCellPermute e x.1)‖ ^ 2 ≤ 1
         rw [hsqrt]
-        nlinarith [norm_nonneg x.1, x.2]
+        nlinarith [norm_nonneg x.1, x.norm_le]
       have hzn : 0 ≤ ‖closedCellBoundaryInvValue n e s (closedCellBoundaryChartValue n e x).1‖ := norm_nonneg _
       nlinarith
     rw [closedCellProject_of_mem hzle]
@@ -761,7 +762,7 @@ noncomputable def closedCellBoundaryChart (n : ℕ) (i : Fin (n + 1)) (σ : Bool
             (closedCellTail n (closedCellPermute e x.1))) (0)
         rw [closedCellCons_apply_zero]
         have hsq : ‖x.1‖ ^ 2 ≤ 1 := by
-          nlinarith [norm_nonneg x.1, x.2]
+          nlinarith [norm_nonneg x.1, x.norm_le]
         linarith)
     exact hsub.continuousOn
   · refine continuousOn_iff_continuous_domRestrict.mpr ?_
@@ -804,10 +805,12 @@ noncomputable def closedCellBoundaryChart (n : ℕ) (i : Fin (n + 1)) (σ : Bool
         closedCellBoundaryInvValue n e s (Subtype.val (Subtype.val y))) :=
       hlin.comp (continuous_subtype_val.comp continuous_subtype_val)
     simpa using! Continuous.congr (Continuous.subtype_mk hlin' (fun y => by
+      rw [dist_zero_right]
       exact closedCellBoundaryInvValue_norm_le_one e hs
         (Subtype.val (Subtype.val y)) y.2.2 (Subtype.val y).2)) (fun y => by
-      change ⟨closedCellBoundaryInvValue n e s (Subtype.val (Subtype.val y)),
-          closedCellBoundaryInvValue_norm_le_one e hs
+      change ⟨closedCellBoundaryInvValue n e s (Subtype.val (Subtype.val y)), by
+          rw [dist_zero_right]
+          exact closedCellBoundaryInvValue_norm_le_one e hs
             (Subtype.val (Subtype.val y)) y.2.2 (Subtype.val y).2⟩ =
         closedCellProject (closedCellBoundaryInvValue n e s (Subtype.val (Subtype.val y)))
       exact (closedCellProject_of_mem (closedCellBoundaryInvValue_norm_le_one e hs
@@ -888,7 +891,7 @@ noncomputable def closedCellChartAt {m : ℕ} (x : ClosedCell (m + 1)) :
   if hx : ‖x.1‖ < 1 then closedCellInteriorChart m
   else
     let i : Fin (m + 1) := Classical.choose (exists_closedCell_coord_ne_zero x.1 (by
-      have hle : ‖x.1‖ ≤ 1 := x.2
+      have hle : ‖x.1‖ ≤ 1 := x.norm_le
       have hnot : ¬ ‖x.1‖ < 1 := hx
       linarith))
     closedCellBoundaryChart m i (0 < x.1 i)
@@ -905,11 +908,11 @@ noncomputable def closedCellChartedSpaceSucc (m : ℕ) :
       exact hx
     · rw [closedCellChartAt, dite_eq_right hx]
       have hne : x.1 (Classical.choose (exists_closedCell_coord_ne_zero x.1 (by
-          have hle : ‖x.1‖ ≤ 1 := x.2
+          have hle : ‖x.1‖ ≤ 1 := x.norm_le
           have hnot : ¬ ‖x.1‖ < 1 := hx
           linarith))) ≠ 0 :=
         (Classical.choose_spec (exists_closedCell_coord_ne_zero x.1 (by
-          have hle : ‖x.1‖ ≤ 1 := x.2
+          have hle : ‖x.1‖ ≤ 1 := x.norm_le
           have hnot : ¬ ‖x.1‖ < 1 := hx
           linarith)))
       exact mem_closedCellBoundaryChart_source x hne
@@ -1182,16 +1185,16 @@ theorem closedCellInteriorBoundary_transition_reduce {m : ℕ} (i : Fin (m + 1))
   change I ((closedCellBoundaryChart m i σ) ((closedCellInteriorChart m).symm z)) =
     closedCellInteriorBoundaryTransition i y
   have hsymm : (closedCellInteriorChart m).symm z =
-      (⟨closedCellShiftSucc m (-1) z.1, le_of_lt hz1⟩ : ClosedCell (m + 1)) := by
+      (⟨closedCellShiftSucc m (-1) z.1, (by rw [dist_zero_right]; exact le_of_lt hz1)⟩ : ClosedCell (m + 1)) := by
     change closedCellProject (closedCellShiftSucc m (-1) z.1) =
-      (⟨closedCellShiftSucc m (-1) z.1, le_of_lt hz1⟩ : ClosedCell (m + 1))
+      (⟨closedCellShiftSucc m (-1) z.1, (by rw [dist_zero_right]; exact le_of_lt hz1)⟩ : ClosedCell (m + 1))
     exact closedCellProject_of_mem (le_of_lt hz1)
   rw [hsymm]
   change I ((closedCellBoundaryChart m i σ)
-    (⟨closedCellShiftSucc m (-1) z.1, le_of_lt hz1⟩ : ClosedCell (m + 1))) =
+    (⟨closedCellShiftSucc m (-1) z.1, (by rw [dist_zero_right]; exact le_of_lt hz1)⟩ : ClosedCell (m + 1))) =
       closedCellInteriorBoundaryTransition i y
   change (closedCellBoundaryChartValue m (Equiv.swap i (0 : Fin (m + 1)))
-    (⟨closedCellShiftSucc m (-1) z.1, le_of_lt hz1⟩ : ClosedCell (m + 1))).1 =
+    (⟨closedCellShiftSucc m (-1) z.1, (by rw [dist_zero_right]; exact le_of_lt hz1)⟩ : ClosedCell (m + 1))).1 =
       closedCellInteriorBoundaryTransition i y
   rw [closedCellBoundaryChartValue_coe]
   change closedCellCons m (1 - ‖closedCellShiftSucc m (-1) z.1‖ ^ 2)
@@ -1245,14 +1248,12 @@ theorem closedCellBoundaryInterior_transition_reduce {m : ℕ} (i : Fin (m + 1))
       (⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
         (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
           (closedCellTail m z.1)),
-          closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
-            (closedCellSign_sq σ) z.1 hz1.2 z.2⟩ : ClosedCell (m + 1)) := by
+          (by rw [dist_zero_right]; exact closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2 z.2)⟩ : ClosedCell (m + 1)) := by
     change closedCellProject (closedCellBoundaryInvValue m (Equiv.swap i (0 : Fin (m + 1)))
       (closedCellSign σ) z.1) = ⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
         (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
           (closedCellTail m z.1)),
-          closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
-            (closedCellSign_sq σ) z.1 hz1.2 z.2⟩
+          (by rw [dist_zero_right]; exact closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2 z.2)⟩
     exact closedCellProject_of_mem (closedCellBoundaryInvValue_norm_le_one
       (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2 z.2)
   rw [hsymm]
@@ -1315,14 +1316,12 @@ theorem closedCellBoundaryBoundary_transition_reduce {m : ℕ} (i : Fin (m + 1))
       (⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
         (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
           (closedCellTail m z.1)),
-          closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
-            (closedCellSign_sq σ) z.1 hz1.2 z.2⟩ : ClosedCell (m + 1)) := by
+          (by rw [dist_zero_right]; exact closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2 z.2)⟩ : ClosedCell (m + 1)) := by
     change closedCellProject (closedCellBoundaryInvValue m (Equiv.swap i (0 : Fin (m + 1)))
       (closedCellSign σ) z.1) = ⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
         (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
           (closedCellTail m z.1)),
-          closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
-            (closedCellSign_sq σ) z.1 hz1.2 z.2⟩
+          (by rw [dist_zero_right]; exact closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2 z.2)⟩
     exact closedCellProject_of_mem (closedCellBoundaryInvValue_norm_le_one
       (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2 z.2)
   rw [hsymm]
@@ -1554,10 +1553,10 @@ theorem closedCellChart_transition_mem_groupoid {m : ℕ} (x₁ x₂ : ClosedCel
       rw [dite_eq_left hx₁, dite_eq_right hx₂]
       exact closedCellInteriorBoundary_transition_mem_groupoid
         (Classical.choose (exists_closedCell_coord_ne_zero x₂.1 (by
-          have hle : ‖x₂.1‖ ≤ 1 := x₂.2
+          have hle : ‖x₂.1‖ ≤ 1 := ClosedCell.norm_le x₂
           have hnot : ¬ ‖x₂.1‖ < 1 := hx₂
           linarith))) (0 < x₂.1 (Classical.choose (exists_closedCell_coord_ne_zero x₂.1 (by
-          have hle : ‖x₂.1‖ ≤ 1 := x₂.2
+          have hle : ‖x₂.1‖ ≤ 1 := ClosedCell.norm_le x₂
           have hnot : ¬ ‖x₂.1‖ < 1 := hx₂
           linarith))))
   · by_cases hx₂ : ‖x₂.1‖ < 1
@@ -1565,27 +1564,27 @@ theorem closedCellChart_transition_mem_groupoid {m : ℕ} (x₁ x₂ : ClosedCel
       rw [dite_eq_right hx₁, dite_eq_left hx₂]
       exact closedCellBoundaryInterior_transition_mem_groupoid
         (Classical.choose (exists_closedCell_coord_ne_zero x₁.1 (by
-          have hle : ‖x₁.1‖ ≤ 1 := x₁.2
+          have hle : ‖x₁.1‖ ≤ 1 := ClosedCell.norm_le x₁
           have hnot : ¬ ‖x₁.1‖ < 1 := hx₁
           linarith))) (0 < x₁.1 (Classical.choose (exists_closedCell_coord_ne_zero x₁.1 (by
-          have hle : ‖x₁.1‖ ≤ 1 := x₁.2
+          have hle : ‖x₁.1‖ ≤ 1 := ClosedCell.norm_le x₁
           have hnot : ¬ ‖x₁.1‖ < 1 := hx₁
           linarith))))
     · unfold closedCellChartAt
       rw [dite_eq_right hx₁, dite_eq_right hx₂]
       exact closedCellBoundaryBoundary_transition_mem_groupoid
         (Classical.choose (exists_closedCell_coord_ne_zero x₁.1 (by
-          have hle : ‖x₁.1‖ ≤ 1 := x₁.2
+          have hle : ‖x₁.1‖ ≤ 1 := ClosedCell.norm_le x₁
           have hnot : ¬ ‖x₁.1‖ < 1 := hx₁
           linarith))) (0 < x₁.1 (Classical.choose (exists_closedCell_coord_ne_zero x₁.1 (by
-          have hle : ‖x₁.1‖ ≤ 1 := x₁.2
+          have hle : ‖x₁.1‖ ≤ 1 := ClosedCell.norm_le x₁
           have hnot : ¬ ‖x₁.1‖ < 1 := hx₁
           linarith))))
         (Classical.choose (exists_closedCell_coord_ne_zero x₂.1 (by
-          have hle : ‖x₂.1‖ ≤ 1 := x₂.2
+          have hle : ‖x₂.1‖ ≤ 1 := ClosedCell.norm_le x₂
           have hnot : ¬ ‖x₂.1‖ < 1 := hx₂
           linarith))) (0 < x₂.1 (Classical.choose (exists_closedCell_coord_ne_zero x₂.1 (by
-          have hle : ‖x₂.1‖ ≤ 1 := x₂.2
+          have hle : ‖x₂.1‖ ≤ 1 := ClosedCell.norm_le x₂
           have hnot : ¬ ‖x₂.1‖ < 1 := hx₂
           linarith))))
 
@@ -1943,7 +1942,7 @@ theorem closedCellInclusion_contMDiff (m : ℕ) :
       rw [(closedCellInteriorChart m).left_inv hy]
     exact hcong.contMDiffAt ((closedCellInteriorChart m).open_source.mem_nhds hx)
   · let i : Fin (m + 1) := Classical.choose (exists_closedCell_coord_ne_zero x.1 (by
-      have hle : ‖x.1‖ ≤ 1 := x.2
+      have hle : ‖x.1‖ ≤ 1 := x.norm_le
       have hnot : ¬ ‖x.1‖ < 1 := hx
       linarith))
     let σ : Bool := 0 < x.1 i
@@ -2397,26 +2396,22 @@ noncomputable def closedCellReindexHomeo (l : ℕ) [Fact (l = (l - 1) + 1)] :
   let e : EuclideanSpace ℝ (Fin l) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin ((l - 1) + 1)) :=
     closedCellReindex l
   refine { toFun := fun x => ⟨e x.1, by
-             exact (le_of_eq (e.norm_map x.1)).trans x.2⟩,
+             rw [dist_zero_right]; exact (le_of_eq (e.norm_map x.1)).trans (ClosedCell.norm_le x)⟩,
            invFun := fun x => ⟨e.symm x.1, by
-             exact (le_of_eq (e.symm.norm_map x.1)).trans x.2⟩,
+             rw [dist_zero_right]; exact (le_of_eq (e.symm.norm_map x.1)).trans (ClosedCell.norm_le x)⟩,
            left_inv := by intro x; apply Subtype.ext; exact e.symm_apply_apply x.1,
            right_inv := by intro x; apply Subtype.ext; exact e.apply_symm_apply x.1,
            continuous_toFun := by
              exact Continuous.subtype_mk (e.continuous.comp continuous_subtype_val) (fun x => by
-               exact (le_of_eq (e.norm_map x.1)).trans x.2),
+               rw [dist_zero_right]; exact (le_of_eq (e.norm_map x.1)).trans (ClosedCell.norm_le x)),
            continuous_invFun := by
              exact Continuous.subtype_mk (e.symm.continuous.comp continuous_subtype_val) (fun x => by
-               exact (le_of_eq (e.symm.norm_map x.1)).trans x.2) }
+               rw [dist_zero_right]; exact (le_of_eq (e.symm.norm_map x.1)).trans (ClosedCell.norm_le x)) }
 
 noncomputable def closedCellBallHomeo (n : ℕ) :
     ClosedCell n ≃ₜ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 where
-  toFun x := ⟨x.1, by
-    have h : ‖x.1‖ ≤ 1 := x.2
-    rwa [Metric.mem_closedBall, dist_eq_norm, sub_zero]⟩
-  invFun x := ⟨x.1, by
-    have h : dist x.1 0 ≤ 1 := x.2
-    rwa [dist_eq_norm, sub_zero] at h⟩
+  toFun x := ⟨x.1, x.2⟩
+  invFun x := ⟨x.1, x.2⟩
   left_inv x := Subtype.ext rfl
   right_inv x := Subtype.ext rfl
   continuous_toFun := continuous_subtype_val.subtype_mk _
@@ -2511,17 +2506,17 @@ noncomputable def finSubSelfIso (n : ℕ) :
 noncomputable def closedCellSubSelfHomeo (n : ℕ) : ClosedCell (n - n) ≃ₜ ClosedCell 0 := by
   let e : EuclideanSpace ℝ (Fin (n - n)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 0) := finSubSelfIso n
   refine { toFun := fun x => ⟨e x.1, by
-             exact (le_of_eq (e.norm_map x.1)).trans x.2⟩,
+             rw [dist_zero_right]; exact (le_of_eq (e.norm_map x.1)).trans (ClosedCell.norm_le x)⟩,
            invFun := fun x => ⟨e.symm x.1, by
-             exact (le_of_eq (e.symm.norm_map x.1)).trans x.2⟩,
+             rw [dist_zero_right]; exact (le_of_eq (e.symm.norm_map x.1)).trans (ClosedCell.norm_le x)⟩,
            left_inv := by intro x; apply Subtype.ext; exact e.symm_apply_apply x.1,
            right_inv := by intro x; apply Subtype.ext; exact e.apply_symm_apply x.1,
            continuous_toFun := by
              exact Continuous.subtype_mk (e.continuous.comp continuous_subtype_val) (fun x => by
-               exact (le_of_eq (e.norm_map x.1)).trans x.2),
+               rw [dist_zero_right]; exact (le_of_eq (e.norm_map x.1)).trans (ClosedCell.norm_le x)),
            continuous_invFun := by
              exact Continuous.subtype_mk (e.symm.continuous.comp continuous_subtype_val) (fun x => by
-               exact (le_of_eq (e.symm.norm_map x.1)).trans x.2) }
+               rw [dist_zero_right]; exact (le_of_eq (e.symm.norm_map x.1)).trans (ClosedCell.norm_le x)) }
 
 @[reducible]
 noncomputable def closedCellSubSelfChartedSpace (n : ℕ) :
@@ -2686,7 +2681,7 @@ theorem closedCellInclusion_contMDiff_of (l : ℕ) [Fact (l = (l - 1) + 1)] :
       simpa [hchart] using (mem_chart_source (H := EuclideanHalfSpace ((l - 1) + 1))
         (M := ClosedCell l) x)))
   · let i : Fin ((l - 1) + 1) := Classical.choose (exists_closedCell_coord_ne_zero (r x).1 (by
-      have hle : ‖(r x).1‖ ≤ 1 := (r x).2
+      have hle : ‖(r x).1‖ ≤ 1 := ClosedCell.norm_le (r x)
       have hnot : ¬ ‖(r x).1‖ < 1 := by
         intro h
         exact hx (by
