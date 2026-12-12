@@ -225,7 +225,7 @@ noncomputable def cocoreAttachingMap {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ
     let T : ℝ := r ^ 2 * ‖w‖ ^ 2 / 2
     ⟨curveAt v hcomplete x T, by
       have hnormb : morseNorm n y ≤ data.R := by
-        exact le_trans (morseNorm_recombine_cellMap_bound hk ε r hε u p.1.2 w p.2.2) hεr
+        exact le_trans (morseNorm_recombine_cellMap_bound hk ε r hε u p.1.norm_eq w p.2.norm_le) hεr
       have hy : y ∈ data.χ.source := data.closedBall_subset_source y hnormb
       have hTge : 0 ≤ T := by
         dsimp [T]
@@ -240,12 +240,12 @@ noncomputable def cocoreAttachingMap {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ
           rw [Real.norm_eq_abs]
           rw [mul_pow]
           rw [sq_abs]
-        rw [hnorm2, p.1.2]
+        rw [hnorm2, p.1.norm_eq]
         dsimp [T]
         ring_nf
       have hw : ‖w‖ ^ 2 ≤ 1 := by
         have hneg : -1 ≤ ‖w‖ := by linarith [norm_nonneg w]
-        exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+        exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
       have hTle : T < δ := by
         dsimp [T]
         nlinarith only [hδ, hw, sq_nonneg r]
@@ -297,7 +297,7 @@ theorem cocoreAttachingMap_value {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
   let x : M := data.χ y
   let T : ℝ := r ^ 2 * ‖w‖ ^ 2 / 2
   have hnormb : morseNorm n y ≤ data.R := by
-    exact le_trans (morseNorm_recombine_cellMap_bound hk ε r hε u p.1.2 w p.2.2) hεr
+    exact le_trans (morseNorm_recombine_cellMap_bound hk ε r hε u p.1.norm_eq w p.2.norm_le) hεr
   have hTge : 0 ≤ T := by
     dsimp [T]
     positivity
@@ -311,12 +311,12 @@ theorem cocoreAttachingMap_value {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
       rw [Real.norm_eq_abs]
       rw [mul_pow]
       rw [sq_abs]
-    rw [hnorm2, p.1.2]
+    rw [hnorm2, p.1.norm_eq]
     dsimp [T]
     ring_nf
   have hw : ‖w‖ ^ 2 ≤ 1 := by
     have hneg : -1 ≤ ‖w‖ := by linarith [norm_nonneg w]
-    exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+    exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
   have hTle : T < δ := by
     dsimp [T]
     nlinarith only [hδ, hw, sq_nonneg r]
@@ -535,7 +535,7 @@ theorem contMDiff_cocoreAttachingMap {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ :
         (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) (p.1 : EuclideanSpace ℝ (Fin k))))
           (r • (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k))))) ≤ data.R := by
       exact le_trans (morseNorm_recombine_cellMap_bound hk ε r hε (p.1 : EuclideanSpace ℝ (Fin k))
-        p.1.2 (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k))) p.2.2) hεr
+        p.1.norm_eq (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k))) p.2.norm_le) hεr
     have hlt : ‖(recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) (p.1 : EuclideanSpace ℝ (Fin k))))
           (r • (p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))))‖ < data.smoothRadius :=
       lt_of_le_of_lt (morseNorm_piNorm_le (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε))
@@ -665,7 +665,7 @@ theorem cocoreModelPoint_norm_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 
         (p.1 : EuclideanSpace ℝ (Fin k))
       rw [h]
       rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)]
-      rw [p.1.2]
+      rw [p.1.norm_eq]
       ring
     have h2 : ‖(r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 =
         r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 := by
@@ -677,7 +677,7 @@ theorem cocoreModelPoint_norm_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 
     have hw : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
       have hneg : -1 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := by
         linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
-      exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
+      exact (sq_le_sq' hneg p.2.norm_le).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
     have hR2 : 2 * ε + 2 * r ^ 2 ≤ (Real.sqrt (2 * ε + 2 * r ^ 2)) ^ 2 := by
       rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε + 2 * r ^ 2)]
     nlinarith only [hw, sq_nonneg r, hR2]
@@ -701,7 +701,7 @@ theorem modelLowerRoundMap_cocore_norm_le {n k : ℕ} (hk : k ≤ n) (ε r δ θ
         (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (p.1 : EuclideanSpace ℝ (Fin k))]
       rw [Real.sq_sqrt (by nlinarith only [hε, sq_nonneg (‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ : ℝ)])]
-      rw [p.1.2]
+      rw [p.1.norm_eq]
       ring
     have hpos : ‖posPart hk (cocoreModelPoint hk ε r p)‖ ^ 2 =
         r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 := by
@@ -712,7 +712,7 @@ theorem modelLowerRoundMap_cocore_norm_le {n k : ℕ} (hk : k ≤ n) (ε r δ θ
       rw [mul_pow, sq_abs]
     have hb1 : ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 ≤ 1 := by
       have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ := norm_nonneg _
-      simpa using sq_le_sq' (by linarith [hnon]) p.2.2
+      simpa using sq_le_sq' (by linarith [hnon]) p.2.norm_le
     have hpos' : ‖modelRoundScale ε r δ θ (‖negPart hk (cocoreModelPoint hk ε r p)‖ ^ 2) •
         posPart hk (cocoreModelPoint hk ε r p)‖ ^ 2 ≤ r ^ 2 := by
       rw [norm_smul]
@@ -805,7 +805,7 @@ theorem cocoreModelPoint_surjective_levelSet {n k : ℕ} (hk : k ≤ n) (c ε R 
     simpa [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr hpos_a.le)] using
       (inv_mul_cancel₀ ha0)⟩
   let w : ClosedCell (n - k) := ⟨r⁻¹ • b, by
-    rw [norm_smul]
+    rw [dist_zero_right, norm_smul]
     rw [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (le_of_lt hr))]
     have hb' : ‖b‖ ≤ r := le_of_sq_le_sq hb (le_of_lt hr)
     have hm : r⁻¹ * ‖b‖ ≤ 1 := by
@@ -1040,7 +1040,7 @@ noncomputable def cocoreAttachingEmbedding {n k : ℕ} (hk : k ≤ n) (c ε r : 
         rw [Real.norm_eq_abs]
         rw [mul_pow]
         rw [sq_abs]
-      rw [hsq, hnorm2, p.1.2]
+      rw [hsq, hnorm2, p.1.norm_eq]
       ring_nf⟩
 
 theorem cocoreModelPoint_core_eq {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
@@ -2610,7 +2610,7 @@ noncomputable def topHandleEmbedding {m : ℕ} (c ε : ℝ)
 theorem morseNorm_top_smul {m : ℕ} (ε : ℝ) (x : ClosedCell (m + 1)) :
     morseNorm (m + 1) ((Real.sqrt (2 * ε)) • (x : EuclideanSpace ℝ (Fin (m + 1)))) ≤
       Real.sqrt (2 * ε) := by
-  have hx : ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := x.2
+  have hx : ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := x.norm_le
   have hnorm : morseNorm (m + 1) ((Real.sqrt (2 * ε)) • (x : EuclideanSpace ℝ (Fin (m + 1)))) =
       ‖(Real.sqrt (2 * ε)) • (x : EuclideanSpace ℝ (Fin (m + 1)))‖ := by
     simp [morseNorm]
@@ -2669,7 +2669,7 @@ theorem topHandleEmbedding_mem_lower_iff {m : ℕ} (c ε : ℝ)
   rw [topHandleEmbedding_f_value c ε data (le_of_lt hε) hεr x]
   constructor
   · intro hle
-    have hx : ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := x.2
+    have hx : ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ ≤ 1 := x.norm_le
     have hsq : 1 ≤ ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ ^ 2 := by
       nlinarith only [hε, hle]
     have hsq' : ‖(x : EuclideanSpace ℝ (Fin (m + 1)))‖ ^ 2 ≤ 1 := by
@@ -2936,7 +2936,7 @@ theorem morse_smooth_handle_attachment_zero {m : ℕ} (c ε r : ℝ)
   · intro p
     rcases p with ⟨u, w⟩
     have hu : (u : EuclideanSpace ℝ (Fin 0)) = 0 := Subsingleton.elim _ _
-    have hn : ‖(u : EuclideanSpace ℝ (Fin 0))‖ = 1 := u.2
+    have hn : ‖(u : EuclideanSpace ℝ (Fin 0))‖ = 1 := u.norm_eq
     rw [hu] at hn
     norm_num at hn
   constructor
@@ -3027,7 +3027,7 @@ noncomputable def handleAttachingMap {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
       ⟨handleEmbedding hk c ε r data
         (attachingInclusion k (n - k) (attachingSphereInclusionAttachingRegion k (n - k) u)), by
         exact (handleEmbedding_mem_lower_iff hk c ε r data hε hεr
-          (attachingInclusion k (n - k) (attachingSphereInclusionAttachingRegion k (n - k) u))).2 u.2⟩)
+          (attachingInclusion k (n - k) (attachingSphereInclusionAttachingRegion k (n - k) u))).2 u.norm_eq⟩)
     (by
       have hcont : Continuous (fun u : CellBoundary k =>
           handleEmbedding hk c ε r data
@@ -3043,7 +3043,7 @@ noncomputable def handleAttachingMap {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
       exact Continuous.subtype_mk hcont (by
         intro u
         exact (handleEmbedding_mem_lower_iff hk c ε r data hε hεr
-          (attachingInclusion k (n - k) (attachingSphereInclusionAttachingRegion k (n - k) u))).2 u.2))
+          (attachingInclusion k (n - k) (attachingSphereInclusionAttachingRegion k (n - k) u))).2 u.norm_eq))
 
 theorem handleAttachingMap_spine {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
@@ -5834,7 +5834,7 @@ noncomputable def closedCellClamp (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) : C
   ⟨(max ‖x‖ 1)⁻¹ • x, by
     have hpos : 0 < max ‖x‖ 1 := lt_of_lt_of_le zero_lt_one (le_max_right ‖x‖ 1)
     have hle : ‖x‖ ≤ max ‖x‖ 1 := le_max_left ‖x‖ 1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (le_of_lt hpos))]
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (le_of_lt hpos))]
     rw [mul_comm, ← div_eq_mul_inv]
     exact (div_le_one hpos).mpr hle⟩
 
@@ -5842,7 +5842,7 @@ theorem continuous_closedCellClamp (n : ℕ) : Continuous (closedCellClamp n) :=
   refine Continuous.subtype_mk ?_ (fun x => by
     have hpos : 0 < max ‖x‖ 1 := lt_of_lt_of_le zero_lt_one (le_max_right ‖x‖ 1)
     have hle : ‖x‖ ≤ max ‖x‖ 1 := le_max_left ‖x‖ 1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (le_of_lt hpos))]
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (le_of_lt hpos))]
     rw [mul_comm, ← div_eq_mul_inv]
     exact (div_le_one hpos).mpr hle)
   have hf : Continuous (fun x : EuclideanSpace ℝ (Fin n) => (max ‖x‖ 1)⁻¹) := by
@@ -5900,14 +5900,14 @@ theorem modelHandleMapRawSymm_map {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     rw [mul_comm, ← div_eq_mul_inv]
     exact (div_le_one (by positivity : 0 < Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))).mpr hbnd₂
   have hb : closedCellClamp (n - k) (r⁻¹ • posPart hk y) =
-      (⟨r⁻¹ • posPart hk y, by exact hbnd₁⟩ : ClosedCell (n - k)) := by
+      (⟨r⁻¹ • posPart hk y, by rw [dist_zero_right]; exact hbnd₁⟩ : ClosedCell (n - k)) := by
     apply Subtype.ext
     dsimp [closedCellClamp]
     have hmax : max ‖(r⁻¹ • posPart hk y : EuclideanSpace ℝ (Fin (n - k)))‖ 1 = 1 := by
       rw [max_eq_right hbnd₁]
     rw [hmax, inv_one, one_smul]
   have ha : closedCellClamp k ((Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))⁻¹ • negPart hk y) =
-      (⟨(Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))⁻¹ • negPart hk y, by exact hbnd₂'⟩ : ClosedCell k) := by
+      (⟨(Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))⁻¹ • negPart hk y, by rw [dist_zero_right]; exact hbnd₂'⟩ : ClosedCell k) := by
     apply Subtype.ext
     dsimp [closedCellClamp]
     have hmax : max ‖((Real.sqrt (2 * ε + ‖posPart hk y‖ ^ 2))⁻¹ • negPart hk y :
@@ -6433,7 +6433,7 @@ theorem morseBeltCellMap_eq_lower {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ)
       rw [hd₀]
       exact hbound
     exact (modelHandleMap_f_eq_lower_iff hk c ε r hε d₀).1 hf
-  let u₀ : CellBoundary k := ⟨(d₀.1 : EuclideanSpace ℝ (Fin k)), hd₀n⟩
+  let u₀ : CellBoundary k := ⟨(d₀.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hd₀n⟩
   let a₀ : AttachingRegion k (m + 1 - k) := (u₀, d₀.2)
   have hd₀i : d₀ = attachingInclusion k (m + 1 - k) a₀ := by
     dsimp [a₀, u₀]
@@ -7272,7 +7272,7 @@ theorem morseHandleAdjunctionInv_eq_cell_coherence {m k : ℕ} (hk : k ≤ m + 1
       rw [hd]
       exact le_of_eq hmNF
     exact (modelHandleMap_mem_lower_iff hk c ε r hε d).1 hnf
-  let u₀ : CellBoundary k := ⟨(d.1 : EuclideanSpace ℝ (Fin k)), hd₁⟩
+  let u₀ : CellBoundary k := ⟨(d.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hd₁⟩
   let p : AttachingRegion k (m + 1 - k) := (u₀, d.2)
   have hdi : d = attachingInclusion k (m + 1 - k) p := by
     dsimp [p, u₀]
@@ -11035,11 +11035,11 @@ def cellAttachingMap {n k : ℕ} (hk : k ≤ n) (c : ℝ)
   ContinuousMap.mk (fun b => ⟨data.χ (cellMap (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k))), by
     change f (data.χ (cellMap (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k)))) ≤ c - data.ε
     have hn := data.normalForm_on (cellMap (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k))) (by
-      exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (b : EuclideanSpace ℝ (Fin k)) (le_of_eq b.2))
+      exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (b : EuclideanSpace ℝ (Fin k)) (le_of_eq b.norm_eq))
     rw [hn]
     have hf := morseNormalForm_cellMap hk c (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k))
     rw [hf]
-    have hnorm1 : ‖(b : EuclideanSpace ℝ (Fin k))‖ = 1 := b.2
+    have hnorm1 : ‖(b : EuclideanSpace ℝ (Fin k))‖ = 1 := b.norm_eq
     have hsq : (Real.sqrt (2 * data.ε)) ^ 2 = 2 * data.ε := by
       rw [Real.sq_sqrt (by exact mul_nonneg (by norm_num) (le_of_lt data.epsilon_pos))]
     rw [hsq, hnorm1]
@@ -11058,7 +11058,7 @@ def cellAttachingMap {n k : ℕ} (hk : k ≤ n) (c : ℝ)
         Set.univ data.χ.source := by
       intro b hb
       exact data.closedBall_subset_source (cellMap (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k))) (by
-        exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (b : EuclideanSpace ℝ (Fin k)) (le_of_eq b.2))
+        exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (b : EuclideanSpace ℝ (Fin k)) (le_of_eq b.norm_eq))
     have hχcont : ContinuousOn data.χ ((fun b : CellBoundary k =>
         (cellMap (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k)) : MorseModel n)) '' Set.univ) :=
       data.χ.continuousOn_toFun.mono (by
@@ -11077,11 +11077,11 @@ def cellAttachingMap {n k : ℕ} (hk : k ≤ n) (c : ℝ)
       intro b
       change f (data.χ (cellMap (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k)))) ≤ c - data.ε
       have hn := data.normalForm_on (cellMap (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k))) (by
-        exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (b : EuclideanSpace ℝ (Fin k)) (le_of_eq b.2))
+        exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (b : EuclideanSpace ℝ (Fin k)) (le_of_eq b.norm_eq))
       rw [hn]
       have hf := morseNormalForm_cellMap hk c (Real.sqrt (2 * data.ε)) (b : EuclideanSpace ℝ (Fin k))
       rw [hf]
-      have hnorm1 : ‖(b : EuclideanSpace ℝ (Fin k))‖ = 1 := b.2
+      have hnorm1 : ‖(b : EuclideanSpace ℝ (Fin k))‖ = 1 := b.norm_eq
       have hsq : (Real.sqrt (2 * data.ε)) ^ 2 = 2 * data.ε := by
         rw [Real.sq_sqrt (by exact mul_nonneg (by norm_num) (le_of_lt data.epsilon_pos))]
       rw [hsq, hnorm1]
@@ -11119,10 +11119,10 @@ noncomputable def cellAdjunctionSpaceHomeomorphLowerUnion {n : ℕ} {H : Type}
     · intro x y hxy
       have hx : cellMap (Real.sqrt (2 * data.ε)) (x : EuclideanSpace ℝ (Fin k)) ∈
           {y : MorseModel n | morseNorm n y ≤ data.R} := by
-        exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (x : EuclideanSpace ℝ (Fin k)) x.2
+        exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (x : EuclideanSpace ℝ (Fin k)) x.norm_le
       have hy : cellMap (Real.sqrt (2 * data.ε)) (y : EuclideanSpace ℝ (Fin k)) ∈
           {y : MorseModel n | morseNorm n y ≤ data.R} := by
-        exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (y : EuclideanSpace ℝ (Fin k)) y.2
+        exact norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (y : EuclideanSpace ℝ (Fin k)) y.norm_le
       have hχ : (cellMap (Real.sqrt (2 * data.ε)) (x : EuclideanSpace ℝ (Fin k)) : MorseModel n) =
           (cellMap (Real.sqrt (2 * data.ε)) (y : EuclideanSpace ℝ (Fin k)) : MorseModel n) := by
         exact data.χ.injOn (data.closedBall_subset_source _ hx) (data.closedBall_subset_source _ hy) (by
@@ -11135,7 +11135,7 @@ noncomputable def cellAdjunctionSpaceHomeomorphLowerUnion {n : ℕ} {H : Type}
           cellMap (Real.sqrt (2 * data.ε)) (x : EuclideanSpace ℝ (Fin k))) Set.univ data.χ.source := by
         intro x hx
         exact data.closedBall_subset_source (cellMap (Real.sqrt (2 * data.ε)) (x : EuclideanSpace ℝ (Fin k)))
-          (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (x : EuclideanSpace ℝ (Fin k)) x.2)
+          (norm_cellMap_le hk data.ε data.R data.sqrt_two_epsilon_le_radius (x : EuclideanSpace ℝ (Fin k)) x.norm_le)
       have hcont : ContinuousOn (fun x : ClosedCell k =>
           data.χ (cellMap (Real.sqrt (2 * data.ε)) (x : EuclideanSpace ℝ (Fin k)))) Set.univ :=
         data.χ.continuousOn_toFun.comp hc'cont.continuousOn hmap
@@ -12212,7 +12212,7 @@ theorem lowerUnionCellImage_subset_modifiedSublevel {n k : ℕ} (hk : k ≤ n) (
     rcases hy with ⟨u, hu⟩
     have hyb : morseNorm n y ≤ R := by
       rw [← hu]
-      exact norm_cellMap_le hk ε R hεR (u : EuclideanSpace ℝ (Fin k)) u.2
+      exact norm_cellMap_le hk ε R hεR (u : EuclideanSpace ℝ (Fin k)) u.norm_le
     have hysrc : y ∈ χ.source := hχsource y hyb
     have hgx : g x = modifiedNormalForm hk c ε δ y := by
       dsimp [g, morseModifiedFunction]
@@ -12450,10 +12450,10 @@ theorem handleRoundEmbedding_mem_rounded {m k : ℕ} (hk : k ≤ m + 1) (c ε r 
       rw [modelHandleRoundMap_negPart_norm_sq hk ε r δ θ (le_of_lt hε) p]
       have ha1 : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
         have hnon : 0 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := norm_nonneg _
-        simpa using sq_le_sq' (by linarith [hnon]) p.1.2
+        simpa using sq_le_sq' (by linarith [hnon]) p.1.norm_le
       have hb1 : ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2 ≤ 1 := by
         have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ := norm_nonneg _
-        simpa using sq_le_sq' (by linarith [hnon]) p.2.2
+        simpa using sq_le_sq' (by linarith [hnon]) p.2.norm_le
       have hb : r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2 ≤ r ^ 2 := by
         simpa using (mul_le_mul_of_nonneg_left hb1 (sq_nonneg r) :
           r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2 ≤ r ^ 2 * 1)
@@ -12516,10 +12516,10 @@ theorem handleRoundEmbedding_mem_coreBallImage {m k : ℕ} (hk : k ≤ m + 1) (c
       rw [modelHandleRoundMap_negPart_norm_sq hk ε r δ θ (le_of_lt hε) p]
       have ha1 : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
         have hnon : 0 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := norm_nonneg _
-        simpa using sq_le_sq' (by linarith [hnon]) p.1.2
+        simpa using sq_le_sq' (by linarith [hnon]) p.1.norm_le
       have hb1 : ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2 ≤ 1 := by
         have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ := norm_nonneg _
-        simpa using sq_le_sq' (by linarith [hnon]) p.2.2
+        simpa using sq_le_sq' (by linarith [hnon]) p.2.norm_le
       have hb : r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2 ≤ r ^ 2 := by
         simpa using (mul_le_mul_of_nonneg_left hb1 (sq_nonneg r) :
           r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2 ≤ r ^ 2 * 1)
@@ -12693,10 +12693,10 @@ theorem handleRoundAttachingEmbedding_mem_rounded {m k : ℕ} (hk : k ≤ m + 1)
         (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2))
         (p.1 : EuclideanSpace ℝ (Fin k))]
       rw [Real.sq_sqrt (by nlinarith only [hε, sq_nonneg (‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ : ℝ)])]
-      rw [p.1.2]
+      rw [p.1.norm_eq]
       have hb1 : ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ ^ 2 ≤ 1 := by
         have hnon : 0 ≤ ‖(p.2 : EuclideanSpace ℝ (Fin (m + 1 - k)))‖ := norm_nonneg _
-        simpa using sq_le_sq' (by linarith [hnon]) p.2.2
+        simpa using sq_le_sq' (by linarith [hnon]) p.2.norm_le
       nlinarith only [hb1, sq_nonneg r]
     have hlt : 2 * ε + r ^ 2 < (data.R / 2) ^ 2 := by
       have hsq : (Real.sqrt (2 * ε + 2 * r ^ 2)) ^ 2 < (data.R / 2) ^ 2 := by
@@ -13258,7 +13258,7 @@ theorem handleRoundEmbedding_mem_capRoundedLowerSublevel_iff {m k : ℕ} (hk : k
     exact (Set.disjoint_left.mp hdis) ⟨p, hpnot, rfl⟩ hmem
   · intro hp
     let a : AttachingRegion k (m + 1 - k) :=
-      ⟨⟨(p.1 : EuclideanSpace ℝ (Fin k)), hp⟩, p.2⟩
+      ⟨⟨(p.1 : EuclideanSpace ℝ (Fin k)), by rw [dist_zero_right]; exact hp⟩, p.2⟩
     have heq : handleRoundEmbedding hk c ε r δ θ data p =
         handleRoundAttachingEmbedding hk c ε r δ θ data a := by
       have hattach := handleRoundEmbedding_attaching_eq_lower hk c ε r δ θ data hε hδ hθ hδr hr a
@@ -15864,7 +15864,7 @@ theorem morseModifiedRetraction_eq_self_of_mem_lowerUnion {n k : ℕ} (hk : k �
     rcases hy with ⟨u, hu⟩
     have hyb : morseNorm n y ≤ R := by
       rw [← hu]
-      exact norm_cellMap_le hk ε R hεR (u : EuclideanSpace ℝ (Fin k)) u.2
+      exact norm_cellMap_le hk ε R hεR (u : EuclideanSpace ℝ (Fin k)) u.norm_le
     have hfix : modifiedCollarRetraction hk c ε y = y := by
       have h1 := modifiedCollarHomotopy_fix_cell hk c ε hε (t := 1) hyCell
       simpa [modifiedCollarHomotopy_one hk c ε y] using h1
@@ -15913,7 +15913,7 @@ theorem morseModifiedRetractionHomotopy_eq_self_of_mem_lowerUnion {n k : ℕ} (h
     rcases hy with ⟨u, hu⟩
     have hyb : morseNorm n y ≤ R := by
       rw [← hu]
-      exact norm_cellMap_le hk ε R hεR (u : EuclideanSpace ℝ (Fin k)) u.2
+      exact norm_cellMap_le hk ε R hεR (u : EuclideanSpace ℝ (Fin k)) u.norm_le
     have hfix : modifiedCollarHomotopy hk c ε t y = y :=
       modifiedCollarHomotopy_fix_cell hk c ε hε hyCell
     have hsymm : χ.symm x = y := by
