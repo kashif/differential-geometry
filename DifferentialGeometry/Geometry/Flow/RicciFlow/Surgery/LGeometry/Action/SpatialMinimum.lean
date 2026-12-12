@@ -99,12 +99,18 @@ private theorem exists_constant_tail_action_lt
       (hS.scalarCont.mono
       (prod_mono D.regular_subset (subset_refl univ))).continuousAt
       ((D.regular_isOpen.prod isOpen_univ).mem_nhds ⟨hreg, mem_univ _⟩)
-    exact hraw.comp (f := fun q : ℝ × ℝ => (T - q.2 ^ 2, gamma q.1)) ((by fun_prop : ContinuousAt
-      (fun q : ℝ × ℝ => T - q.2 ^ 2) (v, v)).prodMk
-        (hgamma.continuous.continuousAt.comp continuousAt_fst))
+    have h1 : ContinuousAt (fun q : ℝ × ℝ => T - q.2 ^ 2) (v, v) := by fun_prop
+    have h2 : ContinuousAt (fun q : ℝ × ℝ => gamma q.1) (v, v) :=
+      hgamma.continuous.continuousAt.comp (f := fun q : ℝ × ℝ => q.1) continuousAt_fst
+    have h3 : ContinuousAt (fun q : ℝ × ℝ => (T - q.2 ^ 2, gamma q.1)) (v, v) := h1.prodMk h2
+    exact ContinuousAt.comp (g := fun q : ℝ × M => S.scalar q.1 q.2)
+      (f := fun q : ℝ × ℝ => (T - q.2 ^ 2, gamma q.1)) (x := (v, v)) hraw h3
   have hF : ContinuousAt F (v, v) := by
-    exact (hlag.comp continuousAt_snd).sub
-      ((by fun_prop : ContinuousAt (fun q : ℝ × ℝ => 2 * q.2 ^ 2) (v, v)).mul hscalar)
+    have h1 : ContinuousAt (fun q : ℝ × ℝ => lRegularizedLagrangian S T gamma q.2) (v, v) :=
+      ContinuousAt.comp (g := fun r => lRegularizedLagrangian S T gamma r)
+        (f := fun q : ℝ × ℝ => q.2) (x := (v, v)) hlag continuousAt_snd
+    have h2 : ContinuousAt (fun q : ℝ × ℝ => 2 * q.2 ^ 2) (v, v) := by fun_prop
+    exact h1.sub (h2.mul hscalar)
   have hFpos : 0 < F (v, v) := by
     have hp := (S.base.metric (T - v ^ 2)).pos (gamma v) _ hvel
     dsimp only [F, lRegularizedLagrangian]
