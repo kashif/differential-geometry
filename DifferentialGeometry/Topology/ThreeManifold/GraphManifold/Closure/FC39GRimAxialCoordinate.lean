@@ -46,7 +46,7 @@ theorem isImmersion_cellOne_val_GRIM :
   (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 0).isImmersion
 
 theorem abs_apply_le_one_GRIM (z : ClosedCell 1) : |(z : EuclideanSpace ℝ (Fin 1)) 0| ≤ 1 :=
-  (PiLp.norm_apply_le (z : EuclideanSpace ℝ (Fin 1)) 0).trans z.2
+  (PiLp.norm_apply_le (z : EuclideanSpace ℝ (Fin 1)) 0).trans z.norm_le
 
 theorem single_apply_zero_GRIM (a : ℝ) : (EuclideanSpace.single (0 : Fin 1) a) 0 = a := by
   simp
@@ -67,7 +67,7 @@ def iccToCellOne_GRIM (t : Icc (0 : ℝ) 1) : ClosedCell 1 :=
   ⟨EuclideanSpace.single 0 (2 * (t : ℝ) - 1), by
     have : ‖EuclideanSpace.single (0 : Fin 1) (2 * (t : ℝ) - 1)‖ = |2 * (t : ℝ) - 1| := by
       simp
-    rw [this, abs_le]
+    rw [dist_zero_right, this, abs_le]
     constructor <;> linarith [t.2.1, t.2.2]⟩
 
 theorem contMDiff_cellOneToIcc_GRIM : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ cellOneToIcc_GRIM := by
@@ -168,7 +168,7 @@ theorem exists_axialCoordinate_GRIM {N : Type*} [TopologicalSpace N]
   have hzball : ∀ t, (iccToCellOne_GRIM t : EuclideanSpace ℝ (Fin 1)) ∈
       Metric.ball (0 : EuclideanSpace ℝ (Fin 1)) (δ + 1) := fun t => by
     rw [mem_ball_zero_iff]
-    exact lt_of_le_of_lt (iccToCellOne_GRIM t).2 (by linarith)
+    exact lt_of_le_of_lt (iccToCellOne_GRIM t).norm_le (by linarith)
   have haffz : ∀ t, cellAffine_GRIM (iccToCellOne_GRIM t : EuclideanSpace ℝ (Fin 1)) = t := by
     intro t
     change ((EuclideanSpace.single (0 : Fin 1) (2 * (t : ℝ) - 1)) 0 + 1) / 2 = t
