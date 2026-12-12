@@ -65,7 +65,7 @@ theorem nullTraceCount_lt_of_erase {L L' T G : Set E3}
   unfold nullTraceCount
   rw [heq]
   apply Set.ncard_lt_ncard (ssubset_of_subset_not_subset ?_ ?_)
-    (hfin.subset fun _ h => h.1)
+    (hfin.subset (Set.sep_subset _ _))
   · intro H hH
     exact ⟨hH.1.1, hH.2⟩
   · intro hsub
