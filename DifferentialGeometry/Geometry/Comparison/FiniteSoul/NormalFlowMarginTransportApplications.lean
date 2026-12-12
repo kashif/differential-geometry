@@ -48,6 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {r : ℕ∞}
 
+set_option synthInstance.maxHeartbeats 80000 in
 /-- **LFR46.2 in the carrier (LFR49 item (b)).** Let `e` be LFR46's `C^(r−2)` diffeomorphism
 (`3 ≤ r`), `G = TransportedCarrier.metric e g` the unchanged metric read in the carrier (order
 `r' + 1`, `2 ≤ r'`), Riemannian on the carrier (`hGnorm`), and `W` a field on the carrier reading
