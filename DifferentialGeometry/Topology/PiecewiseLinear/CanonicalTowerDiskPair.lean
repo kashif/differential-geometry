@@ -50,7 +50,8 @@ theorem IsCanonicalTower.exists_innermost_disk_pair_with_trace
   have hGodd : G ⊆ T'' (2 * j + 1) := fun x hx => (traceCircles_subset hGtrace hx).1.1
   have hGΔ : G ⊆ Δ := by
     rw [← hrG]
-    exact (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    exact (image_mono fun x (hx : x ∈ stdSimplexBoundary 2) => (Set.mem_setOf.mp hx).1).trans
+      hr.image_eq.subset
   have hseam : ∀ k : ℤ, (k = i - 1 ∨ k = i) → ∀ x ∈ T'' (2 * i),
       x ∈ T'' (2 * k + 1) → ∃ H ∈ evenTorusSeams T'' i, x ∈ H := by
     intro k hk x hxE hxO
