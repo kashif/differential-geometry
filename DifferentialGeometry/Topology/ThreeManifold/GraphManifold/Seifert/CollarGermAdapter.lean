@@ -223,8 +223,9 @@ variable {δ : ℝ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {G : 
 def signedShrink (hδ : 0 < δ) : (Torus × ℝ) ≃ₘ⟮signedCollarModel, signedCollarModel⟯ (Torus × ℝ) :=
   (Diffeomorph.refl torusModel Torus ∞).prodCongr (realScale hδ)
 
-theorem signedCollarSource_isOpen : IsOpen signedCollarSource :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+theorem signedCollarSource_isOpen : IsOpen signedCollarSource := by
+  simp only [signedCollarSource, Set.setOf_and]
+  exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
 
 def shrinkSignedCollar (hδ : 0 < δ) (c : PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞) :
     PartialDiffeomorph signedCollarModel J (Torus × ℝ) N ∞ :=
