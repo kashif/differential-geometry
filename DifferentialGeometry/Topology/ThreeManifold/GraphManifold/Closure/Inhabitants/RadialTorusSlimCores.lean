@@ -41,8 +41,10 @@ def slimLowerDefiner (p : carrier.Carrier) : ℝ := -(1 / 2 : ℝ) - height p
 
 def slimLowerNear : TopologicalSpace.Opens carrier.Carrier :=
   ⟨{p | -(5 / 8 : ℝ) < height p ∧ height p < -(3 / 8 : ℝ)},
-    (isOpen_lt continuous_const height_smooth.continuous).inter
-      (isOpen_lt height_smooth.continuous continuous_const)⟩
+    by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const height_smooth.continuous).inter
+        (isOpen_lt height_smooth.continuous continuous_const)⟩
 
 theorem slimLowerNear_interior :
     (slimLowerNear : Set carrier.Carrier) ⊆ carrier.interior := by
