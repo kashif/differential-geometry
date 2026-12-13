@@ -66,19 +66,22 @@ theorem continuous_wallTwo : Continuous fun w : ℂ => wallTwo w.re w.im := by
   unfold wallTwo
   fun_prop
 
+private theorem normSq_sub_half_eq (w : ℂ) :
+    Complex.normSq (w - 1 / 2) = (w.re - 1 / 2) ^ 2 + w.im ^ 2 := by
+  have hr : (w - 1 / 2).re = w.re - 1 / 2 := by simp
+  have hi : (w - 1 / 2).im = w.im := by simp
+  rw [Complex.normSq_apply, hr, hi]; ring
+
 theorem foldLens_foldMirror (z : ℂ) : foldLens (foldMirror z) ↔ foldLens z := by
   have h1 : Complex.normSq (foldMirror z) = Complex.normSq (z - 1 / 2) := by
-    rw [Complex.normSq_apply, Complex.normSq_apply, foldMirror_re, foldMirror_im]
-    simp only [Complex.sub_re, Complex.sub_im]
-    norm_num
+    rw [normSq_sub_half_eq, Complex.normSq_apply, foldMirror_re, foldMirror_im]
     ring
   have h2 : Complex.normSq (foldMirror z - 1 / 2) = Complex.normSq z := by
-    rw [Complex.normSq_apply, Complex.normSq_apply]
-    simp only [Complex.sub_re, Complex.sub_im, foldMirror_re, foldMirror_im]
-    norm_num
+    rw [normSq_sub_half_eq, Complex.normSq_apply, foldMirror_re, foldMirror_im]
+    ring
   unfold foldLens
   rw [foldMirror_re, foldMirror_im, wallTwo_mirror, h1, h2]
-  tauto
+  exact ⟨fun ⟨a, b, c⟩ => ⟨a, c, b⟩, fun ⟨a, b, c⟩ => ⟨a, c, b⟩⟩
 
 theorem heightOne_foldMirror (z : ℂ) :
     heightOne (foldMirror z).re (foldMirror z).im = heightOne (1 / 2 - z.re) z.im := by
