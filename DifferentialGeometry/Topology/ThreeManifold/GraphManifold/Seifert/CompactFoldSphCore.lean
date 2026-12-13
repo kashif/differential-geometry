@@ -853,7 +853,8 @@ theorem wallSide_one_chart_sph {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
       σ.sphChartSideOne (σ.rotTwo z) * Complex.normSq (1 + conj σ.vertexOne * z) := by
   have e := wallSide_one_eq_rotOne_sph hs z
   have e2 := im_rot_sphMoeb_real_sph σ.θ₁ σ.sphTOneTwo ht
-  rw [e, rotOne_eq_rotTwo_sph hs hv1 (by rwa [conj_vertexTwo_sph]), sphChartSideOne, ← e2]
+  have hv2' : 1 + conj σ.vertexTwo * z ≠ 0 := by rw [conj_vertexTwo_sph]; exact hv2
+  rw [e, rotOne_eq_rotTwo_sph hs hv1 hv2', sphChartSideOne, ← e2]
   ring
 
 theorem wallSide_zero_chart_sph (z : ℂ) :
@@ -932,11 +933,12 @@ theorem wallSide_pos_sphChartTwo {ζ : ℂ} (h2 : 0 < ζ.im) (h0 : 0 < σ.sphCha
   have hre := re_nonneg_of_chartRegion_sph hreg
   have hd := sphChartTwo_dom_of_re hs hre h2.le
   set z := σ.sphChartTwo ζ with hzdef
-  have hv2 := one_add_vertexTwo_sphChartTwo hd
+  have hv2 : 1 + σ.vertexTwo * z ≠ 0 := one_add_vertexTwo_sphChartTwo hd
   have hr : σ.rotTwo z = ζ := rotTwo_sphChartTwo hs hd
   have ht : 1 + (σ.sphTOneTwo : ℂ) * σ.rotTwo z ≠ 0 := by
     rw [hr]; exact one_add_tOneTwo_ne_of_re_sph hs hre
-  have hv1 := one_add_conj_vertexOne_ne_of_chart_sph hs hv2 ht
+  have hv1 : 1 + conj σ.vertexOne * z ≠ 0 := one_add_conj_vertexOne_ne_of_chart_sph hs hv2 ht
+  clear_value z
   intro i
   fin_cases i
   · have e := wallSide_zero_chart_sph hs z
