@@ -425,12 +425,12 @@ private theorem capBallBoundaryTarget (x : ClosedCell 3) (hx : x ∉ sphereCapBa
     exact le_antisymm hb (le_of_not_gt hx)
   let z : ClosureSphere.{u} := ULift.up ⟨x.val, by
     simpa [Metric.mem_sphere, dist_zero_right] using hn⟩
-  have hs : (z, halfZero) ∈ sphereCapBallCollar.source := by
+  have hs : (z, halfZero) ∈ sphereCapBallCollar.{u}.source := by
     rw [sphereCapBallCollar_source]
     change (0 : ℝ) < 1
     exact zero_lt_one
-  have ht := sphereCapBallCollar.map_source hs
-  change sphereCapBallCollar.{u} (z, halfZero) ∈ sphereCapBallCollar.target at ht
+  have ht := sphereCapBallCollar.{u}.map_source hs
+  change sphereCapBallCollar.{u} (z, halfZero) ∈ sphereCapBallCollar.{u}.target at ht
   rwa [sphereCapBallCollar_zero z] at ht
 
 private theorem capBallOpenImmersion (i : Fin B.sphereCount) (x : ClosedCell 3)
