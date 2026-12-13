@@ -182,16 +182,23 @@ theorem final_factor_zero_V2_BAUGD (p : W.Carrier) :
 theorem final_factor_one_V2_BAUGD (p : W.Carrier) :
     (actualSlotsV2_BAUGD S).stageProj 1 (C.E p) =
       (actualSlotsV2_BAUGD S).stageProj 1 (C.Ψ 2 ((actualSlotsV2_BAUGD S).stageProj 1 (C.g₂ p))) := by
-  rw [C.stageProj_one_Ψ_two_V2_BAUGD]
-  rfl
+  rw [C.stageProj_one_Ψ_two_V2_BAUGD, BoundaryGaf02Chain.E, Function.comp_apply]
+
+private theorem laterV2_zero_apply_BAUGD
+    (y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :
+    C.laterV2_BAUGD 0 y = C.Ψ 2 (C.Ψ 1 y) := rfl
 
 /-- **The final factorization** `f_j = Θ_j ∘ f_j⁰` at EVERY point (D69-2). -/
 theorem final_factor_V2_BAUGD (st : Fin 3) (p : W.Carrier) :
     C.stageMap st p = C.laterV2_BAUGD st (C.nativeStageMap_BIFc st p) := by
-  fin_cases st
-  · exact C.final_factor_zero_V2_BAUGD p
-  · exact C.final_factor_one_V2_BAUGD p
-  · rfl
+  match st with
+  | 0 =>
+    have h2 : C.nativeStageMap_BIFc 0 p = (actualSlotsV2_BAUGD S).stageProj 0 (C.g₁ p) := rfl
+    have h3 : C.stageMap 0 p = (actualSlotsV2_BAUGD S).stageProj 0 (C.E p) := rfl
+    rw [C.laterV2_zero_apply_BAUGD, h2, h3]
+    exact C.final_factor_zero_V2_BAUGD p
+  | 1 => exact C.final_factor_one_V2_BAUGD p
+  | 2 => exact (congrFun C.nativeStageMap_two_BIFc p).symm
 
 /-- **`Θ_j` keeps the blocks of the stage's own marker charts** (chart transport; closed
 `theta_retains_circle_BAS`, `theta_retains_edge_BAS`). -/
@@ -200,7 +207,9 @@ theorem later_retains_V2_BAUGD (st : Fin 3) (m : S.MarkerIdx_BAUGC) (hm : S.mark
     C.laterV2_BAUGD st x (Sum.inl (S.markerTag_BAUGC m)) = x (Sum.inl (S.markerTag_BAUGC m)) := by
   subst hm
   rcases m with j | j | j
-  · have h1 := adjust_keeps_block_V2_BAUGD S 1 (C.slot 1).map x (.inl j)
+  · change C.laterV2_BAUGD 0 x _ = _
+    rw [C.laterV2_zero_apply_BAUGD]
+    have h1 := adjust_keeps_block_V2_BAUGD S 1 (C.slot 1).map x (.inl j)
       (S.circleTag_notMem_stageTagsV2_BAUGD (by decide) j)
     have h2 := adjust_keeps_block_V2_BAUGD S 2 (C.slot 2).map (C.Ψ 1 x) (.inl j)
       (S.circleTag_notMem_stageTagsV2_BAUGD (by decide) j)
