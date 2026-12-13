@@ -105,7 +105,7 @@ theorem image_boundary_eq_range_of_ball {W : CompactCarrier.{u}} (P : PieceEmbed
     (e : P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) :
     P.map '' (𝓡∂ 3).boundary P.Piece =
       range fun z : SphereTwo =>
-        P.map (e.symm ⟨z.1, le_of_eq (mem_sphere_zero_iff_norm.mp z.2)⟩) := by
+        P.map (e.symm ⟨z.1, le_of_eq z.2⟩) := by
   have hS : ∀ x : ClosedCell 3, (𝓡∂ 3).IsBoundaryPoint x ↔ ‖x.1‖ = 1 := fun x =>
     Set.ext_iff.mp (DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2) x
   have hbd : ∀ q : P.Piece, q ∈ (𝓡∂ 3).boundary P.Piece ↔ ‖(e q).1‖ = 1 := fun q =>
@@ -130,7 +130,7 @@ theorem IsBall.nonempty_boundaryImage_homeomorph_sphereTwo {v : Vertex W} (hv : 
     Nonempty (v.boundaryImage ≃ₜ SphereTwo) := by
   obtain ⟨P, e, rfl⟩ := hv
   let g : SphereTwo → W.Carrier := fun z =>
-    P.map (e.symm ⟨z.1, le_of_eq (mem_sphere_zero_iff_norm.mp z.2)⟩)
+    P.map (e.symm ⟨z.1, le_of_eq z.2⟩)
   have hg : Continuous g :=
     P.continuous_map.comp (e.symm.continuous.comp (continuous_subtype_val.subtype_mk _))
   have hinj : Injective g := by
