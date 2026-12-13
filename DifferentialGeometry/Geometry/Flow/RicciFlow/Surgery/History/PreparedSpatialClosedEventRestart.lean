@@ -500,7 +500,9 @@ private theorem closed_event_weighted_restart_of_query_support
     Real.exp (Cweight * w ^ (2 : ℕ) / r ^ (2 : ℕ) + 32 * w / r)
   have hupper : ContinuousAt upper k := by
     dsimp only [upper]
-    fun_prop
+    exact ((continuous_const.mul continuous_id).mul (Real.continuous_exp.comp
+      (((continuous_const.mul (continuous_id.pow 2)).div_const _).add
+        ((continuous_const.mul continuous_id).div_const _)))).continuousAt
   have hbudget : upper k ≤ 2 * r * k * Dweight := by
     apply mul_le_mul_of_nonneg_left _ (by positivity : 0 ≤ 2 * r * k)
     exact (Real.exp_le_exp.mpr hchi).trans (by dsimp only [Dweight]; linarith)
