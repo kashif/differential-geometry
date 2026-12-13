@@ -56,7 +56,7 @@ theorem exists_innermost_disk_of_lateral_returning_arcs
     have hzside := (hFD hz).resolve_left hzC
     refine ⟨hzside.1, lt_of_le_of_ne hzside.2.1 ?_, hzside.2.2⟩
     intro heq
-    exact hzC ⟨(image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset hzside.1, heq.symm⟩
+    exact hzC ⟨(image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset hzside.1, heq.symm⟩
   · exact fun Z hZ hZS hZT hZC => havoid Z hZ
       (hZS.trans subset_union_right) hZT hZC
 
