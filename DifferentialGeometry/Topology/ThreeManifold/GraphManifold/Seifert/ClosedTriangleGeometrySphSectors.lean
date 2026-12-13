@@ -89,7 +89,7 @@ theorem norm_f_of_mem_discThree {z : ℂ} (hz : z ∈ discThreeR (radThree K)) (
     Complex.norm_conj, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.mpr h0), one_pow,
     mul_one]
   have hn : ‖z‖ ^ K.σ.p₃ ≤ 1 :=
-    pow_le_one₀ (norm_nonneg _) ((le_of_lt hz).trans (by linarith [radThree_le_half K]))
+    pow_le_one₀ (norm_nonneg _) ((le_of_lt hz).trans ((radThree_le_half K).trans (by norm_num)))
   rw [Real.norm_of_nonneg (by linarith)]
   linarith
 
