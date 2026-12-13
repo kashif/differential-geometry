@@ -47,7 +47,7 @@ private def plugRightMatched :
 
 private theorem plugRightMatched_source : plugRightMatched.{u}.source = halfCollarSource := by
   ext p
-  change (p ∈ univ ∧ (plugMatching p.1, p.2) ∈ ConeFilling.rightCollar.source) ↔ _
+  change (p ∈ univ ∧ (plugMatching p.1, p.2) ∈ ConeFilling.rightCollar.{u}.source) ↔ _
   rw [ConeFilling.rightCollar_source]
   simp only [mem_univ, true_and]
   rfl
@@ -183,18 +183,32 @@ private def plugPairing (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
   right_zero j t := rfl
   reversing j := hO
 
+private theorem plugGluing_left : plugGluing.{u}.left = plugCone.gluing.left := rfl
+
+private theorem plugGluing_right : plugGluing.{u}.right = plugCone.gluing.right := rfl
+
+private theorem plugGluing_block (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
+    (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
+      plugRightMatched) (j : Fin 1) :
+    (plugPairing O hO).gluing.block j = plugCone.gluing.block j := by
+  change plugGluing.{u}.left j ∪ plugGluing.{u}.right j = _
+  rw [plugGluing_left, plugGluing_right]
+  rfl
+
 private theorem plugBoundary (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
       plugRightMatched) :
     (plugCutCarrier O).model.boundary (plugCutCarrier O).Carrier =
       (⋃ j, (plugPairing O hO).gluing.block j) ∪ plugCone.cutExternal.image :=
-  plugCone.cut_boundary
+  plugCone.cut_boundary.trans (congrArg (· ∪ plugCone.cutExternal.image)
+    (Set.iUnion_congr fun j => (plugGluing_block O hO j).symm))
 
 private theorem plugBoundary_disjoint (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
       plugRightMatched) :
     Disjoint (⋃ j, (plugPairing O hO).gluing.block j) plugCone.cutExternal.image :=
-  plugCone.filledPresentation.external_disjoint
+  (congrArg (Disjoint · plugCone.cutExternal.image)
+    (Set.iUnion_congr (plugGluing_block O hO))).mpr plugCone.filledPresentation.external_disjoint
 
 private theorem plugLeft_owned (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
