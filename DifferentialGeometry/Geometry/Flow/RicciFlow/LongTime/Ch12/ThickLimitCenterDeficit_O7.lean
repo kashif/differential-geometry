@@ -185,7 +185,7 @@ theorem event_step_deficit_O7 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d :
     apply ContinuousAt.add
     · exact continuousAt_const.mul ((continuousAt_id.add continuousAt_const).rpow_const
         (Or.inl hspos.ne'))
-    · fun_prop
+    · exact (continuous_const.mul (continuous_id.add continuous_const)).continuousAt
   have hvolB : ∀ t ∈ Ioo a' s, flowVolume_S10 S t ≤ B t := by
     intro t ht
     have htpos : 0 < t + c := by linarith [ht.1]
