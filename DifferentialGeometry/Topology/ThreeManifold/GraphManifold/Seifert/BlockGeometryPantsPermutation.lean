@@ -195,8 +195,9 @@ theorem pantsDiskMotion_one_norm (z : ℂ) :
 
 def pantsPermutationAnnulus : Set ℂ := {z | ‖z‖ < 3 ∧ 1 / 2 < ‖z - 3 / 2‖}
 
-theorem isOpen_pantsPermutationAnnulus : IsOpen pantsPermutationAnnulus :=
-  (isOpen_lt continuous_norm continuous_const).inter
+theorem isOpen_pantsPermutationAnnulus : IsOpen pantsPermutationAnnulus := by
+  rw [pantsPermutationAnnulus, Set.ofPred_and]
+  exact (isOpen_lt continuous_norm continuous_const).inter
     (isOpen_lt continuous_const (continuous_norm.comp (continuous_id.sub continuous_const)))
 
 theorem pantsDiskMotion_bounds (t : ℝ) :
