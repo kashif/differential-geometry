@@ -28,10 +28,12 @@ theorem torus_injective_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : Hyperbo
   rw [injective_iff_map_eq_one]
   intro α hα
   obtain ⟨x0, rfl⟩ := hsurj y
-  obtain ⟨ℓ, rfl⟩ : ∃ ℓ : Path (cov x0) (cov x0), α = Path.Homotopic.Quotient.mk ℓ := by
-    induction α using Quotient.inductionOn with
+  obtain ⟨ℓ, rfl⟩ : ∃ ℓ : Path (cov x0) (cov x0), α = ⟨Path.Homotopic.Quotient.mk ℓ⟩ := by
+    obtain ⟨a⟩ := α
+    induction a using Quotient.inductionOn with
     | _ ℓ => exact ⟨ℓ, rfl⟩
-  have hnull : (ℓ.map ψ0.continuous).Homotopic (Path.refl _) := Quotient.exact hα
+  have hnull : (ℓ.map ψ0.continuous).Homotopic (Path.refl _) :=
+    Quotient.exact (congrArg CategoryTheory.End.asHom hα)
   let L : C(unitInterval, E2) := hcover.liftPath ℓ.toContinuousMap x0 ℓ.source
   have hL0 : L 0 = x0 := hcover.liftPath_zero _ _ _
   have hLp : ∀ s, cov (L s) = ℓ s := fun s => congrFun (hcover.liftPath_lifts ℓ.toContinuousMap x0 ℓ.source) s
@@ -44,7 +46,7 @@ theorem torus_injective_CPF3 {Hm : FiniteVolumeHyperbolicModel.{u}} (C : Hyperbo
     have h2 := h1.map ⟨cov, hcovS.continuous⟩
     have h3 : Lc.map hcovS.continuous = ℓ := Path.ext (funext fun s => hLp s)
     rw [h3] at h2
-    exact Quotient.sound h2
+    exact CategoryTheory.End.ext (Quotient.sound h2)
   · exfalso
     refine loop_false_CPF3 C ψ hψ hψinj hiso hcovS hcovm x0 (L 1) Lp hxx heq ?_
     intro Γ hΓ
