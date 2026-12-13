@@ -108,8 +108,8 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
   by_cases hV : S.G.symm (torusPD q) ∈ S.V
   · have hU : IsOpen ({q : ℂ × Circle | ‖q.1‖ < 3} ∩
         (fun q : ℂ × Circle => S.G.symm (torusPD q)) ⁻¹' S.V) :=
-      (S.continuousOn_symm_torusPD.mono fun q (hq : ‖q.1‖ < 3) =>
-        show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage hO3 S.V_open
+      (S.continuousOn_symm_torusPD.mono fun q (hq : q ∈ {q : ℂ × Circle | ‖q.1‖ < 3}) => by
+        rw [Set.mem_ofPred_eq] at hq ⊢; linarith).isOpen_inter_preimage hO3 S.V_open
     refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
       (by linarith) ?_)
     · exact eventuallyEq_of_mem (hU.mem_nhds ⟨h3, hV⟩) fun q' hq' =>
