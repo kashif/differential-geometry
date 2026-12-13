@@ -186,8 +186,9 @@ theorem isLocalDiffeomorphOn_flowSweep {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin
     (φ (d * a)).isLocalDiffeomorph _
   have h := (h1.comp _ _ h2).comp _ _ h3
   refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h
-  have hopen : IsOpen {z : Torus × ℝ | 0 < a - z.2 ∧ a - z.2 < 1} :=
-    (isOpen_lt continuous_const (continuous_const.sub continuous_snd)).inter
+  have hopen : IsOpen {z : Torus × ℝ | 0 < a - z.2 ∧ a - z.2 < 1} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const (continuous_const.sub continuous_snd)).inter
       (isOpen_lt (continuous_const.sub continuous_snd) continuous_const)
   filter_upwards [hopen.mem_nhds ⟨hr0, hr1⟩] with z hz
   change φ (d * z.2) (sideTorus Q l Φ z.1) =
@@ -211,8 +212,10 @@ theorem isLocalDiffeomorphOn_collarFlow {k : ℕ} (Q : PlanarBase.{u} k) (l : Fi
   rintro ⟨y, hy0, hy1⟩
   refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     (isLocalDiffeomorphAt_collarDepthMap Q l hΦ hb y.1 hy0 hy1)
-  have hopen : IsOpen {z : Torus × ℝ | 0 < z.2 ∧ z.2 < 1} :=
-    (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+  have hopen : IsOpen {z : Torus × ℝ | 0 < z.2 ∧ z.2 < 1} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter
+      (isOpen_lt continuous_snd continuous_const)
   filter_upwards [hopen.mem_nhds ⟨hy0, hy1⟩] with z hz
   rw [collarDepthMap_eq Q l Φ z hz.1.le, hs z.1.1 z.1.2 z.2 hz.1.le hz.2]
   rfl
@@ -262,8 +265,10 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩
   obtain ⟨S, hSs, hSt, hSf⟩ :=
     hsweep.exists_partialDiffeomorph_of_injOn isOpen_signedCollarSource' hne hinj
-  have hV : IsOpen {y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1} :=
-    (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+  have hV : IsOpen {y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter
+      (isOpen_lt continuous_snd continuous_const)
   have hVne : ({y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1}).Nonempty :=
     ⟨((1 : Torus), 1 / 2), by norm_num, by norm_num⟩
   obtain ⟨PR, hPRs, hPRt, hPRf⟩ :=
