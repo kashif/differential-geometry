@@ -161,7 +161,10 @@ theorem exists_uniform_capWindowPoint_spatialCanonicalWitness_at_birth
     refine (hgradBirth w).trans ?_
     have hRpos : 0 ≤ Gk.flow.scalar (H.time k) (Ξ z).val.val := (hqcan.trans hRy).le
     gcongr
-    all_goals first | exact le_max_right _ _ | exact le_rfl
+    all_goals first
+      | exact mul_nonneg ((zero_le_one.trans hCw).trans (le_max_left _ _)) hRpos
+      | exact le_max_right _ _
+      | exact le_refl _
   have hgS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
     (Gk.flow.base.metric (H.time k)) (fun w => (Ξ w).val.val) hΦ hq z hgradY
   have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace I3 v),
