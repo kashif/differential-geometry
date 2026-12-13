@@ -232,8 +232,8 @@ theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.re
   have h3 : ContinuousAt (HypFold.mob (-σ.vertexTwo))
       (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)) :=
     (HypFold.contDiffAt_mob (HypFold.one_sub_conj_mul_ne_zero (by rwa [norm_neg]) hw)).continuousAt
-  exact ContinuousAt.comp (f := fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) *
-    conj (HypFold.mob σ.vertexTwo w)) h3 h2
+  exact ContinuousAt.comp (g := HypFold.mob (-σ.vertexTwo))
+    (f := fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo w)) h3 h2
 
 def wallSum (σ : CompactShape) (z : ℂ) : ℝ :=
   arg (1 - conj σ.vertexOne * z) - arg (1 - σ.vertexTwo * z) +
