@@ -44,7 +44,7 @@ structure CyclicDiskAssembly (W : CompactCarrier.{u}) where
   diskCollar_source : ∀ i b, (diskCollar i b).source =
     Metric.ball 0 1 ×ˢ {h | h.val 0 < 1}
   diskCollar_zero : ∀ i b z (hz : ‖z‖ < 1), diskCollar i b (z, halfZero) =
-    face i b ⟨z, hz.le⟩
+    face i b ⟨z, by rw [dist_zero_right]; exact hz.le⟩
   map : ∀ i, C((ball i).Carrier, W.Carrier)
   map_smooth : ∀ i, ContMDiff (ball i).model W.model ∞ (map i)
   map_mfderiv_bijective : ∀ i x, Bijective (mfderiv (ball i).model W.model (map i) x)
@@ -62,7 +62,7 @@ structure CyclicDiskAssembly (W : CompactCarrier.{u}) where
     diskSeam i (z, s) = map i (diskCollar i true (z, halfPoint (-s) (neg_nonneg.2 hs)))
   diskSeam_positive : ∀ i z (hz : ‖z‖ < 1) s (hs : 0 ≤ s), s < 1 →
     diskSeam i (z, s) = map (next i) (diskCollar (next i) false
-      ((matching i ⟨z, hz.le⟩).val, halfPoint s hs))
+      ((matching i ⟨z, by rw [dist_zero_right]; exact hz.le⟩).val, halfPoint s hs))
   covers : ⋃ i, range (map i) = univ
   overlap : ∀ i j x y, map i x = map j y →
     (⟨i, x⟩ : Σ i, (ball i).Carrier) = ⟨j, y⟩ ∨
