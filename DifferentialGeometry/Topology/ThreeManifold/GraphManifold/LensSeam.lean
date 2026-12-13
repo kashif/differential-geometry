@@ -146,8 +146,9 @@ theorem seamMap_seamInv {w : W} (hw : w ∈ T.seamTarget) : T.seamMap (T.seamInv
   rw [mul_assoc, ← zpow_add, neg_add_cancel, zpow_zero, mul_one]
   rfl
 
-theorem isOpen_seamTarget : IsOpen T.seamTarget :=
-  (isOpen_lt continuous_const T.contMDiff_height.continuous).inter
+theorem isOpen_seamTarget : IsOpen T.seamTarget := by
+  rw [seamTarget, Set.setOf_and]
+  exact (isOpen_lt continuous_const T.contMDiff_height.continuous).inter
     (isOpen_lt T.contMDiff_height.continuous continuous_const)
 
 def seam : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) W ∞ where
@@ -251,7 +252,7 @@ def collar :
     have hval := T.contMDiff_piece_val
     have htorus : ContMDiffOn (𝓡∂ 3) torusModel ∞ (fun w : T.pieceSet => (T.seamInv w.val).1)
         {w | -1 < T.height w.val} := by
-      have h := T.seam.symm.contMDiffOn.comp hval.contMDiffOn (fun w (hw : -1 < T.height w.val) =>
+      have h := T.seam.symm.contMDiffOn.comp hval.contMDiffOn (fun w (hw : w ∈ {w : T.pieceSet | -1 < T.height w.val}) =>
         (⟨hw, by linarith [show T.height w.val ≤ 0 from w.2]⟩ : w.val ∈ T.seamTarget))
       exact contMDiff_fst.comp_contMDiffOn h
     have hheight : ContMDiff (𝓡∂ 3) (𝓡∂ 1) ∞
