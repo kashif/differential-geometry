@@ -146,14 +146,14 @@ theorem circRim_label (b e : Bool) :
     subst hv
     rw [circRim_center]
     cases b
-    · refine ⟨⟨planeOfCircle θ, (planeOfCircle_norm_CIRCA θ).le⟩,
+    · refine ⟨⟨planeOfCircle θ, by rw [dist_zero_right]; exact (planeOfCircle_norm_CIRCA θ).le⟩,
         diskRim_iff_FC39P0b.2 (planeOfCircle_norm_CIRCA θ), ?_⟩
       change cycleHandleChart false (planeOfCircle θ, (iccEnd e : ℝ)) = _
       rw [cycleHandleChart_false_eq_circle, planeOfCircle_norm_CIRCA,
         cycleHandleRadius_iccEnd_CIRCB, unitOf_planeOfCircle_CIRCB]
       cases e <;> rfl
     · refine ⟨⟨planeOfCircle (circleAntipode_CIRCA θ),
-        (planeOfCircle_norm_CIRCA _).le⟩, diskRim_iff_FC39P0b.2 (planeOfCircle_norm_CIRCA _), ?_⟩
+        by rw [dist_zero_right]; exact (planeOfCircle_norm_CIRCA _).le⟩, diskRim_iff_FC39P0b.2 (planeOfCircle_norm_CIRCA _), ?_⟩
       have hw : planeOfCircle (circleAntipode_CIRCA θ) ≠ 0 := by
         intro h0
         have := planeOfCircle_norm_CIRCA (circleAntipode_CIRCA θ)
