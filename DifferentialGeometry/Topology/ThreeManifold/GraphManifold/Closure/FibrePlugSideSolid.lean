@@ -295,7 +295,8 @@ theorem boundedPlugSideCappedMap_local (t : Bool) (q : ℂ × Circle) (h3 : ‖q
   · have hU : IsOpen ({q : ℂ × Circle | ‖q.1‖ < 3} ∩
         (fun q : ℂ × Circle => (E.boundedPlugSideFillDiffeomorph h hlin t).symm (torusPD q)) ⁻¹'
           E.boundedPlugSideFillGerm h hlin t) :=
-      (hct.mono fun q (hq : ‖q.1‖ < 3) => show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage
+      (hct.mono fun q (hq : q ∈ {q : ℂ × Circle | ‖q.1‖ < 3}) =>
+        show ‖q.1‖ < 4 by have hq3 : ‖q.1‖ < 3 := hq; linarith).isOpen_inter_preimage
         hO3 hg.1
     refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
       (E.boundedPlugSideFakeMap_local h hlin d hs hI A hA hav heq
@@ -380,9 +381,10 @@ theorem boundedPlugSideFakeMap_ne_real {t : Bool} {q q' : ℂ × Circle} (h3 : �
   by_cases hx1 : ‖x‖ ≤ 1
   · have hm := boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin
       (boundedPlugSideSolidIndex t) x hx1
-    have hb := B.boundedPlugWholeCap_eq (boundedPlugSideSolidIndex t) ⟨x, hx1⟩
+    have hxd : dist x 0 ≤ 1 := by rw [dist_zero_right]; exact hx1
+    have hb := B.boundedPlugWholeCap_eq (boundedPlugSideSolidIndex t) ⟨x, hxd⟩
     exact E.boundedPlugSideRealMap_ne_ball h hlin d hs hI A hA hav heq hq' hne
-      (boundedPlugSideSolidIndex t) (boundedPlugCapBallDiffeomorph ⟨x, hx1⟩)
+      (boundedPlugSideSolidIndex t) (boundedPlugCapBallDiffeomorph ⟨x, hxd⟩)
         (he.symm.trans (hm.trans hb))
   · have hx1 : 1 < ‖x‖ := lt_of_not_ge hx1
     have hsh := boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin
