@@ -178,8 +178,10 @@ theorem shellCoord_smul (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpac
 
 /-- The open shell `1/2 < ‖x‖ < 3`. -/
 def shellSet : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 3)) :=
-  ⟨{x | 1 / 2 < ‖x‖ ∧ ‖x‖ < 3},
-    (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
+  ⟨{x | 1 / 2 < ‖x‖ ∧ ‖x‖ < 3}, by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_norm).inter
+      (isOpen_lt continuous_norm continuous_const)⟩
 
 section Shell
 
@@ -191,6 +193,7 @@ variable (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) 
 include ha0 ha1 in
 theorem shellSet_mem_source {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSet) :
     x ∈ (shellPD i a b hb).source := by
+  replace hx : 1 / 2 < ‖x‖ ∧ ‖x‖ < 3 := hx
   have hx0 : x ≠ 0 := norm_pos_iff.mp (lt_trans (by norm_num) hx.1)
   have h := mem_shellPD_source i a b hb (shellDir hx0) (r := ‖x‖) (norm_pos_iff.mpr hx0)
     (by nlinarith [hx.1, hx.2, hb]) (by nlinarith [hx.1, hx.2, hb])
@@ -199,6 +202,7 @@ theorem shellSet_mem_source {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSe
 include hT in
 theorem shellSet_core_mem_target {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSet) :
     K.core (shellPD i a b hb x) ∈ φ.target := by
+  replace hx : 1 / 2 < ‖x‖ ∧ ‖x‖ < 3 := hx
   have hx0 : x ≠ 0 := norm_pos_iff.mp (lt_trans (by norm_num) hx.1)
   rw [← shellDir_smul hx0, shellPD_smul i a b hb _ (norm_pos_iff.mpr hx0)]
   exact hT (shellDir hx0, a + b * (‖x‖ - 1)) (by nlinarith [hx.1, hx.2, hb])
@@ -328,7 +332,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
   have hcapT : range (K.cap i) ⊆ φ.target := by
     rintro _ ⟨x, rfl⟩
     rw [← hφc x]
-    exact φ.map_source (hφs (mem_closedBall_zero_iff.mpr x.property))
+    exact φ.map_source (hφs x.property)
   obtain ⟨h, hh0, hh1, hT⟩ := exists_capCollar_height_mem K i φ.open_target hcapT
   have hb : 0 < h / 8 := by linarith
   have ha0 : 0 < h / 2 - h / 8 / 2 := by linarith
@@ -367,7 +371,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
     intro x hx
     rw [hFs]
     have hn : ‖x‖ = 1 := mem_sphere_zero_iff_norm.mp hx
-    exact ⟨by rw [hn]; norm_num, by rw [hn]; norm_num⟩
+    exact show 1 / 2 < ‖x‖ ∧ ‖x‖ < 3 from ⟨by rw [hn]; norm_num, by rw [hn]; norm_num⟩
   have hfront : frontier U = F '' Metric.sphere 0 1 := by
     rw [hfr]
     ext y
@@ -394,7 +398,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
       exact ⟨_, ⟨(shellDir hx0, h / 2), rfl, rfl⟩, rfl⟩
   have hin : ∀ x ∈ F.source, ‖x‖ < 1 → F x ∈ U := by
     intro x hx hx1
-    rw [hFs] at hx
+    replace hx : 1 / 2 < ‖x‖ ∧ ‖x‖ < 3 := hx
     have hx0 : x ≠ 0 := norm_pos_iff.mp (lt_trans (by norm_num) hx.1)
     rw [hFeq x hx0]
     refine ⟨_, Or.inr ⟨(shellDir hx0, h / 2 + h / 8 * (‖x‖ - 1)), ⟨?_, ?_⟩, rfl⟩, rfl⟩
@@ -404,7 +408,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
       nlinarith
   have hout : ∀ x ∈ F.source, 1 < ‖x‖ → F x ∉ closure U := by
     intro x hx hx1 hcx
-    rw [hFs] at hx
+    replace hx : 1 / 2 < ‖x‖ ∧ ‖x‖ < 3 := hx
     have hx0 : x ≠ 0 := norm_pos_iff.mp (lt_trans (by norm_num) hx.1)
     rw [hcl, hFeq x hx0] at hcx
     obtain ⟨y, hy, he⟩ := hcx
@@ -430,7 +434,8 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
   have hHG : ∀ x, (‖x‖ < 1 ∨ x ∈ V) → Hm =ᶠ[𝓝 x] G := by
     intro x hx
     rcases hx with hx | hx
-    · filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hx] with y hy
+    · filter_upwards [(isOpen_lt continuous_norm (continuous_const (y := (1 : ℝ)))).mem_nhds hx]
+        with y hy
       rw [hHm, ite_eq_left hy]
     · filter_upwards [hVo.mem_nhds hx] with y hy
       by_cases hy1 : ‖y‖ < 1
@@ -439,7 +444,8 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
         exact (hGF hy).symm
   have hHF : ∀ x, 1 < ‖x‖ → Hm =ᶠ[𝓝 x] F := by
     intro x hx
-    filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hx] with y hy
+    filter_upwards [(isOpen_lt (continuous_const (y := (1 : ℝ))) continuous_norm).mem_nhds hx]
+      with y hy
     rw [hHm, ite_eq_right (not_lt.mpr hy.le)]
   have hcase : ∀ x : EuclideanSpace ℝ (Fin 3), ‖x‖ < 3 →
       (‖x‖ < 1 ∨ x ∈ V) ∨ (1 < ‖x‖ ∧ x ∈ F.source) := by
