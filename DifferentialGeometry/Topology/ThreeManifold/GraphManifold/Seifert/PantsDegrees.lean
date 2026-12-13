@@ -52,27 +52,24 @@ namespace GC.Seifert
 
 section BasepointChange
 
+open CategoryTheory in
 theorem changeBasepoint_refl {X : Type*} [TopologicalSpace X] {x : X}
     (g : FundamentalGroup X x) : fundamentalGroupChangeBasepoint (Path.refl x) g = g := by
-  rw [fundamentalGroupChangeBasepoint_apply]
-  change ((Path.Homotopic.Quotient.mk (Path.refl x)).trans g).trans
-    (Path.Homotopic.Quotient.mk (Path.refl x)).symm = g
-  rw [← Path.Homotopic.Quotient.mk_symm, Path.refl_symm, Path.Homotopic.Quotient.mk_refl,
-    Path.Homotopic.Quotient.refl_trans, Path.Homotopic.Quotient.trans_refl]
+  apply CategoryTheory.End.ext
+  change ((𝟙 (FundamentalGroupoid.mk x)) ≫ g.asHom) ≫ CategoryTheory.Groupoid.inv (𝟙 _) = g.asHom
+  simp
 
+open CategoryTheory in
 theorem changeBasepoint_trans {X : Type*} [TopologicalSpace X] {z m n : X} (β : Path z m)
     (γ : Path m n) (g : FundamentalGroup X n) :
     fundamentalGroupChangeBasepoint (β.trans γ) g =
       fundamentalGroupChangeBasepoint β (fundamentalGroupChangeBasepoint γ g) := by
-  simp only [fundamentalGroupChangeBasepoint_apply]
-  change ((Path.Homotopic.Quotient.mk (β.trans γ)).trans g).trans
-      (Path.Homotopic.Quotient.mk (β.trans γ)).symm =
-    ((Path.Homotopic.Quotient.mk β).trans (((Path.Homotopic.Quotient.mk γ).trans g).trans
-      (Path.Homotopic.Quotient.mk γ).symm)).trans (Path.Homotopic.Quotient.mk β).symm
-  rw [← Path.Homotopic.Quotient.mk_symm, Path.trans_symm, Path.Homotopic.Quotient.mk_trans,
-    Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
-    Path.Homotopic.Quotient.mk_symm]
-  simp only [Path.Homotopic.Quotient.trans_assoc]
+  apply CategoryTheory.End.ext
+  let a : FundamentalGroupoid.mk z ⟶ FundamentalGroupoid.mk m := ⟦β⟧
+  let b : FundamentalGroupoid.mk m ⟶ FundamentalGroupoid.mk n := ⟦γ⟧
+  change ((a ≫ b) ≫ g.asHom) ≫ CategoryTheory.Groupoid.inv (a ≫ b) =
+    (a ≫ ((b ≫ g.asHom) ≫ CategoryTheory.Groupoid.inv b)) ≫ CategoryTheory.Groupoid.inv a
+  simp
 
 end BasepointChange
 
@@ -90,6 +87,7 @@ theorem fundamentalGroup_map_mul (F G : C(Y, K)) (y : Y) (g : FundamentalGroup Y
           (FundamentalGroup.map (mulRightMap (G y)) (F y) (FundamentalGroup.map F y g)) *
         @id (FundamentalGroup K (F y * G y))
           (FundamentalGroup.map (mulLeftMap (F y)) (G y) (FundamentalGroup.map G y g)) := by
+  obtain ⟨g⟩ := g
   induction g using Path.Homotopic.Quotient.ind with
   | mk γ =>
     let γF := γ.map F.continuous
@@ -100,6 +98,7 @@ theorem fundamentalGroup_map_mul (F G : C(Y, K)) (y : Y) (g : FundamentalGroup Y
         (Path.Homotopy.transRefl γG).symm⟩
     have h2 := h1.map ⟨fun p : K × K => p.1 * p.2, continuous_mul⟩
     rw [← Path.trans_prod_eq_prod_trans, Path.map_trans] at h2
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (γ.map (F * G).continuous) =
       Path.Homotopic.Quotient.mk ((γG.map (mulLeftMap (F y)).continuous).trans
         (γF.map (mulRightMap (G y)).continuous))
@@ -165,8 +164,10 @@ theorem torusMapMatrix_mul (F G : C(Torus, Torus)) :
 theorem fundamentalGroup_map_const {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
     (c : Z) (x : X) (g : FundamentalGroup X x) :
     FundamentalGroup.map (ContinuousMap.const X c) x g = 1 := by
+  obtain ⟨g⟩ := g
   induction g using Path.Homotopic.Quotient.ind with
   | mk p =>
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (p.map continuous_const) = Path.Homotopic.Quotient.refl c
     rw [← Path.Homotopic.Quotient.mk_refl]
     congr 1
@@ -218,11 +219,13 @@ theorem torusMapMatrix_torusFst : torusMapMatrix torusFst = !![1, 0; 0, 0] := by
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map torusFst torusBase g) =
         FundamentalGroup.map ContinuousMap.fst torusBase g := by
+    obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
   have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
       (FundamentalGroup.map torusFst torusBase g) = 1 := by
     refine Eq.trans ?_ (fundamentalGroup_map_const (1 : Circle) torusBase g)
+    obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
   have h2' : fundamentalGroupCircleEquivInt (FundamentalGroup.map ContinuousMap.snd torusBase
@@ -244,11 +247,13 @@ theorem torusMapMatrix_torusSwap : torusMapMatrix torusSwap = !![0, 1; 1, 0] := 
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map torusSwap torusBase g) =
         FundamentalGroup.map ContinuousMap.snd torusBase g := by
+    obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
   have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
       (FundamentalGroup.map torusSwap torusBase g) =
         FundamentalGroup.map ContinuousMap.fst torusBase g := by
+    obtain ⟨g⟩ := g
     induction g using Path.Homotopic.Quotient.ind
     rfl
   rw [toAdd_torusCoordinates (FundamentalGroup.map torusSwap torusBase g),
