@@ -49,6 +49,7 @@ theorem core_far {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter σ) z�
   have hT := (mem_openTriangle_of_core h hz (by unfold hypCoreMargin; linarith)).1
   set X := (pChart σ z).re with hXdef
   set Y := (pChart σ z).im with hYdef
+  clear_value X Y
   have hX : |X| < 7 * coreUnit σ := by
     rw [← abs_of_pos (by positivity : 0 < 7 * coreUnit σ)]
     apply sq_lt_sq.1
@@ -63,15 +64,17 @@ theorem core_far {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter σ) z�
     mul_le_of_le_one_right (tauOne_pos h).le (by nlinarith [tauOne_pos h])
   have hx2 : tauTwo σ * (1 - tauTwo σ ^ 2) ≤ tauTwo σ :=
     mul_le_of_le_one_right (tauTwo_pos h).le (by nlinarith [tauTwo_pos h])
-  have hns : normSq (pChart σ z) = X ^ 2 + Y ^ 2 := by rw [normSq_apply]; ring
+  have hns : normSq (pChart σ z) = X ^ 2 + Y ^ 2 := by rw [normSq_apply, hXdef, hYdef]; ring
   refine ⟨?_, ?_, ?_⟩
   · rw [hd_zero_eq_pChart h hz]
-    have := third_lt_norm_mob (tauOne_pos h) tauOne_lt_one hu (by linarith) hX hY
+    have := third_lt_norm_mob (τ := tauOne σ) (u := coreUnit σ) (Z := pChart σ z)
+      (tauOne_pos h) tauOne_lt_one hu (by linarith) (by rw [← hXdef]; exact hX)
+      (by rw [← hYdef]; exact hY)
     simp only [hypLayout]
     linarith [tauMin_le_one (σ := σ)]
   · rw [hd_one_eq_pChart h hz, ← norm_mob_ofReal_neg_conj]
     have := third_lt_norm_mob (Z := -conj (pChart σ z)) (tauTwo_pos h) tauTwo_lt_one hu
-      (by linarith) (by simpa using hX) (by simpa using hY)
+      (by linarith) (by simpa [← hXdef] using hX) (by simpa [← hYdef] using hY)
     simp only [hypLayout]
     linarith [tauMin_le_two (σ := σ)]
   · have hng := norm_ge_of_pChart h hT
