@@ -359,7 +359,9 @@ theorem mem_puncturedDomain {y : ℂ × Circle} : y ∈ C.puncturedDomain ↔ y.
 
 theorem isOpen_puncturedDomain : IsOpen C.puncturedDomain := by
   apply IsOpen.union ((planarOpen d.k).isOpen.preimage continuous_fst)
-  refine isOpen_iUnion fun m => IsOpen.inter ?_ ?_
+  refine isOpen_iUnion fun m => ?_
+  rw [Set.ofPred_and]
+  refine IsOpen.inter ?_ ?_
   · exact isOpen_lt (continuous_norm.comp (continuous_fst.sub continuous_const)) continuous_const
   · exact isOpen_ne.preimage continuous_fst
 
@@ -400,8 +402,9 @@ theorem isLocalDiffeomorphAt_puncturedChart {y : ℂ × Circle} (hy : y ∈ C.pu
       exact C.isLocalDiffeomorph_chartProductMap _
     exact isLocalDiffeomorphAt_of_comp hgf he
   · have hopen : IsOpen {z : ℂ × Circle | ‖z.1 - C.tubeCentre m‖ < C.collarRadius m ∧
-        z.1 ≠ C.tubeCentre m} :=
-      (isOpen_lt (continuous_norm.comp (continuous_fst.sub continuous_const))
+        z.1 ≠ C.tubeCentre m} := by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt (continuous_norm.comp (continuous_fst.sub continuous_const))
         continuous_const).inter (isOpen_ne.preimage continuous_fst)
     have hs := isLocalDiffeomorphAt_seamBwd (c := C.tubeCentre m) (P := d.fillingOrder m)
       (p := (d.fillingSlope m).1) (q := (d.fillingSlope m).2) (a := C.a m) (b := C.b m)
