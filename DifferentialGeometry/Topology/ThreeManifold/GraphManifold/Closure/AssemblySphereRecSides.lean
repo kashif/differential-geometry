@@ -49,7 +49,10 @@ def openHalf (j : Fin 2) : Set W.Carrier :=
 
 theorem isOpen_openHalf (j : Fin 2) : IsOpen (S.openHalf j) :=
   S.collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-    (S.collar.open_source.inter (isOpen_lt continuous_const (continuous_const.mul continuous_snd)))
+    (by
+      rw [Set.ofPred_and]
+      exact S.collar.open_source.inter
+        (isOpen_lt continuous_const (continuous_const.mul continuous_snd)))
     fun _ hp => hp.1
 
 theorem collar_mem_openHalf {j : Fin 2} {p : ClosureSphere.{u} × ℝ} (hp : p ∈ S.collar.source)
