@@ -326,8 +326,10 @@ theorem sliceLocalization_of_hdistC_C11SW {Lp Ls : ℕ → ℝ} (hR : ∀ᶠ n i
   intro Dd hDd φ hφ σ' hσ' Dw hDw T K hT hK htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
   have hT0 : 0 < T := by linarith
-  filter_upwards [hdistC φ hφ Dw T K hDw hT0 hK htr, hφt.eventually hR,
-    hφt.eventually (hLp.eventually_ge_atTop 0), hφt.eventually (hgap Dd)]
+  have e1 := hR.filter_mono hφt
+  have e2 := (hLp.eventually_ge_atTop 0).filter_mono hφt
+  have e3 := (hgap Dd).filter_mono hφt
+  filter_upwards [hdistC φ hφ Dw T K hDw hT0 hK htr, e1, e2, e3]
     with n hn hRn hLpn hgapn
   intro x₁ hx₁ v hav hvt hv tr₁ w hw
   have hvT : (σ n : ℝ) - T / R n ≤ v := by
@@ -392,8 +394,8 @@ theorem hgood_slice_of_localization_C11SW {Cg : ℝ} {Ls : ℕ → ℝ} (hR : �
         (Kh n).HasSpatialCanonicalTimeControl eps C1 C2 Ctime v w := by
   intro Dd hDd φ hφ σ' hσ' Dw hDw T K hT hK htr
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  filter_upwards [hloc Dd hDd φ hφ σ' hσ' Dw hDw T K hT hK htr,
-    hφt.eventually (hL.eventually_ge_atTop (max T 1))] with n hn hLn
+  have e1 := (hL.eventually_ge_atTop (max T 1)).filter_mono hφt
+  filter_upwards [hloc Dd hDd φ hφ σ' hσ' Dw hDw T K hT hK htr, e1] with n hn hLn
   intro x₁ hx₁ v hav hvt hv tr₁ w hw hCg
   have hRn := hR n
   have hL1 : 1 ≤ L n := le_trans (le_max_right _ _) hLn
