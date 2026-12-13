@@ -490,8 +490,10 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
     simpa only [hGmetric] using hcomp
   have hthresholdCont : ContinuousAt
       (fun w : ℝ => ENNReal.ofReal (r * (A * (1 - 2 * w ^ 2 / r ^ 2) + 1 / 10))) v := by
-    have hreal : ContinuousAt (fun w : ℝ => r * (A * (1 - 2 * w ^ 2 / r ^ 2) + 1 / 10)) v := by
-      fun_prop
+    have hreal : ContinuousAt (fun w : ℝ => r * (A * (1 - 2 * w ^ 2 / r ^ 2) + 1 / 10)) v :=
+      (continuous_const.mul ((continuous_const.mul (continuous_const.sub
+        ((continuous_const.mul (continuous_pow 2)).div_const _))).add
+          continuous_const)).continuousAt
     exact ENNReal.continuous_ofReal.continuousAt.comp hreal
   have hinsideNear := hdistCont.eventually_lt hthresholdCont hinside
   have hUNear : ∀ᶠ w in 𝓝 v, (q, w) ∈ U :=
