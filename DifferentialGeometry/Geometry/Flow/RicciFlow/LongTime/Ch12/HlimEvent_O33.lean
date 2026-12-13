@@ -85,7 +85,7 @@ theorem patch_right_limit_O33 {P : OrientedThreeStage.{u}} {g : P.Metric}
     cast (congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) hstage.symm) q with hq'
   have hev : ∀ᶠ n in atTop, q' = Φ (ts n, xs n) := by
     have h1 : ∀ᶠ n in atTop, ts n ∈ Ioo p.a p.b := hts (Ioo_mem_nhds p.before p.after)
-    have h2 : ∀ᶠ n in atTop, ts n < a + δ := hts (Iio_mem_nhds (by linarith))
+    have h2 : ∀ᶠ n in atTop, ts n < a + δ := hts (Iio_mem_nhds (show a < a + δ by linarith))
     have h3 : ∀ᶠ n in atTop, xs n ∈ p.neighborhood :=
       hxs (p.neighborhood.isOpen.mem_nhds p.mem_neighborhood)
     filter_upwards [h1, h2, h3] with n hn1 hn2 hn3
