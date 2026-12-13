@@ -421,7 +421,7 @@ theorem contMDiff_interiorBackward_val :
           (Sum.inl (c.productOfFilled z.val) : FilledCut.{u})) y :=
       ContMDiff.inl.contMDiffAt.comp y ((c.contMDiffAt_productOfFilled h3).comp y hval)
     apply h1.congr_of_eventuallyEq
-    filter_upwards [(isOpen_lt continuous_const hcont).mem_nhds h3] with z hz
+    filter_upwards [(isOpen_lt (f := fun _ => (3 : ℝ)) continuous_const hcont).mem_nhds h3] with z hz
     have hz' : ¬ ‖z.val.val.1.down‖ < 3 := not_lt.mpr (le_of_lt hz)
     have hz'' := c.coneChart_mem_productSet z.val.2 hz
     change (c.interiorBackward z).val = Sum.inl (c.productOfFilled z.val)
