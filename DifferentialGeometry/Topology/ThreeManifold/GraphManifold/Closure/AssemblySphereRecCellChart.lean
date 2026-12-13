@@ -69,7 +69,7 @@ local instance halfSmooth_ASMSPH : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (1 
 
 /-- The insertion of `ℝ³` into the closed cell: the identity on the closed ball. -/
 def cellInsertion (x : EuclideanSpace ℝ (Fin 3)) : ClosedCell 3 :=
-  if hx : ‖x‖ ≤ 1 then ⟨x, hx⟩ else ⟨0, by simp⟩
+  if hx : ‖x‖ ≤ 1 then ⟨x, by rw [dist_zero_right]; exact hx⟩ else ⟨0, by simp⟩
 
 theorem cellInsertion_val {x : EuclideanSpace ℝ (Fin 3)} (hx : ‖x‖ < 1) :
     (cellInsertion x).val = x := by
@@ -87,7 +87,8 @@ theorem cellInsertion_contMDiffAt {x : EuclideanSpace ℝ (Fin 3)} (hx : ‖x‖
     ((isSmoothEmbedding_closedCell_inclusion 2).isImmersion.isImmersionAt
       (cellInsertion x))).mpr
   refine ⟨?_, hi.contMDiffAt_iff.mpr contMDiffAt_id⟩
-  exact _root_.Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (continuousAt_id.congr hi.symm)
+  exact (show _root_.Topology.IsInducing (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3))
+    from ⟨rfl⟩).continuousAt_iff.mpr (continuousAt_id.congr hi.symm)
 
 theorem cellInsertion_injective_mfderiv {x : EuclideanSpace ℝ (Fin 3)} (hx : ‖x‖ < 1) :
     Injective (mfderiv (𝓡 3) (𝓡∂ 3) cellInsertion x) := by
@@ -111,7 +112,8 @@ theorem norm_radial_le (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {t
 /-- The radial half cell `(z, t) ↦ (1 - t) z`, near the boundary sphere. -/
 def radialHalf (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Ico (0 : ℝ) (1 / 2)) :
     ClosedCell 3 :=
-  ⟨(1 - p.2.val) • p.1.val, norm_radial_le p.1 p.2.property.1 (by linarith [p.2.property.2])⟩
+  ⟨(1 - p.2.val) • p.1.val, by
+    rw [dist_zero_right]; exact norm_radial_le p.1 p.2.property.1 (by linarith [p.2.property.2])⟩
 
 theorem contMDiff_radialHalf : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3) ∞ radialHalf := by
   have hi : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ (Subtype.val : Ico (0 : ℝ) (1 / 2) → ℝ) :=
@@ -199,7 +201,7 @@ theorem exists_partialDiffeomorph_of_closedCell_bijective (f : ClosedCell 3 → 
     (hbij : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f x)) :
     ∃ φ : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) N ∞,
       φ.source = Metric.ball 0 1 ∧ ∀ (x : EuclideanSpace ℝ (Fin 3)) (hx : ‖x‖ < 1),
-        φ x = f ⟨x, hx.le⟩ := by
+        φ x = f ⟨x, by rw [dist_zero_right]; exact hx.le⟩ := by
   let g : EuclideanSpace ℝ (Fin 3) → N := f ∘ cellInsertion
   have hs : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g (Metric.ball 0 1) := by
     intro x hx
@@ -233,7 +235,7 @@ theorem exists_partialDiffeomorph_of_closedCell_bijective (f : ClosedCell 3 → 
     exists_partialDiffeomorph_of_injOn Metric.isOpen_ball hlocal hinjOn
   refine ⟨φ, hsource, fun x hx => ?_⟩
   rw [hφ]
-  change f (cellInsertion x) = f ⟨x, hx.le⟩
+  change f (cellInsertion x) = f ⟨x, by rw [dist_zero_right]; exact hx.le⟩
   congr 1
   exact Subtype.ext (cellInsertion_val hx)
 
@@ -243,11 +245,12 @@ theorem exists_collar_of_closedCell_bijective (f : ClosedCell 3 → N)
     (hbij : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f x)) :
     ∃ d : SmoothTwoSidedCollar (𝓡 2) (𝓡 3)
         (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 =>
-          f ⟨z.val, (norm_eq_of_mem_sphere z).le⟩),
+          f ⟨z.val, z.2.le⟩),
       ∃ _hwidth : d.radius ≤ 1 / 2,
       ∀ (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × symmetricOpenInterval d.radius)
         (hp : 0 ≤ p.2.val),
         d.toFun p = f ⟨(1 - p.2.val) • p.1.val, by
+          rw [dist_zero_right]
           apply norm_radial_le p.1 hp
           linarith [p.2.property.2]⟩ := by
   let c := f ∘ radialHalf
@@ -267,7 +270,7 @@ theorem exists_collar_of_closedCell_bijective (f : ClosedCell 3 → N)
     exact (hbij _).comp (mfderiv_radialHalf_bijective _)
   have hzero : (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 =>
       c (z, (⟨0, by constructor <;> norm_num⟩ : Ico (0 : ℝ) (1 / 2)))) =
-      fun z => f ⟨z.val, (norm_eq_of_mem_sphere z).le⟩ := by
+      fun z => f ⟨z.val, z.2.le⟩ := by
     funext z
     change f ⟨(1 - 0) • z.val, _⟩ = _
     congr 1
@@ -276,7 +279,7 @@ theorem exists_collar_of_closedCell_bijective (f : ClosedCell 3 → N)
     (J := 𝓡 2) (I := 𝓡 3) (by norm_num : (0 : ℝ) < 1 / 2) c hc hinj0 hderiv
   let d' : SmoothTwoSidedCollar (𝓡 2) (𝓡 3)
       (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 =>
-        f ⟨z.val, (norm_eq_of_mem_sphere z).le⟩) :=
+        f ⟨z.val, z.2.le⟩) :=
     { radius := d.radius
       radius_pos := d.radius_pos
       neighborhood := d.neighborhood
@@ -300,7 +303,7 @@ theorem exists_ballChart_of_closedCell_bijective (f : ClosedCell 3 → N)
     have heq := d.radialPartialDiffeomorph_apply v z ‖x.val‖ (norm_pos_iff.mpr hne) ht
     rw [norm_smul_sphereDirection v hne] at heq
     change φ₁ x.val = d.toFun (z, ⟨1 - ‖x.val‖, ht⟩) at heq
-    refine heq.trans ((hd (z, ⟨1 - ‖x.val‖, ht⟩) (sub_nonneg.mpr x.property)).trans ?_)
+    refine heq.trans ((hd (z, ⟨1 - ‖x.val‖, ht⟩) (sub_nonneg.mpr x.norm_le)).trans ?_)
     apply congrArg f
     apply Subtype.ext
     dsimp only
@@ -331,17 +334,17 @@ theorem exists_ballChart_of_closedCell_bijective (f : ClosedCell 3 → N)
       · exact mem_ball_zero_iff.mp (h₀source ▸ hx.1)
       · exact mem_ball_zero_iff.mp (h₀source ▸ hx.2)
       · exact (hij rfl).elim
-    exact (heq i ⟨x, hlt.le⟩ hx.1).trans (heq j ⟨x, hlt.le⟩ hx.2).symm
+    exact (heq i ⟨x, by rw [dist_zero_right]; exact hlt.le⟩ hx.1).trans (heq j ⟨x, by rw [dist_zero_right]; exact hlt.le⟩ hx.2).symm
   have himage (i j : Bool) :
       φ i '' (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ∩ (φ i).source) ∩
         φ j '' (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ∩ (φ j).source) ⊆
         φ i '' (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ∩ (φ i).source ∩
           (φ j).source) := by
     rintro y ⟨⟨x, hx, rfl⟩, ⟨z, hz, hzx⟩⟩
-    have hfx : f ⟨x, mem_closedBall_zero_iff.mp hx.1⟩ =
-        f ⟨z, mem_closedBall_zero_iff.mp hz.1⟩ :=
-      (heq i ⟨x, mem_closedBall_zero_iff.mp hx.1⟩ hx.2).symm.trans
-        (hzx.symm.trans (heq j ⟨z, mem_closedBall_zero_iff.mp hz.1⟩ hz.2))
+    have hfx : f ⟨x, hx.1⟩ =
+        f ⟨z, hz.1⟩ :=
+      (heq i ⟨x, hx.1⟩ hx.2).symm.trans
+        (hzx.symm.trans (heq j ⟨z, hz.1⟩ hz.2))
     have hxz : x = z := congrArg Subtype.val (hinj hfx)
     exact ⟨x, ⟨hx, hxz ▸ hz.2⟩, rfl⟩
   obtain ⟨ψ, hs, hψ⟩ := PartialDiffeomorph.exists_gluing_of_isCompact φ
@@ -351,7 +354,7 @@ theorem exists_ballChart_of_closedCell_bijective (f : ClosedCell 3 → N)
   refine ⟨ψ, hs, ?_⟩
   intro x
   have hx : x.val ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
-    mem_closedBall_zero_iff.mpr x.property
+    x.property
   obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover hx)
   exact (hψ i ⟨hs hx, hi⟩).trans (heq i x hi)
 
@@ -426,10 +429,10 @@ theorem nonempty_sphereDiffeomorph_of_closedCell_cover (U : TopologicalSpace.Ope
     refine eq_univ_of_forall fun y => ?_
     have hy : (y : M) ∈ range f ∪ range g := by rw [hcov]; exact y.2
     rcases hy with ⟨x, hx⟩ | ⟨x, hx⟩
-    · refine Or.inr ⟨x.val, mem_closedBall_zero_iff.mpr x.2, ?_⟩
+    · refine Or.inr ⟨x.val, x.2, ?_⟩
       rw [hAeq x]
       exact Subtype.ext hx
-    · refine Or.inl ⟨x.val, mem_closedBall_zero_iff.mpr x.2, ?_⟩
+    · refine Or.inl ⟨x.val, x.2, ?_⟩
       rw [hBeq x]
       exact Subtype.ext hx
   obtain ⟨e, -⟩ := exists_sphere_diffeomorph_of_ball_chart_cover A B hAs hBs hcover
