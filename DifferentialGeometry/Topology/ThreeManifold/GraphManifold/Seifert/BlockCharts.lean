@@ -1250,8 +1250,11 @@ def chartPolar (p : ℕ) [NeZero p] :
   contMDiffOn_invFun := by
     intro x hx
     have hr : ContMDiffAt signedCollarModel 𝓘(ℝ, ℝ) ∞
-        (fun x : Torus × ℝ => seamRadius p x.2 / 3) x :=
-      ((contDiffAt_seamRadius p hx).div_const 3).contMDiffAt.comp x contMDiffAt_snd
+        (fun x : Torus × ℝ => seamRadius p x.2 / 3) x := by
+      have hr0 : ContDiffAt ℝ ∞ (fun s : ℝ => seamRadius p s / 3) x.2 :=
+        (contDiffAt_seamRadius p hx).div_const 3
+      exact ContMDiffAt.comp (g := fun s : ℝ => seamRadius p s / 3) (f := Prod.snd) x
+        hr0.contMDiffAt contMDiffAt_snd
     have hc : ContMDiffAt signedCollarModel 𝓘(ℝ, ℂ) ∞
         (fun x : Torus × ℝ => (x.1.1 : ℂ)) x :=
       contMDiff_circle_coe.contMDiffAt.comp x (contMDiffAt_fst.comp x contMDiffAt_fst)
