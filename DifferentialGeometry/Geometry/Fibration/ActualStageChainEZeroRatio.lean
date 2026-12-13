@@ -171,7 +171,8 @@ theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hf
   set O : Set X := {z | 39 / 100 < (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
       (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100} with hOdef
-  have hO : IsOpen O := (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
+  have hO : IsOpen O := by
+    rw [hOdef, Set.ofPred_and]; exact (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
   have hzero : {x | zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E x - 2 / 5 = 0} ⊆ O := by
     intro z hz
     obtain ⟨h1, h2⟩ := abs_lt.mp (hface z ((hGeq z).mp hz))
