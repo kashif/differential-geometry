@@ -128,7 +128,7 @@ def modelHandle (len : ℕ) (ε : ℝ) (k : Fin len) (q : ClosedCell 2 × Icc (0
 theorem closedCell_mem_ball (x : ClosedCell 3) :
     (x : EuclideanSpace ℝ (Fin 3)) ∈ ball (0 : EuclideanSpace ℝ (Fin 3)) (6 / 5) := by
   rw [mem_ball_zero_iff]
-  have : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
+  have : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.norm_le
   linarith
 
 theorem modelBall_smooth (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : Fin len) :
@@ -175,7 +175,7 @@ def handleInclusion (q : ClosedCell 2 × Icc (0 : ℝ) 1) : ModelSpace :=
 
 theorem handleInclusion_mem_zoneDomain (q : ClosedCell 2 × Icc (0 : ℝ) 1) :
     handleInclusion q ∈ zoneDomain := by
-  have h1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := q.1.2
+  have h1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := ClosedCell.norm_le q.1
   have h2 := q.2.2
   exact ⟨by simp only [handleInclusion]; linarith, by simp only [handleInclusion]; linarith [h2.1],
     by simp only [handleInclusion]; linarith [h2.2]⟩
@@ -269,7 +269,7 @@ theorem ballMap_range (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ) (x : Closed
     ‖(ballMap ε c (x : EuclideanSpace ℝ (Fin 3))).1‖ ≤ 1 ∧
       c - 1 ≤ (ballMap ε c (x : EuclideanSpace ℝ (Fin 3))).2 ∧
       (ballMap ε c (x : EuclideanSpace ℝ (Fin 3))).2 ≤ c + 1 := by
-  have hx : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
+  have hx : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.norm_le
   have hh := abs_le.mp ((abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3))).trans hx)
   refine ⟨?_, ?_, ?_⟩
   · rw [norm_ballMap_fst hε hε']
@@ -321,7 +321,7 @@ theorem modelBall_cap (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k :
     modelBall.{u} len ε (rimBall len k b) x =
       modelNeck.{u} hlen hε hε' k b (capMap b (x : EuclideanSpace ℝ (Fin 3))) := by
   obtain ⟨hR, hpole, hs⟩ := hx
-  have hx1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
+  have hx1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.norm_le
   have hR' : 3 / 4 < ‖(x : EuclideanSpace ℝ (Fin 3))‖ := by linarith
   have hx0 : (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
     intro h
