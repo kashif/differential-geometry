@@ -50,6 +50,7 @@ theorem loopBallCoordinates_norm (x : EuclideanSpace ℝ (Fin 3)) :
 
 def loopBallLatitudePoint (θ : Circle) (t : Set.Icc (0 : ℝ) 1) : ClosedCell 3 :=
   ⟨loopBallCoordinates.symm (latitudeRadius t • planeOfCircle θ, latitudeHeight t), by
+    rw [dist_zero_right]
     have hn := loopBallCoordinates_norm
       (loopBallCoordinates.symm (latitudeRadius t • planeOfCircle θ, latitudeHeight t))
     rw [loopBallCoordinates.apply_symm_apply] at hn
