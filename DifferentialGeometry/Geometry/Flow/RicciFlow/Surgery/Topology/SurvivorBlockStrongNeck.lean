@@ -257,7 +257,8 @@ theorem historyStrongNeck_of_survivor_strongNeck (y : (H.stageAt t).Carrier) {R 
   rw [hGt]
   have : 1 / 5 * R⁻¹ ≤ 2 * ((k + 2 : ℕ) : ℝ) / R := by
     rw [div_eq_mul_inv]
-    exact mul_le_mul_of_nonneg_right (by linarith) hRinv.le
+    exact mul_le_mul_of_nonneg_right
+      (by show (1 : ℝ) * 5⁻¹ ≤ 2 * ((k + 2 : ℕ) : ℝ); linarith) hRinv.le
   linarith
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
