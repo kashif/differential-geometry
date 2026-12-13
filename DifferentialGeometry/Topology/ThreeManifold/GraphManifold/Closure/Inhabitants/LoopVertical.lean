@@ -60,7 +60,7 @@ private theorem verticalBase_eq (t : Icc (0 : ℝ) 1) (θ : Circle) :
   rw [loopHandleOrbitBase, zoneChartMap_apply, verticalPlane_norm, zero_add]
   change modelPlaneComplex.symm
     (modelSecond 1 (verticalRadius t • planeOfCircle 1, zoneHeight 1 t)) = _
-  congr 1
+  refine congrArg modelPlaneComplex.symm ?_
   simp only [modelSecond, norm_smul, verticalPlane_norm]
 
 private theorem verticalPoint_source (t : Icc (0 : ℝ) 1) (θ : Circle) :
