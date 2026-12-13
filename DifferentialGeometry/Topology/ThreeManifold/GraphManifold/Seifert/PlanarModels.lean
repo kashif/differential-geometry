@@ -803,7 +803,7 @@ def planarBase (k : ℕ) (hk : k = 2 ∨ k = 3) : PlanarBase.{u} k where
     · rintro ⟨x, rfl⟩
       exact (mem_planarSet_iff hk x.val).mp x.2
     · intro hz
-      exact ⟨⟨ULift.up z, (mem_planarSet_iff hk (ULift.up z)).mpr hz⟩, rfl⟩
+      exact ⟨⟨ULift.up.{u} z, (mem_planarSet_iff.{u} hk (ULift.up.{u} z)).mpr hz⟩, rfl⟩
   embedding_collar j t := planarCollar_zero_val.{u} hk j t
 
 def annulusSurface : CompactSurface.{u} := planarSurface 2 (Or.inl rfl)
