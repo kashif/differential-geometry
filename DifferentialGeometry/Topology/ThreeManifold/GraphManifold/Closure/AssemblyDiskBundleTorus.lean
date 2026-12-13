@@ -338,10 +338,10 @@ def closedCellUnitDiscDiffeomorph : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
   toFun x := ULift.up ⟨Complex.orthonormalBasisOneI.repr.symm x.val, by
     change ‖Complex.orthonormalBasisOneI.repr.symm x.val‖ ^ 2 ≤ 1
     rw [LinearIsometryEquiv.norm_map]
-    have h := x.2
+    have h := x.norm_le
     nlinarith [norm_nonneg x.val]⟩
   invFun w := ⟨Complex.orthonormalBasisOneI.repr w.down.val, by
-    rw [LinearIsometryEquiv.norm_map]
+    rw [dist_zero_right, LinearIsometryEquiv.norm_map]
     have h : ‖w.down.val‖ ^ 2 ≤ 1 := w.down.2
     nlinarith [norm_nonneg w.down.val]⟩
   left_inv x := Subtype.ext (LinearIsometryEquiv.apply_symm_apply _ _)
@@ -357,7 +357,7 @@ def closedCellUnitDiscDiffeomorph : ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
         (⟨Complex.orthonormalBasisOneI.repr.symm x.val, by
           change ‖Complex.orthonormalBasisOneI.repr.symm x.val‖ ^ 2 ≤ 1
           rw [LinearIsometryEquiv.norm_map]
-          have h := x.2
+          have h := x.norm_le
           nlinarith [norm_nonneg x.val]⟩ : unitDiscSet)) :=
       (unitDiscAtlas.contMDiff_iff_subtype_val _).mpr
         (Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp hval)
