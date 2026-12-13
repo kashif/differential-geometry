@@ -196,7 +196,7 @@ theorem isOpen_openHalfCollar (c : Fin D.torusSeamCount) (b : Bool) :
     IsOpen (D.openHalfCollar c b) := by
   refine (D.torusSeam c).collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source ?_ ?_
   · have h1 : IsOpen (signedCollarSource : Set (Torus × ℝ)) := signedCollarSource_isOpen
-    cases b
+    cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, Set.ofPred_and]
     · exact h1.inter (isOpen_lt continuous_const continuous_snd)
     · exact h1.inter (isOpen_lt continuous_snd continuous_const)
   · intro p hp
