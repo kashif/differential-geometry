@@ -220,7 +220,7 @@ theorem register_yields_fdcFacts_head_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
     ((le_max_right _ _).trans hLmax) R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le hσc hμΔ hεr2 he
     F.family K (fun j => (earlyDataSharedV4 K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
     R.stage.e R.stage.c (stageCwAt_V4C R.stage) C.toGaf02ChainE C.zeroUnion_ZSP35 D.slimSet
-    (interior C.zeroUnion_ZSP35)ᶜ D.M₂ D.edgeSet D.M₃ rfl rfl D.M₂_eq hEq D.M₃_eq
+    (interior C.zeroUnion_ZSP35)ᶜ D.M₂ D.edgeSet D.M₃ rfl rfl D.M₂_eq (by rw [← hEq]; rfl) D.M₃_eq
     (by rw [hSeq]; exact inter_subset_left) hSreg hScollar hSfar
   exact ⟨hAc, hM3c, hM2eq, hcov, h1, h2, h3, h4, h5, h6⟩
 
