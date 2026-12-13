@@ -306,9 +306,9 @@ theorem isLocalDiffeomorphAt_circleFamily {c : ℝ → ℂ} {r : ℝ → ℝ} {O
   have hsmooth : ContDiffOn ℝ ∞ F (univ ×ˢ O) := by
     have hcexp : ContDiff ℝ ∞ (fun s : ℝ => (cexp s : ℂ)) :=
       contMDiff_iff_contDiff.mp (contMDiff_circle_coe.comp contMDiff_cexp)
-    refine (hc.comp contDiffOn_snd (fun p hp => hp.2)).add
+    refine (hc.comp contDiffOn_snd (fun p (hp : p ∈ univ ×ˢ O) => hp.2)).add
       (((Complex.ofRealCLM.contDiff.comp_contDiffOn (hr.comp contDiffOn_snd
-        (fun p hp => hp.2)))).mul (hcexp.comp contDiff_fst).contDiffOn)
+        (fun p (hp : p ∈ univ ×ˢ O) => hp.2)))).mul (hcexp.comp contDiff_fst).contDiffOn)
   have hFl : IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℂ) ∞ F (t, ρ) := by
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
     refine isLocalDiffeomorphAt_of_injective_mfderiv hsmooth.contMDiffOn
