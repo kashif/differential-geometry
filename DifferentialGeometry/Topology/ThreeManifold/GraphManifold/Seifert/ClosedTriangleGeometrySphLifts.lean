@@ -262,13 +262,13 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates}
   rw [hap]
   unfold liftP
   rw [← hz]
-  congr 1
+  refine congrArg₂ Prod.mk ?_ ?_
   · rw [hfz]
     push_cast
     ring
   have hapex : apexOneS K.σ z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
   rw [psiC, hθ, hfz, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
-  congr 1
+  refine congrArg Circle.exp ?_
   have hk := K.k₁_mul
   have hℓ := K.ℓ_ne
   simp only [sOne, betaOne, betaHatOne, ← hz, hapex, phase_k₁, phase_k₂, phase_ℓ, phase_v₁]
@@ -298,13 +298,13 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates}
   rw [hap]
   unfold liftP
   rw [← hz]
-  congr 1
+  refine congrArg₂ Prod.mk ?_ ?_
   · rw [hfz]
     push_cast
     ring
   have hapex : apexTwoS K.σ z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
   rw [psiC, hθ, hfz, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
-  congr 1
+  refine congrArg Circle.exp ?_
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
   simp only [sTwo, betaTwo, betaHatTwo, ← hz, hapex, phase_k₁, phase_k₂, phase_ℓ, phase_v₂]
@@ -333,10 +333,10 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates}
   rw [hap]
   unfold liftP
   rw [← hz]
-  congr 1
+  refine congrArg₂ Prod.mk hf ?_
   rw [psiC, hθ, hf, hφ, FlatDatum.circle_exp_arg_zpow hne, eC, ← Circle.exp_add,
     ← Circle.exp_add, ← Circle.exp_add]
-  congr 1
+  refine congrArg Circle.exp ?_
   have hk := K.k₃_mul
   have hℓ := K.ℓ_ne
   have hp3 : (K.σ.p₃ : ℝ) ≠ 0 := by exact_mod_cast K.p₃_pos.ne'
