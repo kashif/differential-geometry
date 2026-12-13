@@ -79,8 +79,10 @@ theorem cutCapPortBufferedMap_isOpenEmbedding (T : SphericalTubeSystem M) (a : T
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (-2 : ℝ) 2)
     rw [ModelWithCorners.interior_prod]
     exact ⟨BoundarylessManifold.isInteriorPoint, Icc_isInteriorPoint_interior hz⟩
-  · exact ((isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
-      (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)).mem_nhds hz
+  · let Z := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (-2 : ℝ) 2
+    exact IsOpen.mem_nhds (s := {b : Z | -2 < (b.2 : ℝ)} ∩ {b : Z | (b.2 : ℝ) < 2})
+      ((isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
+      (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)) ⟨hz.1, hz.2⟩
 
 theorem cutCapPortBufferedMap_disjoint (T : SphericalTubeSystem M) :
     Pairwise (fun a b => Disjoint (range (cutCapPortBufferedMap T a))
