@@ -94,8 +94,9 @@ theorem exists_defFn_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
     C.toChain.zeroBindMap_BGR hδ hZE
   have hband : IsOpen {x : W.pieceInterior ⊤ |
       39 / 100 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ∧
-      (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x < 41 / 100} :=
-    (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
+      (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x < 41 / 100} := by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
   have hOo : IsOpen (Subtype.val '' {x : W.pieceInterior ⊤ |
       39 / 100 < (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x ∧
       (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial x < 41 / 100}) :=
@@ -162,8 +163,13 @@ theorem frontier_actualZeroDomain_BGR (k : S.ZeroIdx_BAUGC) {F : W.Carrier → �
   constructor
   · rintro ⟨hx, hxi⟩
     refine le_antisymm hx (not_lt.mp fun hlt => hxi ?_)
-    exact interior_mono (fun y (hy : F y < 0) => le_of_lt hy)
-      ((isOpen_lt hFc continuous_const).interior_eq ▸ hlt)
+    have hlt' : x ∈ interior {p | F p < 0} := by
+      rw [(isOpen_lt hFc continuous_const).interior_eq]; exact hlt
+    have hsub : {p | F p < 0} ⊆ {p | F p ≤ 0} := by
+      intro y hy
+      have hy' : F y < 0 := hy
+      exact le_of_lt hy'
+    exact interior_mono hsub hlt'
   · intro hx
     have hx0 : F x = 0 := hx
     refine ⟨le_of_eq hx0, fun hint => ?_⟩
