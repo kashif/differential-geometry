@@ -90,7 +90,7 @@ theorem modelHandle_mem_solidTorusSet (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (k : 
   change modelSphere.{u} len (zoneChartMap ε (modelBase k) (handleInclusion q)) ∈ solidTorusSet.{u}
   rw [modelSphere_mem_solidTorusSet_iff len h2]
   rw [norm_zoneChartMap_fst hε hε' _ hz']
-  have hs1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := q.1.2
+  have hs1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := q.1.norm_le
   change zoneRadius ε ‖(q.1 : ModelPlane)‖ (zoneHeight ‖(q.1 : ModelPlane)‖ (q.2 : ℝ)) ≤ 1
   exact (zoneRadius_le hε hε' (norm_nonneg _) (by linarith) (by linarith [hU.1])
     (by linarith [hU.2])).trans hs1
@@ -273,7 +273,7 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
   rcases hp with (hp | hp) | hp
   · obtain ⟨j, x, rfl⟩ := Set.mem_iUnion.mp hp
     have hCs := modelBallChart_source.{u} hlen hε hε' j
-    have hx1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
+    have hx1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.norm_le
     rcases lt_or_eq_of_le hx1 with hlt | heq
     · refine ⟨(modelBallChart.{u} hlen hε hε' j).toOpenPartialHomeomorph '' ball 0 1,
         (modelBallChart.{u} hlen hε hε' j).toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -286,7 +286,7 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
         rfl
       · rintro p' ⟨⟨y, hy, rfl⟩, -⟩
         rw [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph]
-        refine Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨j, ⟨y, (mem_ball_zero_iff.mp hy).le⟩, ?_⟩))
+        refine Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨j, ⟨y, (mem_ball.mp hy).le⟩, ?_⟩))
         rw [modelBallChart_apply]
         rfl
     · -- a sphere point outside the cap regions
@@ -301,8 +301,9 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
       have hmargin := ballMargin_of_not_cap hε hε' x heq hS hN
       set O' : Set (EuclideanSpace ℝ (Fin 3)) := {y | y ∈ ball 0 (6 / 5) ∧ 3 / 4 < ‖y‖ ∧
         ‖y‖ + ε / 4 < 2 * ‖(ballCoord y).1‖ / ballDen (‖(ballCoord y).1‖ ^ 2) (ballCoord y).2}
-      have hO' : IsOpen O' :=
-        isOpen_ball.inter ((isOpen_lt continuous_const continuous_norm).inter
+      have hO' : IsOpen O' := by
+        simp only [O', Set.ofPred_and, Set.ofPred_mem_eq]
+        exact isOpen_ball.inter ((isOpen_lt continuous_const continuous_norm).inter
           (isOpen_lt (continuous_norm.add continuous_const) continuous_ballMargin))
       have hxO' : (x : EuclideanSpace ℝ (Fin 3)) ∈ O' :=
         ⟨closedCell_mem_ball x, by rw [heq]; norm_num, hmargin⟩
@@ -328,10 +329,10 @@ theorem exists_open_subset_modelUnion (hlen : 0 < len) (hε : 0 < ε) (hε' : ε
           nlinarith [norm_nonneg y]
         unfold ballSphere at hp'S
         rw [modelSphere_mem_solidTorusSet_iff len hy2, hrad] at hp'S
-        exact Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨j, ⟨y, hp'S⟩, rfl⟩))
+        exact Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨j, ⟨y, by rw [dist_zero_right]; exact hp'S⟩, rfl⟩))
   · obtain ⟨j, q, rfl⟩ := Set.mem_iUnion.mp hp
     have hCs := modelHandleChart_source.{u} hlen hε hε' j
-    have hq1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := q.1.2
+    have hq1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := q.1.norm_le
     have ht := q.2.2
     have ht0 : 2 * ε ≤ (q.2 : ℝ) := by
       by_contra hlt
