@@ -111,9 +111,9 @@ theorem cycleBall_disjoint : Disjoint (range (cycleBallPiece false).map)
   have hm : -(stereographic' 3 cycleBallPole).symm y.val ∈
       (stereographic' 3 cycleBallPole).symm '' closedBall 0 (4 / 4) := by
     refine ⟨x.val, ?_, he.symm⟩
-    simpa only [div_self (by norm_num : (4 : ℝ) ≠ 0), mem_closedBall_zero_iff] using x.property
+    simpa only [div_self (by norm_num : (4 : ℝ) ≠ 0), mem_closedBall_zero_iff] using x.norm_le
   have hfour := (mem_antipodal_stereographic_symm_closedBall cycleBallPole
     (by norm_num : (0 : ℝ) < 4) y.val).mp hm
-  linarith [y.property]
+  linarith [y.norm_le]
 
 end GC.GraphManifold.Assembly
