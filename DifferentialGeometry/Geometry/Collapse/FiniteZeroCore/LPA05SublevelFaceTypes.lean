@@ -110,7 +110,7 @@ variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M]
 /-- The unit-norm level of the closed cell is the round sphere. -/
 def closedCellLevelHomeomorph_ZSP35 :
     {w : ClosedCell 3 | ‖w.val‖ = 1} ≃ₜ Metric.sphere (0 : E3) 1 :=
-  ((Topology.IsEmbedding.subtypeVal (p := fun x : E3 => ‖x‖ ≤ 1)).homeomorphImage
+  ((Topology.IsEmbedding.subtypeVal (p := fun x : E3 => dist x 0 ≤ 1)).homeomorphImage
     {w : ClosedCell 3 | ‖w.val‖ = 1}).trans (Homeomorph.setCongr (by
       ext x
       rw [mem_sphere_zero_iff_norm]
@@ -118,7 +118,7 @@ def closedCellLevelHomeomorph_ZSP35 :
       · rintro ⟨w, hw, rfl⟩
         exact hw
       · intro hx
-        exact ⟨⟨x, le_of_eq hx⟩, hx, rfl⟩))
+        exact ⟨⟨x, by rw [dist_zero_right]; exact le_of_eq hx⟩, hx, rfl⟩))
 
 /-- **`D³` boundary.** The frontier of a closed point-soul core sublevel is a round `S²`. -/
 theorem PointSoulCoreSublevel.frontier_sphere_ZSP35 (hA : IsClosed A)
@@ -228,7 +228,8 @@ def mobiusBundleLevelHomeomorph_ZSP35 :
   have hr : range τ =
       {w : GC.Seifert.mobiusBundleSet.{0} | GC.Seifert.mobiusBundleFunction w.val = 0} := by
     ext w
-    rw [mem_ofPred_eq, ← GC.Seifert.mobiusBundleSet_isBoundaryPoint_iff,
+    show w ∈ range τ ↔ GC.Seifert.mobiusBundleFunction w.val = 0
+    rw [← GC.Seifert.mobiusBundleSet_isBoundaryPoint_iff,
       GC.Seifert.isBoundaryPoint_iff_external]
     rfl
   exact (((hcont.isClosedEmbedding hinj).isEmbedding.toHomeomorph.trans
