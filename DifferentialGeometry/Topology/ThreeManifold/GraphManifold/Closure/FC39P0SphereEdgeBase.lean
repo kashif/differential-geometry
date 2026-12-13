@@ -370,16 +370,15 @@ theorem mfderiv_edgeProjE_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) 
   have := congrArg (fun L => L u) hc
   exact this.symm
 
-/-- `d height (dχ u) = 2 ⟪w, u_w⟫`. -/
-theorem mfderiv_edgeHeightR_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) (u : E2 × ℝ) :
-    mfderiv sphereW.model 𝓘(ℝ, ℝ) edgeHeightR (cycleHandleChart b p)
+/-- Generic form of `mfderiv_edgeHeightR_chart`, with the height function abstracted so that
+the kernel does not unfold it when comparing tangent spaces. -/
+private theorem mfderiv_normSq_chart_aux {g : sphereW.Carrier → ℝ} {b : Bool} {p : E2 × ℝ}
+    (hp : p ∈ edgeBox) (u : E2 × ℝ)
+    (hf : MDifferentiableAt sphereW.model 𝓘(ℝ, ℝ) g (cycleHandleChart b p))
+    (heq : g ∘ cycleHandleChart b =ᶠ[𝓝 p] fun q : E2 × ℝ => ‖q.1‖ ^ 2) :
+    mfderiv sphereW.model 𝓘(ℝ, ℝ) g (cycleHandleChart b p)
         (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereW.model (cycleHandleChart b) p u) =
       2 * ⟪p.1, u.1⟫_ℝ := by
-  have hf : MDifferentiableAt sphereW.model 𝓘(ℝ, ℝ) edgeHeightR (cycleHandleChart b p) :=
-    (contMDiffAt_edgeHeightR (chart_mem_edgeSource hp)).mdifferentiableAt (by simp)
-  have heq : edgeHeightR ∘ cycleHandleChart b =ᶠ[𝓝 p] fun q : E2 × ℝ => ‖q.1‖ ^ 2 := by
-    filter_upwards [isOpen_edgeBox.mem_nhds hp] with q hq
-    exact edgeHeightR_chart hq
   have h1 : HasMFDerivAt (𝓡 2) 𝓘(ℝ, ℝ) (fun w : E2 => ‖w‖ ^ 2) p.1
       (2 • innerSL ℝ p.1) :=
     (hasStrictFDerivAt_norm_sq p.1).hasFDerivAt.hasMFDerivAt
@@ -391,6 +390,17 @@ theorem mfderiv_edgeHeightR_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox
     rw [ContinuousLinearMap.comp_apply, smul_apply, innerSL_apply_apply, two_nsmul, two_mul]
     rfl
   exact this.symm.trans h2
+
+/-- `d height (dχ u) = 2 ⟪w, u_w⟫`. -/
+theorem mfderiv_edgeHeightR_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) (u : E2 × ℝ) :
+    mfderiv sphereW.model 𝓘(ℝ, ℝ) edgeHeightR (cycleHandleChart b p)
+        (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereW.model (cycleHandleChart b) p u) =
+      2 * ⟪p.1, u.1⟫_ℝ :=
+  mfderiv_normSq_chart_aux hp u
+    ((contMDiffAt_edgeHeightR (chart_mem_edgeSource hp)).mdifferentiableAt (by simp))
+    (by
+      filter_upwards [isOpen_edgeBox.mem_nhds hp] with q hq
+      exact edgeHeightR_chart hq)
 
 theorem mfderiv_edgeProj (x : edgeSource) :
     mfderiv sphereW.model (𝓡 1) edgeProj x = mfderiv sphereW.model (𝓡 1) edgeProjE x.val := by
@@ -500,9 +510,9 @@ theorem edge_disk_eq (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)
   ext y
   constructor
   · rintro ⟨w, ⟨-, hw⟩, rfl⟩
-    exact ⟨⟨w, by nlinarith [norm_nonneg w]⟩, rfl⟩
+    exact ⟨⟨w, by rw [dist_zero_right]; nlinarith [norm_nonneg w]⟩, rfl⟩
   · rintro ⟨w, rfl⟩
-    exact ⟨w.val, ⟨by linarith [w.2], by nlinarith [w.2, norm_nonneg w.val]⟩, rfl⟩
+    exact ⟨w.val, ⟨by linarith [w.norm_le], by nlinarith [w.norm_le, norm_nonneg w.val]⟩, rfl⟩
 
 /-- A slice of the extended handle chart is a smooth embedding of the closed disk. -/
 theorem isSmoothEmbedding_chart_slice (b : Bool) {t : ℝ} (ht : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2)) :
