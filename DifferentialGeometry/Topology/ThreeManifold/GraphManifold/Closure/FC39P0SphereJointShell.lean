@@ -220,7 +220,7 @@ theorem band_subset_edge_union_region {x : sphereW.Carrier} (h1 : -3 / 5 ≤ sph
       rw [hwdef, stereo_symm_stereo_JOINT hN]
     rcases le_or_gt ‖w‖ 1 with hw1 | hw1
     · left
-      refine mem_iUnion.2 ⟨false, ⟨(⟨w, hw1⟩, ⟨t, ht⟩), ?_⟩⟩
+      refine mem_iUnion.2 ⟨false, ⟨(⟨w, by rw [dist_zero_right]; exact hw1⟩, ⟨t, ht⟩), ?_⟩⟩
       rw [cycleS3Handle_map]
       dsimp only
       rw [cycleHandleChart_false_shell, hθw]
@@ -233,7 +233,7 @@ theorem band_subset_edge_union_region {x : sphereW.Carrier} (h1 : -3 / 5 ≤ sph
       have hn' : ‖-(4 / ‖w‖ ^ 2) • w‖ ≤ 1 := by
         rw [norm_antipodeW_JOINT hw0, div_le_one (by positivity)]
         exact hw4
-      refine mem_iUnion.2 ⟨true, ⟨(⟨_, hn'⟩, ⟨1 - t, ht1⟩), ?_⟩⟩
+      refine mem_iUnion.2 ⟨true, ⟨(⟨_, by rw [dist_zero_right]; exact hn'⟩, ⟨1 - t, ht1⟩), ?_⟩⟩
       rw [cycleS3Handle_map]
       dsimp only
       rw [cycleHandleChart_true_shell, stereoChart_symm_neg_CIRCA northPole
@@ -297,10 +297,10 @@ theorem edge_mem_domain_psi_le {x : sphereCircleDomain}
   obtain ⟨w, t, ⟨-, h⟩ | ⟨-, hw, h⟩⟩ := edge_mem_domain_psi hx
   · left
     rw [h]
-    exact w.2
+    exact w.norm_le
   · right
     rw [h, le_div_iff₀ (norm_pos_iff.2 hw)]
-    nlinarith [w.2]
+    nlinarith [w.norm_le]
 
 /-- A handle point with `‖w‖ = 1` lies on the vertical face. -/
 theorem handle_mem_vertical_JOINT (b : Bool) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1)
@@ -321,13 +321,13 @@ theorem edge_mem_domain_vertical {x : sphereCircleDomain}
   obtain ⟨w, t, ⟨hxw, h⟩ | ⟨hxw, hw, h⟩⟩ := edge_mem_domain_psi hx
   · rw [h] at hψ
     rw [hxw]
-    exact handle_mem_vertical_JOINT false w t (le_antisymm w.2 hψ.1)
+    exact handle_mem_vertical_JOINT false w t (le_antisymm w.norm_le hψ.1)
   · rw [h] at hψ
     rw [hxw]
     have hn := norm_pos_iff.2 hw
     have h4 := hψ.2
     rw [div_le_iff₀ hn] at h4
-    exact handle_mem_vertical_JOINT true w t (le_antisymm w.2 (by linarith))
+    exact handle_mem_vertical_JOINT true w t (le_antisymm w.norm_le (by linarith))
 
 /-- **`edge_region` for the S³ data**: `P ∩ M₃ = V` (the edge piece meets the circle region
 exactly in the vertical face). -/
