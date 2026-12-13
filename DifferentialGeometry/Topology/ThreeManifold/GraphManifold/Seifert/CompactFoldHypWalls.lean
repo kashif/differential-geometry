@@ -822,6 +822,7 @@ theorem hypPreFold_refl_one {L : HypLayout} (hab : L.a < L.b) (hb1 : L.b < 1)
   exact cornerThree_refl_one h _ _ _ _ a2 a7 a8 (Or.inr ⟨coneStep_eq_one (by norm_num) a6.le,
     coneStep_eq_one (by norm_num) b6.le⟩)
 
+set_option linter.constructorNameAsVariable false in
 theorem hypPreFold_refl_two {L : HypLayout} (hβ0 : 0 < L.β) (hβ : L.β < L.β') {z : ℂ}
     (hz : z ∈ hypWallNbhd σ L 2) :
     hypPreFold σ L (σ.refl 2 z) = conj (hypPreFold σ L z) := by
@@ -833,12 +834,14 @@ theorem hypPreFold_refl_two {L : HypLayout} (hβ0 : 0 < L.β) (hβ : L.β < L.β
   have g3 : ¬ ‖z‖ < L.g₃ := not_lt.2 a2.le
   have g3' : ¬ ‖σ.refl 2 z‖ < L.g₃ := not_lt.2 b2.le
   have l : |lensCoord σ z| < L.β := by linarith
-  have l' : |lensCoord σ (σ.refl 2 z)| < L.β := by linarith
   have s0 : lensSwitch σ L.β L.β' z = 0 :=
     coneStep_eq_zero hβ (by linarith [le_abs_self (lensCoord σ z)])
   have s0' : lensSwitch σ L.β L.β' (σ.refl 2 z) = 0 :=
     coneStep_eq_zero hβ (by linarith [le_abs_self (lensCoord σ (σ.refl 2 z))])
-  simp only [hypPreFold, g3, g3', n0, n1, c0, c1, l, l', ite_false, ite_true]
+  simp only [hypPreFold, g3, g3', n0, n1, c0, c1, l, ite_false, ite_true]
+  generalize lensCoord σ (σ.refl 2 z) = Lr at b3 ⊢
+  have l' : |Lr| < L.β := by linarith
+  simp only [l', ite_true]
   by_cases q1 : hd σ 0 z < L.g
   · simp only [q1, ite_true]
     exact hypApexOne_refl_two h a1
