@@ -172,7 +172,8 @@ def sideHomeo_C2a : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cu
     rw [this]
     refine IsOpen.preimage continuous_subtype_val ?_
     refine (F.collar i).toOpenPartialHomeomorph.isOpen_image_of_subset_source ?_ ?_
-    · exact isOpen_univ.prod (isOpen_lt continuous_const (continuous_const.mul continuous_id) |>.inter
+    · rw [Set.ofPred_and]
+      exact isOpen_univ.prod (isOpen_lt continuous_const (continuous_const.mul continuous_id) |>.inter
         (isOpen_lt (continuous_const.mul continuous_id) continuous_const))
     · change _ ⊆ (F.collar i).source
       rw [F.source_eq]
