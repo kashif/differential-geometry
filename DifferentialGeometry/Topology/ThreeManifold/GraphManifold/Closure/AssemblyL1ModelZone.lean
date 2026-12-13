@@ -26,8 +26,9 @@ variable {ε : ℝ}
 /-- The zone domain. -/
 def zoneDomain : Set ModelSpace := {y | ‖y.1‖ < 13 / 10 ∧ -1 / 4 < y.2 ∧ y.2 < 5 / 4}
 
-theorem isOpen_zoneDomain : IsOpen zoneDomain :=
-  (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
+theorem isOpen_zoneDomain : IsOpen zoneDomain := by
+  rw [zoneDomain, Set.setOf_and, Set.setOf_and]
+  exact (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
     ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
 
 /-- The lift of the handle parameter to the height. -/
@@ -132,7 +133,10 @@ theorem contDiff_zoneLift : ContDiff ℝ ∞ zoneLift := by
       linarith
     have hin : ContDiffAt ℝ ∞ (fun y : ModelSpace => (‖y.1‖ ^ 2, y.2)) y :=
       (((contDiff_norm_sq ℝ).comp contDiff_fst).prodMk contDiff_snd).contDiffAt
-    exact (contDiffAt_zoneHeightSq hσ).comp y hin
+    have key : ContDiffAt ℝ ∞ ((fun p : ℝ × ℝ => zoneHeightSq p.1 p.2) ∘
+        (fun y : ModelSpace => (‖y.1‖ ^ 2, y.2))) y :=
+      (contDiffAt_zoneHeightSq (t := y.2) hσ).comp y hin
+    exact key
   exact contDiff_fst.prodMk hφ
 
 theorem contDiffAt_zoneRatioSq (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {σ u : ℝ} (hσ : 0 ≤ σ)
@@ -254,7 +258,8 @@ theorem exists_hasDerivAt_zoneRatio (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {z : Mo
       have hder1 : HasDerivAt (fun s => neckRadius ε s ((4 - u) / capCos s - 1)) d (1 * s) := by
         rw [one_mul]
         exact hder
-      exact hder1.comp (1 : ℝ) hline
+      exact HasDerivAt.comp (h₂ := fun s => neckRadius ε s ((4 - u) / capCos s - 1))
+        (h := fun t : ℝ => t * s) (1 : ℝ) hder1 hline
     have hev := hevgen (fun s' => neckRadius ε s' ((4 - u) / capCos s' - 1))
       (fun s' hs' hs'' => zoneRadius_eq_upper hε hε' hs'.le hs'' h2 (by linarith))
     refine ⟨d, hd.ne', ?_⟩
