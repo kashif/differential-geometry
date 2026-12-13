@@ -203,7 +203,7 @@ theorem sphTube_screwChart {v μ : ℂ} {a b q : ℤ} {p : ℕ} (hp : 0 < p)
     ring
   have hrot : exp (((-2 * Real.pi / p : ℝ) : ℂ) * I) = (eC (-1 / p) : ℂ) := by
     rw [eC, Circle.coe_exp]
-    congr 1
+    refine congrArg (fun t : ℂ => exp (t * I)) ?_
     push_cast
     ring
   have hbezR : (1 : ℝ) + a * q = p * b := by
@@ -212,7 +212,7 @@ theorem sphTube_screwChart {v μ : ℂ} {a b q : ℤ} {p : ℕ} (hp : 0 < p)
     linarith
   unfold sphTube
   rw [hdisc, hS]
-  congr 1
+  refine Prod.ext ?_ ?_ <;> dsimp only
   · rw [hrot]
     have e : (a : ℝ) * (sphTubeS ℓ (fun z => -psiS v z / ℓ + β z) x +
         (-(q : ℝ) / p + ((n * m : ℤ) : ℝ))) = a * sphTubeS ℓ (fun z => -psiS v z / ℓ + β z) x +
