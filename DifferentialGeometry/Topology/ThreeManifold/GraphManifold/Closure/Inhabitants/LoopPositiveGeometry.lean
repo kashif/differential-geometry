@@ -100,7 +100,7 @@ theorem loopBallPositive_open : IsOpen loopBallPositive :=
 
 theorem loopBallPositive_solid : loopBallPositive ⊆ solidTorusSet.{0} := by
   rintro p ⟨x,hx,rfl⟩
-  let xb : ClosedCell 3 := ⟨x,hx.le⟩
+  let xb : ClosedCell 3 := ⟨x, by rw [dist_zero_right]; exact hx.le⟩
   have hm : loopActualBallChart x ∈ Set.range
       (standardLoopBallHandleCycle.ball ⟨0,standardLoopBallHandleCycle.len_pos⟩).map :=
     ⟨xb,(loopActualBallChart_ball xb).symm⟩
@@ -119,7 +119,7 @@ private theorem handlePositive_source : {y : ModelSpace | 0 < loopHandleProfile 
 
 theorem loopHandlePositive_open : IsOpen loopHandlePositive := by
   have hc : Continuous (fun y : ModelSpace => loopHandleProfile ‖y.1‖ y.2) :=
-    loopHandleProfile_smooth.continuous.comp
+    loopHandleProfile_smooth.continuous.comp (f := fun y : ModelSpace => (‖y.1‖, y.2))
       ((continuous_norm.comp continuous_fst).prodMk continuous_snd)
   exact loopActualHandleChart.toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (isOpen_lt continuous_const hc) handlePositive_source
@@ -151,7 +151,7 @@ theorem loopHandlePositive_solid : loopHandlePositive ⊆ solidTorusSet.{0} := b
       exact loopCapGhost_ballRange true (show ‖q.1‖ ≤ 1 from hb.1.le) ht
     · right
       let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 :=
-        (⟨y.1,hb.1.le⟩,⟨y.2,le_of_not_gt hl,le_of_not_gt hu⟩)
+        (⟨y.1, by rw [dist_zero_right]; exact hb.1.le⟩,⟨y.2,le_of_not_gt hl,le_of_not_gt hu⟩)
       exact ⟨yh,(loopActualHandleChart_handle yh).symm⟩
   rw [← standardLoopBallHandleCycle_union]
   rcases hm with hball | hhandle
