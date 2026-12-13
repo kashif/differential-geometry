@@ -90,7 +90,8 @@ theorem hfront_FX2 :
     have hs : (cliffordSeamInv.{0} p).2 = 0 := h0
     rw [neg_zero, ← hs]
     exact this
-  exact interior_maximal (fun q hq => le_of_lt hq)
+  exact interior_maximal (fun q (hq : q ∈ {q | cliffordHeight q < 0}) =>
+    show cliffordHeight q ≤ 0 from le_of_lt hq)
     (isOpen_lt contMDiff_cliffordHeight.continuous continuous_const) hlt
 
 end GC.LongTime.CuspP1
