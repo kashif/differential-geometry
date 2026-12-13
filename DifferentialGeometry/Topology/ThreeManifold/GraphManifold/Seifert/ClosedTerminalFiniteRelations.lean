@@ -34,6 +34,7 @@ theorem circleTurnLoop_degree_one :
       FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop 1)) := by
     change FundamentalGroup.mapOfEq e.toHomotopyEquiv.toFun he a = _
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     apply congrArg Path.Homotopic.Quotient.mk
     apply Path.ext
     funext θ
@@ -82,6 +83,7 @@ theorem solidMeridian_map_eq_one (P : SolidTorusPiece T i)
       change FundamentalGroup.map ContinuousMap.snd torusBase
         (FundamentalGroup.map circleInc 1 a) = 1
       refine Eq.trans ?_ (fundamentalGroup_map_const (1 : Circle) (1 : Circle) a)
+      obtain ⟨a⟩ := a
       induction a using Path.Homotopic.Quotient.ind
       rfl
     _ = P.fundamentalGroupEquiv (P.base.boundaryCircle 0 1) 1 1 := (map_one _).symm
@@ -276,15 +278,16 @@ theorem fibreClass_changeBasepoint (B : SeifertBlock W d)
       B.fibreClass p := by
   have h := turnLoop_naturality B.product.turn B.productToCarrier β
   change Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.mk
-    (β.map B.productToCarrier.continuous)) (B.fibreClass q) =
-      Path.Homotopic.Quotient.trans (B.fibreClass p) (Path.Homotopic.Quotient.mk
+    (β.map B.productToCarrier.continuous)) (B.fibreClass q).toPath =
+      Path.Homotopic.Quotient.trans (B.fibreClass p).toPath (Path.Homotopic.Quotient.mk
         (β.map B.productToCarrier.continuous)) at h
   rw [fundamentalGroupChangeBasepoint_apply]
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.trans
     (Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.mk
-      (β.map B.productToCarrier.continuous)) (B.fibreClass q))
+      (β.map B.productToCarrier.continuous)) (B.fibreClass q).toPath)
     (Path.Homotopic.Quotient.symm (Path.Homotopic.Quotient.mk
-      (β.map B.productToCarrier.continuous))) = B.fibreClass p
+      (β.map B.productToCarrier.continuous))) = (B.fibreClass p).toPath
   rw [h, Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
     Path.Homotopic.Quotient.trans_refl]
 
