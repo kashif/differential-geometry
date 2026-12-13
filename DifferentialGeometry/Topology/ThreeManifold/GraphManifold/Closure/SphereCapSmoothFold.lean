@@ -323,12 +323,12 @@ private theorem sphereCapBallCollar_target_of_not_open (x : ClosedCell 3)
   let z : ClosureSphere.{u} := ULift.up ⟨x.val, by
     simpa [Metric.mem_sphere, dist_zero_right] using hn⟩
   have he : closureSphereToBall z = x := rfl
-  have hs : (z, halfZero) ∈ sphereCapBallCollar.source := by
+  have hs : (z, halfZero) ∈ sphereCapBallCollar.{u}.source := by
     rw [sphereCapBallCollar_source]
     change (0 : ℝ) < 1
     exact zero_lt_one
-  have ht := sphereCapBallCollar.toOpenPartialHomeomorph.map_source hs
-  change sphereCapBallCollar.{u} (z, halfZero) ∈ sphereCapBallCollar.target at ht
+  have ht := sphereCapBallCollar.{u}.toOpenPartialHomeomorph.map_source hs
+  change sphereCapBallCollar.{u} (z, halfZero) ∈ sphereCapBallCollar.{u}.target at ht
   rwa [sphereCapBallCollar_zero z, he] at ht
 
 theorem sphereCapBall_smooth (i : Fin B.sphereCount) :
