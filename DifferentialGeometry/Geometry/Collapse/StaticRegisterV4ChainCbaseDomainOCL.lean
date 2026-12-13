@@ -122,6 +122,38 @@ theorem cut_C₂_EFE_OCL {S : ClosedChainEZRowsSource_RGC K R M δ εr Λz} {B :
       ((c : ↥(S.chain.toChain.finalBase_BAS 1)) : S.blockSpace_R74)) hzy
     exact h1
 
+/-- The pulled-back compact edge base of the carried cut is empty when `C₂ = ∅`. -/
+private theorem cut_C₂_preimage_empty_OCL (hC2 : (S.goodCut_OCL B hT hεr).C₂ = ∅) :
+    (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₂ :
+      Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) = ∅ := by
+  refine eq_empty_iff_forall_notMem.mpr fun c' hc' => ?_
+  let b : ↥(S.chain.toChain.finalBase_BAS 1) := c'.1
+  have h1 : (b : S.blockSpace_R74) ∈ (S.goodCut_OCL B hT hεr).C₂ :=
+    Set.mem_preimage.mp (Set.mem_preimage.mp hc')
+  rw [hC2] at h1
+  exact h1
+
+/-- When `C₂ ≠ ∅`, the good edge base of `D_R` is `edgeBaseOpens_EFE`. -/
+private theorem cut_edgeBaseOpen_eq_OCL (hC2 : ¬(S.goodCut_OCL B hT hεr).C₂ = ∅) :
+    (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen =
+      S.chain.toGaf02ChainE.edgeBaseOpens_EFE := by
+  apply TopologicalSpace.Opens.ext
+  ext w
+  let b : ↥(S.chain.toChain.finalBase_BAS 1) := w
+  change (b : S.blockSpace_R74) ∈ (S.goodCut_OCL B hT hεr).edgeBaseOpen ↔
+    (b : S.blockSpace_R74) ∈ edgeRatio_R74 S.F.family.toLocalChartPacketsC14
+  rw [(S.goodCut_bases_OCL B hT hεr).2.1 hC2]
+  exact ⟨fun h => h.2, fun h => ⟨b.2, h⟩⟩
+
+/-- Membership in the pulled-back compact edge base of the carried cut. -/
+private theorem cut_C₂_mem_iff_OCL {y : ↥(S.chain.toChain.finalBase_BAS 1)}
+    (hy : y ∈ (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) :
+    (⟨y, hy⟩ : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) ∈
+        (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₂ :
+          Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) ↔
+      (y : S.blockSpace_R74) ∈ (S.goodCut_OCL B hT hεr).C₂ :=
+  Set.mem_preimage.trans Set.mem_preimage
+
 /-- **`cbase_domain`** of the edge facts at `D_R` (clause (d)). -/
 theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :
@@ -136,24 +168,9 @@ theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4
   by_cases hC2 : (S.goodCut_OCL B hT hεr).C₂ = ∅
   · intro c hc
     exfalso
-    have hCb : (Subtype.val ⁻¹' (S.closedStagesAt_OCL B hT hεr A zero).cut.C₂ :
-        Set (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen) = ∅ := by
-      refine eq_empty_iff_forall_notMem.mpr fun c' hc' => ?_
-      let b : ↥(S.chain.toChain.finalBase_BAS 1) := c'.1
-      have h1 : (b : S.blockSpace_R74) ∈ (S.goodCut_OCL B hT hεr).C₂ := hc'
-      rw [hC2] at h1
-      exact h1
-    rw [hCb, frontier_empty] at hc
+    rw [cut_C₂_preimage_empty_OCL S B hT hεr A zero hC2, frontier_empty] at hc
     exact hc
-  · have hV : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen =
-        S.chain.toGaf02ChainE.edgeBaseOpens_EFE := by
-      apply TopologicalSpace.Opens.ext
-      ext w
-      let b : ↥(S.chain.toChain.finalBase_BAS 1) := w
-      change (b : S.blockSpace_R74) ∈ (S.goodCut_OCL B hT hεr).edgeBaseOpen ↔
-        (b : S.blockSpace_R74) ∈ edgeRatio_R74 S.F.family.toLocalChartPacketsC14
-      rw [(S.goodCut_bases_OCL B hT hεr).2.1 hC2]
-      exact ⟨fun h => h.2, fun h => ⟨b.2, h⟩⟩
+  · have hV := cut_edgeBaseOpen_eq_OCL S B hT hεr A zero hC2
     obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec_OCL hεr
     have hE := R.edpE_numerics_RGC hT hNb hcw
     have h := S.chain.edgeCompactDomain_EFE A hεr R.two_le_Δ_EDP23 hE.2.2.1 hE.2.2.2.1
@@ -162,8 +179,15 @@ theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4
       hE.2.2.2.2.2.2.2.2 (S.chain.slimK₃_OCL hεr) (S.chain.slimD₃_OCL hεr) hD hKs hKF
       (S.goodCut_D₃_reg_OCL B hT hεr) (S.goodCut_D₃_bdry_OCL B hT hεr)
       (S.goodCut_hcpt_OCL B hT hεr Htail)
-    exact cbaseDomain_congr_OCL hV
-      (fun y hy => cut_C₂_EFE_OCL (S := S) (B := B) (hT := hT) (hεr := hεr) (hV ▸ hy)) h.2.2
+    have H := h.2.2
+    refine cbaseDomain_congr_OCL ?hV ?_ H
+    case hV => exact hV
+    intro y hy
+    have hy' : y ∈ S.chain.toGaf02ChainE.edgeBaseOpens_EFE := by rw [← hV]; exact hy
+    have hk := cut_C₂_EFE_OCL (S := S) (B := B) (hT := hT) (hεr := hεr) hy'
+    have hK : (S.goodCut_OCL B hT hεr).K₃.carrier = (S.chain.slimK₃_OCL hεr).carrier := rfl
+    rw [hK] at hk
+    exact (cut_C₂_mem_iff_OCL S B hT hεr A zero hy).trans hk
 
 /-- **The edge facts at `D_R` from `rank_two` alone** (`cbase_domain`: clause (d) produced). -/
 theorem edgeCutFactsAt2_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
