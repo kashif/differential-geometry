@@ -43,7 +43,8 @@ private theorem continuousAt_refl_of_im_pos {z : ℂ} (hz : 0 < z.im) (i : Fin 3
   · change ContinuousAt (fun z : ℂ => 2 * (σ.width : ℂ) - conj z) z
     exact (continuous_const.sub continuous_conj).continuousAt
   · change ContinuousAt (fun z : ℂ => (σ.centre : ℂ) + 1 / 16 / (conj z - σ.centre)) z
-    exact continuousAt_const.add (continuousAt_const.div
+    exact continuousAt_const.add (ContinuousAt.div (f := fun _ : ℂ => (1 : ℂ) / 16)
+      (g := fun z : ℂ => conj z - (σ.centre : ℂ)) continuousAt_const
       (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
 
 theorem re_refl_zero (z : ℂ) : (σ.refl 0 z).re = -z.re := by simp [refl]
@@ -190,8 +191,9 @@ theorem exists_discRadius (hθ : σ.θ₁ * c.p = Real.pi) : ∃ r : ℝ, 0 < r 
     exact ⟨hz1, hz2, hz3, hz4⟩
   set h : ℂ → ℂ := fun w => (v - conj v * w) / (1 - w)
   have hcont : ContinuousAt h 0 := by
-    apply ContinuousAt.div (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-      (continuousAt_const.sub continuousAt_id)
+    refine ContinuousAt.div (f := fun w : ℂ => v - conj v * w) (g := fun w : ℂ => 1 - w)
+      (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
+      (continuousAt_const.sub continuousAt_id) ?_
     simp
   have h0 : h 0 = v := by simp [h]
   rw [← h0] at hS
