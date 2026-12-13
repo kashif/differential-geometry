@@ -250,7 +250,8 @@ theorem Moise305Tame.exists_isPLBall_capping {V O X R : Set E3}
     continuous_const.inner (continuous_id.sub continuous_const)
   have hucont : Continuous u := continuous_id.sub (hicont.smul continuous_const)
   have hρcont : Continuous ρ :=
-    continuous_const.mul (continuous_const.min ((continuous_infDist_pt R).comp hucont))
+    continuous_const.mul ((continuous_const : Continuous fun _ : E3 => (1 : ℝ)).min
+      ((continuous_infDist_pt R).comp hucont))
   let Φ : E3 ≃ₜ E3 :=
     { toFun := fun x => x + ρ x • n
       invFun := fun y => y - ρ y • n
