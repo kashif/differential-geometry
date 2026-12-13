@@ -532,8 +532,10 @@ theorem exists_levelBicollar (D : BaseMorseData B) (i : Fin (D.m + 1)) {x₀ : B
         change (invFun γ (F (cf (p.1, p.2))), τ (cf (p.1, p.2))) = p
         rw [hFcf p.1 p.2 (habs p hp), hτcf p.1 p.2 (habs p hp), leftInverse_invFun hγinj p.1]
       right_inv' := fun x hx => hcfF x hx
-      open_source := (isOpen_lt continuous_const continuous_snd).inter
-        (isOpen_lt continuous_snd continuous_const)
+      open_source := by
+        rw [Set.setOf_and]
+        exact (isOpen_lt continuous_const continuous_snd).inter
+          (isOpen_lt continuous_snd continuous_const)
       open_target := hTo
       contMDiffOn_toFun := hcf.contMDiffOn
       contMDiffOn_invFun := hinv }
