@@ -84,13 +84,13 @@ theorem loopHandleBall_common_ranges (z : loopCircleBase)
   have hhn := (loopHandleDefining_zero_bounds hh).1
   have htime := loopHandleBall_common_time z hh hb
   let y := loopActualHandleChart.symm (loopCircleSection z)
-  let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨y.1, hhn⟩,⟨y.2, htime⟩)
+  let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨y.1, by rw [dist_zero_right]; exact hhn⟩,⟨y.2, htime⟩)
   have hhv : loopActualHandleChart y = loopCircleSection z := loopActualHandleChart.right_inv hht
   have hhtmap := loopActualHandleChart_handle yh
   have hbt := (loopBallDefining_zero.mp hb).1
   have hbn := (loopBallDefining_zero.mp hb).2
   let x := loopActualBallChart.symm (loopCircleSection z)
-  let xb : ClosedCell 3 := ⟨x, hbn.le⟩
+  let xb : ClosedCell 3 := ⟨x, by rw [dist_zero_right]; exact hbn.le⟩
   have hbv : loopActualBallChart x = loopCircleSection z := loopActualBallChart.right_inv hbt
   have hbtmap := loopActualBallChart_ball xb
   exact ⟨⟨yh, hhtmap.symm.trans hhv⟩,⟨xb, hbtmap.symm.trans hbv⟩⟩
@@ -121,7 +121,7 @@ theorem loopHandleBall_common_end (z : loopCircleBase)
   have hn := (loopHandleDefining_zero_bounds hh).1
   have htime := loopHandleBall_common_time z hh hb
   let y := loopActualHandleChart.symm (loopCircleSection z)
-  let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨y.1, hn⟩,⟨y.2, htime⟩)
+  let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨y.1, by rw [dist_zero_right]; exact hn⟩,⟨y.2, htime⟩)
   have hyv : loopActualHandleChart y = loopCircleSection z := loopActualHandleChart.right_inv ht
   have hym : (standardLoopBallHandleCycle.handle k).map yh = loopCircleSection z :=
     (loopActualHandleChart_handle yh).symm.trans hyv
