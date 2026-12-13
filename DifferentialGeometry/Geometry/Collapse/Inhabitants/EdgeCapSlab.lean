@@ -183,10 +183,10 @@ theorem diskEmbedding_range : range diskEmbedding = {z : E2 | ‖z‖ ≤ diskRa
   · rintro ⟨b, rfl⟩
     change ‖diskRadius • (b : E2)‖ ≤ diskRadius
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos diskRadius_pos]
-    nlinarith [b.2, diskRadius_pos]
+    nlinarith [b.norm_le, diskRadius_pos]
   · intro hz
     let b : ClosedCell 2 := ⟨diskRadius⁻¹ • z, by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr diskRadius_pos)]
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr diskRadius_pos)]
       exact (inv_mul_le_iff₀ diskRadius_pos).mpr (by simpa using hz)⟩
     refine ⟨b, ?_⟩
     change diskRadius • (diskRadius⁻¹ • z) = z
