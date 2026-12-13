@@ -25,7 +25,7 @@ private theorem handleSublevel_section_range (y : ClosedCell 2 × Set.Icc (0 : �
     rw [loopActualHandleChart_source]
     change ‖y.1.val‖ < 13/10 ∧ -1/4 < y.2.val ∧ y.2.val < 5/4
     constructor
-    · linarith [y.1.property]
+    · linarith [y.1.norm_le]
     · constructor <;> linarith [y.2.property.1,y.2.property.2]
   have he : loopActualHandleChart q = (standardLoopBallHandleCycle.handle
       ⟨0,standardLoopBallHandleCycle.len_pos⟩).map y := loopActualHandleChart_handle y
@@ -35,9 +35,9 @@ private theorem handleSublevel_section_range (y : ClosedCell 2 × Set.Icc (0 : �
     Subtype.ext he
   let r := loopHandleRotation q 1
   let yr : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨r.1,by
-    change ‖(loopHandleRotation q 1).1‖ ≤ 1
+    rw [dist_zero_right]; change ‖(loopHandleRotation q 1).1‖ ≤ 1
     rw [loopHandleRotation_norm]
-    exact y.1.property⟩,⟨r.2,y.2.property⟩)
+    exact y.1.norm_le⟩,⟨r.2,y.2.property⟩)
   have hs := loopHandleRotation_section hy hdq
   rw [hpair] at hs
   exact ⟨yr,(loopActualHandleChart_handle yr).symm.trans hs.symm⟩
