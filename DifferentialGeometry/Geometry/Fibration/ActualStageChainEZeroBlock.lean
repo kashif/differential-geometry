@@ -437,7 +437,7 @@ theorem Gaf02ChainE.zsp01_hZB_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       (hnum 2).1 (C.rough.sigma_le 2).le C.x₀ i
       (gafStageQ_starProjection_globalMap P.toLocalChartFamily P.zero 2 p).symm hx hp hy hw).2
   intro st
-  fin_cases st
+  obtain rfl | rfl | rfl : st = 0 ∨ st = 1 ∨ st = 2 := by fin_cases st <;> simp
   · exact hZB₀
   · exact hZB₁
   · exact hZB₂
