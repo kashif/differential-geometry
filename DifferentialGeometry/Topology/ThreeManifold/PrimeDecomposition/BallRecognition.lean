@@ -233,7 +233,7 @@ theorem exists_ballChart_capSide_of_sphere {M Q : ClosedOrientedManifold.{u} 3}
     rintro _ ⟨x, -, rfl⟩
     exact (D₀.symm (B₃ x)).2
   let Y : Set E.capped.Carrier := range fun x : ball (0 : E³) 1 =>
-    E.capping.cap b ⟨x.1, le_of_lt (mem_ball_zero_iff.mp x.2)⟩
+    E.capping.cap b ⟨x.1, le_of_lt x.2⟩
   have hYc : IsPreconnected Y := by
     have : PreconnectedSpace (ball (0 : E³) 1) :=
       Subtype.preconnectedSpace (convex_ball (0 : E³) 1).isPreconnected
@@ -280,8 +280,8 @@ theorem exists_ballChart_capSide_of_sphere {M Q : ClosedOrientedManifold.{u} 3}
       by_cases hs : s' = side
       · subst hs
         rcases (w.2).lt_or_eq with hlt | heq
-        · exact absurd hy (hY₂ ⟨⟨w.1, mem_ball_zero_iff.mpr hlt⟩, rfl⟩)
-        · let z : S² := ⟨w.1, mem_sphere_zero_iff_norm.mpr heq⟩
+        · exact absurd hy (hY₂ ⟨⟨w.1, hlt⟩, rfl⟩)
+        · let z : S² := ⟨w.1, heq⟩
           have hw : w = sphereToClosedCell z := Subtype.ext rfl
           rw [hw, E.capping.boundary_eq]
           exact ⟨_, rfl⟩
