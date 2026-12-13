@@ -176,14 +176,14 @@ theorem not_isPreconnected_ospFun_zero : ¬ IsPreconnected (ospFun ⁻¹' {0}) :
   have h1 : (0 : ℝ) ∈ (fun z : ospDom => ospF z.val) '' (ospFun ⁻¹' {0}) := by
     refine ⟨⟨_, hdom2⟩, ?_, ?_⟩
     · change ospHeight _ = 0
-      rw [ospHeight_eq_zero_iff hdom2]
+      rw [ospHeight_eq_zero_iff (z := (6 / 5 : ℝ) * Complex.I) (by norm_num)]
       right
       norm_num [ospF]
     · norm_num [ospF]
   have h2 : (143 / 25 : ℝ) ∈ (fun z : ospDom => ospF z.val) '' (ospFun ⁻¹' {0}) := by
     refine ⟨⟨_, hdom1⟩, ?_, ?_⟩
     · change ospHeight _ = 0
-      rw [ospHeight_eq_zero_iff hdom1]
+      rw [ospHeight_eq_zero_iff (z := -Complex.I) (by norm_num)]
       left
       norm_num [ospU]
     · norm_num [ospF]
