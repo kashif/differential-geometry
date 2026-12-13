@@ -74,7 +74,7 @@ theorem IsPLHomeomorphOn.exists_crosscut_disk_with_cap_contact
   let R := closure (Schoenflies.inside J)
   have hR : IsPLBall 2 R := isPLBall_closure_inside_of_isPLSphere_one hJ
   have hrimD : r '' stdSimplexBoundary 2 ⊆ D :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hσrim : σ '' (r '' stdSimplexBoundary 2) = J := by
     rw [← image_comp]
     exact (hr.trans hσ).image_stdSimplexBoundary.trans
@@ -231,7 +231,7 @@ theorem exists_lateral_disk_between_spanning_arcs
   obtain ⟨F, B, q, hq, hB, hFside, hqbd, hFb, hFa, havoid⟩ :=
     exists_lateral_disk_of_crosscut hr hab hγ hU hends
   have hrP : r '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   have hUa' : ((T₀ ∪ (A ×ˢ ({a} : Set ℝ))) ∪ T₁) ∩ (P ×ˢ ({a} : Set ℝ)) =
       A ×ˢ ({a} : Set ℝ) := by
     apply Subset.antisymm
@@ -241,7 +241,7 @@ theorem exists_lateral_disk_between_spanning_arcs
       exact ⟨(hUa.symm.subset hz).1, hrP (hAP hz.1), hz.2⟩
   have hUF : (T₀ ∪ (A ×ˢ ({a} : Set ℝ))) ∪ T₁ ⊆ F :=
     (subset_union_left.trans hqbd.symm.subset).trans
-      ((image_mono (fun _ hx => hx.1)).trans hq.image_eq.subset)
+      ((image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hq.image_eq.subset)
   refine ⟨F, B, q, hq, hB, hFside, hqbd, hFb, hFa.trans hUa', ?_, havoid⟩
   rw [← hUb, ← hFb, ← inter_assoc, inter_eq_left.mpr hUF]
 
