@@ -85,7 +85,7 @@ theorem tubeSeamCollar_source (hκ1 : κ < 1) (hB : tubeBand κ ⊆ φ.source)
     (tubeSeamCollar F Ψ φ hκ).source = signedCollarSource := by
   refine Subset.antisymm (tubeSeamCollar_source_subset F Ψ φ hκ) fun p hp => ?_
   have hs : -1 < p.2 ∧ p.2 < 1 := hp
-  have hb := mem_tubeBand hκ hκ1 p.1 hs.1 hs.2
+  have hb := mem_tubeBand.{u} hκ hκ1 p.1 hs.1 hs.2
   have hpol := fibreExcisionPolar_scale (κ := κ) p
   refine ⟨⟨mem_univ _, ?_, ?_⟩, hp⟩
   · change -2 < 2 * κ * p.2
@@ -154,7 +154,7 @@ theorem tubeSeam_inner_lift {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpa
       tubeSeamCollar F Ψ φ hκ (τ, -s) := by
   have hδ1 : 2 * κ / ν ≤ 1 := (div_le_one hν).mpr hκν
   have hmem : (τ, halfSpaceScale (div_pos (mul_pos two_pos hκ) hν) (halfPoint s hs)) ∈
-      halfCollarSource := halfSpaceScale_mem _ hδ1 (show s < 1 from hs1)
+      halfCollarSource := halfSpaceScale_mem (div_pos (mul_pos two_pos hκ) hν) hδ1 (show s < 1 from hs1)
   rw [shrinkHalfCollar_apply, hℓ _ hmem, tubeSeamCollar_apply, halfSpaceScale_coord]
   have h : 1 - ν * (2 * κ / ν * (halfPoint s hs).val 0) / 2 = 1 + κ * -s := by
     change 1 - ν * (2 * κ / ν * s) / 2 = 1 + κ * -s
@@ -211,7 +211,7 @@ theorem drillSeamLift_eq {L : CompactCarrier.{u}} {N : Type*} [TopologicalSpace 
     (τ : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     g (drillSeamLift hκ Γ e (τ, halfPoint s hs)) = tubeSeamCollar F Ψ φ hκ (τ, s) := by
   have hmem : (τ, halfSpaceScale (mul_pos two_pos hκ) (halfPoint s hs)) ∈ halfCollarSource :=
-    halfSpaceScale_mem _ hκ2 (show s < 1 from hs1)
+    halfSpaceScale_mem (mul_pos two_pos hκ) hκ2 (show s < 1 from hs1)
   rw [drillSeamLift_apply, hg, hΓ _ hmem, tubeSeamCollar_apply, halfSpaceScale_coord]
   have h : 1 + 2 * κ * (halfPoint s hs).val 0 / 2 = 1 + κ * s := by
     change 1 + 2 * κ * s / 2 = 1 + κ * s
