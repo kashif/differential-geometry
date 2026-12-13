@@ -42,6 +42,29 @@ open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open GC.GraphManifold GC.Endpoint
 
+/-- Generic form of the injectivity of the differential of a regular-fibre inclusion through an
+open subset (kept generic so the concrete instance does not unfold). -/
+private theorem regularLevel_open_inclusion_injective_GAFC {E F H : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (V : TopologicalSpace.Opens M) (f : V → F) (a : F)
+    (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) (hreg : ∀ x, f x = a → Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
+    let _ := regularFiberChartedSpace f a hf hreg
+    ∀ y, Injective (mfderiv 𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ) I
+        ((Subtype.val : V → M) ∘ (Subtype.val : {x // f x = a} → V)) y) := by
+  let _ := regularFiberChartedSpace f a hf hreg
+  have hinc := contMDiff_regularFiberInclusion f a hf hreg
+  intro _ y
+  have hFd := (hinc y).mdifferentiableAt (by simp)
+  have h2 := (DifferentialGeometry.hasMFDerivAt_subtype_val (I := I) _ y.1).comp y
+    hFd.hasMFDerivAt
+  rw [h2.mfderiv]
+  have hi := mfderiv_regularFiberInclusion_injective f a hf hreg y
+  intro u v huv
+  exact hi huv
+
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -337,14 +360,8 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
     Topology.IsEmbedding.subtypeVal.comp Topology.IsEmbedding.subtypeVal
   have hinj : ∀ y : {y // h (y, 1) = a'.1}, Injective (mfderiv
       𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) 𝓘(ℝ, E3) ι y) := by
-    intro y
-    have hFd := (hinc y).mdifferentiableAt (by simp)
-    have h2 := (DifferentialGeometry.hasMFDerivAt_subtype_val (I := 𝓘(ℝ, E3)) _ y.1).comp y
-      hFd.hasMFDerivAt
-    rw [h2.mfderiv]
-    have hi := mfderiv_regularFiberInclusion_injective (fun y => h (y, 1)) a'.1 hh1 hreg1 y
-    intro u v huv
-    exact hi huv
+    exact regularLevel_open_inclusion_injective_GAFC (I := 𝓘(ℝ, E3)) _ (fun y => h (y, 1)) a'.1
+      hh1 hreg1
   have hrange : range ι =
       {p | p ∈ Yi ∧ gi p = a} := by
     ext x
