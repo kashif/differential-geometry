@@ -177,7 +177,7 @@ theorem cycleRimChart_handle {b e : Bool} {p : Circle × (ℝ × ℝ)}
     have ht0 := congrArg Prod.snd he
     have ha1 : ‖(standardCycleRim p).1‖ ≤ 1 := by
       rw [← hx0]
-      exact x.1.property
+      exact x.1.norm_le
     constructor
     · cases e
       · change x.2.val = (1 / 16 : ℝ) * p.2.2 at ht0
@@ -186,7 +186,8 @@ theorem cycleRimChart_handle {b e : Bool} {p : Circle × (ℝ × ℝ)}
         linarith [x.2.property.2]
     · linarith [ha1, ha]
   · intro hh
-    let x : ClosedCell 2 := ⟨(standardCycleRim p).1, by rw [ha]; linarith [hh.2]⟩
+    let x : ClosedCell 2 :=
+      ⟨(standardCycleRim p).1, by rw [dist_zero_right, ha]; linarith [hh.2]⟩
     have ht : endCoord e (standardCycleRim p).2 ∈ Icc (0 : ℝ) 1 := by
       cases e
       · change 0 ≤ (1 / 16 : ℝ) * p.2.2 ∧ (1 / 16 : ℝ) * p.2.2 ≤ 1
@@ -203,7 +204,8 @@ theorem cycleRimChart_label (b e : Bool) :
     intro θ
     rw [planeOfCircle, LinearIsometryEquiv.norm_map, Circle.norm_coe]
   have heq : ∀ θ : Circle, cycleRimChart b e (θ, (0, 0)) =
-      (cycleS3Handle b).map (⟨planeOfCircle θ, (hplane θ).le⟩, iccEnd e) := by
+      (cycleS3Handle b).map
+        (⟨planeOfCircle θ, by rw [dist_zero_right]; exact (hplane θ).le⟩, iccEnd e) := by
     intro θ
     have hp : (θ, ((0 : ℝ), (0 : ℝ))) ∈ (cycleRimChart b e).source := by
       rw [cycleRimChart_source]
@@ -219,8 +221,10 @@ theorem cycleRimChart_label (b e : Bool) :
   · rintro ⟨⟨θ, v⟩, hv, rfl⟩
     change v = (0, 0) at hv
     subst v
-    refine ⟨⟨planeOfCircle θ, (hplane θ).le⟩, ?_, (heq θ).symm⟩
-    change (⟨planeOfCircle θ, (hplane θ).le⟩ : ClosedCell 2) ∈
+    refine ⟨⟨planeOfCircle θ, by rw [dist_zero_right]; exact (hplane θ).le⟩, ?_,
+      (heq θ).symm⟩
+    change
+      (⟨planeOfCircle θ, by rw [dist_zero_right]; exact (hplane θ).le⟩ : ClosedCell 2) ∈
       (𝓡∂ 2).boundary (ClosedCell 2)
     rw [closedCell_boundary_eq_sphere 1]
     exact hplane θ
@@ -266,7 +270,7 @@ private theorem cycleRimChart_other_handle {b e : Bool} {p : Circle × (ℝ × �
   have hy := abs_lt.mp hpr.2.2
   have hr : 0 < 1 + (1 / 16 : ℝ) * p.2.2 := by linarith [hy.1]
   rintro ⟨q, hq⟩
-  have hqs := hs q.1.val (by linarith [q.1.property])
+  have hqs := hs q.1.val (by linarith [q.1.norm_le])
   have ht : (if !b then 1 - q.2.val else q.2.val) ∈ Icc (0 : ℝ) 1 := by
     cases b <;> simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
     · constructor <;> linarith [q.2.property.1, q.2.property.2]
