@@ -180,7 +180,7 @@ theorem marker_eq_one_near_front_BCG6K {u v : Fin P.cusp.count → W.Carrier →
   obtain ⟨hsafe, hloc, -, -⟩ := P.front_localization_BCG6K hεd hBI hBFM hx
   have hl := abs_lt.mp hloc
   have hO : IsOpen (P.collarBand_BAUGA b ∩ {y | 32 < P.height b y ∧ P.height b y < 78}) :=
-    (P.isOpen_collarBand_BAUGA b).inter ((isOpen_lt continuous_const
+    (P.isOpen_collarBand_BAUGA b).inter (Set.ofPred_and ▸ (isOpen_lt continuous_const
       (P.contMDiff_height b).continuous).inter (isOpen_lt (P.contMDiff_height b).continuous
         continuous_const))
   filter_upwards [hO.mem_nhds ⟨hsafe.1, by linarith, by linarith⟩] with y hy
@@ -208,7 +208,7 @@ theorem defining_differential_ne_zero_BCG6K (hε : ε ≤ 1 / 1000)
   have hreg := P.mfderiv_coreLevel_ne_zero_BCG6K b hε hu hc₃ hR (fun y _ => (hBI y).1) hBD
     (le_of_eq hx40)
   have hO : IsOpen (P.coreStrip_BCG6K b ∩ {y | 79 / 2 < P.height b y ∧ P.height b y < 81 / 2}) :=
-    (P.isOpen_coreStrip_BCG6K b).inter ((isOpen_lt continuous_const
+    (P.isOpen_coreStrip_BCG6K b).inter (Set.ofPred_and ▸ (isOpen_lt continuous_const
       (P.contMDiff_height b).continuous).inter (isOpen_lt (P.contMDiff_height b).continuous
         continuous_const))
   have heq : (fun y => u b y - 40 * v b y) =ᶠ[𝓝 x]
