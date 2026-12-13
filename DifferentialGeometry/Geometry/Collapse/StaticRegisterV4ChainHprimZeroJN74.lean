@@ -116,7 +116,7 @@ theorem zeroUV_eq_JN74 (k : S.ZeroIdx74) (z : M.X) :
         EuclideanSpace ℝ (Fin 2)) 0 /
         (S.chain.toChain.E z (Sum.inr (Sum.inr (Sum.inr (Sum.inl k))))).snd - 2 / 5 := by
   unfold ClosedChainEZRowsSource_RGC.zeroUV74
-  rfl
+  with_reducible_and_instances rfl
 
 /-- **`u_k/v_k − 2/5 = b_k ∘ π₂E`** (G20's `zeroBaseComp_eq_JN74`). -/
 theorem zeroUV_comp_JN74 (k : S.ZeroIdx74) (z : M.X) :
