@@ -43,13 +43,16 @@ theorem norm_toE2_symm_XPI (w : E2) : ‖toE2_XPI.symm w‖ = ‖w‖ := toE2_XP
 
 /-- The open base annulus `5/4 < ‖w‖ < 9/4`. -/
 def circleBaseOpens_XPI : TopologicalSpace.Opens E2 :=
-  ⟨{w | 5 / 4 < ‖w‖ ∧ ‖w‖ < 9 / 4},
-    (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
+  ⟨{w | 5 / 4 < ‖w‖ ∧ ‖w‖ < 9 / 4}, by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_norm).inter
+      (isOpen_lt continuous_norm continuous_const)⟩
 
 /-- The circle domain `5/4 < rad < 9/4`. -/
 def circleDomain_XPI : TopologicalSpace.Opens carrierW_XPI.Carrier :=
-  ⟨{x | 5 / 4 < rad_XPI x ∧ rad_XPI x < 9 / 4},
-    (isOpen_lt continuous_const continuous_rad_XPI).inter
+  ⟨{x | 5 / 4 < rad_XPI x ∧ rad_XPI x < 9 / 4}, by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_rad_XPI).inter
       (isOpen_lt continuous_rad_XPI continuous_const)⟩
 
 theorem mem_circleDomain_XPI {x : carrierW_XPI.Carrier} :
