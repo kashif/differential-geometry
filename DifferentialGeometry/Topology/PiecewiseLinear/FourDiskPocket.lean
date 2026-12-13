@@ -81,6 +81,6 @@ theorem exists_isPLBall_frontier_eq_of_four_disks {B₁ B₂ : Set E3} (hB₁ : 
       rw [hqΩb]
       exact Or.inr (mem_iUnion.mpr ⟨k, hzA, hk⟩)
     rw [← hqΩ.image_eq]
-    exact image_mono (fun x hx => hx.1) hzb
+    exact image_mono (fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1) hzb
 
 end DifferentialGeometry.Topology.PiecewiseLinear
