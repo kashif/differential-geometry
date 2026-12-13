@@ -409,9 +409,13 @@ def torusFamily (hG : ContDiff ℝ ∞ G) (hGinv : ContDiff ℝ ∞ Ginv)
     obtain ⟨p, rfl⟩ := torusCover_surjective z
     rw [torusFamilyMap_torusCover hperinv, torusFamilyMap_torusCover hper, hright]
   contMDiff_toFun :=
-    (contMDiff_torusFamilyMap hG hper).comp (contMDiff_const.prodMk contMDiff_id)
+    (contMDiff_torusFamilyMap hG hper).comp
+      (g := fun q : ℝ × Torus => torusFamilyMap G q.1 q.2) (f := fun z : Torus => (t, z))
+      (contMDiff_const.prodMk contMDiff_id)
   contMDiff_invFun :=
-    (contMDiff_torusFamilyMap hGinv hperinv).comp (contMDiff_const.prodMk contMDiff_id)
+    (contMDiff_torusFamilyMap hGinv hperinv).comp
+      (g := fun q : ℝ × Torus => torusFamilyMap Ginv q.1 q.2) (f := fun z : Torus => (t, z))
+      (contMDiff_const.prodMk contMDiff_id)
 
 theorem isotopicDiffeomorph_of_lift {φ ψ : TDiff} (hG : ContDiff ℝ ∞ G)
     (hGinv : ContDiff ℝ ∞ Ginv)
