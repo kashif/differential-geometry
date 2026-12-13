@@ -60,7 +60,9 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
 theorem changeBasepoint_map (f : C(X, Y)) {z m : X} (β : Path z m) (g : FundamentalGroup X m) :
     FundamentalGroup.map f z (fundamentalGroupChangeBasepoint β g) =
       fundamentalGroupChangeBasepoint (β.map f.continuous) (FundamentalGroup.map f m g) := by
-  simp only [fundamentalGroupChangeBasepoint_apply, FundamentalGroup.map_apply]
+  obtain ⟨g⟩ := g
+  apply CategoryTheory.End.ext
+  simp only [fundamentalGroupChangeBasepoint_apply, FundamentalGroup.map_apply_asHom]
   induction g using Path.Homotopic.Quotient.ind with | mk p => ?_
   have hq : ∀ {x y : X} (q : Path x y),
       (⟦q⟧ : Path.Homotopic.Quotient x y) = Path.Homotopic.Quotient.mk q := fun q => rfl
@@ -89,8 +91,8 @@ theorem markedMap_comp_markedMap (f : C(X, Y)) (g : C(Y, Z)) (x : X) {y : Y} {z 
 
 theorem markedMap_refl (f : C(X, Y)) (x : X) :
     GC.Topology.markedMap f x (Path.refl (f x)) = FundamentalGroup.map f x := by
-  ext a
-  exact changeBasepoint_refl _
+  ext a : 1
+  exact changeBasepoint_refl (FundamentalGroup.map f x a)
 
 theorem markedMap_trans (f : C(X, Y)) (x : X) {y y' : Y} (β : Path y y') (γ : Path y' (f x))
     (a : FundamentalGroup X x) :
@@ -170,11 +172,13 @@ theorem toAdd_torusCoordinates_circleInc (b : FundamentalGroup Circle 1) :
   refine (toAdd_torusCoordinates _).trans ?_
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase
       (FundamentalGroup.map circleInc 1 b) = b := by
+    obtain ⟨b⟩ := b
     induction b using Path.Homotopic.Quotient.ind
     rfl
   have h2 : FundamentalGroup.map ContinuousMap.snd torusBase
       (FundamentalGroup.map circleInc 1 b) = 1 := by
     refine Eq.trans ?_ (fundamentalGroup_map_const (1 : Circle) (1 : Circle) b)
+    obtain ⟨b⟩ := b
     induction b using Path.Homotopic.Quotient.ind
     rfl
   rw [h1, h2]
@@ -233,6 +237,7 @@ theorem circleInt_circleLoop :
   congr 1
   simp only [FundamentalGroup.mapOfEq_apply, ← Path.Homotopic.Quotient.mk_map,
     ← Path.Homotopic.Quotient.mk_cast]
+  apply CategoryTheory.End.ext
   apply congrArg Path.Homotopic.Quotient.mk
   apply Path.ext
   funext t
@@ -726,6 +731,7 @@ theorem pantsOuter_map_circleLoop :
       FundamentalGroup.fromPath ⟦pantsMidPath.symm.trans pantsRightPath⟧ *
         FundamentalGroup.fromPath ⟦pantsLeftPath.trans pantsMidPath⟧ := by
   rw [FundamentalGroup.mul_def]
+  apply CategoryTheory.End.ext
   change (⟦circleLoop.map pantsOuter.continuous⟧ : Path.Homotopic.Quotient _ _) = _
   rw [pantsOuter_circleLoop]
   have hq : ∀ {x y : PantsPlane} (q : Path x y),
@@ -740,6 +746,7 @@ theorem map_pantsLoopLeft :
     @id (FundamentalGroup PantsPlane pantsBase.1) (FundamentalGroup.map
         (subsetToAmbient pantsLeft) _ (FundamentalGroup.fromPath ⟦pantsLoopLeft⟧)) =
       FundamentalGroup.fromPath ⟦pantsLeftPath.trans pantsMidPath⟧ := by
+  apply CategoryTheory.End.ext
   change (⟦pantsLoopLeft.map (subsetToAmbient pantsLeft).continuous⟧ :
     Path.Homotopic.Quotient _ _) = _
   rw [pantsLoopLeft, Path.map_trans]
@@ -749,6 +756,7 @@ theorem map_pantsLoopRight :
     @id (FundamentalGroup PantsPlane pantsBase.1) (FundamentalGroup.map
         (subsetToAmbient pantsRight) _ (FundamentalGroup.fromPath ⟦pantsLoopRight⟧)) =
       FundamentalGroup.fromPath ⟦pantsMidPath.symm.trans pantsRightPath⟧ := by
+  apply CategoryTheory.End.ext
   change (⟦pantsLoopRight.map (subsetToAmbient pantsRight).continuous⟧ :
     Path.Homotopic.Quotient _ _) = _
   rw [pantsLoopRight, Path.map_trans, Path.map_symm]
