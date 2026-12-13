@@ -86,25 +86,26 @@ theorem coreInv_smul_mem_triangle (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Re
   have htw : ‖(t : ℂ) * σ.coreMap z‖ < 1 := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ht0]
     nlinarith [norm_nonneg (σ.coreMap z)]
+  obtain ⟨w, hw'⟩ : ∃ w, w = (t : ℂ) * σ.coreMap z := ⟨_, rfl⟩
+  rw [← hw'] at htw ⊢
   have hζt := discInv_im_pos ha htw
   have hzt := σ.coreInv_im_pos htw
-  have hchart : σ.fermiChart (σ.coreInv ((t : ℂ) * σ.coreMap z)) =
-      discInv coreHyp ((t : ℂ) * σ.coreMap z) := σ.fermiChart_chartInv hζt
+  have hchart : σ.fermiChart (σ.coreInv w) = discInv coreHyp w := σ.fermiChart_chartInv hζt
   have hback : discInv coreHyp (σ.coreMap z) = σ.fermiChart z := discInv_coneDisc ha hY
   refine ⟨hzt, fun i => ?_⟩
   fin_cases i
   · change 0 ≤ σ.wallSide 0 _
-    rw [σ.wallSide_zero_nonneg_iff hzt, hchart, wallZeroChart_eq]
+    rw [σ.wallSide_zero_nonneg_iff hzt, hchart, wallZeroChart_eq, hw']
     refine wall_discInv_smul_nonneg ?_ hw ?_ ht0 ht1
     · rw [← wallZeroChart_eq]; exact core_wallZero_pos σ h₁ h₂ coreHyp_mem_outer
     · rw [← wallZeroChart_eq, hback, ← σ.wallSide_zero_nonneg_iff hz.1]; exact hz.2 0
   · change 0 ≤ σ.wallSide 1 _
-    rw [σ.wallSide_one_nonneg_iff hzt, hchart, wallOneChart_eq]
+    rw [σ.wallSide_one_nonneg_iff hzt, hchart, wallOneChart_eq, hw']
     refine wall_discInv_smul_nonneg ?_ hw ?_ ht0 ht1
     · rw [← wallOneChart_eq]; exact core_wallOne_pos σ h₁ h₂ coreHyp_mem_outer
     · rw [← wallOneChart_eq, hback, ← σ.wallSide_one_nonneg_iff hz.1]; exact hz.2 1
   · change 0 ≤ σ.wallSide 2 _
-    rw [σ.wallSide_two_nonneg_iff hzt, hchart]
+    rw [σ.wallSide_two_nonneg_iff hzt, hchart, hw']
     have e : ∀ ζ : ℂ, -ζ.re = 0 * normSq ζ + (-1) * ζ.re + 0 := fun ζ => by ring
     rw [e]
     refine wall_discInv_smul_nonneg ?_ hw ?_ ht0 ht1
