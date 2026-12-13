@@ -148,7 +148,7 @@ private theorem exists_half_volume_coeff {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 
   have ha : 0 < a := by dsimp only [a]; linarith
   have ha1 : a < 1 := by dsimp only [a]; linarith
   have hlim : ContinuousAt (fun L : ℝ => a / L ^ 3) 1 :=
-    continuousAt_const.div (continuousAt_id.pow 3) (by norm_num)
+    continuousAt_const.div (continuousAt_id.pow 3) (by norm_num : (1 : ℝ) ^ 3 ≠ 0)
   have he : 1 - ε < a / (1 : ℝ) ^ 3 := by dsimp only [a]; norm_num; linarith
   have hn : ∀ᶠ L in 𝓝 (1 : ℝ), 1 - ε < a / L ^ 3 :=
     continuousAt_const.eventually_lt hlim he
@@ -157,6 +157,7 @@ private theorem exists_half_volume_coeff {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 
   apply hsub
   rw [Metric.mem_ball, Real.dist_eq]
   have hh : 1 + δ / 2 - 1 = δ / 2 := by ring
+  show |1 + δ / 2 - 1| < δ
   rw [hh, abs_of_pos (half_pos hδ)]
   exact half_lt_self hδ
 
