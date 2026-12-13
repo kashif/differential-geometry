@@ -31,7 +31,7 @@ theorem IsCylindricalDiagram.exists_empty_bigon_of_nullhomotopic_circle
         (D ∩ J) ∪ (D ∩ f '' ((d '' stdSimplexBoundary 2) ×ˢ ({s} : Set ℝ))) := by
   have hP : IsPLBall 2 P := ⟨d, hd⟩
   let Z := d '' stdSimplexBoundary 2
-  have hZP : Z ⊆ P := (image_mono fun _ hx => hx.1).trans hd.image_eq.subset
+  have hZP : Z ⊆ P := (image_mono fun x (hx : x ∈ stdSimplexBoundary 2) => hx.1).trans hd.image_eq.subset
   have hs01 : s ∈ Ioo (0 : ℝ) 1 := ⟨ha.trans_lt hs.1, hs.2.trans_le hb⟩
   obtain ⟨g, hg, hge, hcarriers, hrot⟩ :=
     hf.exists_seam_rotation hP.isPolyhedron hends hs01
