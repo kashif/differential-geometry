@@ -283,7 +283,8 @@ private theorem mfderiv_covDerivAlong_jacobiField {k : ℕ} (hk : k < ch.n)
     (ch.jacobiField i k) hγ hV]
   have hU : ∀ᶠ s in 𝓝 r, s ∈ ch.K k ∧ 0 < s ∧ s ∈ Ioo (H.regularizedStageStart T (ch.W k).a j.val)
       (H.regularizedStageEnd T (ch.W k).b j.val) :=
-    ((ch.isOpen_K k).inter (isOpen_Ioi.inter isOpen_Ioo)).mem_nhds ⟨hrK, hr0, hr⟩
+    ((ch.isOpen_K k).inter ((isOpen_Ioi (a := (0 : ℝ))).inter isOpen_Ioo)).mem_nhds
+      ⟨hrK, Set.mem_Ioi.mpr hr0, hr⟩
   refine DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve (I := ThreeModel) _
     _ _ ?_ ?_
   · filter_upwards [hU] with s hs
