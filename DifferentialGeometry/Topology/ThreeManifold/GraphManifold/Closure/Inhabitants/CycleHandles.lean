@@ -217,7 +217,7 @@ private theorem cycleHandleAngle_negative (x : ClosedCell 2) :
     ⟪((Handle.stereoChart northPole).symm x.val : E3), (northPole : E3)⟫_ℝ < 0 := by
   rw [Handle.inner_stereoChart_symm]
   apply div_neg_of_neg_of_pos
-  · have hn := x.property
+  · have hn := x.norm_le
     have hn0 := norm_nonneg x.val
     nlinarith
   · positivity
