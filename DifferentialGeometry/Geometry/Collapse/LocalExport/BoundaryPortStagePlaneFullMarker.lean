@@ -303,7 +303,8 @@ theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
           P.toLocalPacketsOnB a.1)
       (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a) (.inl i) (A.coord a q) = _
     simp only [tcpModelComponent_BAUGP, hia, hlist, ite_true, ite_false]
-  have hcl := block_close_PLN (.inl i) hTG hyt
+  have hcl := block_close_PLN (y := cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero q)
+    (m := (A.prune a ∘ A.model a) (A.coord a q)) (.inl i) hTG hyt
   rw [hmt] at hcl
   exact scaledCutoffBlock_arg_lt_of_close_PLN (by positivity) hnum.1 hv.le hcl
     (by simpa using hnum.2)
