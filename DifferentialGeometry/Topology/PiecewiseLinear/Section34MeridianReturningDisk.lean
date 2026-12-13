@@ -28,7 +28,7 @@ theorem IsCylindricalDiagram.exists_returning_disk_of_upper_height_arc
   classical
   have hP : IsPLBall 2 P := ⟨r, hr⟩
   have hBP : r '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+    (image_mono fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1).trans hr.image_eq.subset
   obtain ⟨a, γ, ha, ha1, hγ, hγside, hγtop, -, hγimage⟩ :=
     hf.exists_upper_returning_arc_in_strip hP.isPolyhedron hBP e he hβ hβside hlift
       hzero hone hopen hδ hδ1 hbound
