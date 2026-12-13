@@ -219,7 +219,7 @@ theorem zsp_q_deriv_ZSP35
     (by simp)) W
   have hopen : IsOpen {z | 3 / 10 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 4 / 5} :=
-    (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
+    by rw [Set.setOf_and]; exact (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
   have hev : (fun z => zspQCLM_ZSP35 L Z k (cgpGlobalMap L Z z)) =ᶠ[𝓝 p]
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial - fun _ => 2 / 5 := by
     filter_upwards [hopen.mem_nhds hp] with z hz
@@ -283,7 +283,7 @@ theorem zsp_level_transversal_ZSP35
     (((zspQCLM_ZSP35 L Z k).contDiff.contMDiff.comp hf) p).mdifferentiableAt (by simp)
   have hopen : IsOpen {z | 34 / 100 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 46 / 100} :=
-    (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
+    by rw [Set.setOf_and]; exact (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const)
   have hev : (fun z =>
       zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
         τ * (zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
@@ -365,7 +365,7 @@ theorem contMDiff_zspH0_ZSP35 (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N
   by_cases hhi : 1 / 2 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p
   · have hev : (fun z => zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z))
         =ᶠ[𝓝 p] fun _ => (1 / 2 : ℝ) := by
-      filter_upwards [(isOpen_lt continuous_const hηc).mem_nhds hhi] with z hz
+      filter_upwards [(hηc.tendsto p).eventually (lt_mem_nhds hhi)] with z hz
       exact zspPsi_eq_high_ZSP35 (le_of_lt hz)
     exact contMDiffAt_const.congr_of_eventuallyEq hev
   push Not at hlo hhi
@@ -401,7 +401,7 @@ theorem contMDiff_zspK_ZSP35
           (zspQCLM_ZSP35 L Z k (f z) + 2 / 5 -
             (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) =ᶠ[𝓝 p]
         fun _ => (0 : ℝ) := by
-      filter_upwards [(isOpen_lt continuous_const hηc).mem_nhds hhi] with z hz
+      filter_upwards [(hηc.tendsto p).eventually (lt_mem_nhds hhi)] with z hz
       rw [zspChi_eq_zero_ZSP35 (Or.inr (le_of_lt hz)), zero_mul]
     exact contMDiffAt_const.congr_of_eventuallyEq hev
   push Not at hlo hhi
@@ -688,7 +688,7 @@ theorem zsp02_kernel_ZSP35
         (35 / 100 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ∪
         {z | 3 / 10 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 381 / 1000}) :=
-      isOpen_ball.union ((isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const))
+      by rw [Set.setOf_and]; exact isOpen_ball.union ((isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const))
     refine Subset.trans ?_ (interior_maximal ?_ hUo)
     · intro z hz
       rw [mem_closedBall] at hz
@@ -826,7 +826,8 @@ theorem zsp_defining_ZSP35
     fun z hz => (hrad z hz.1).2.2 (by rw [h45]; exact hz.2)
   refine ⟨{z | 39 / 100 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100},
-    (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const), fun z hz => ?_,
+    by rw [Set.setOf_and]; exact (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const),
+    fun z hz => ?_,
     fun z hz => ?_, fun z hz => ?_⟩
   · obtain ⟨h1, h2⟩ := abs_lt.mp (hface z hz)
     exact ⟨by linarith, by linarith⟩
@@ -862,7 +863,7 @@ theorem zsp_defining_ZSP35
         (fun y => zspQCLM_ZSP35 L Z k (f y)) * fun y =>
           (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius /
             (f y (.inr (.inr (.inr (.inl k))))).snd := by
-      filter_upwards [(isOpen_lt continuous_const (hv.continuous)).mem_nhds hv0] with y hy
+      filter_upwards [(hv.continuous.tendsto _).eventually (lt_mem_nhds hv0)] with y hy
       simp only [Pi.mul_apply, zspQCLM_apply_ZSP35]
       field_simp
     have hℓz : zspQCLM_ZSP35 L Z k (f z) = 0 := by
