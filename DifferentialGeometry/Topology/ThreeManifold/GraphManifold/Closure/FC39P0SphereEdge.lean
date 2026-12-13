@@ -243,7 +243,7 @@ theorem diskRim_iff_FC39P0b {x : ClosedCell 2} : x ∈ diskRim ↔ ‖x.val‖ =
   exact Iff.of_eq h
 
 theorem handle_box (w : ClosedCell 2) (t : Icc (0 : ℝ) 1) : (w.val, t.val) ∈ edgeBox :=
-  ⟨mem_ball_zero_iff.2 (by linarith [w.2]), mem_Ioo_of_Icc_FC39P0b t⟩
+  ⟨mem_ball_zero_iff.2 (by linarith [w.norm_le]), mem_Ioo_of_Icc_FC39P0b t⟩
 
 theorem cycleS3Handle_map (b : Bool) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1) :
     (cycleS3Handle b).map (w, t) = cycleHandleChart b (w.val, t.val) :=
@@ -285,11 +285,11 @@ theorem range_cycleS3Handle_eq (b : Bool) :
     refine ⟨b, (w.val, t.val), ⟨handle_box w t, ?_, ?_⟩, rfl⟩
     · rw [ContinuousLinearEquiv.symm_apply_apply]
       exact (edgeShift_mem_Icc_iff (mem_Ioo_of_Icc_FC39P0b t)).2 ⟨rfl, t.2⟩
-    · nlinarith [w.2, norm_nonneg w.val]
+    · nlinarith [w.norm_le, norm_nonneg w.val]
   · rintro ⟨b', p, ⟨hp, hI, hR⟩, rfl⟩
     rw [ContinuousLinearEquiv.symm_apply_apply] at hI
     obtain ⟨rfl, ht⟩ := (edgeShift_mem_Icc_iff hp.2).1 hI
-    exact ⟨(⟨p.1, by nlinarith [norm_nonneg p.1]⟩, ⟨p.2, ht⟩), rfl⟩
+    exact ⟨(⟨p.1, by rw [dist_zero_right]; nlinarith [norm_nonneg p.1]⟩, ⟨p.2, ht⟩), rfl⟩
 
 theorem cycleS3Handle_proj (b : Bool) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1) :
     ∃ hx : (cycleS3Handle b).map (w, t) ∈ edgeSource,
@@ -313,7 +313,7 @@ theorem cycleS3Handle_rim (b : Bool) (t : Icc (0 : ℝ) 1) :
   · rintro ⟨w, ⟨-, hw⟩, rfl⟩
     have h1 : ‖w‖ = 1 :=
       (pow_left_inj₀ (norm_nonneg w) zero_le_one two_ne_zero).1 (by rw [hw]; norm_num)
-    exact ⟨⟨w, h1.le⟩, diskRim_iff_FC39P0b.2 h1, rfl⟩
+    exact ⟨⟨w, by rw [dist_zero_right]; exact h1.le⟩, diskRim_iff_FC39P0b.2 h1, rfl⟩
 
 /-! ## The component export and the new edge link -/
 
