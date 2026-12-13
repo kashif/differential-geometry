@@ -334,7 +334,7 @@ theorem pieceBoundary_innerBall :
     have hv : ‖(2 : ℝ) • y‖ ≤ 1 := by
       rw [norm_smul, hy']
       norm_num
-    refine ⟨⟨(2 : ℝ) • y, hv⟩, closedCell_isBoundaryPoint_iff.2 ?_, ?_⟩
+    refine ⟨⟨(2 : ℝ) • y, by rw [dist_zero_right]; exact hv⟩, closedCell_isBoundaryPoint_iff.2 ?_, ?_⟩
     · change ‖(2 : ℝ) • y‖ = 1
       rw [norm_smul, hy']
       norm_num
@@ -352,7 +352,7 @@ theorem range_innerBall :
     change sphereHeight (sphereInnerBall.map v) + 15 / 17 ≤ 0
     rw [show sphereHeight (sphereInnerBall.map v) = _ from sphereHeight_innerBall v]
     have hv : ‖v.val‖ ^ 2 / 4 ≤ 1 / 4 := by
-      have := v.property
+      have := v.norm_le
       have h0 := norm_nonneg v.val
       nlinarith
     have := (stereoHeight_le_iff (by positivity : (0 : ℝ) ≤ ‖v.val‖ ^ 2 / 4)
@@ -375,7 +375,7 @@ theorem range_innerBall :
       rw [norm_smul]
       norm_num
       linarith
-    refine ⟨⟨(2 : ℝ) • y, hv⟩, ?_⟩
+    refine ⟨⟨(2 : ℝ) • y, by rw [dist_zero_right]; exact hv⟩, ?_⟩
     rw [sphereInnerBall_apply]
     change cycleBallAmbient false ((1 / 2 : ℝ) • (2 : ℝ) • y) = _
     rw [smul_smul]
@@ -404,7 +404,7 @@ theorem pieceBoundary_outerBall :
     have hy' : ‖y‖ = 1 := by
       have h4 : ‖y‖ ^ 2 = 1 ^ 2 := by rw [hy]; norm_num
       exact (pow_left_inj₀ (norm_nonneg y) (by norm_num) two_ne_zero).1 h4
-    exact ⟨⟨y, hy'.le⟩, closedCell_isBoundaryPoint_iff.2 hy', rfl⟩
+    exact ⟨⟨y, by rw [dist_zero_right]; exact hy'.le⟩, closedCell_isBoundaryPoint_iff.2 hy', rfl⟩
 
 /-- The outer ball is the superlevel `q₀ ≥ 3/5`. -/
 theorem range_outerBall :
@@ -415,7 +415,7 @@ theorem range_outerBall :
     change 3 / 5 - sphereHeight ((cycleBallPiece true).map v) ≤ 0
     rw [show sphereHeight ((cycleBallPiece true).map v) = _ from sphereHeight_outerBall v]
     have hv : ‖v.val‖ ^ 2 ≤ 1 := by
-      have := v.property
+      have := v.norm_le
       have h0 := norm_nonneg v.val
       nlinarith
     have := (stereoHeight_le_iff (sq_nonneg ‖v.val‖) (by norm_num : (-3 / 5 : ℝ) < 1)).2
@@ -434,7 +434,7 @@ theorem range_outerBall :
     have hy' : ‖y‖ ≤ 1 := by
       have h4 : ‖y‖ ^ 2 ≤ 1 ^ 2 := by norm_num at hy ⊢; linarith
       exact (pow_le_pow_iff_left₀ (norm_nonneg y) (by norm_num) two_ne_zero).1 h4
-    exact ⟨⟨y, hy'⟩, rfl⟩
+    exact ⟨⟨y, by rw [dist_zero_right]; exact hy'⟩, rfl⟩
 
 /-! ## The zero domains of the S³ inhabitant -/
 
