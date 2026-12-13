@@ -267,7 +267,7 @@ theorem endChartSectionSubendCapture_of_subendRadialNesting
   have hjout' : ∀ x : W, x ∈ H.subend j →
       dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i := hjout
   refine ⟨j, fun x hx => ?_, fun hx p => ?_⟩
-  · exact lt_of_lt_of_le (hjout' x hx) (mul_le_mul_of_nonneg_right (by linarith) hdpos.le)
+  · exact lt_of_lt_of_le (hjout' x hx) (mul_le_mul_of_nonneg_right (show 1 + e / 2 ≤ 1 + e by linarith) hdpos.le)
   · refine hjsub ?_
     set E := endChart g H (ray.point (d i)) hx with hE
     have hsec : E.F (p, 0) ∈ E.cross.tube.sectionSet (1 / 2) := by
