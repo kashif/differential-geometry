@@ -34,8 +34,9 @@ theorem isPreconnected_openHalfSeven : IsPreconnected openHalfSeven := by
   rw [e]
   exact ((convex_ball _ _).inter (convex_halfSpace_gt Complex.imLm.isLinear 0)).isPreconnected
 
-theorem isOpen_openHalfSeven : IsOpen openHalfSeven :=
-  (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const continuous_im)
+theorem isOpen_openHalfSeven : IsOpen openHalfSeven := by
+  rw [openHalfSeven, Set.setOf_and]
+  exact (isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const continuous_im)
 
 namespace EuclidShape
 
@@ -309,8 +310,10 @@ theorem bijOn_of_local (hU : IsOpen U) (hTU : σ.triangle \ {0} ⊆ U) (hF : Con
     refine ⟨g s, (hgm s hs).1, ?_⟩
     have hsu' : (F (g s)).re = u.re := hsu
     rw [hreal' 0 _ (hgm s hs).1 (hgm s hs).2, hsu', ← hue]
-  set g : ℝ → ℂ := fun s => σ.vertexTwo + (s : ℂ) * (σ.vertexOne - σ.vertexTwo) with hg
-  have hgc : Continuous g := by fun_prop
+  let g : ℝ → ℂ := fun s => σ.vertexTwo + (s : ℂ) * (σ.vertexOne - σ.vertexTwo)
+  have hg : g = fun s : ℝ => σ.vertexTwo + (s : ℂ) * (σ.vertexOne - σ.vertexTwo) := rfl
+  have hgc : Continuous g :=
+    continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
   have hw20 : σ.wallSide 2 0 ≠ 0 := by
     rw [wallSide_two_apply]
     simp only [zero_re, zero_im, mul_zero, sub_zero]
