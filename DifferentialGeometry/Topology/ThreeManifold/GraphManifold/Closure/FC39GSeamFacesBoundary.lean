@@ -128,7 +128,7 @@ theorem faces_ball_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
   have hbd : ∀ q : P.Piece, q ∈ (𝓡∂ 3).boundary P.Piece ↔ ‖(e q).1‖ = 1 := fun q =>
     ((e.isLocalDiffeomorph q).isBoundaryPoint_iff (by simp)).trans (hS (e q))
   let g : Unit → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → P.Piece := fun _ z =>
-    e.symm ⟨z.1, le_of_eq (mem_sphere_zero_iff_norm.mp z.2)⟩
+    e.symm ⟨z.1, le_of_eq z.2⟩
   refine faces_of_family_GSF g (fun _ => e.symm.continuous.comp (by fun_prop))
     (fun _ z z' h => by
       have h1 := e.symm.injective h
