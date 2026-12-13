@@ -35,6 +35,10 @@ theorem loopDegreeClass_one_mem_ker_LTP4 (τ : C(S, Y)) (γ : freeLoop S)
   rw [MonoidHom.mem_ker, loopDegreeClass, intLoop_one]
   have hp : pathToCircle (circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0))) = γ :=
     congrArg Subtype.val ((basedPathCircleHomeomorph (γ 0)).apply_symm_apply ⟨γ, rfl⟩)
+  apply CategoryTheory.End.ext
+  change Path.Homotopic.Quotient.mk
+      ((circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0))).map τ.continuous) =
+    Path.Homotopic.Quotient.mk (Path.refl (τ (γ 0)))
   apply Path.Homotopic.Quotient.eq.mpr
   apply (pathToCircle_nullhomotopic_iff
     ((circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0))).map τ.continuous)).mp
@@ -86,13 +90,15 @@ theorem exists_essential_embedded_null_of_cut_LTP4 {E : Type} [NormedAddCommGrou
   let ι : C(B.space, K.space) :=
     ⟨Set.inclusion hBK, continuous_inclusion _⟩
   obtain ⟨g, hgne, hgmap⟩ := exists_ne_one_map_eq_one_of_not_injective τ Ψ ι h hτΨ hx
-  obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
+  obtain ⟨q, rfl⟩ : ∃ q, g = FundamentalGroup.fromPath q := ⟨g.toPath, rfl⟩
+  obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective q
   have hnn : ¬ IsNullHomotopic (pathToCircle p) := fun hnull =>
-    hgne (Path.Homotopic.Quotient.eq.mpr ((pathToCircle_nullhomotopic_iff p).mp hnull))
+    hgne (CategoryTheory.End.ext
+      (Path.Homotopic.Quotient.eq.mpr ((pathToCircle_nullhomotopic_iff p).mp hnull)))
   have hnull : IsNullHomotopic (ι.comp (pathToCircle p)) := by
     rw [← pathToCircle_natural ι (Ψ x) p]
     refine (pathToCircle_nullhomotopic_iff (p.map ι.continuous)).mpr ?_
-    exact Path.Homotopic.Quotient.eq.mp hgmap
+    exact Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom hgmap)
   obtain ⟨Δ, r, hr, hΔ, hmeet, hb, hess⟩ :=
     moise252 K hKfin hK hKo c hBK (pathToCircle p) hnull hnn
   obtain ⟨σ, hσc, hσi, hσball, hσsphere, -⟩ :=
