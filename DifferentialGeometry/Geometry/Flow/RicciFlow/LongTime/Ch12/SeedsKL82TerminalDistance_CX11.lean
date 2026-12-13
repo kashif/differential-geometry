@@ -77,25 +77,29 @@ theorem incoming_dist_le_terminal_of_ricci_CX11
           exact ENNReal.ofReal_ne_top
         exact (ENNReal.continuousAt_toReal hfin').comp_continuousWithinAt
           (f := fun z => metricPathELength (S.base.metric z) γ 0 1) (hcont v hv)
-      · fun_prop
+      · exact (continuous_const.mul (continuous_sub_right a).sqrt).continuousOn
     have hbound : ∀ v ∈ Ioo c e,
         (riemannianEDistOf (G.flow.base.metric c) x.val y.val).toReal +
             16 * Real.sqrt (C / 3) * Real.sqrt (c - a) ≤
           (metricPathELength (S.base.metric v) γ 0 1).toReal +
             16 * Real.sqrt (C / 3) * Real.sqrt (v - a) := by
       intro v hv
-      have hh := dist_le_of_ricci_inv_time_component_CX11 G.flow G.equation hC hac hv.1.le
-        (fun z hz => ⟨hbc.trans hz.1, hz.2.trans_lt hv.2⟩)
-        (fun z hz => ⟨hbc.trans_lt hz.1, hz.2.trans_lt hv.2⟩)
+      have hh := dist_le_of_ricci_inv_time_component_CX11 G.flow G.equation (v0 := c) (v1 := v) hC hac hv.1.le
+        (fun z (hz : z ∈ Icc c v) => ⟨hbc.trans hz.1, hz.2.trans_lt hv.2⟩)
+        (fun z (hz : z ∈ Ioc c v) => ⟨hbc.trans_lt hz.1, hz.2.trans_lt hv.2⟩)
         (fun _ _ => RiemannianMetricComplete.of_compact _) x.val y.val hyc
-        (fun z hz => hRic z ⟨hz.1, hz.2.trans_lt hv.2⟩)
+        (fun z (hz : z ∈ Ioc c v) => hRic z ⟨hz.1, hz.2.trans_lt hv.2⟩)
       have hmetric : S.base.metric v = (G.flow.base.metric v).restrictOpen G.terminalRegularOpen :=
         L.extendedMetric_before hv.2
       rw [hmetric, pathLength_restrictOpen_CX2 _ _ _ hγ]
       exact hh.trans (add_le_add (ENNReal.toReal_mono (hlenfin v) (hdist v)) le_rfl)
-    have hclosed := le_on_closure hbound continuousOn_const
-      (by rw [closure_Ioo hce.ne]; exact hcR)
-      (x := e) (by rw [closure_Ioo hce.ne]; exact ⟨hce.le, le_rfl⟩)
+    have hcl : closure (Ioo c e) = Icc c e := closure_Ioo hce.ne
+    have hclosed : (riemannianEDistOf (G.flow.base.metric c) x.val y.val).toReal +
+          16 * Real.sqrt (C / 3) * Real.sqrt (c - a) ≤
+        (metricPathELength (S.base.metric e) γ 0 1).toReal +
+          16 * Real.sqrt (C / 3) * Real.sqrt (e - a) :=
+      le_on_closure hbound continuousOn_const (by rw [hcl]; exact hcR)
+        (by rw [hcl]; exact ⟨hce.le, le_rfl⟩)
     have hterminalmetric : S.base.metric e = L.metric := L.extendedMetric_terminal
     rw [hterminalmetric] at hclosed
     exact ⟨hclosed.trans (add_le_add (ENNReal.toReal_lt_of_lt_ofReal hlen').le le_rfl), hfin c⟩
