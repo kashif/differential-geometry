@@ -306,7 +306,7 @@ private theorem isOpen_superlevelComponents {X : Type*} [TopologicalSpace X]
       show s ≤ g y from (min_le_right _ _).trans
         (show y ∈ {z | g q / 2 < g z} from connectedComponentIn_subset _ _ hy).le
     have hzs : z ∈ connectedComponentIn {z | s ≤ g z} p :=
-      connectedComponentIn_mono p (fun y (hy : t ≤ g y) => show s ≤ g y from
+      connectedComponentIn_mono p (fun y (hy : y ∈ {z | t ≤ g z}) => show s ≤ g y from
         (min_le_left _ _).trans hy) hzt
     have hNs : connectedComponentIn {z | g q / 2 < g z} q ⊆ connectedComponentIn {z | s ≤ g z} z :=
       isPreconnected_connectedComponentIn.subset_connectedComponentIn hz hsub
@@ -371,7 +371,7 @@ theorem isPreconnected_superlevel [CompactSpace M] [T2Space M] [SecondCountableT
     set r := min t a
     have hr : 0 < r := lt_min ht ha
     have hqr : q ∈ connectedComponentIn {z | r ≤ g z} p :=
-      connectedComponentIn_mono p (fun y (hy : t ≤ g y) => show r ≤ g y from
+      connectedComponentIn_mono p (fun y (hy : y ∈ {z | t ≤ g z}) => show r ≤ g y from
         (min_le_left _ _).trans hy) hqt
     have hcompact : IsCompact (g ⁻¹' Icc r a) := by
       refine Subtype.isCompact_iff.mpr ?_
@@ -446,7 +446,8 @@ def core : CompactSurface.{u} where
   Carrier := {x : B.Carrier // D.level 0 ≤ D.f x}
   topology := inferInstance
   hausdorff := inferInstance
-  secondCountable := TopologicalSpace.Subtype.secondCountableTopology _
+  secondCountable :=
+    TopologicalSpace.Subtype.secondCountableTopology {x | D.level 0 ≤ D.f x}
   charts := D.coreAtlas.toChartedSpace
   smooth := D.coreAtlas.isManifold
   compact := isCompact_iff_compactSpace.mp
