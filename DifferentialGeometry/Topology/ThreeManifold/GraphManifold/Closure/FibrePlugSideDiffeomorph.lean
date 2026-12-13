@@ -157,7 +157,9 @@ theorem boundedPlugSideComponentMap_local_boundary (t : Bool) (p : Torus) :
   have he : (f ∘ (solidCollar.{u} 1)) =ᶠ[𝓝 (p, halfZero)] (T ∘ R) := by
     have hc0 : Continuous fun y : Torus × EuclideanHalfSpace 1 => y.2.val 0 :=
       (EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)
-    have hN := ((isOpen_lt hc0 continuous_const).mem_nhds
+    have hN := ((isOpen_lt hc0
+      (continuous_const (y := min 1 (min ρ (min (1 / 3) (E.splitData h).δ))))).mem_nhds
+      (x := (p, halfZero))
       (show (p, halfZero).2.val 0 < min 1 (min ρ (min (1 / 3) (E.splitData h).δ)) by
         change (0 : ℝ) < min 1 (min ρ (min (1 / 3) (E.splitData h).δ))
         exact lt_min zero_lt_one (lt_min hρ (lt_min (by norm_num) (E.splitData h).hδ))))
