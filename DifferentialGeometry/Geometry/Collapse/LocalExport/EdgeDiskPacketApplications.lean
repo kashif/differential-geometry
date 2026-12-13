@@ -62,12 +62,8 @@ theorem EdgeDiskPacket.fibre_homeomorph_closedCell
     (fun y hy hf hH => P.slab_subset y hy (by rw [hf, abs_zero]; positivity) hH)
   let φ := (Diffeomorph.toHomeomorph P.diskModel).trans T
   have hconn : ConnectedSpace (ClosedCell 2) := by
-    have heq : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
-      ext x
-      simp only [Set.mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]
-    have hc : IsConnected {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} := by
-      rw [heq]
-      exact (Metric.isPathConnected_closedBall zero_le_one).isConnected
+    have hc : IsConnected (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+      (Metric.isPathConnected_closedBall zero_le_one).isConnected
     exact isConnected_iff_connectedSpace.mp hc
   exact ⟨⟨φ.symm⟩, φ.compactSpace, φ.connectedSpace_iff.mp hconn⟩
 
