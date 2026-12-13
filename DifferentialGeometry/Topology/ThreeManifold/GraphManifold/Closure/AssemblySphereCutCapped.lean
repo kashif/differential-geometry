@@ -120,12 +120,8 @@ theorem closureSphere_connectedSpace : ConnectedSpace ClosureSphere.{u} :=
 
 /-- The closed unit `3`-cell is connected. -/
 theorem closedCell_three_connectedSpace : ConnectedSpace (ClosedCell 3) := by
-  have hset : {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
-    ext x
-    simp
-  have hc : IsConnected {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
+  have hc : IsConnected (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
   exact isConnected_iff_connectedSpace.mp hc
 
 /-- Every point of a carrier lies in a piece of a component decomposition. -/
