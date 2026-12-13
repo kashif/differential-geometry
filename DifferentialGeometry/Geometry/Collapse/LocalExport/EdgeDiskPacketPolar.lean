@@ -157,7 +157,7 @@ theorem EdgeDiskPacket.height_polar_of_trivial (P : EdgeDiskPacket g hEnorm Δ �
   have hzδ : 1 - δ < ‖(z : E2)‖ := lt_of_le_of_lt (by linarith [min_le_left δ (r' / (2 * κ))]) hz
   have hzr : 1 - r' / (2 * κ) < ‖(z : E2)‖ :=
     lt_of_le_of_lt (by linarith [min_le_right δ (r' / (2 * κ))]) hz
-  have hz1 : ‖(z : E2)‖ ≤ 1 := z.2
+  have hz1 : ‖(z : E2)‖ ≤ 1 := z.norm_le
   have hH := hpol z hzδ
   have hκr : κ * (1 - ‖(z : E2)‖) < r' := by
     have h1 : 1 - ‖(z : E2)‖ < r' / (2 * κ) := by linarith
