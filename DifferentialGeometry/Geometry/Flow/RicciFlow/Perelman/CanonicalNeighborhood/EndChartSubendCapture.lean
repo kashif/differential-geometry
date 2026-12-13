@@ -186,7 +186,7 @@ theorem endChartSectionSubendCapture_of_radialLevelCover
       (1 + e / 4) * d i := by
     rw [← hrew]
     linarith
-  exact lt_trans hstrict (mul_lt_mul_of_pos_right (by linarith) hdpos)
+  exact lt_trans hstrict (mul_lt_mul_of_pos_right (by linarith : 1 + e / 4 < 1 + e / 2) hdpos)
 
 theorem finite_horn_barriers_of_radialLevelCover {g : SmoothRiemannianMetric I3 W}
     (H : FiniteHorn g) (endData : EndGeometry H) (ray : EndRay H.endpoint) (d : ℕ → ℝ)
