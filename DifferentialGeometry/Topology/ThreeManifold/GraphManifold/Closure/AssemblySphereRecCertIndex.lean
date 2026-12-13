@@ -164,12 +164,7 @@ end Pieces
 /-- The closed disk times the unit interval is connected. -/
 theorem connectedSpace_closedCell_two_prod_Icc :
     ConnectedSpace (ClosedCell 2 × Icc (0 : ℝ) 1) := by
-  have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
-    ext x
-    simp
-  have hc : IsConnected {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
+  have hc : IsConnected (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) := (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
   have h1 : ConnectedSpace (ClosedCell 2) := isConnected_iff_connectedSpace.mp hc
   have h2 : ConnectedSpace (Icc (0 : ℝ) 1) :=
     isConnected_iff_connectedSpace.mp (isConnected_Icc zero_le_one)
