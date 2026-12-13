@@ -88,7 +88,7 @@ theorem extendedCuspMap_local_CX1 :
     apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _
       ((realCuspChart_CX1 T i).isLocalDiffeomorphAt signedCollarModel (𝓡 3) ∞
         (realCuspChart_mem_source_CX1 T i hp))
-    filter_upwards [(isOpen_lt continuous_const continuous_snd).mem_nhds hp] with q hq
+    filter_upwards [(isOpen_lt (f := fun _ => (0 : ℝ)) continuous_const continuous_snd).mem_nhds hp] with q hq
     exact (extendedCuspMap_eq_cusp_CX1 T i d hd hq.le).trans
       (realCuspChart_apply_CX1 T i q).symm
 
