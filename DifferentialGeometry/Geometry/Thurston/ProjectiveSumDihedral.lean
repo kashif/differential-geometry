@@ -221,12 +221,14 @@ def right (y : S2) (t : ℝ) (ht : t ∈ Ioo (-(1 / 4) : ℝ) (1 / 4)) : D.sum.C
 theorem left_eq_left {y y' : S2} {t t' : ℝ} {ht : t ∈ Icc (-(1 / 4) : ℝ) (1 / 4)}
     {ht' : t' ∈ Icc (-(1 / 4) : ℝ) (1 / 4)} (h : D.core y t = D.core y' t') :
     D.left y t ht = D.left y' t' ht' :=
-  congrArg _ (Subtype.ext h)
+  congrArg (ConnectedSumQuotient.inl D.chart.toBallChart D.chart.toBallChart
+    boundaryAttachment.1.toHomeomorph) (Subtype.ext h)
 
 theorem right_eq_right {y y' : S2} {t t' : ℝ} {ht : t ∈ Ioo (-(1 / 4) : ℝ) (1 / 4)}
     {ht' : t' ∈ Ioo (-(1 / 4) : ℝ) (1 / 4)} (h : D.core y t = D.core y' t') :
     D.right y t ht = D.right y' t' ht' :=
-  congrArg _ (Subtype.ext h)
+  congrArg (ConnectedSumQuotient.inr D.chart.toBallChart D.chart.toBallChart
+    boundaryAttachment.1.toHomeomorph) (Subtype.ext h)
 
 theorem core_eq_of_left_eq {y y' : S2} {t t' : ℝ} {ht : t ∈ Icc (-(1 / 4) : ℝ) (1 / 4)}
     {ht' : t' ∈ Icc (-(1 / 4) : ℝ) (1 / 4)} (h : D.left y t ht = D.left y' t' ht') :
