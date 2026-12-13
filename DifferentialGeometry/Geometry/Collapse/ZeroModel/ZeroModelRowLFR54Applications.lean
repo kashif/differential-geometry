@@ -213,8 +213,8 @@ theorem lfr54_discCore_types_with_boundary :
     have hg : Continuous g :=
       ((continuous_subtype_val.comp Ψ.continuous).comp hincl).subtype_mk _
     let ginv : S2 → {x : N // ‖(e.symm x).2‖ = T} := fun y =>
-      ⟨(Ψ.symm ⟨y.val, (mem_sphere_zero_iff_norm.mp y.property).le⟩).val, by
-        have h := (hbd (Ψ.symm ⟨y.val, (mem_sphere_zero_iff_norm.mp y.property).le⟩)).mpr (by
+      ⟨(Ψ.symm ⟨y.val, y.property.le⟩).val, by
+        have h := (hbd (Ψ.symm ⟨y.val, y.property.le⟩)).mpr (by
           rw [Diffeomorph.apply_symm_apply]
           exact mem_sphere_zero_iff_norm.mp y.property)
         exact h⟩
@@ -231,7 +231,7 @@ theorem lfr54_discCore_types_with_boundary :
       intro y
       apply Subtype.ext
       change (Ψ (incl (ginv y))).val = y.val
-      have : incl (ginv y) = Ψ.symm ⟨y.val, (mem_sphere_zero_iff_norm.mp y.property).le⟩ := rfl
+      have : incl (ginv y) = Ψ.symm ⟨y.val, y.property.le⟩ := rfl
       rw [this, Diffeomorph.apply_symm_apply]
     exact ⟨⟨⟨g, ginv, hli, hri⟩, hg, hginv⟩, fun x hx => rfl⟩
   · intro F _ _ _ V _ _ _ _ _ _ _ EN _ _ HN _ IN N _ _ hF oV e T hT
