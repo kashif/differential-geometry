@@ -174,7 +174,7 @@ theorem BallHandleCycle.exists_necks_of_rimProduct {W : CompactCarrier.{u}} (C :
       N k b ((z : EuclideanSpace ℝ (Fin 2)), τ) = (C.handle k).map (w, t) := by
     intro k b z τ w t hτ hτ' hw ht
     rw [hNapp]
-    let z' : ClosedCell 2 := ⟨F k b z, by rw [LinearIsometryEquiv.norm_map]; exact z.2⟩
+    let z' : ClosedCell 2 := ⟨F k b z, by rw [dist_zero_right, LinearIsometryEquiv.norm_map]; exact z.norm_le⟩
     have := hprodN k b z' τ w t hτ hτ' ?_ ht
     · exact this
     · rw [hw]
