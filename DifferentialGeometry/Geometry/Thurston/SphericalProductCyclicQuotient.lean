@@ -209,8 +209,9 @@ theorem cylinderUntwist_isLocalDiffeomorph {c : ℝ} (hc : c ≠ 0)
   intro p
   let n : ℤ := ⌊p.2 / c⌋
   let U : Set (S2 × ℝ) := {q | (n : ℝ) - 1 / 3 < q.2 / c ∧ q.2 / c < n + 4 / 3}
-  have hU : IsOpen U :=
-    (isOpen_lt continuous_const ((continuous_snd.div_const c))).inter
+  have hU : IsOpen U := by
+    simp only [U, Set.setOf_and]
+    exact (isOpen_lt continuous_const ((continuous_snd.div_const c))).inter
       (isOpen_lt (continuous_snd.div_const c) continuous_const)
   have hpU : p ∈ U := by
     refine ⟨?_, ?_⟩
