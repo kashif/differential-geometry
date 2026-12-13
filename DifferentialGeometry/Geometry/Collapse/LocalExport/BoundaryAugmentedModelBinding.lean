@@ -70,7 +70,7 @@ theorem mvfderiv_smul_block_BCG8b (W : CompactCarrier.{0})
   obtain ⟨q, -, hqx, hq2, hq98⟩ := hx
   have hO : IsOpen ((P.cusp.collar b).toFun ''
       {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 98}) :=
-    (P.cusp.collar b).isOpen_image ((isOpen_lt continuous_const continuous_cusp_height).inter
+    (P.cusp.collar b).isOpen_image (Set.ofPred_and ▸ (isOpen_lt continuous_const continuous_cusp_height).inter
       (isOpen_lt continuous_cusp_height continuous_const))
       fun q hq => cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hq.2.le
   have hmem : x.val ∈ (P.cusp.collar b).toFun ''
