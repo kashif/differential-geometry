@@ -186,7 +186,7 @@ theorem kleinTheta_coe (q : (ℝ × ℝ) × ℝ) :
     kleinTheta.{u} (((q.1.1 : AddCircle (1 : ℝ)), (q.1.2 : AddCircle (1 : ℝ))), q.2) =
       lensUp (mobiusLensGroup.projection (kleinSphere q)) := by
   rw [kleinTheta]
-  congr 1
+  refine congrArg lensUp ?_
   apply projection_eq_of_modelPoint (sq_sub_sq_kleinRepSphere _) (sq_sub_sq_kleinSphere q)
   left
   rw [modelPoint_kleinSphere, modelPoint_kleinRepSphere]
@@ -223,7 +223,7 @@ theorem toCircle_half :
 theorem kleinTheta_deck (p : T2) (t : ℝ) :
     kleinTheta.{u} ((p.1 + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -p.2), -t) = kleinTheta.{u} (p, t) := by
   rw [kleinTheta, kleinTheta]
-  congr 1
+  refine congrArg lensUp ?_
   apply projection_eq_of_modelPoint (sq_sub_sq_kleinRepSphere _) (sq_sub_sq_kleinRepSphere _)
   right
   rw [modelPoint_kleinRepSphere, modelPoint_kleinRepSphere, modelDeck]
