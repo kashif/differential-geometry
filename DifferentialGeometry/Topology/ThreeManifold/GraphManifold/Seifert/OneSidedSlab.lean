@@ -371,8 +371,9 @@ def ambientYChart (C' : SmoothBoundaryAtlas I' 2 Y) (P : PartialDiffeomorph I I'
         fun y hy => hy.1) fun y hy => hy.2
     contMDiffOn_invFun := by
       refine (C'.contMDiffOn_iff_subtype_val _ _).mpr ?_
-      refine (P.contMDiffOn.comp (A.symm.contMDiffOn.mono fun v hv => hv.1)
-        fun v hv => hv.2).congr fun v hv => ?_
+      refine (P.contMDiffOn.comp (A.symm.contMDiffOn.mono
+        fun v (hv : v ∈ A.target ∩ A.symm ⁻¹' P.source) => hv.1)
+        fun v (hv : v ∈ A.target ∩ A.symm ⁻¹' P.source) => hv.2).congr fun v hv => ?_
       exact hval v hv }
 
 
@@ -669,13 +670,16 @@ def mobiusCut :
       change mobiusShear (mobiusBandCover (unitOf (mobiusVec (mobiusShearInv x.val)),
         1 - 8 * (1 - ‖mobiusVec (mobiusShearInv x.val)‖) / 8)) = x.val
       rw [h3, mobiusBandCover_unitOf hne, mobiusShear_shearInv]
-    open_source := (isOpen_lt continuous_const continuous_snd).inter
-      (isOpen_lt continuous_snd continuous_const)
+    open_source := by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const continuous_snd).inter
+        (isOpen_lt continuous_snd continuous_const)
     open_target := by
       have hc : Continuous fun x : slabSet mobiusHeight 0 2 =>
           mobiusWidth (mobiusShearInv x.val) :=
         contMDiff_mobiusWidth.continuous.comp (contMDiff_mobiusShearInv.continuous.comp
           continuous_subtype_val)
+      rw [Set.ofPred_and]
       exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
     contMDiffOn_toFun := by
       refine (mobiusSlabAtlas.contMDiffOn_iff_subtype_val _ _).mpr ?_
@@ -835,10 +839,12 @@ def ospPantsAmbient : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ × ℝ) os
   open_source := by
     have hc : Continuous fun z : ospDom => ospF z.val :=
       contDiff_ospF.continuous.comp continuous_subtype_val
+    rw [Set.ofPred_and]
     exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
   open_target := by
     have hc : Continuous fun x : MobiusBand => ospF (mobiusBlowDown x) :=
       contDiff_ospF.continuous.comp contMDiff_mobiusBlowDown.continuous
+    rw [Set.ofPred_and]
     exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
   contMDiffOn_toFun := contMDiffOn_mobiusBlowUp.comp
     (contMDiff_subtype_val (U := ospDom)).contMDiffOn fun z hz => ne_pole_of_ospF hz.1
