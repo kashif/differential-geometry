@@ -108,7 +108,8 @@ theorem u_FX2_interior (z : closedDisk) (hz : ‖z.1‖ < 1) : u_FX2 z ∈ inter
     have hc : 0 < cc_FX2 z.1 ^ 2 := by rw [cc_FX2_sq]; positivity
     have : ‖z.1‖ ^ 2 < 1 := by nlinarith [norm_nonneg z.1]
     exact mul_neg_of_pos_of_neg hc (by linarith)
-  exact interior_maximal (fun q hq => le_of_lt hq)
+  exact interior_maximal (fun q (hq : q ∈ {q | cliffordHeight q < 0}) =>
+    show cliffordHeight q ≤ 0 from le_of_lt hq)
     (isOpen_lt contMDiff_cliffordHeight.continuous continuous_const) hlt
 
 /-- Exact boundary trace: `u ∘ ∂ = φ ∘ γ` in `M`, pointwise. -/
