@@ -102,8 +102,8 @@ theorem poleEndpoint_redLength_limit_chart_terminal_fderiv
     locallyLipschitzOn_poleEndpoint_redLength_limit_chart
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ le_rfl hbase
       rho hrho ell hconv α hWt hWJ
-  obtain ⟨Ktime, hKtime⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
-    ((isCompact_closedBall center rOut).prod isCompact_Icc) hLL
+  obtain ⟨Ktime, hKtime⟩ := hLL.exists_lipschitzOnWith_of_compact
+    ((isCompact_closedBall center rOut).prod (isCompact_Icc (a := (1 : ℝ)) (b := 2)))
   have hvalue : TendstoUniformlyOn fn f₁ atTop (Metric.ball center rMid) := by
     have hzero : Tendsto (fun n => (Ktime : ℝ) * dist (1 : ℝ) (θ n)) atTop (𝓝 0) := by
       simpa only [dist_self, mul_zero] using
