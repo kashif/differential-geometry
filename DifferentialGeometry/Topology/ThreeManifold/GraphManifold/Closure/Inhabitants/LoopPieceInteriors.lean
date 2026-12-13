@@ -16,14 +16,14 @@ namespace GC.GraphManifold.Assembly
 private theorem pieceInterior_ballSource (x : ClosedCell 3) :
     x.val ∈ loopActualBallChart.source := by
   rw [loopActualBallChart_source,Metric.mem_ball,dist_zero_right]
-  linarith [x.property]
+  linarith [x.norm_le]
 
 private theorem pieceInterior_handleSource (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1) :
     (y.1.val,y.2.val) ∈ loopActualHandleChart.source := by
   rw [loopActualHandleChart_source]
   change ‖y.1.val‖ < 13/10 ∧ -1/4 < y.2.val ∧ y.2.val < 5/4
   constructor
-  · linarith [y.1.property]
+  · linarith [y.1.norm_le]
   · constructor <;> linarith [y.2.property.1,y.2.property.2]
 
 private theorem pieceInterior_ballImage : loopActualBallChart.toOpenPartialHomeomorph.IsImage
@@ -37,12 +37,11 @@ private theorem pieceInterior_ballImage : loopActualBallChart.toOpenPartialHomeo
       (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map
   constructor
   · intro hn
-    have hx : ‖u‖ ≤ 1 := by simpa only [Metric.mem_closedBall,dist_zero_right] using hn
-    exact ⟨⟨u,hx⟩,(loopActualBallChart_ball ⟨u,hx⟩).symm⟩
+    exact ⟨⟨u,hn⟩,(loopActualBallChart_ball ⟨u,hn⟩).symm⟩
   · rintro ⟨x,hx⟩
     have he := loopActualBallChart.injOn hu (pieceInterior_ballSource x)
       (hx.symm.trans (loopActualBallChart_ball x).symm)
-    rw [he,Metric.mem_closedBall,dist_zero_right]
+    rw [he]
     exact x.property
 
 private theorem pieceInterior_handleImage : loopActualHandleChart.toOpenPartialHomeomorph.IsImage
@@ -56,8 +55,7 @@ private theorem pieceInterior_handleImage : loopActualHandleChart.toOpenPartialH
       (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map
   constructor
   · rintro ⟨hn,ht⟩
-    have hw : ‖u.1‖ ≤ 1 := by simpa only [Metric.mem_closedBall,dist_zero_right] using hn
-    let y : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨u.1,hw⟩,⟨u.2,ht⟩)
+    let y : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨u.1,hn⟩,⟨u.2,ht⟩)
     exact ⟨y,(loopActualHandleChart_handle y).symm⟩
   · rintro ⟨y,hy⟩
     have he := loopActualHandleChart.injOn hu (pieceInterior_handleSource y)
@@ -107,7 +105,7 @@ theorem loopHandleDefining_handleInterior {z : loopCircleBase}
   have hi := loopActualHandleChart.left_inv hs
   change loopActualHandleChart.symm (loopActualHandleChart (y.1.val,y.2.val)) = _ at hi
   rw [hi]
-  rw [loopHandleProfile_middle (by linarith [y.1.property])
+  rw [loopHandleProfile_middle (by linarith [y.1.norm_le])
     ⟨by linarith [y.2.property.1],by linarith [y.2.property.2]⟩]
   linarith
 
