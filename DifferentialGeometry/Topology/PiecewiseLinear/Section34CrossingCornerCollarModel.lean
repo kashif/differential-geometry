@@ -4,7 +4,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-def section34CornerBase (a b : Bool) : Set (ℝ × ℝ) :=
+noncomputable def section34CornerBase (a b : Bool) : Set (ℝ × ℝ) :=
   ((if a then Icc (0 : ℝ) (1 / 2) else Icc (-1 / 2 : ℝ) 0) ×ˢ {0}) ∪
     ({0} ×ˢ (if b then Icc (0 : ℝ) (1 / 2) else Icc (-1 / 2 : ℝ) 0))
 
