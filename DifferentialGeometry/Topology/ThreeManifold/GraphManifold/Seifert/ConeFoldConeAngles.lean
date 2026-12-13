@@ -254,6 +254,7 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
   set K := σ.constK
   set ω₀ := coneDisc σ.vertexOne z with hω₀
   set γ := circleCurve σ.vertexOne ω₀ with hγdef
+  clear_value γ
   set η₁ := σ.etaOne z with hη₁
   set A₀ := coneProfile K η₁ with hA₀
   have hA₀pos : 0 < A₀ := by have := half_le_coneProfile hK η₁; linarith
@@ -417,6 +418,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
   set K := σ.constK
   set ω₀ := coneDisc σ.vertexOne z with hω₀
   set γ := circleCurve σ.vertexOne ω₀ with hγdef
+  clear_value γ
   set V := (z - σ.vertexOne) * (z - conj σ.vertexOne) / (2 * σ.vertexOne.im) with hV
   set η₁ := σ.etaOne z with hη₁
   set A₀ := coneProfile K η₁ with hA₀
