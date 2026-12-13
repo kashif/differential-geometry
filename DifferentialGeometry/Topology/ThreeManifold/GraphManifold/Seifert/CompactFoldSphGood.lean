@@ -297,7 +297,8 @@ theorem contDiffAt_sphCornerTwo_sph (a b β β' : ℝ) {z : ℂ} (hz2 : z ∈ σ
     have hpos : 1 + ‖σ.rotTwo z‖ * σ.sphTau 1 ≠ 0 := by
       have := mul_nonneg (norm_nonneg (σ.rotTwo z)) (sphTau_pos hs 1).le
       linarith
-    exact (contDiff_sphInnerRadial_at σ.p₂ a b hpos).comp z hd
+    exact ContDiffAt.comp (g := sphInnerRadial σ.p₂ a b (σ.sphTau 1))
+      (f := fun u => ‖σ.rotTwo u‖) z (contDiff_sphInnerRadial_at σ.p₂ a b hpos) hd
   have hΘ := contDiffAt_sphAngleCornerTwo hs a b β β' hz2 hz0 hpos2 hpos0
   have hof : ContDiff ℝ ∞ (fun t : ℝ => (t : ℂ)) := ofRealCLM.contDiff
   exact contDiffAt_const.add ((hof.contDiffAt.comp z hS).mul
