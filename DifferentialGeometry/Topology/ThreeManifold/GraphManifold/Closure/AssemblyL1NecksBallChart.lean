@@ -112,12 +112,13 @@ theorem ballChart_mem_range_iff {W : CompactCarrier.{u}} (B : PieceEmbedding W)
   constructor
   · rintro ⟨p, hp⟩
     have hxs : ((e p : ClosedCell 3) : EuclideanSpace ℝ (Fin 3)) ∈ φ.source :=
-      hsrc (mem_closedBall_zero_iff.mpr (e p).2)
+      hsrc (e p).2
     have heq : φ ((e p : ClosedCell 3) : EuclideanSpace ℝ (Fin 3)) = φ y := by
       rw [hφ, Diffeomorph.symm_apply_apply, hp]
     rw [← φ.toPartialEquiv.injOn hxs hy heq]
-    exact (e p).2
+    exact (e p).norm_le
   · intro h
-    exact ⟨e.symm ⟨y, h⟩, (hφ ⟨y, h⟩).symm⟩
+    have h' : dist y 0 ≤ 1 := by rw [dist_zero_right]; exact h
+    exact ⟨e.symm ⟨y, h'⟩, (hφ ⟨y, h'⟩).symm⟩
 
 end GC.GraphManifold.Assembly
