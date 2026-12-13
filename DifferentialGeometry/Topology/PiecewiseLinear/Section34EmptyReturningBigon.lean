@@ -64,7 +64,7 @@ theorem IsCylindricalDiagram.exists_empty_source_returning_bigon
   classical
   let Z := r '' stdSimplexBoundary 2
   have hZ : IsPLSphere 1 Z := hr.isPLSphere_image_stdSimplexBoundary
-  have hZP : Z ⊆ P := (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+  have hZP : Z ⊆ P := (image_mono fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1).trans hr.image_eq.subset
   have hside := hf.restrict_base_of_eq_ends hZ.isPolyhedron hZP hends
   obtain ⟨a, L, ha, hLfin, hL, hcard, hreg, -, -⟩ :=
     hside.exists_finite_regular_slice hZ.isPolyhedron hJ
@@ -174,7 +174,7 @@ theorem IsCylindricalDiagram.exists_empty_returning_bigon
     hf.exists_empty_source_returning_bigon hr hends hJ hJS hseam hγ hη hγside hγJ hγends
   have hP : IsPLBall 2 P := ⟨r, hr⟩
   have hZP : r '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono fun _ hx => hx.1).trans hr.image_eq.subset
+    (image_mono fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1).trans hr.image_eq.subset
   have ha1 : a < 1 := ha.2.trans hη.2
   have hstrip := hf.isPLHomeomorphOn_strip hP.isPolyhedron ha.1.le le_rfl (Or.inl ha.1)
   have hDstrip : D ⊆ P ×ˢ Icc a 1 :=
