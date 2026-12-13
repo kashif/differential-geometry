@@ -104,8 +104,10 @@ theorem closedBall_subset_interior_zspDomain_BGR
   have hUo : IsOpen (ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
       (35 / 100 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ∪
       {z | 3 / 10 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
-        (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 381 / 1000}) :=
-    isOpen_ball.union ((isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const))
+        (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 381 / 1000}) := by
+    rw [Set.ofPred_and]
+    exact isOpen_ball.union ((isOpen_lt continuous_const hηc).inter
+      (isOpen_lt hηc continuous_const))
   refine Subset.trans ?_ (interior_maximal ?_ hUo)
   · intro z hz
     rw [mem_closedBall] at hz
