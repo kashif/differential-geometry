@@ -131,7 +131,7 @@ theorem foldRel_gammaOne_disc {y : ModelCoordinates} (hy : zOf y ∈ discOne D h
     fun z hz => Or.inl (Or.inr (hmir z hz)), fun z hz => ?_⟩
   rw [foldMap_of_mirrorDiscOne C m₁ m₂ hk D hθ₁ hθ₂ (hmir z hz),
     foldMap_of_discOne C m₁ m₂ hk D hθ₁ hθ₂ hz]
-  congr 1
+  refine congrArg (C.tubeMap m₁) ?_
   unfold tubeOneS
   have hspec := radiusOne_spec D hθ₁ hz.1 hz.2
   rw [flip_gammaOne, tubeOne_rhoOne D _ hspec.2.2.2.1
@@ -177,7 +177,8 @@ theorem foldRel_screwOne {y : ModelCoordinates} (hy : zOf y ∈ discOne D hθ₁
     fun z hz => Or.inl (Or.inl (Or.inr (hz' z hz))), fun z hz => ?_⟩
   rw [foldMap_of_discOne C m₁ m₂ hk D hθ₁ hθ₂ (hz' z hz),
     foldMap_of_discOne C m₁ m₂ hk D hθ₁ hθ₂ hz]
-  congr 1
+  refine congrArg (C.tubeMap m₁) ?_
+  change tubeOne D (chartNumbers C m₁ m₂) (rhoOne σ (rhoTwo σ (chartNumbers C m₁ m₂).k₁ z)) = _
   exact tubeOne_screw D hθ₁ (chartNumbers_bezout₁ C m₁ m₂ hp) hz (hz' z hz)
 
 include hp in
@@ -197,7 +198,9 @@ theorem foldRel_screwTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo D hθ₂
     fun z hz => Or.inr hz, fun z hz => Or.inr (hz' z hz), fun z hz => ?_⟩
   rw [foldMap_of_discTwo C m₁ m₂ hk D hθ₁ hθ₂ (hz' z hz),
     foldMap_of_discTwo C m₁ m₂ hk D hθ₁ hθ₂ hz]
-  congr 1
+  refine congrArg (C.tubeMap m₂) ?_
+  change tubeTwo D (chartNumbers C m₁ m₂)
+    (rhoTwo σ (chartNumbers C m₁ m₂).k₁ (rhoZero (chartNumbers C m₁ m₂).c₀ z)) = _
   exact tubeTwo_screw D hθ₂ (chartNumbers_bezout₂ C m₁ m₂ hp) hz (hz' z hz)
 
 end Fold
