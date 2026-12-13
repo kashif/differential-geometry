@@ -412,13 +412,16 @@ theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
     have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith
     let Sj := L.slim.centre j hjc
     let _ := Sj.instZ
-    obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith) (by linarith) hd
+    obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno
+      (show 1 / 2 ≤ ρ j / ρ i by linarith) (show ρ j / ρ i ≤ 2 from h2.le.trans (by norm_num)) hd
       Sj.Z Bi Sj.z qi hβη hbσ hbH Sj.split ψ
     refine ⟨a, ha1, fun x hx => ?_⟩
     have hmain := hlin x hx
     rw [hψx] at hmain
     rw [sgpRaw_of_mem L.slim hjc, sgpRaw_of_mem L.slim hjc]
-    exact lt_of_le_of_lt hmain (by linarith)
+    refine lt_of_le_of_lt hmain ?_
+    show 50 * t < E
+    linarith only [htE, hE]
 
 end Row
 
