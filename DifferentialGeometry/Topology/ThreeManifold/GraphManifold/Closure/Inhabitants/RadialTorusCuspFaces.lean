@@ -77,8 +77,8 @@ theorem cuspEnd_component (b : Bool) :
     intro p hp
     have hh := cusp_boundary_iff.mp (hsub hp)
     rcases hh with hh | hh
-    · exact Or.inl (by change cliffordHeight p.val < _; rw [hh]; norm_num)
-    · exact Or.inr (by change _ < cliffordHeight p.val; rw [hh]; norm_num)
+    · exact Or.inl (by change cliffordHeight p.val < -(1 / 8 : ℝ); rw [hh]; norm_num)
+    · exact Or.inr (by change -(1 / 8 : ℝ) < cliffordHeight p.val; rw [hh]; norm_num)
   have hdis : Disjoint {p : cuspSet | cliffordHeight p.val < -(1 / 8 : ℝ)}
       {p | -(1 / 8 : ℝ) < cliffordHeight p.val} := by
     refine Set.disjoint_left.mpr ?_
