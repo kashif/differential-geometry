@@ -37,8 +37,8 @@ private theorem prospective_historical_normalized_pullback_overlap
     (Φ₂ : neckBuffer δ₂ → H.backwardSurvivorIncomingFootprint first last hle J K₂)
     (hΦ₁ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ₁)
     (hΦ₂ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ₂)
-    (hmap₁ : H.backwardSurvivorIncomingFootprintMap first last hle J K₁ ∘ Φ₁ = (N.monoDelta hδ₁ hδ₁').chart)
-    (hmap₂ : H.backwardSurvivorIncomingFootprintMap first last hle J K₂ ∘ Φ₂ = (N.monoDelta hδ₂ hδ₂').chart)
+    (hmap₁ : H.backwardSurvivorIncomingFootprintMap first last hle J K₁ ∘ Φ₁ = ⇑(N.monoDelta hδ₁ hδ₁').chart)
+    (hmap₂ : H.backwardSurvivorIncomingFootprintMap first last hle J K₂ ∘ Φ₂ = ⇑(N.monoDelta hδ₂ hδ₂').chart)
     (G₁ : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorIncomingFootprint first last hle J K₁))
     (G₂ : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorIncomingFootprint first last hle J K₂))
     (hslabs₁ : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
