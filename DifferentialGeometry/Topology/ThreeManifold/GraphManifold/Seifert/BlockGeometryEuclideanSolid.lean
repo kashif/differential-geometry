@@ -232,8 +232,9 @@ theorem planarOpen_two_iff (z : ℂ) :
     simpa [planarCenter] using
       chartPlanarInterior_hole_lt hz (1 : Fin 2) (by decide)
   · intro hz
-    have ho : IsOpen {w : ℂ | 1 / 2 < ‖w‖ ∧ ‖w‖ < 3} :=
-      (isOpen_lt continuous_const continuous_norm).inter
+    have ho : IsOpen {w : ℂ | 1 / 2 < ‖w‖ ∧ ‖w‖ < 3} := by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const continuous_norm).inter
         (isOpen_lt continuous_norm continuous_const)
     have hs : {w : ℂ | 1 / 2 < ‖w‖ ∧ ‖w‖ < 3} ⊆ planarModel 2 := by
       intro w hw
@@ -840,7 +841,7 @@ theorem SeifertBlockCharts.solidRetainedTube_source (C : SeifertBlockCharts W d)
   ext y
   change (y ∈ (C.tube n).source ∧ ‖y.1‖ < 1 + η) ↔ ‖y.1‖ < 1 + η
   rw [C.tube_source]
-  exact ⟨fun hy => hy.2, fun hy => ⟨lt_of_lt_of_le hy (by linarith), hy⟩⟩
+  exact ⟨fun hy => hy.2, fun hy => ⟨lt_of_lt_of_le hy (show 1 + η ≤ 1 + C.ε by linarith), hy⟩⟩
 
 theorem SeifertBlockCharts.solidRetainedTube_target (C : SeifertBlockCharts W d)
     (n : Fin d.fillingCount) (η : ℝ) (x : W.Carrier) :
