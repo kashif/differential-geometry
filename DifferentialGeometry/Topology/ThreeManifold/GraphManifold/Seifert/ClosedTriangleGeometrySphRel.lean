@@ -199,7 +199,7 @@ theorem hσ_screwZero (y : ModelCoordinates) :
 
 theorem screwZero_mem_discThree {y : ModelCoordinates} (hy : planeOf y ∈ L.discThree) :
     planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y) ∈ L.discThree := by
-  change ‖_‖ < _
+  change ‖planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift y)‖ < L.radThree
   rw [(𝒦).planeOf_screwZero, norm_mul, Circle.norm_coe, one_mul]
   exact hy
 
