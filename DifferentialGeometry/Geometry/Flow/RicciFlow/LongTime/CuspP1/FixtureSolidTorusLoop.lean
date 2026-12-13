@@ -62,7 +62,8 @@ theorem loopDegreeClass_one_ne_one_of_not_null_FX2 {X : Type*} [TopologicalSpace
   have hp : pathToCircle (circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0))) = γ :=
     congrArg Subtype.val ((basedPathCircleHomeomorph (γ 0)).apply_symm_apply ⟨γ, rfl⟩)
   have h2 := (pathToCircle_nullhomotopic_iff
-    (circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0)))).mpr (Path.Homotopic.Quotient.eq.mp h1)
+    (circleToPath (⟨γ, rfl⟩ : basedCircleLoop (γ 0)))).mpr
+    (Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom h1))
   rwa [hp] at h2
 
 /-- (1) the meridian class lies in the kernel of `π₁(∂W) → π₁(W)`. -/
