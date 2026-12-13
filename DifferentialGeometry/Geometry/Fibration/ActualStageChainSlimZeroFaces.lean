@@ -400,7 +400,7 @@ theorem zsp03_slim_face_fibre_ZSP35
   have hAop : IsOpen A := by
     refine isOpen_iff_forall_mem_open.mpr fun x hx => ?_
     have hxw : C.slimMap_ZSP35 x.1 = C.slimMap_ZSP35 p := hx
-    have hxU : C.slimMap_ZSP35 x.1 ∈ C.slimBs_ZSP35 := hxw ▸ hpU
+    have hxU : C.slimMap_ZSP35 x.1 ∈ C.slimBs_ZSP35 := by rw [hxw]; exact hpU
     obtain ⟨i, hY, hloc, hh, hne, -⟩ := C.slim_face_chart_ZSP35 hεr k x.2 hxU
     obtain ⟨O, hO, htO, hiso⟩ := exists_isolated_zero_ZSP35 hh hne
     have hgc : Continuous (C.toChain.gaf07SlimCoord_GAFC i) :=
