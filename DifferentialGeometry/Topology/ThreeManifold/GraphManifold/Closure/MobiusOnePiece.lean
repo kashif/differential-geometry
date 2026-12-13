@@ -597,7 +597,9 @@ theorem contMDiff_mobiusRegularInverse_comp
   have hh : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x => mobiusRegularHeight (modelAnnulusPoint (lensPair (f x)))) := by
     intro x
-    exact (contMDiffAt_mobiusRegularHeight (hw x)).comp x hu.contMDiffAt
+    exact ContMDiffAt.comp (g := mobiusRegularHeight)
+      (f := fun x => modelAnnulusPoint (lensPair (f x))) x
+      (contMDiffAt_mobiusRegularHeight (hw x)) hu.contMDiffAt
   have ht : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x => (mobiusRegularHeight (modelAnnulusPoint (lensPair (f x))) + 1) / 2) :=
     (hh.add contMDiff_const).div₀ contMDiff_const (fun x => by norm_num)
