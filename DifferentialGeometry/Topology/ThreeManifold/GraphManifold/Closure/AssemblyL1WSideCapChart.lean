@@ -45,8 +45,9 @@ def capTarget : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {q | -1 < q.2 ∧ ‖
 theorem isOpen_capSource (b : Bool) : IsOpen (capSource b) :=
   isOpen_lt continuous_const (continuous_id.inner continuous_const)
 
-theorem isOpen_capTarget : IsOpen capTarget :=
-  (isOpen_lt continuous_const continuous_snd).inter
+theorem isOpen_capTarget : IsOpen capTarget := by
+  rw [capTarget, Set.setOf_and]
+  exact (isOpen_lt continuous_const continuous_snd).inter
     (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const)
 
 theorem inner_south_eq_neg_inner_north (x : EuclideanSpace ℝ (Fin 3)) :
