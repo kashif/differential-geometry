@@ -37,7 +37,7 @@ theorem exists_section_of_surjective_fderiv_RM1 {E F : Type*} [NormedAddCommGrou
     ∃ V : Set F, IsOpen V ∧ g x ∈ V ∧ ∃ s : F → E, ContinuousOn s V ∧
       ∀ y ∈ V, s y ∈ N ∧ g (s y) = y := by
   obtain ⟨O, hON, hOo, hxO⟩ := mem_nhds_iff.mp hN
-  have hstrict : HasStrictFDerivAt g (fderiv ℝ g x) x := hg.hasStrictFDerivAt one_ne_zero
+  have hstrict : HasStrictFDerivAt g (fderiv ℝ g x) x := hg.hasStrictFDerivAt (hg.differentiableAt one_ne_zero).hasFDerivAt one_ne_zero
   have hrange : (fderiv ℝ g x).range = ⊤ := LinearMap.range_eq_top.mpr hs
   let e := hstrict.implicitToOpenPartialHomeomorph g (fderiv ℝ g x) hrange
   have hxe : x ∈ e.source := hstrict.mem_implicitToOpenPartialHomeomorph_source hrange
