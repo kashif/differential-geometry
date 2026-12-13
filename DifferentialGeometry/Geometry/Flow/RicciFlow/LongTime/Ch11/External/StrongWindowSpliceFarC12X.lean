@@ -184,6 +184,7 @@ private theorem s16h_window {θ η ϑ θ₀ ti tf t r q R : ℝ} (hθ : 1 < θ)
     le_mul_of_one_le_left (inv_pos.mpr hR).le (by linarith)
   refine ⟨hR, by linarith, by linarith, by linarith, by linarith⟩
 
+set_option maxHeartbeats 250000 in
 /-- **Splice at a far-early window point.**  Given the Survive data `(Sv, P, u, ys)` of a window
 datum (`exists_spliceSurvivor_C12X`) and the post-surgery closeness + scalar clause of
 `exists_splicePost_C12X` (with band `2 (ε⁻¹ + 1)`), a deep backward neck of depth `θ > 1` gives
@@ -325,8 +326,8 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
     intro σ hσ
     exact ⟨by linarith [hσ.1], lt_of_le_of_lt hσ.2 ht.2⟩
   case reg =>
-    rw [htt, hRS]
     intro σ hσ
-    exact ⟨by linarith [hσ.1], lt_trans hσ.2 ht.2⟩
+    rw [htt, hRS] at hσ
+    exact ⟨lt_of_le_of_lt hw3 hσ.1, lt_trans hσ.2 ht.2⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
