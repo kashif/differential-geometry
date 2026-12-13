@@ -272,7 +272,8 @@ theorem isImmersionAtOfComplement_ambientChart_val (y : D.core.Carrier) :
     simpa only [OpenPartialHomeomorph.extend_source] using
       ((C.chart y).extend (𝓡∂ 2)).map_target hu
   have h1 := OpenPartialHomeomorph.restrictSubtypes_apply
-    (C.ambientChart y).toOpenPartialHomeomorph _ _ y (0 : EuclideanHalfSpace 2) (C.mem_iff y) z hz
+    (C.ambientChart y).toOpenPartialHomeomorph _
+    {v : EuclideanSpace ℝ (Fin 2) | 0 ≤ v 0} y (0 : EuclideanHalfSpace 2) (C.mem_iff y) z hz
   have h2 : ((C.chart y).extend (𝓡∂ 2)) z = u := ((C.chart y).extend (𝓡∂ 2)).right_inv hu
   change C.ambientChart y z.val = u
   exact h1.symm.trans h2
