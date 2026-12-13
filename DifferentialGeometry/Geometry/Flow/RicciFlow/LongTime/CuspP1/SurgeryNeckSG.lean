@@ -42,8 +42,9 @@ theorem neck_chart_isOpenEmbedding_SG {h : SmoothRiemannianMetric ThreeModel M} 
 /-- collar 的开核 `{0 < z < δ⁻¹} ⊆ neckBuffer δ`。 -/
 def collarOpen_SG (δ : ℝ) : Set (neckBuffer δ) := {y | 0 < y.1.2 ∧ y.1.2 < δ⁻¹}
 
-theorem isOpen_collarOpen_SG (δ : ℝ) : IsOpen (collarOpen_SG δ) :=
-  (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter
+theorem isOpen_collarOpen_SG (δ : ℝ) : IsOpen (collarOpen_SG δ) := by
+  rw [collarOpen_SG, Set.setOf_and]
+  exact (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter
     (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)
 
 end Neck
