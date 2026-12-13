@@ -265,10 +265,10 @@ theorem exists_dihedralCylinderPointedApprox (ε L s R δ : ℝ) (hε : 0 < ε) 
       (hx : dist x n ≤ 2 * R) (hy : dist y n ≤ 2 * R) : dist (F x) (F y) = dist x y := by
     have hxB : x ∈ riemannianBallOf gM n (3 * R) := by
       rw [← inducedMetricSpace_ball gM n]
-      exact lt_of_le_of_lt hx (by linarith)
+      exact lt_of_le_of_lt hx (show 2 * R < 3 * R by linarith)
     have hyB : y ∈ riemannianBallOf gM n (3 * R) := by
       rw [← inducedMetricSpace_ball gM n]
-      exact lt_of_le_of_lt hy (by linarith)
+      exact lt_of_le_of_lt hy (show 2 * R < 3 * R by linarith)
     have he := dihedralCylinder_ball_edist_eq ε L s hε hL ⟨3 * R, by positivity⟩
       (by change 0 < 3 * R; positivity)
       (by change 3 * (3 * R) ≤ s; nlinarith)
