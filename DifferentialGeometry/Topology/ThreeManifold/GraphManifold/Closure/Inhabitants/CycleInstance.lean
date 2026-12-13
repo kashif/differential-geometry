@@ -168,7 +168,7 @@ private theorem cycleInstanceEndpoint_boundary (k : Fin 2) (b : Bool) :
       (q := (p.val, 0)) (by
         change ‖p.val‖ < 1 + 2 * (1 / 16 : ℝ) ∧ |(0 : ℝ)| < 2 * (1 / 16 : ℝ)
         constructor
-        · linarith [p.property]
+        · linarith [p.norm_le]
         · norm_num) le_rfl
   have hxn : ‖x.val‖ = 1 := by
     have hh := congrArg Prod.snd hcap
