@@ -49,7 +49,8 @@ theorem collarHeightIoo_coord (h : Ioo (0 : ℝ) 1) : (collarHeightIoo h).val 0 
   collarHeight_coord _ _
 
 theorem isOpenEmbedding_collarHeightIoo : IsOpenEmbedding collarHeightIoo := by
-  have hinc : IsOpenEmbedding (Set.inclusion (fun x hx => le_of_lt hx.1 : Ioo (0 : ℝ) 1 ⊆ Ici 0)) :=
+  have hinc : IsOpenEmbedding (Set.inclusion
+      (Set.Ioo_subset_Ioi_self.trans Set.Ioi_subset_Ici_self : Ioo (0 : ℝ) 1 ⊆ Ici 0)) :=
     IsOpenEmbedding.inclusion _ (isOpen_Ioo.preimage continuous_subtype_val)
   exact halfSpaceOneHomeomorph.symm.isOpenEmbedding.comp hinc
 
