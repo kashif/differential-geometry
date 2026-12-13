@@ -373,19 +373,25 @@ theorem hasDerivAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
     (ht : t ∈ Ioo (edgeShift (circEndSide e) - 1 / 2) (edgeShift (circEndSide e) + 3 / 2)) :
     ∃ d : ℝ, d ≠ 0 ∧ HasDerivAt (circDescendedReal e) d t := by
   have hs := circDescended_param_mem ht
-  set s := handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e)) with hs_def
-  have hs2 : s ∈ Iio (2 : ℝ) := show s < 2 by linarith [hs.2]
-  have hR : HasDerivAt cycleHandleRadius (deriv cycleHandleRadius s) s :=
+  have hs2 : handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e)) < 2 := by
+    linarith [hs.2]
+  have hR : HasDerivAt cycleHandleRadius
+      (deriv cycleHandleRadius (handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e))))
+      (handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e))) :=
     ((cycleHandleRadius_smooth.contDiffAt (Iio_mem_nhds hs2)).differentiableAt
       (by simp)).hasDerivAt
   have hpos := cycleHandleRadius_pos_FC39P0 hs
   have hin : HasDerivAt (fun t => handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e)))
       ((bif circEndSide e then -1 else 1) * 1) t :=
     (hasDerivAt_handleRadiusParam_CIRCC _ _).comp t ((hasDerivAt_id t).sub_const _)
-  have hfull := (hasDerivAt_circSlack true (circEndLabel e) hpos).comp t (hR.comp t hin)
+  have h2 := HasDerivAt.comp (h₂ := cycleHandleRadius)
+    (h := fun t => handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e))) t hR hin
+  have hfull := HasDerivAt.comp (h₂ := circSlack true (circEndLabel e))
+    (h := cycleHandleRadius ∘ fun t => handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e)))
+    t (hasDerivAt_circSlack true (circEndLabel e) hpos) h2
   refine ⟨_, ?_, hfull⟩
   refine mul_ne_zero (circSlackDeriv_ne_zero true _ hpos) (mul_ne_zero
-    (cycleHandleRadius_deriv_pos (show s < 2 from hs2)).ne' (mul_ne_zero ?_ one_ne_zero))
+    (cycleHandleRadius_deriv_pos hs2).ne' (mul_ne_zero ?_ one_ne_zero))
   cases circEndSide e <;> norm_num
 
 theorem contDiffAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
