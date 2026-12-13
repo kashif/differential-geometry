@@ -427,7 +427,7 @@ theorem exists_section34Compression_of_disjoint_of_cleanPocket
       c '' Dj ⊆ Oo ∧ Oo ∩ Θ = Oo ∩ frontier (c '' section34VertexBallImage src f₁ w) := by
     have hcl : IsClosed (⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
         Section34Incident w'.1 s.1 ∧ w' ≠ w}, c '' section34VertexBallImage src f₁ w') :=
-      (hIfin.subset fun w' hw' => hw'.1).isClosed_biUnion fun w' hw' =>
+      (hIfin.subset fun w' hw' => by exact hw'.1).isClosed_biUnion fun w' hw' =>
         ((hVcell w').isCompact.image_of_continuousOn
           (c.continuousOn.mono (hVc w' hw'.1))).isClosed
     have hcTO : c '' T ∩ (⋃ w' ∈ {w' : Section34VertexIndex 𝒦 𝒦' |
@@ -536,10 +536,10 @@ theorem exists_section34Compression_of_disjoint_of_cleanPocket
     fbl s' with hQfdef
   have hQvc : IsClosed Qv :=
     ((finite_setOf_vertexBallImage_inter_nonempty hctrl hgraph t₀.2.1).subset
-      fun u hu => hu.2).isClosed_biUnion fun u _ => (hVcell u).isCompact.isClosed
+      fun u hu => by exact hu.2).isClosed_biUnion fun u _ => (hVcell u).isCompact.isClosed
   have hQfc : IsClosed Qf :=
     ((finite_setOf_faceBall_inter_nonempty hcut hctrl hext t₀.2.1).subset
-      fun s' hs' => hs'.2).isClosed_biUnion fun s' _ => (hfcell s').isCompact.isClosed
+      fun s' hs' => by exact hs'.2).isClosed_biUnion fun s' _ => (hfcell s').isCompact.isClosed
   set OM := (⋂ t ∈ {t : Section34SimplexIndex 𝒦 4 | Section34Incident s.1 t.1},
     interior (H t.1)) ∩ O₀ ∩ (Qv ∪ Qf)ᶜ with hOMdef
   have hOMo : IsOpen OM :=
@@ -680,7 +680,7 @@ theorem exists_section34Compression_of_disjoint_of_cleanPocket
     rw [← hΘeq]
     exact image_mono hDjT
   have hJD : q '' stdSimplexBoundary 2 ⊆ c '' Dj :=
-    (image_mono fun _ hx => hx.1).trans hq.image_eq.subset
+    (image_mono fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1).trans hq.image_eq.subset
   have hDcl : IsClosed (c '' Dj) := (IsPLBall.isPolyhedron ⟨q, hq⟩).isClosed
   have hDJne : (c '' Dj \ q '' stdSimplexBoundary 2).Nonempty :=
     closure_nonempty_iff.mp ⟨c yJ, mem_closure_sdiff_image_stdSimplexBoundary hq hcy₀⟩
