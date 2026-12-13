@@ -51,6 +51,7 @@ theorem slimSphereThreeMetricNorm : IsMetricNorm slimSphereThreeMetric :=
 
 local instance threeRiemannian : IsRiemannianManifold (𝓡 3) C :=
   inducedMetricSpace_isRiemannianManifold slimSphereThreeMetric
+set_option synthInstance.maxHeartbeats 30000 in
 local instance threeContinuous : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
     (fun x : C => TangentSpace (𝓡 3) x) :=
   isContinuousRiemannianBundle_of_smoothRiemannianMetric slimSphereThreeMetric
