@@ -473,10 +473,10 @@ theorem productCollar_ne {j k : Fin 3} (hjk : j ≠ k) (t s : Torus) :
     productCollar.{u} 3 (Or.inr rfl) j (t, halfZero) ≠
       productCollar 3 (Or.inr rfl) k (s, halfZero) := by
   intro h
-  have h1 := productCollar_mem_target j t
+  have h1 := productCollar_mem_target.{u} j t
   rw [h] at h1
   exact Set.disjoint_left.mp ((productBoundaryTori.{u} 3 (Or.inr rfl)).disjoint hjk) h1
-    (productCollar_mem_target k s)
+    (productCollar_mem_target.{u} k s)
 
 theorem cut_boundary : (𝓡∂ 3).boundary FilledCut.{u} =
     (⋃ i, c.gluing.block i) ∪ c.cutExternal.image := by
@@ -820,6 +820,7 @@ def seam : PartialDiffeomorph signedCollarModel (𝓡∂ 3) (Torus × ℝ) c.fil
       (contDiff_seamDepth c.p).continuous.comp
         (continuous_norm.comp (continuous_uliftDown.comp
           (continuous_fst.comp continuous_subtype_val)))
+    rw [seamTarget, Set.setOf_and]
     exact (isOpen_lt continuous_const hn).inter (isOpen_lt hn continuous_const)
   contMDiffOn_toFun := by
     refine (c.filledAtlas.contMDiffOn_iff_subtype_val _ _).mpr fun y hy => ?_
