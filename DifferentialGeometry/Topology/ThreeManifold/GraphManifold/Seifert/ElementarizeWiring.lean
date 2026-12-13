@@ -65,7 +65,7 @@ theorem annulusRadialInv_mem (t : Circle) (r : Set.Icc (0 : ℝ) L) :
   constructor <;> linarith
 
 def annulusRadialInv (p : Circle × Set.Icc (0 : ℝ) L) : planarSet.{u} 2 :=
-  ⟨ULift.up ((3 - 5 * (p.2 : ℝ) / (2 * L)) • (p.1 : ℂ)), annulusRadialInv_mem L p.1 p.2⟩
+  ⟨ULift.up ((3 - 5 * (p.2 : ℝ) / (2 * L)) • (p.1 : ℂ)), annulusRadialInv_mem.{u} L p.1 p.2⟩
 
 theorem annulusRadialInv_factor_pos (r : Set.Icc (0 : ℝ) L) : 0 < 3 - 5 * (r : ℝ) / (2 * L) := by
   have hL : 0 < L := Fact.out
