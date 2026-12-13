@@ -216,7 +216,8 @@ theorem continuousOn_refl (i : Fin 3) : ContinuousOn (σ.refl i) (Metric.ball 0 
     have hinv : ContinuousAt (HypFold.mobInv σ.vertexTwo)
         (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)) := by
       unfold HypFold.mobInv
-      exact (continuousAt_id.add continuousAt_const).div
+      exact ContinuousAt.div (f := fun w : ℂ => w + σ.vertexTwo)
+        (g := fun w : ℂ => 1 + conj σ.vertexTwo * w) (continuousAt_id.add continuousAt_const)
         (continuousAt_const.add (continuousAt_const.mul continuousAt_id)) hd
     exact (ContinuousAt.comp (g := HypFold.mobInv σ.vertexTwo) (f := fun z =>
       exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (HypFold.mob σ.vertexTwo z)) (x := z) hinv
@@ -269,7 +270,11 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
       {z | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)}))))) := by
     ext z
     simp only [patchZero, mem_inter_iff, mem_ofPred_eq, id]
-    tauto
+    constructor
+    · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+      exact ⟨⟨h0, h5⟩, h1, h2, h3, h4, h6, h7⟩
+    · rintro ⟨⟨h0, h5⟩, h1, h2, h3, h4, h6, h7⟩
+      exact ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
   rw [e]
   refine isOpen_sep_of h0 (fun z hz => V_subset_ball hσ 0 hz.1) ?_
   exact isOpen_ball_inter_inter (isOpen_wall_cond 1 _) (isOpen_ball_inter_inter
@@ -293,7 +298,11 @@ theorem isOpen_patchOne : IsOpen (patchOne D) := by
         exp (-((σ.θ₃ : ℂ) * I)) * id z ∈ wedgeSet (σ.θ₃ / 2)}))))) := by
     ext z
     simp only [patchOne, mem_inter_iff, mem_ofPred_eq, id]
-    tauto
+    constructor
+    · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+      exact ⟨⟨h0, h5⟩, h1, h2, h3, h4, h6, h7⟩
+    · rintro ⟨⟨h0, h5⟩, h1, h2, h3, h4, h6, h7⟩
+      exact ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
   rw [e]
   refine isOpen_sep_of h0 (fun z hz => V_subset_ball hσ 1 hz.1) ?_
   exact isOpen_ball_inter_inter (isOpen_wall_cond 0 _) (isOpen_ball_inter_inter
@@ -302,10 +311,12 @@ theorem isOpen_patchOne : IsOpen (patchOne D) := by
     (isOpen_ball_inter_inter hd1 hd3))))
 
 theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
-  have h0 := isOpen_preimage_f D 2 ((isOpen_lt continuous_const continuous_re).inter
-    ((isOpen_lt continuous_re continuous_const).inter
-      (isOpen_lt Complex.continuous_normSq continuous_const)) :
-    IsOpen {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4})
+  have h0' : IsOpen {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4} := by
+    rw [Set.ofPred_and, Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_re).inter
+      ((isOpen_lt continuous_re continuous_const).inter
+        (isOpen_lt Complex.continuous_normSq continuous_const))
+  have h0 := isOpen_preimage_f D 2 h0'
   have hd1 := isOpen_wedge_cond (g' := fun z => exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z)
     (continuousOn_rotOne hσ) (continuousOn_const.mul (continuousOn_rotOne hσ)) (radOne D) _
     (θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
@@ -320,7 +331,11 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
       {z | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)}))))) := by
     ext z
     simp only [patchTwo, mem_inter_iff, mem_ofPred_eq]
-    tauto
+    constructor
+    · rintro ⟨h0, h1, h2, h3, h4, h5, h5', h5'', h6, h7⟩
+      exact ⟨⟨h0, h5, h5', h5''⟩, h1, h2, h3, h4, h6, h7⟩
+    · rintro ⟨⟨h0, h5, h5', h5''⟩, h1, h2, h3, h4, h6, h7⟩
+      exact ⟨h0, h1, h2, h3, h4, h5, h5', h5'', h6, h7⟩
   rw [e]
   refine isOpen_sep_of h0 (fun z hz => V_subset_ball hσ 2 hz.1) ?_
   exact isOpen_ball_inter_inter (isOpen_wall_cond 0 _) (isOpen_ball_inter_inter
@@ -488,7 +503,8 @@ theorem refl_mem_patchTwo {z : ℂ} (hz : z ∈ patchTwo D) : σ.refl 2 z ∈ pa
   have hz1 := norm_lt_one_of_mem_V hσ hV
   have hrr : σ.refl 2 (σ.refl 2 z) = z := HypFold.refl_refl hσ 2 hz1
   have hfr : D.f (σ.refl 2 z) = conj (D.f z) := D.f_refl 2 z hV
-  refine ⟨D.refl_mapsTo_V 2 hV, h3, h4, by rwa [hrr], by rwa [hrr], ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨D.refl_mapsTo_V 2 hV, h3, h4, by rw [hrr]; exact h1, by rw [hrr]; exact h2, ?_, ?_, ?_,
+    ?_, ?_⟩
   · rw [hfr, conj_re]; exact hf1
   · rw [hfr, conj_re]; exact hf2
   · rw [hfr, normSq_conj]; exact hf3
