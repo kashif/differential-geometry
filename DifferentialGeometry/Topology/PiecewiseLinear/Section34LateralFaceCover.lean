@@ -59,7 +59,7 @@ theorem exists_complementary_lateral_disks
       (hbd : q '' stdSimplexBoundary 2 =
         ((Z x ∪ (A ×ˢ ({a} : Set ℝ))) ∪ Z y) ∪ (A ×ˢ ({b} : Set ℝ))) : Z x ∪ Z y ⊆ F := by
     have hbF : q '' stdSimplexBoundary 2 ⊆ F :=
-      (image_mono (fun _ hx => hx.1)).trans hq.image_eq.subset
+      (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hq.image_eq.subset
     rw [hbd] at hbF
     intro z hz
     exact hbF (Or.inl (hz.elim (fun hx => Or.inl (Or.inl hx)) Or.inr))
