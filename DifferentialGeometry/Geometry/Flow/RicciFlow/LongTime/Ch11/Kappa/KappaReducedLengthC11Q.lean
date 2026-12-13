@@ -496,7 +496,7 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
   -- 带状比较
   have hband := le_of_upper_support_band_C11Q (f := fun v => N v - η * (v - v₀))
     (a := v₀) (b := v₁) (c := N v₀)
-    ((hcont.mono fun z hz => ⟨hv₀pos.trans_le hz.1, hz.2⟩).sub
+    ((hcont.mono fun z (hz : z ∈ Icc v₀ v₁) => ⟨hv₀pos.trans_le hz.1, hz.2⟩).sub
       (continuousOn_const.mul (continuousOn_id.sub continuousOn_const)))
     (by simp)
     (by
