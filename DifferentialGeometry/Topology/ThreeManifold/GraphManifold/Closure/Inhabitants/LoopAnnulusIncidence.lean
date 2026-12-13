@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 namespace GC.GraphManifold.Assembly
 
 private theorem annulusIncidence_cos_lower (w : ClosedCell 2) : 3 / 5 ≤ capCos ‖w.val‖ := by
-  have hc := capCos_le_capCos (norm_nonneg w.val) w.property
+  have hc := capCos_le_capCos (norm_nonneg w.val) w.norm_le
   norm_num [capCos] at hc
   exact hc
 
