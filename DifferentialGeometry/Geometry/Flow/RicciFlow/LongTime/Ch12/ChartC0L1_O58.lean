@@ -80,7 +80,8 @@ theorem dist_of_chart_C0_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrie
   refine ⟨hδ₁s (Metric.mem_thickening_iff.2 ⟨y, hy, ?_⟩), ?_⟩
   · rw [dist_comm]; exact hd.trans_le (min_le_left _ _)
   · have h := hδ₂U (a := y) (b := z) (hd.trans_le (min_le_right _ _)) hy
-    exact edist_lt_ofReal.2 h
+    exact edist_lt_ofReal.2 (show dist ((extChartAt (𝓡 3) c).symm y)
+      ((extChartAt (𝓡 3) c).symm z) < ρ from h)
 
 /-- **R-D (1)**: `‖Du‖ ≤ 1/2` on a convex set makes `id + u` approximately the identity. -/
 theorem approximatesLinearOn_of_fderiv_O58 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
