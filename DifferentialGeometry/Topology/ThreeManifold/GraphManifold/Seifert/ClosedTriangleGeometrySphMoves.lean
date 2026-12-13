@@ -125,7 +125,8 @@ theorem tubeThree_screwZero (x : ModelCoordinates) :
   rw [hs, planeOf_screwZero]
   have := tube_rot K.p₃_pos K.bez₃ ((Circle.exp (Real.pi / K.σ.p₃) : ℂ) * planeOf x) (K.sThree x)
   rw [← this]
-  congr 1
+  refine Prod.ext ?_ rfl
+  dsimp only
   ring
 
 theorem conj_planeOf_screwZero (x : ModelCoordinates) :
