@@ -254,15 +254,17 @@ theorem egp03_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
       (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith)
       (by rw [hc]; nlinarith) hm
     have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith
+    have hc1 : 1 / 2 ≤ ρ j / ρ i := by linarith only [h1]
+    have hc2 : ρ j / ρ i ≤ 2 := by linarith only [h2]
     let Sj := L.slim.centre j hjc
     let _ := Sj.instZ
-    obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith) (by linarith) hd
+    obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno hc1 hc2 hd
       Sj.Z Bi Sj.z qi hβη hbσ hbH Sj.split ψ
     refine ⟨a, ha1, fun x hx => ?_⟩
     have hmain := hlin x hx
     rw [hψx] at hmain
     rw [sgpRaw_of_mem_BAUGP L.slim hjc, sgpRaw_of_mem_BAUGP L.slim hjc]
-    exact lt_of_le_of_lt hmain (by linarith)
+    exact lt_of_le_of_lt hmain htE
 
 end Row
 
