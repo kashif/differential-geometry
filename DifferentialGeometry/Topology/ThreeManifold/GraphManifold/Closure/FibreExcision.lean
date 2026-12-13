@@ -201,8 +201,10 @@ def fibreExcisionSigned :
     PartialDiffeomorph (torusModel.prod 𝓘(ℝ)) (𝓡 3) (Torus × ℝ) M ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict
     (fibreExcisionPolar.trans φ) {p | -1 < p.2 ∧ p.2 < 2}
-    ((isOpen_lt continuous_const continuous_snd).inter
-      (isOpen_lt continuous_snd continuous_const))
+    (by
+      rw [Set.setOf_and]
+      exact (isOpen_lt continuous_const continuous_snd).inter
+        (isOpen_lt continuous_snd continuous_const))
 
 omit [T2Space M] [CompactSpace M] in
 private theorem fibreExcisionSigned_source {p : Torus × ℝ}
@@ -454,7 +456,7 @@ private def fibreExcisionCollar :
         (fun p : Torus × EuclideanHalfSpace 1 => (p.1, p.2.val 0)) :=
       contMDiff_fst.prodMk (Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd)
     have hc := (fibreExcisionSigned φ).contMDiffOn.comp hg.contMDiffOn
-      (fun p hp => fibreExcisionSigned_source φ hφ (by
+      (fun p (hp : p ∈ halfCollarSource) => fibreExcisionSigned_source φ hφ (by
         have ht : p.2.val 0 < 1 := hp
         constructor <;> linarith [p.2.2]))
     exact hc.congr (fun p hp => fibreExcisionCollarMap_val φ hφ hp)
