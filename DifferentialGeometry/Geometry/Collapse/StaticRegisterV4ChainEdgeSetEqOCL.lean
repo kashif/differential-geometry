@@ -41,9 +41,8 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
 /-- The closed disk is preconnected. -/
 theorem closedCell_two_preconnectedSpace_OCL : PreconnectedSpace (ClosedCell 2) := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
+  have hconv : Convex ℝ (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+    convex_closedBall _ _
   exact Subtype.preconnectedSpace hconv.isPreconnected
 
 /-- Relative interiors in a subtype commute with intersections. -/
