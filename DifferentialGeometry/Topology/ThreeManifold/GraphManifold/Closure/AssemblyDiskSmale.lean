@@ -85,7 +85,7 @@ theorem mem_diskRim_iff {x : ClosedCell 2} : x ∈ diskRim ↔ ‖x.val‖ = 1 :
   exact Iff.of_eq h
 
 theorem norm_lt_one_of_notMem_diskRim {x : ClosedCell 2} (hx : x ∉ diskRim) : ‖x.val‖ < 1 :=
-  lt_of_le_of_ne x.property fun h => hx (mem_diskRim_iff.mpr h)
+  lt_of_le_of_ne x.norm_le fun h => hx (mem_diskRim_iff.mpr h)
 
 theorem notMem_diskRim_of_norm_lt_one {x : ClosedCell 2} (hx : ‖x.val‖ < 1) : x ∉ diskRim :=
   fun h => (ne_of_lt hx) (mem_diskRim_iff.mp h)
@@ -100,7 +100,7 @@ private theorem norm_univUnitBall_lt_one (w : EuclideanSpace ℝ (Fin 2)) :
 def closedDiskPlanarChart : OpenPartialHomeomorph (ClosedCell 2) ℂ where
   toFun x := Complex.orthonormalBasisOneI.repr.symm (OpenPartialHomeomorph.univUnitBall.symm x.val)
   invFun z := ⟨OpenPartialHomeomorph.univUnitBall (Complex.orthonormalBasisOneI.repr z),
-    (norm_univUnitBall_lt_one _).le⟩
+    by rw [dist_zero_right]; exact (norm_univUnitBall_lt_one _).le⟩
   source := {x | ‖x.val‖ < 1}
   target := univ
   map_source' _ _ := mem_univ _
@@ -122,12 +122,13 @@ def closedDiskPlanarChart : OpenPartialHomeomorph (ClosedCell 2) ℂ where
   continuousOn_toFun := by
     have h := OpenPartialHomeomorph.univUnitBall.continuousOn_symm.comp
       (continuous_subtype_val.continuousOn (s := {x : ClosedCell 2 | ‖x.val‖ < 1}))
-      (fun x hx => mem_ball_zero_iff.mpr hx)
+      (fun x (hx : x ∈ {x : ClosedCell 2 | ‖x.val‖ < 1}) => mem_ball_zero_iff.mpr hx)
     exact Complex.orthonormalBasisOneI.repr.symm.continuous.comp_continuousOn h
   continuousOn_invFun := by
     refine Continuous.continuousOn ?_
     exact ((OpenPartialHomeomorph.contDiff_univUnitBall (n := ⊤)).continuous.comp
-      Complex.orthonormalBasisOneI.repr.continuous).subtype_mk _
+      Complex.orthonormalBasisOneI.repr.continuous).subtype_mk
+      (fun z => by rw [dist_zero_right]; exact (norm_univUnitBall_lt_one _).le)
 
 theorem closedDiskPlanarChart_source :
     closedDiskPlanarChart.source = {x : ClosedCell 2 | ‖x.val‖ < 1} := rfl
@@ -143,7 +144,8 @@ theorem contMDiffOn_closedDiskPlanarChart :
       (ball (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
     (OpenPartialHomeomorph.contDiffOn_univUnitBall_symm (n := ⊤)).contMDiffOn
   have hcomp := hball.comp hval.contMDiffOn
-    (fun x (hx : ‖x.val‖ < 1) => mem_ball_zero_iff.mpr hx)
+    (fun x (hx : x ∈ {x : ClosedCell 2 | ‖x.val‖ < 1}) =>
+      show x.val ∈ ball (0 : EuclideanSpace ℝ (Fin 2)) 1 from mem_ball_zero_iff.mpr hx)
   exact Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp_contMDiffOn
     hcomp
 
@@ -153,7 +155,8 @@ theorem contMDiff_closedDiskPlanarChart_symm :
     (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 1).isImmersion).mpr
     ⟨?_, ?_⟩
   · exact ((OpenPartialHomeomorph.contDiff_univUnitBall (n := ⊤)).continuous.comp
-      Complex.orthonormalBasisOneI.repr.continuous).subtype_mk _
+      Complex.orthonormalBasisOneI.repr.continuous).subtype_mk
+      (fun z => by rw [dist_zero_right]; exact (norm_univUnitBall_lt_one _).le)
   · change ContMDiff 𝓘(ℝ, ℂ) (𝓡 2) ∞
       (fun z : ℂ => OpenPartialHomeomorph.univUnitBall (Complex.orthonormalBasisOneI.repr z))
     exact ((OpenPartialHomeomorph.contDiff_univUnitBall (n := ⊤)).comp
