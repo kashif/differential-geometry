@@ -249,8 +249,9 @@ theorem isOpen_halfCollarSource' : IsOpen halfCollarSource :=
   isOpen_lt ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
     continuous_const
 
-theorem isOpen_signedCollarSource' : IsOpen signedCollarSource :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+theorem isOpen_signedCollarSource' : IsOpen signedCollarSource := by
+  rw [signedCollarSource, Set.setOf_and]
+  exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
 
 instance (k : CarrierModel) : Nonempty k.Space := by
   cases k
