@@ -556,10 +556,13 @@ theorem contMDiff_chart :
       linear_combination (κ : ℂ) * hκκ
     rw [h2]
     exact mul_ne_zero two_ne_zero (Circle.coe_ne_zero κ)
-  have hmc : Continuous m :=
-    (continuous_const.add ((continuous_fst.mul (Complex.continuous_conj.comp
-      (continuous_snd.comp continuous_snd))).neg.mul continuous_const)).comp
-      contMDiff_coords.continuous
+  have hmc : Continuous m := by
+    have hg : Continuous fun z : ℂ × ℝ × ℂ => (κ : ℂ) + -(z.1 * conj z.2.2) * conj (κ : ℂ) :=
+      continuous_const.add ((continuous_fst.mul (Complex.continuous_conj.comp
+        (continuous_snd.comp continuous_snd))).neg.mul continuous_const)
+    exact Continuous.comp (g := fun z : ℂ × ℝ × ℂ => (κ : ℂ) + -(z.1 * conj z.2.2) * conj (κ : ℂ))
+      (f := fun p : (Circle × unitInterval) × Circle => ((p.1.1 : ℂ), ((p.1.2 : ℝ), (p.2 : ℂ))))
+      hg contMDiff_coords.continuous
   have hW : IsOpen {p | m p ≠ 0} := isOpen_ne_fun hmc continuous_const
   let S : (Circle × unitInterval) × Circle → Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
     fun p => if h : m p ≠ 0 then
