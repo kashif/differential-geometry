@@ -29,7 +29,7 @@ private theorem projectionSigns_handleSource (y : ClosedCell 2 × Set.Icc (0 : �
   rw [loopActualHandleChart_source]
   change ‖y.1.val‖ < 13/10 ∧ -1/4 < y.2.val ∧ y.2.val < 5/4
   constructor
-  · linarith [y.1.property]
+  · linarith [y.1.norm_le]
   · constructor <;> linarith [y.2.property.1,y.2.property.2]
 
 theorem loopHandleProjection_middle (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1)
@@ -53,7 +53,7 @@ theorem loopHandleProjection_middle (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1)
     rw [loopHandleDefining_target ht,loopHandleRotation_inverse_norm hq hdc,
       loopHandleRotation_inverse_time hq hdc]
     change loopHandleProfile ‖y.1.val‖ y.2.val = _
-    rw [loopHandleProfile_middle (by linarith [y.1.property])
+    rw [loopHandleProfile_middle (by linarith [y.1.norm_le])
       ⟨by linarith [y.2.property.1],by linarith [y.2.property.2]⟩]
   have hdom : (⟨loopActualHandleChart q, hdc⟩ : loopCircleDomain) =
       ⟨(standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y, hd⟩ :=
@@ -69,7 +69,8 @@ theorem loopBallDefining_positive_interior {z : loopCircleBase} (hp : 0 < loopBa
   have hs : loopBallPositive ⊆ Set.range (standardLoopBallHandleCycle.ball
       ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
     rintro p ⟨x,hx,he⟩
-    exact ⟨⟨x,hx.le⟩,(loopActualBallChart_ball ⟨x,hx.le⟩).symm.trans he⟩
+    have hx' : dist x 0 ≤ 1 := by rw [dist_zero_right]; exact (show ‖x‖ < 1 from hx).le
+    exact ⟨⟨x,hx'⟩,(loopActualBallChart_ball ⟨x,hx'⟩).symm.trans he⟩
   apply interior_mono hs
   rwa [loopBallPositive_open.interior_eq]
 
