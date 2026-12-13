@@ -30,9 +30,9 @@ theorem cycleBall_false_mem {v : EuclideanSpace ℝ (Fin 3)} :
       (by rw [cycleBallAmbient_source]; exact mem_univ _)
       (by rw [cycleBallAmbient_source]; exact mem_univ _) hx
     change x.val = v at he
-    simpa only [he] using x.property
+    simpa only [he] using x.norm_le
   · intro hv
-    exact ⟨⟨v, hv⟩, rfl⟩
+    exact ⟨⟨v, by rw [dist_zero_right]; exact hv⟩, rfl⟩
 
 theorem cycleBall_true_mem {v : EuclideanSpace ℝ (Fin 3)} :
     cycleBallAmbient false v ∈ range (cycleBallPiece true).map ↔ 4 ≤ ‖v‖ := by
@@ -47,7 +47,7 @@ theorem cycleBall_true_mem {v : EuclideanSpace ℝ (Fin 3)} :
     apply hm.mp
     refine ⟨x.val, ?_, ?_⟩
     · simpa only [div_self (by norm_num : (4 : ℝ) ≠ 0), mem_closedBall_zero_iff]
-        using x.property
+        using x.norm_le
     · change (stereographic' 3 cycleBallPole).symm x.val =
         -(stereographic' 3 cycleBallPole).symm v
       simpa only [neg_neg] using congrArg
@@ -55,7 +55,7 @@ theorem cycleBall_true_mem {v : EuclideanSpace ℝ (Fin 3)} :
   · intro hv
     obtain ⟨x, hx, he⟩ := hm.mpr hv
     refine ⟨⟨x, ?_⟩, ?_⟩
-    · simpa only [div_self (by norm_num : (4 : ℝ) ≠ 0), mem_closedBall_zero_iff] using hx
+    · simpa only [div_self (by norm_num : (4 : ℝ) ≠ 0), mem_closedBall_zero_iff, dist_zero_right] using hx
     · apply ULift.ext
       change (cycleBallAmbient true x).down = (cycleBallAmbient false v).down
       rw [cycleBallAmbient_apply, cycleBallAmbient_apply]
@@ -160,8 +160,9 @@ theorem cycleS3Handle_ball_true {b : Bool} {p : ClosedCell 2 × Icc (0 : ℝ) 1}
 theorem cycleBall_false_boundary {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ = 1) :
     cycleBallAmbient false v ∈
       (cycleBallPiece false).map '' (𝓡∂ 3).boundary (cycleBallPiece false).Piece := by
-  refine ⟨⟨v, hv.le⟩, ?_, rfl⟩
-  change (⟨v, hv.le⟩ : ClosedCell 3) ∈ (𝓡∂ 3).boundary (ClosedCell 3)
+  have hv' : dist v 0 ≤ 1 := by rw [dist_zero_right]; exact hv.le
+  refine ⟨⟨v, hv'⟩, ?_, rfl⟩
+  change (⟨v, hv'⟩ : ClosedCell 3) ∈ (𝓡∂ 3).boundary (ClosedCell 3)
   rw [closedCell_boundary_eq_sphere 2]
   exact hv
 
@@ -173,8 +174,9 @@ theorem cycleBall_true_boundary {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ =
     dsimp [x]
     rw [norm_smul, Real.norm_eq_abs, hv]
     norm_num
-  refine ⟨⟨x, hx.le⟩, ?_, ?_⟩
-  · change (⟨x, hx.le⟩ : ClosedCell 3) ∈ (𝓡∂ 3).boundary (ClosedCell 3)
+  have hx' : dist x 0 ≤ 1 := by rw [dist_zero_right]; exact hx.le
+  refine ⟨⟨x, hx'⟩, ?_, ?_⟩
+  · change (⟨x, hx'⟩ : ClosedCell 3) ∈ (𝓡∂ 3).boundary (ClosedCell 3)
     rw [closedCell_boundary_eq_sphere 2]
     exact hx
   · have he : (-4 / ‖x‖ ^ 2) • x = v := by
