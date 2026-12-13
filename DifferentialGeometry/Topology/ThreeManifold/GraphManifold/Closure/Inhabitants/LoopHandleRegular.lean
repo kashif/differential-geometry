@@ -12,6 +12,15 @@ open Set Filter Metric Manifold DifferentialGeometry DifferentialGeometry.Topolo
 open scoped Manifold ContDiff Topology
 namespace GC.GraphManifold.Assembly
 
+private lemma mfderiv_comp_eq_zero_aux {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] (g : M → ℝ) (c : ℝ → M) (z : M)
+    (hc1 : c 1 = z) (hdg : MDifferentiableAt (𝓡 2) 𝓘(ℝ, ℝ) g z)
+    (hdc : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 2) c 1) (hzero : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) g z = 0) :
+    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (g ∘ c) 1 = 0 := by
+  subst hc1
+  rw [mfderiv_comp 1 hdg hdc, hzero]
+  exact ContinuousLinearMap.zero_comp _
+
 theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining z = 0) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) loopHandleDefining z ≠ 0 := by
   classical
@@ -132,13 +141,9 @@ theorem loopHandleDefining_regular (z : loopCircleBase) (hz : loopHandleDefining
   intro hzero
   have hdg := loopHandleDefining_smooth.mdifferentiableAt (x := z) (by simp)
   have hdc := hc.mdifferentiableAt (by simp)
-  have hcomp := mfderiv_comp 1 (hc1.symm ▸ hdg) hdc
   have hm : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun r => loopHandleDefining (c r)) 1 = 0 := by
     change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (loopHandleDefining ∘ c) 1 = 0
-    rw [hcomp, hc1, hzero]
-    apply ContinuousLinearMap.ext
-    intro w
-    rfl
+    exact mfderiv_comp_eq_zero_aux loopHandleDefining c z hc1 hdg hdc hzero
   have hd0 : fderiv ℝ (fun r => loopHandleDefining (c r)) 1 = 0 := by
     apply ContinuousLinearMap.ext
     intro w
