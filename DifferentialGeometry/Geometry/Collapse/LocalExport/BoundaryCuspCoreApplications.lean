@@ -76,7 +76,7 @@ theorem original_BD_BCG6K {c₃ : ℝ} (hc₃ : 0 ≤ c₃) (b : Fin P.cusp.coun
           c₃ * Real.sqrt (g.inner x w w) := by
   intro x hx h38 h42 w
   have hO : IsOpen (P.collarBand_BAUGA b ∩ {y | 32 < P.height b y ∧ P.height b y < 78}) :=
-    (P.isOpen_collarBand_BAUGA b).inter ((isOpen_lt continuous_const
+    (P.isOpen_collarBand_BAUGA b).inter (Set.ofPred_and ▸ (isOpen_lt continuous_const
       (P.contMDiff_height b).continuous).inter (isOpen_lt (P.contMDiff_height b).continuous
         continuous_const))
   have heq : (fun y => P.originalBoundaryU_BCG6K b y - P.height b y) =ᶠ[𝓝 x]
