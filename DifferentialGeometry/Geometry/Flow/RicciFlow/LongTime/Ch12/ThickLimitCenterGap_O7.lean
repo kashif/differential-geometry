@@ -302,7 +302,10 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     have hmem : Icc (-θ) 0 ×ˢ (univ : Set V) ∈ 𝓝 (s₀, y₀) :=
       prod_mem_nhds (Icc_mem_nhds hs₀.1 hs₀.2) univ_mem
     apply ContinuousAt.add (hsc.continuousAt hmem)
-    apply ContinuousAt.div continuousAt_const (by fun_prop) (by positivity)
+    apply ContinuousAt.div continuousAt_const
+      (continuous_const.mul (continuous_const.add continuous_fst)).continuousAt
+    show 2 * (1 + s₀) ≠ 0
+    exact (mul_pos two_pos hs₀1).ne'
   have hΦ0 : 4 * η < Φ (s₀, y₀) := by
     simp only [Φ, hηdef]
     have : -3 / (2 * (1 + s₀)) = -(3 / (2 * (1 + s₀))) := by ring
@@ -546,10 +549,12 @@ theorem ricci_limit_of_realizations_O7 {F : GC.Interface.RawSurgery P g₀} {δ 
     have h1 : ContinuousOn (fun r : ℝ => metricScalarAt (g r) y) (Icc (-θ) 0) :=
       continuousOn_scalar_time_O7 g (by linarith) hS y
     have h2 : ContinuousOn (fun r : ℝ => -3 / (2 * (1 + r))) (Icc (-θ) 0) := by
-      apply ContinuousOn.div continuousOn_const (by fun_prop)
+      apply ContinuousOn.div continuousOn_const
+        (continuous_const.mul (continuous_const.add continuous_id)).continuousOn
       intro r hr
-      have : 0 < 1 + r := by linarith [hr.1]
-      positivity
+      have : 0 < 1 + r := by linarith [(Set.mem_Icc.mp hr).1]
+      show 2 * (1 + r) ≠ 0
+      exact (mul_pos two_pos this).ne'
     have hc1 : ContinuousOn (fun r : ℝ => metricScalarAt (g r) y - -3 / (2 * (1 + r)))
         (Icc (-θ) 0) := h1.sub h2
     have hcl : s ∈ closure (Ioo (-θ) 0) := by
