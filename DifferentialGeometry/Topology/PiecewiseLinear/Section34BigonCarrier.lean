@@ -165,7 +165,7 @@ theorem exists_section34BigonCarrier (hh : IsEmbedding (U.domRestrict h))
   let Q : Set M₂ := ⋃ z ∈ I, section34VertexBallImage src f₁ z
   have hQc : IsClosed Q :=
     ((finite_setOf_vertexBallImage_inter_nonempty hctrl hgraph ht).subset
-      fun z hz => hz.1).isClosed_biUnion fun z _ => (hVcell z).isCompact.isClosed
+      fun z (hz : z ∈ I) => hz.1).isClosed_biUnion fun z _ => (hVcell z).isCompact.isClosed
   let O : Set M₂ := c.source ∩ (interior (H t) \ Q)
   have hO : IsOpen O := c.open_source.inter (isOpen_interior.sdiff hQc)
   have hDO : Dj ⊆ O := by
