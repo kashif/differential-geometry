@@ -189,7 +189,7 @@ theorem seeds_of_traced_family_CX12 {w K τ₁ τ₂ : ℝ}
         hkr hτpos hτle (by field_simp; ring)
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).1)
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).2)
-        (hvol (κ * r) hkr (by nlinarith))
+        (hvol (κ * r) hkr (mul_le_of_le_one_left hr.le hκ1))
       have hsecv : ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) (κ * r / 4),
           SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-((κ * r / 4) ^ 2)⁻¹) := by
