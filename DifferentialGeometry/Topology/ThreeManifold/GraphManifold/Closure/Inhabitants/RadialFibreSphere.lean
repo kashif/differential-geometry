@@ -67,7 +67,8 @@ theorem edgeCoreFibreAt_height (c : Circle) (x : ClosedCell 2) :
     from (edgeCoreFibreAt c x).property)
 
 def edgeFibreSphereInterior (c : Circle) (x : ClosedCell 2) : radialSphereInterior :=
-  ⟨(edgeCoreFibreAt c x).val, (edgeCoreFibreAt_height c x).trans_lt (by norm_num)⟩
+  ⟨(edgeCoreFibreAt c x).val, (edgeCoreFibreAt_height c x).trans_lt
+    (by norm_num : -(3 / 4 : ℝ) < 0)⟩
 
 theorem edgeFibreSphereInterior_embedding (c : Circle) :
     IsSmoothEmbedding (𝓡∂ 2) (𝓡 3) ∞ (edgeFibreSphereInterior c) := by
