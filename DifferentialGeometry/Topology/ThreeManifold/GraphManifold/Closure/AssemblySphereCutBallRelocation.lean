@@ -333,7 +333,7 @@ theorem exists_capRelocation_into_fibrePiece (Q : CompactCarrier.{u}) [Connected
   · exact ((Q.model.isBoundaryPoint_iff_not_isInteriorPoint x).mp hx) (hKI hxK)
   · rintro _ ⟨x, rfl⟩
     apply hA
-    refine ⟨c x, ⟨x.val, mem_closedBall_zero_iff.mpr x.property, hφ₀c x⟩, rfl⟩
+    refine ⟨c x, ⟨x.val, x.property, hφ₀c x⟩, rfl⟩
 
 end Cap
 
