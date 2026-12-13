@@ -835,9 +835,13 @@ private theorem continuousOn_time_sub_chart_coefficients
   let S := fun z : ℝ × E => metricScalarAt (co.gInf (1 - z.1))
     ((extChartAt I x).symm z.2)
   have hρ : ContinuousOn ρ Ω :=
-    continuousOn_time_sub_product ha hWt _ (continuousOn_chartDensity Phi co hregular x)
+    continuousOn_time_sub_product ha hWt
+      (fun z : ℝ × E => chartDensity (co.gInf z.1) x ((extChartAt I x).symm z.2))
+      (continuousOn_chartDensity Phi co hregular x)
   have hB : ContinuousOn B Ω :=
-    continuousOn_time_sub_product ha hWt _ (continuousOn_chartGradientBilin Phi co hregular x)
+    continuousOn_time_sub_product ha hWt
+      (fun z : ℝ × E => chartGradientBilin (co.gInf z.1) x ((extChartAt I x).symm z.2))
+      (continuousOn_chartGradientBilin Phi co hregular x)
   have hscalar : ContinuousOn (fun z : ℝ × P.M => metricScalarAt (co.gInf z.1) z.2)
       (Iio 0 ×ˢ (univ : Set P.M)) :=
     (scalarCont_regular Phi co hcarrier hregular).mono (Set.prod_mono hregular Subset.rfl)
@@ -1136,7 +1140,8 @@ private theorem poleEndpoint_density_transform_integrable
   have hnc : ContinuousOn (fun z : ℝ × E => n / (2 * z.1)) Ω := by
     apply continuousOn_const.div (continuousOn_const.mul continuous_fst.continuousOn)
     intro z hz
-    exact mul_ne_zero (by norm_num) (ne_of_gt (zero_lt_one.trans ((ha.trans haa).trans hz.1.1)))
+    exact mul_ne_zero (by norm_num : (2:ℝ) ≠ 0)
+      (ne_of_gt (zero_lt_one.trans ((ha.trans haa).trans hz.1.1)))
   have hνdiff : ∀ᵐ z ∂ν, DifferentiableAt ℝ f z := by
     dsimp only [ν]
     rw [Measure.prod_restrict]
@@ -1278,7 +1283,7 @@ private theorem poleEndpoint_density_time_conditions
   have hrhoSmooth (y : E) (hy : y ∈ W) :
       ContDiffOn ℝ 1 (fun t => ρ (t, y)) (Icc a' c') := by
     have hs := contDiffOn_chartDensity Phi co hregY x (hchart y hy)
-    exact (hs.comp (contDiffOn_const.sub contDiffOn_id) fun t ht =>
+    exact (hs.comp (contDiffOn_const.sub contDiffOn_id) fun t (ht : t ∈ Icc a' c') =>
       sub_neg.mpr ((ha.trans haa).trans_le ht.1)).of_le (by simp)
   have hrho : ∀ᵐ y ∂μ,
       AbsolutelyContinuousOnInterval (fun t => ρ (t, y)) a' c' := by
