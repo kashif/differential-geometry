@@ -137,7 +137,11 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
       {z | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} := by
     ext z
     simp only [patchZero, mem_inter_iff, mem_ofPred_eq, id]
-    tauto
+    constructor
+    · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+      exact ⟨⟨⟨⟨⟨⟨⟨h0, h5⟩, h1⟩, h2⟩, h3⟩, h4⟩, h6⟩, h7⟩
+    · rintro ⟨⟨⟨⟨⟨⟨⟨h0, h5⟩, h1⟩, h2⟩, h3⟩, h4⟩, h6⟩, h7⟩
+      exact ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
   rw [e]
   exact ((((((h1.inter (hw 1)).inter (hw 2)).inter (hwr 1)).inter (hwr 2)).inter hd2).inter hd3)
 
@@ -162,15 +166,21 @@ theorem isOpen_patchOne : IsOpen (patchOne D) := by
       {z | radThree D < ‖id z‖ ∨ exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2)} := by
     ext z
     simp only [patchOne, mem_inter_iff, mem_ofPred_eq, id]
-    tauto
+    constructor
+    · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+      exact ⟨⟨⟨⟨⟨⟨⟨h0, h5⟩, h1⟩, h2⟩, h3⟩, h4⟩, h6⟩, h7⟩
+    · rintro ⟨⟨⟨⟨⟨⟨⟨h0, h5⟩, h1⟩, h2⟩, h3⟩, h4⟩, h6⟩, h7⟩
+      exact ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
   rw [e]
   exact ((((((h1.inter (hw 0)).inter (hw 2)).inter (hwr 0)).inter (hwr 2)).inter hd1).inter hd3)
 
 theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
-  have h1 := isOpen_preimage_f D 2 ((isOpen_lt continuous_const continuous_re).inter
-    ((isOpen_lt continuous_re continuous_const).inter
-      (isOpen_lt Complex.continuous_normSq continuous_const)) :
-    IsOpen {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4})
+  have h0' : IsOpen {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4} := by
+    rw [Set.ofPred_and, Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_re).inter
+      ((isOpen_lt continuous_re continuous_const).inter
+        (isOpen_lt Complex.continuous_normSq continuous_const))
+  have h1 := isOpen_preimage_f D 2 h0'
   have hw : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i z} := fun i =>
     isOpen_lt continuous_const (continuous_wallSide i)
   have hwr : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i (σ.refl 2 z)} := fun i =>
@@ -191,7 +201,11 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
       {z | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} := by
     ext z
     simp only [patchTwo, mem_inter_iff, mem_ofPred_eq]
-    tauto
+    constructor
+    · rintro ⟨h0, h1, h2, h3, h4, h5, h5', h5'', h6, h7⟩
+      exact ⟨⟨⟨⟨⟨⟨⟨h0, h5, h5', h5''⟩, h1⟩, h2⟩, h3⟩, h4⟩, h6⟩, h7⟩
+    · rintro ⟨⟨⟨⟨⟨⟨⟨h0, h5, h5', h5''⟩, h1⟩, h2⟩, h3⟩, h4⟩, h6⟩, h7⟩
+      exact ⟨h0, h1, h2, h3, h4, h5, h5', h5'', h6, h7⟩
   rw [e]
   exact ((((((h1.inter (hw 0)).inter (hw 1)).inter (hwr 0)).inter (hwr 1)).inter hd1).inter hd2)
 
