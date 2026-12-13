@@ -117,10 +117,8 @@ variable {P : EdgeBundle W} (M : EdgeComponentModels P)
 
 /-- The closed disk `D²` is preconnected (convex). -/
 theorem closedCell_two_preconnectedSpace_G1 : PreconnectedSpace (ClosedCell 2) := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
-  exact Subtype.preconnectedSpace hconv.isPreconnected
+  exact Subtype.preconnectedSpace
+    (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ)).isPreconnected
 
 /-- **Every whole component is preconnected**: it is the range of its model `D² × [0, 1]`
 (resp. `D² × S¹`). -/
