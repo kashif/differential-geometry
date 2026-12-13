@@ -55,7 +55,7 @@ local instance iccCharts_ASML1e3 : ChartedSpace (EuclideanHalfSpace (0 + 1)) (Ic
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 1) (Icc (0 : ℝ) 1))
 
 theorem diskClamp_coe (w : ClosedCell 2) : diskClamp (w : EuclideanSpace ℝ (Fin 2)) = w :=
-  Subtype.ext (diskClamp_val w.2)
+  Subtype.ext (diskClamp_val w.norm_le)
 
 /-- `diskClamp` is smooth inside the open unit disk. -/
 theorem contMDiffAt_diskClamp {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖w‖ < 1) :
@@ -66,7 +66,7 @@ theorem contMDiffAt_diskClamp {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖w‖ < 1
   have hi := (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion
     1).isImmersion.isImmersionAt (diskClamp w)
   refine (ContMDiffAt.iff_comp_isImmersionAt hi).mpr ⟨?_, ?_⟩
-  · exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr
+  · exact (⟨rfl⟩ : Topology.IsInducing (Subtype.val : ClosedCell 2 → _)).continuousAt_iff.mpr
       (continuousAt_id.congr hev.symm)
   · exact contMDiffAt_id.congr_of_eventuallyEq hev
 
@@ -632,8 +632,9 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     change Bh.symm (χ (κ q)) = Γ q
     rw [hrim q h1 h2 hs0 hs1, (hΓv q h2 hs0 hs1).2]
   let A₀ : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {q | 233 / 256 < ‖q.1‖ ∧ ‖q.1‖ < 1 ∧ |q.2| < 1}
-  have hA₀ : IsOpen A₀ :=
-    (isOpen_lt continuous_const (continuous_norm.comp continuous_fst)).inter
+  have hA₀ : IsOpen A₀ := by
+    simp only [A₀, Set.ofPred_and]
+    exact (isOpen_lt continuous_const (continuous_norm.comp continuous_fst)).inter
       ((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
         (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const))
   have hκ : ∀ q ∈ A₀, ContMDiffAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ∞
@@ -749,7 +750,8 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       refine ⟨⟨hz, ?_⟩, hs.1⟩
       rw [abs_of_pos hs.1]
       exact hs.2
-    exact Set.EqOn.fderiv_eq_of_mem_closure_interior (fun q hq => hGΓ q hq.1 hq.2) hcl
+    exact Set.EqOn.fderiv_eq_of_mem_closure_interior
+      (fun q (hq : q ∈ {q | q ∈ D ∧ 0 ≤ q.2}) => hGΓ q hq.1 hq.2) hcl
       ((hGs.contDiffAt (hD.mem_nhds hzD)).of_le (by simp)) (hΓ.contDiffAt.of_le (by simp))
   have hGb0 : ∀ z : EuclideanSpace ℝ (Fin 2), ‖z‖ < 61 / 64 → Bijective (fderiv ℝ G (z, 0)) :=
     fun z hz => (hGd0 z hz).symm ▸ hΓb z hz.le
