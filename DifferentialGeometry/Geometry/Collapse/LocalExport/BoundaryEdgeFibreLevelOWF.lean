@@ -53,9 +53,7 @@ attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 /-- The image of a closed cell under a continuous map is preconnected. -/
 theorem isPreconnected_range_closedCell_OWF {X : Type*} [TopologicalSpace X] {m : ℕ}
     {f : ClosedCell m → X} (hf : Continuous f) : IsPreconnected (range f) := by
-  have h : IsPreconnected {x : EuclideanSpace ℝ (Fin m) | ‖x‖ ≤ 1} := by
-    have := (convex_closedBall (0 : EuclideanSpace ℝ (Fin m)) 1).isPreconnected
-    simpa [Metric.closedBall, dist_zero_right] using this
+  have h := (convex_closedBall (0 : EuclideanSpace ℝ (Fin m)) 1).isPreconnected
   have : PreconnectedSpace (ClosedCell m) := Subtype.preconnectedSpace h
   rw [← image_univ]
   exact isPreconnected_univ.image f hf.continuousOn
