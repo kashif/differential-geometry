@@ -146,7 +146,9 @@ theorem continuous_sphInjArc {a u : ℂ} {ρ : ℝ}
     (hne : ∀ φ : ℝ, 1 - conj a * (u * ((ρ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0) :
     Continuous (fun φ : ℝ => sphInjArc a u ρ φ) := by
   unfold sphInjArc sphMoebInv
-  exact Continuous.div (by fun_prop) (by fun_prop) hne
+  exact Continuous.div (f := fun φ : ℝ => u * ((ρ : ℂ) * exp ((φ : ℂ) * I)) + a)
+    (g := fun φ : ℝ => 1 - conj a * (u * ((ρ : ℂ) * exp ((φ : ℂ) * I)))) (by fun_prop)
+    (by fun_prop) hne
 
 theorem strictMonoOn_sphInjArc {a u : ℂ} {ρ : ℝ} {Θ : ℂ → ℝ} {lo hi : ℝ}
     (hne : ∀ φ : ℝ, 1 - conj a * (u * ((ρ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0)
