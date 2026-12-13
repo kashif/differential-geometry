@@ -199,7 +199,9 @@ theorem continuous_hypArc : Continuous (hypArc v u ϖ) := by
   have hd : ∀ φ : ℝ, 1 + conj v * (u * ((ϖ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0 :=
     fun φ => one_add_conj_mul_ne_zero hv (norm_hypArc_arg hu hϖ0 hϖ1 φ)
   unfold hypArc mobInv
-  exact Continuous.div (by fun_prop) (by fun_prop) hd
+  exact Continuous.div (f := fun φ : ℝ => u * ((ϖ : ℂ) * exp ((φ : ℂ) * I)) + v)
+    (g := fun φ : ℝ => 1 + conj v * (u * ((ϖ : ℂ) * exp ((φ : ℂ) * I)))) (by fun_prop)
+    (by fun_prop) hd
 
 theorem hypArc_lt {Θ : ℂ → ℝ} {ψ ψ' : ℝ} (hψ : ψ < ψ')
     (hc : ContinuousAt Θ (hypArc v u ϖ ψ)) (hc' : ContinuousAt Θ (hypArc v u ϖ ψ'))
@@ -360,6 +362,7 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
     norm_hypArc_lt_one (norm_vertexOne_lt_one h) (norm_neg_exp σ.θ₃) hϖ0.le hϖ1 φ
   have hr := rotOne_hypArc h (φ := φ) hϖ0.le hϖ1
   rw [← hy] at hr
+  clear_value y
   obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hϖ0 hφ0 hφ1 (θ₁_le σ)
   rw [← hr] at hs1 hs2
   have t13 := sideOneThree_pos h
@@ -404,6 +407,7 @@ theorem hypArcTwo_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
     norm_hypArc_lt_one (norm_vertexTwo_lt_one h) (norm_neg_exp_neg σ.θ₂) hϖ0.le hϖ1 φ
   have hr := rotTwo_hypArc h (φ := φ) hϖ0.le hϖ1
   rw [← hy] at hr
+  clear_value y
   obtain ⟨hs1, hs2⟩ := hyp_polar_im_pos hϖ0 hφ0 hφ1 (θ₂_le σ)
   rw [← hr] at hs1 hs2
   have t23 := sideTwoThree_pos h
