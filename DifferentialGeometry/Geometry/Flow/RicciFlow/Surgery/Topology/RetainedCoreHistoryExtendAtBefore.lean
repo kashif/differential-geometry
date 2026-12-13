@@ -111,16 +111,8 @@ theorem isParabolicallyRmControlledBall_of_extendHorizon (H : RetainedCoreHistor
   refine ⟨⟨A.point, A.endpoint_eq, A.crossing⟩, fun s has hst => ?_, hA2⟩
   have h1 := hA1 ⟨s.1, s.2.1, s.2.2.trans hT'⟩ has hst
   have e := H.stageMetric_extendHorizon hT' S hS hagree _ (H.toHistory.activeStage_mem s)
-  have h2 : r ^ 4 * normSq0S ((H.extendHorizon T' hT' S hS).toHistory.stageMetric
-      (H.toHistory.activeStage s) s)
-      (A.point (H.toHistory.activeStage s) (H.toHistory.activeStage_mono has)
-        (H.toHistory.activeStage_mono hst)) 4
-      (metricRm04At ((H.extendHorizon T' hT' S hS).toHistory.stageMetric
-        (H.toHistory.activeStage s) s)
-        (A.point (H.toHistory.activeStage s) (H.toHistory.activeStage_mono has)
-          (H.toHistory.activeStage_mono hst))) ≤ 1 := h1
-  rw [e] at h2
-  exact h2
+  rw [← e]
+  exact h1
 
 theorem volume_ge_extendAt_of_terminalNoncollapsedBefore (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
