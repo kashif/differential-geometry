@@ -33,9 +33,9 @@ private theorem capCore_cap_and_frontier (b : T.Boundary) :
     ext y
     constructor
     · rintro ⟨z, hz, rfl⟩
-      exact ⟨⟨z, mem_closedBall_zero_iff.mp hz⟩, (hBf _).symm⟩
+      exact ⟨⟨z, hz⟩, (hBf _).symm⟩
     · rintro ⟨z, rfl⟩
-      exact ⟨z.val, mem_closedBall_zero_iff.mpr z.property, hBf z⟩
+      exact ⟨z.val, z.property, hBf z⟩
   refine ⟨⟨CapCore.ball B hB hball⟩, ?_⟩
   rw [← hball, ← B.image_frontier_of_isCompact (isCompact_closedBall _ _) hB,
     frontier_closedBall _ one_ne_zero]
