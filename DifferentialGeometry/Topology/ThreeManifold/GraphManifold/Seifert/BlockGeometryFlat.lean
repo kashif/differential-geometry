@@ -316,6 +316,7 @@ def flatChart (x₀ : E3) :
       (isOpen_lt (continuous_const.mul ((hc 1).sub continuous_const)).abs continuous_const)
   open_target := by
     have hn : Continuous fun y : ℂ × Circle => ‖y.1‖ := continuous_norm.comp continuous_fst
+    simp only [flatTarget, Set.setOf_and]
     exact ((isOpen_lt continuous_const hn).inter (isOpen_lt hn continuous_const)).inter
       ((Complex.isOpen_slitPlane.preimage (continuous_const.mul continuous_fst)).inter
         (Complex.isOpen_slitPlane.preimage
