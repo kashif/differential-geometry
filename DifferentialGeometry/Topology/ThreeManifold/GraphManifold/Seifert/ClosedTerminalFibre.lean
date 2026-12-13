@@ -308,8 +308,10 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) ∩
       Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩
         G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
-      (inter_subset_left.trans hL₀N)
+    by
+      rw [← Set.preimage_inter]
+      exact pathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
+        (inter_subset_left.trans hL₀N)
   let ιV₀ : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)))) :=
@@ -376,8 +378,10 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_three (h3 : d.fillingCount 
   have i13 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₁) :
       Set (G.rightRegion (B.seam m₂))) ∩ Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
         G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (hL₁N ▸ G.isPathConnected_seamCollar (B.seam m₁))
-      (inter_subset_left.trans hL₁R₂)
+    by
+      rw [← Set.preimage_inter]
+      exact pathConnectedSpace_preimage (hL₁N ▸ G.isPathConnected_seamCollar (B.seam m₁))
+        (inter_subset_left.trans hL₁R₂)
   let e₁ := (preimageValHomeo _ _ hNR₂).symm
   let ιV₁ : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
       G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂)))) :=
