@@ -324,8 +324,9 @@ theorem sphere_interior_M2 :
         rintro z ⟨-, hz1⟩ ⟨hz2, -⟩
         rw [h'] at hz2
         linarith
-  · exact interior_maximal (fun x hx => ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
-      ((isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const))
+  · refine interior_maximal (fun x hx => ⟨le_of_lt hx.1, le_of_lt hx.2⟩) ?_
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const hc).inter (isOpen_lt hc continuous_const)
 
 /-- **`frontier_M2` for the S³ data**: `frontier M₂ = ∂M₂ = {q₀ = ±3/5}`. -/
 theorem sphere_frontier_M2 :
