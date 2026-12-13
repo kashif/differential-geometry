@@ -34,7 +34,7 @@ theorem frontier_inter_ball_eq_of_flat {W : Set E3} {b nb : E3} {ρ : ℝ} (hWc 
     apply hxf.2
     have hO : IsOpen ({y : E3 | inner ℝ nb (y - b) < 0} ∩ ball b ρ) :=
       (isOpen_lt hcont continuous_const).inter isOpen_ball
-    refine interior_maximal (fun y hy => (hflat.symm.subset
+    refine interior_maximal (fun y (hy : y ∈ {y : E3 | inner ℝ nb (y - b) < 0} ∩ ball b ρ) => (hflat.symm.subset
       ⟨(show inner ℝ nb (y - b) < 0 from hy.1).le, hy.2⟩).1) hO ⟨hlt, hxb⟩
   · rintro ⟨h0, hxb⟩
     have hxW : x ∈ W := (hflat.symm.subset ⟨h0.le, hxb⟩).1
@@ -341,7 +341,7 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
     · intro hq
       have hqS : q ∈ C ∩ P := by
         rw [← hg.image_eq]
-        exact image_mono (fun x hx => hx.1) hq
+        exact image_mono (fun x (hx : x ∈ stdSimplexBoundary (1 + 1)) => hx.1) hq
       have hnot : ¬ (C ∩ P ∈ 𝓝[P] q) := fun h => (hiff q hqS).mp h hq
       have hqC : q ∉ interior C := fun h =>
         hnot (by rw [inter_comm]; exact inter_mem_nhdsWithin P (mem_interior_iff_mem_nhds.mp h))
