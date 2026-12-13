@@ -88,8 +88,9 @@ def standardCycleRim : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ))
   open_source := isOpen_univ.prod
     ((isOpen_lt (continuous_abs.comp continuous_fst) continuous_const).inter
       (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const))
-  open_target :=
-    (isOpen_lt continuous_const (continuous_norm.comp continuous_fst)).inter
+  open_target := by
+    simp only [Set.setOf_and]
+    exact (isOpen_lt continuous_const (continuous_norm.comp continuous_fst)).inter
       ((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
         (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const))
   contMDiffOn_toFun := by
