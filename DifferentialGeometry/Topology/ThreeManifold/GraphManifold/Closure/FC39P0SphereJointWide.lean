@@ -216,13 +216,25 @@ theorem circRim_region_iff (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)} (
   · rintro ⟨h1, h2⟩
     exact ⟨by linarith, by linarith⟩
 
+private theorem jointHandleEndOwner_eq (h : Fin 2) (b : Bool) :
+    sphereJointLabelledCompatibility.handleEndOwner h b =
+      sphereSlimPieces.residualOwner (sphereJunctions.horizontal (sphereEdgeLink.endOfHandle h b)) :=
+  rfl
+
+private theorem labelledHandleEndOwner_eq (h : Fin 2) (b : Bool) :
+    (sphereLabelledCompatibility sphereJunctions).handleEndOwner h b =
+      sphereSlimPieces.residualOwner (sphereJunctions.horizontal (sphereEdgeLink.endOfHandle h b)) :=
+  rfl
+
 /-- On the rim chart of the end `b` of the handle `h`: the end vertex ⇔ `y ≤ 0`. -/
 theorem circRim_vertex_iff (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (sphereRimLayer.rimChart h b).source) :
     sphereRimLayer.rimChart h b p ∈ (sphereVertexLayer.vertex (sphereHandleEnd h b)).image ↔
       p.2.2 ≤ 0 := by
-  rw [sphereVertexLayer_image_W3, sphereHandleEnd_index]
-  exact circRim_vertex_side sphereJunctions h b hp
+  rw [sphereVertexLayer_image_W3, sphereHandleEnd_index, jointHandleEndOwner_eq]
+  have hv := circRim_vertex_side sphereJunctions h b hp
+  rw [labelledHandleEndOwner_eq] at hv
+  exact hv
 
 /-- **The rim region layer of the S³ configuration** (vertex ⇔ `y ≤ 0`, handle ⇔ `y ≥ 0 ∧ x ≤ 0`,
 circle region ⇔ `x, y ≥ 0` on the whole rim box), from the labelled corner tubes. -/
