@@ -215,7 +215,7 @@ theorem exists_ballGerm
   -- extension across the sphere
   have hclosed : IsClosed ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) '' univ) := by
     rw [image_univ, Subtype.range_coe_subtype]
-    exact isClosed_le continuous_norm continuous_const
+    exact isClosed_le (continuous_id.dist continuous_const) continuous_const
   let _ : ChartedSpace (EuclideanHalfSpace (2 + 1)) (ClosedCell 3) :=
     DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
   obtain ⟨G, hG, hGg⟩ :=
@@ -342,7 +342,7 @@ theorem exists_ballGerm
       exact φ.left_inv hyg.1
     rw [hsy]
     by_contra hne
-    have hlt : ‖(y : EuclideanSpace ℝ (Fin 3))‖ < 1 := lt_of_le_of_ne y.2 hne
+    have hlt : ‖(y : EuclideanSpace ℝ (Fin 3))‖ < 1 := lt_of_le_of_ne y.norm_le hne
     let O : Set (EuclideanSpace ℝ (Fin 3)) := φ.source ∩ (U ∩ ball 0 1)
     have hO : IsOpen O := φ.open_source.inter (hUo.inter isOpen_ball)
     have hyO : (y : EuclideanSpace ℝ (Fin 3)) ∈ O := ⟨hyg.1, hyg.2, mem_ball_zero_iff.mpr hlt⟩
@@ -356,7 +356,7 @@ theorem exists_ballGerm
       rw [abs_of_pos (by linarith : (0 : ℝ) < r / 2)]
       exact max_lt hr (by linarith)
     obtain ⟨w, ⟨hws, hwU, hwb⟩, hwq⟩ := hrO hq'
-    let y'' : ClosedCell 3 := ⟨w, (mem_ball_zero_iff.mp hwb).le⟩
+    let y'' : ClosedCell 3 := ⟨w, (mem_ball.mp hwb).le⟩
     have h1 := hGP y'' hwU
     have h2 := neckSymm_ballCell_snd_nonpos B e N hside h1.1
     rw [← h1.2, ← hφ] at h2
