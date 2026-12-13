@@ -61,12 +61,14 @@ theorem exists_hasDerivAt_etaTwoC_circle (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z 
   have ht1 := σ.tCone_lt_one hθ
   have ht0 := σ.tCone_pos
   set γ := circleCurve σ.vertexOne (coneDisc σ.vertexOne z) with hγ
+  clear_value γ
   set c : ℂ := exp (-(σ.θ₁ * I)) with hc
   set ω₀ := coneDisc σ.vertexOne z with hω₀
   set Wf : ℝ → ℂ := fun t => c * (ω₀ * exp ((t : ℂ) * I)) with hWf
-  have hrot : ∀ t, σ.rotOne (γ t) = Wf t := fun t => σ.rotOne_circleCurve hz.1 t
-  have hγim : ∀ t, 0 < (γ t).im := fun t => circleCurve_im_pos hv hω t
-  have hγ0 : γ 0 = z := circleCurve_zero hv hz.1
+  have hrot : ∀ t, σ.rotOne (γ t) = Wf t := fun t => by
+    rw [hγ, hWf, hc, hω₀]; exact σ.rotOne_circleCurve hz.1 t
+  have hγim : ∀ t, 0 < (γ t).im := fun t => by rw [hγ]; exact circleCurve_im_pos hv hω t
+  have hγ0 : γ 0 = z := by rw [hγ, hω₀]; exact circleCurve_zero hv hz.1
   set τ := σ.tCone with hτ
   set X : ℝ → ℝ := fun t => (Wf t).re with hX
   set Y : ℝ → ℝ := fun t => (Wf t).im with hY
@@ -224,6 +226,7 @@ theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z �
   set K := σ.constK
   set ω₀ := coneDisc σ.vertexOne z with hω₀
   set γ := circleCurve σ.vertexOne ω₀ with hγdef
+  clear_value γ
   set η₁ := σ.etaOne z with hη₁
   set A₀ := coneProfile K η₁ with hA₀
   have hA₀pos : 0 < A₀ := by have := half_le_coneProfile hK η₁; linarith
