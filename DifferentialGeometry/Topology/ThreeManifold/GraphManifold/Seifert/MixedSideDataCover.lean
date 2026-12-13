@@ -238,12 +238,16 @@ theorem exists_ball_eq_tube (z : S2) {r : ℝ} (h1 : 1 < r) (h2 : r < 5 / 2) :
       (by change 1 ≤ |sgnR t * p.2|; rw [habs _ (by linarith)]; exact hp1)
       (by change |sgnR t * p.2| < 3; rw [habs _ (by linarith)]; exact hp3) he
     exact mul_left_cancel₀ (SplitCharts.sgnR_ne_zero t) (congrArg Prod.snd hq)
-  have hWo : IsOpen {x : E3 | 1 < ‖x‖ ∧ ‖x‖ < 5 / 2} :=
-    (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
+  have hWo : IsOpen {x : E3 | 1 < ‖x‖ ∧ ‖x‖ < 5 / 2} := by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_norm).inter
+      (isOpen_lt continuous_norm continuous_const)
   have hW : IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) ∞ S.Φ {x : E3 | 1 < ‖x‖ ∧ ‖x‖ < 5 / 2} :=
     fun x => S.loc x x.2.2
-  have hstrip : IsOpen {p : S2 × ℝ | 1 < p.2 ∧ p.2 < 5 / 2} :=
-    (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+  have hstrip : IsOpen {p : S2 × ℝ | 1 < p.2 ∧ p.2 < 5 / 2} := by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter
+      (isOpen_lt continuous_snd continuous_const)
   have hopen : IsOpen B := by
     rw [isOpen_iff_mem_nhds]
     rintro p ⟨hp1, hp2, x, hx, hxe⟩
