@@ -47,7 +47,7 @@ theorem CuspEmbedding.one_le_curvatureRadius_of_pinching (e : CuspEmbedding W g 
     {p : CuspHalfSpace} (hp : p.2.val 0 ≤ 96) : 1 ≤ curvatureRadius g (e.toFun p) := by
   refine one_le_curvatureRadius_of_sectional_ball g (e.toFun p) fun y hy => ?_
   obtain ⟨q, hq, rfl⟩ := e.riemannianBallOf_subset_image_height_lt hδ hp le_rfl hy
-  have hqd : q ∈ cuspDomain := lt_trans (show q.2.val 0 < 98 from hq) (by norm_num [cuspDepth])
+  have hqd : q ∈ cuspDomain := lt_trans (show q.2.val 0 < 98 from hq) (show (98:ℝ) < cuspDepth by rw [cuspDepth]; norm_num)
   intro v w
   have h := hlow q hqd (le_of_lt hq) v w
   have hcs := gInner_sq_le_mul g (e.toFun q) v w
@@ -82,7 +82,7 @@ theorem CuspEmbedding.curvatureRadius_mem_Ico (e : CuspEmbedding W g K δ X) (h�
           -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2))
     {p : CuspHalfSpace} (hp : p.2.val 0 ≤ 96) :
     1 ≤ curvatureRadius g (e.toFun p) ∧ curvatureRadius g (e.toFun p) < 3 := by
-  have hpd : p ∈ cuspDomain := lt_of_le_of_lt hp (by norm_num [cuspDepth])
+  have hpd : p ∈ cuspDomain := lt_of_le_of_lt hp (show (96:ℝ) < cuspDepth by rw [cuspDepth]; norm_num)
   exact ⟨e.one_le_curvatureRadius_of_pinching hδ (fun q hq hz u w => (hpinch q hq hz u w).1) hp,
     e.curvatureRadius_lt_three_of_pinching (fun q hq hz u w => (hpinch q hq hz u w).2) hpd
       (by linarith)⟩
