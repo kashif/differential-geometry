@@ -245,10 +245,10 @@ theorem exists_dihedralEndPointedApprox (ε L R δ : ℝ) (hε : 0 < ε) (hL : 0
       (hx : dist x p ≤ 2 * R) (hy : dist y p ≤ 2 * R) : dist (F x) (F y) = dist x y := by
     have hxB : x ∈ riemannianBallOf gM p (3 * R) := by
       rw [← inducedMetricSpace_ball gM p]
-      exact lt_of_le_of_lt hx (by linarith)
+      exact lt_of_le_of_lt hx (by linarith : 2 * R < 3 * R)
     have hyB : y ∈ riemannianBallOf gM p (3 * R) := by
       rw [← inducedMetricSpace_ball gM p]
-      exact lt_of_le_of_lt hy (by linarith)
+      exact lt_of_le_of_lt hy (by linarith : 2 * R < 3 * R)
     have he := dihedralEnd_ball_edist_eq ε L hε hL b A p ⟨3 * R, by positivity⟩
       (by change 0 < 3 * R; positivity)
       (by change dihedralEndHeight p + 3 * (3 * R) ≤ L / 2; nlinarith) x y hxB hyB
