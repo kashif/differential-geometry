@@ -481,7 +481,7 @@ theorem seamCutoff_eventually_zero (b : annulusSurface.{u}.Carrier) (hb : b ∈ 
   have h2 : ¬ 0 < (annEmb b).im - (annEmb b).re := hb'
   have hc : 1 / 2 < cosAnn b := half_lt_cosAnn (abs_le.mpr ⟨by linarith, by linarith⟩)
     (by linarith)
-  filter_upwards [(isOpen_lt continuous_const continuous_cosAnn).mem_nhds hc] with y hy
+  filter_upwards [(continuous_cosAnn.tendsto b).eventually (eventually_gt_nhds hc)] with y hy
   exact seamCutoff_eq_zero (le_of_lt hy)
 
 theorem seamCutoff_eventually_one (b : annulusSurface.{u}.Carrier) (hb : b ∈ leftOpen.{u})
@@ -490,7 +490,7 @@ theorem seamCutoff_eventually_one (b : annulusSurface.{u}.Carrier) (hb : b ∈ l
   have h2 : ¬ 0 < (annEmb b).re + (annEmb b).im := hb'
   have hc : cosAnn b < -(1 / 2) := cosAnn_lt_neg_half (abs_le.mpr ⟨by linarith, by linarith⟩)
     (by linarith)
-  filter_upwards [(isOpen_lt continuous_cosAnn continuous_const).mem_nhds hc] with y hy
+  filter_upwards [(continuous_cosAnn.tendsto b).eventually (eventually_lt_nhds hc)] with y hy
   exact seamCutoff_eq_one (le_of_lt hy)
 
 theorem exists_seamCover : ∃ O : Finset (TopologicalSpace.Opens annulusSurface.{u}.Carrier),
