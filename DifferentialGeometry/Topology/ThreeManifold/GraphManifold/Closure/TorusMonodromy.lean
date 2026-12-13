@@ -375,13 +375,13 @@ def torusMonodromyIntervalReflection : unitInterval ≃ₘ⟮𝓡∂ 1, 𝓡∂ 
   contMDiff_toFun := contMDiff_iff_comp_subtypeVal_Icc.mpr
     ⟨(continuous_const.sub continuous_subtype_val).subtype_mk fun s =>
       by
-        dsimp
+        show 0 ≤ (1:ℝ) - s.val ∧ (1:ℝ) - s.val ≤ 1
         constructor <;> linarith [s.property.1, s.property.2],
       contMDiff_const.sub contMDiff_subtypeVal_Icc⟩
   contMDiff_invFun := contMDiff_iff_comp_subtypeVal_Icc.mpr
     ⟨(continuous_const.sub continuous_subtype_val).subtype_mk fun s =>
       by
-        dsimp
+        show 0 ≤ (1:ℝ) - s.val ∧ (1:ℝ) - s.val ≤ 1
         constructor <;> linarith [s.property.1, s.property.2],
       contMDiff_const.sub contMDiff_subtypeVal_Icc⟩
 
