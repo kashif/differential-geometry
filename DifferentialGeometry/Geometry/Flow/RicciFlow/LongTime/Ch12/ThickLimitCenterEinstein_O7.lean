@@ -120,11 +120,12 @@ theorem continuousOn_ricci_add_metric_O7 (g : ℝ → SmoothRiemannianMetric Thr
   have hmet : ContinuousOn (fun s => (g s).inner x v w) (Icc a b) :=
     hS.smoothMetric.coeff_cont x v w
   have hden : ContinuousOn (fun s : ℝ => (2 * (σ₀ + s))⁻¹) (Icc a b) := by
-    apply ContinuousOn.inv₀ (by fun_prop)
+    apply ContinuousOn.inv₀
+      (continuous_const.mul (continuous_const.add continuous_id)).continuousOn
     intro s hs
-    have := hs.1
+    have := (Set.mem_Icc.mp hs).1
     have : 0 < σ₀ + s := by linarith
-    positivity
+    exact (mul_pos (by norm_num : (0 : ℝ) < 2) this).ne'
   have h := hric.add (hden.mul hmet)
   refine h.congr fun s _ => ?_
   simp only [metricRicciAt_apply_eq_ricciTensor, Pi.add_apply, Pi.mul_apply]
