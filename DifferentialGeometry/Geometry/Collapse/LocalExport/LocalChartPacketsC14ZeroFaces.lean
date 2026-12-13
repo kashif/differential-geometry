@@ -138,7 +138,7 @@ theorem LocalChartPacketsC14Z.zero_face_regular_ZSP35
   have hηc : Continuous (P.zero.zero c hc).radial :=
     @LipschitzWith.continuous X ℝ (mX.rescale ((P.zero.zero c hc).radius)⁻¹
       (inv_pos.mpr hR)).toPseudoEMetricSpace _ _ _ hlip
-  refine ⟨(isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const),
+  refine ⟨by rw [Set.ofPred_and]; exact (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const),
     fun a ha x hx => ⟨(show (P.zero.zero c hc).radial x = a from hx) ▸ ha.1,
       (show (P.zero.zero c hc).radial x = a from hx) ▸ ha.2⟩, fun x h1 h2 => ?_, hone⟩
   have hx : x ∈ O' := hO'sub ⟨h1.le, h2.le⟩
