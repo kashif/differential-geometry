@@ -509,12 +509,15 @@ def productEquator :
       rw [productEquatorRadius_height, norm_smul_unitOf]
     · rw [productEquatorMap_height]
       exact seamClamp_of_mem (productSphereHeight_bounds x).1 (productSphereHeight_bounds x).2
-  open_source :=
-    (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+  open_source := by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter
+      (isOpen_lt continuous_snd continuous_const)
   open_target := isOpen_ne.preimage productSpherePlane_smooth.continuous
   contMDiffOn_toFun := by
-    have ho : IsOpen {y : Circle × ℝ | -1 < y.2 ∧ y.2 < 1} :=
-      (isOpen_lt continuous_const continuous_snd).inter
+    have ho : IsOpen {y : Circle × ℝ | -1 < y.2 ∧ y.2 < 1} := by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const continuous_snd).inter
         (isOpen_lt continuous_snd continuous_const)
     apply contMDiffOn_sphere_of_val ho
     have hs : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
