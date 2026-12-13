@@ -306,7 +306,7 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close
     have hregion : InFixedHamiltonIveyRegion ((H.event j).incoming.flow.base.metric t) (a₀ + t) x := by
       simpa only [stageMetric, Fin.lastCases_castSucc] using (hp.1 j.castSucc t hstage x).1
     apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ x).mpr
-    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
+    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith : a₀ ≤ a₀ + t)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) x).mp hregion)
   have hfull : q * (H.time last - H.time first) ≤ Θ :=
     (mul_le_mul_of_nonneg_left (sub_le_sub_right Gfinal.lt.le _) hq.le).trans hfulltime
