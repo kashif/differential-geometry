@@ -279,7 +279,7 @@ theorem isOpen_domTwoC (hθ : 0 < σ.θ₂) : IsOpen σ.domTwoC := by
       (1 - σ.tCone * (σ.rotOne u).re)) z :=
     hd2.norm.add ((continuousAt_const.sub hrot).div (continuousAt_const.sub
       (continuousAt_const.mul hrot)) (σ.one_sub_t_rot_pos hθ hz.1).ne')
-  filter_upwards [(isOpen_lt continuous_const continuous_im).mem_nhds hz.1,
+  filter_upwards [continuousAt_const.eventually_lt continuous_im.continuousAt hz.1,
     continuousAt_const.eventually_lt hc1 hz.2.1, continuousAt_const.eventually_lt hc2 hz.2.2]
     with w hw h1 h2
   exact ⟨hw, h1, h2⟩
