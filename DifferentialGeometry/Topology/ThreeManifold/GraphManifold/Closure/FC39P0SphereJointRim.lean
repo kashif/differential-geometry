@@ -173,13 +173,14 @@ theorem sphereHandle_rim_eq_fibre (b : Bool) (t : Icc (0 : ℝ) 1) :
       rfl
   · rintro ⟨s, rfl⟩
     cases b
-    · refine ⟨⟨planeOfCircle s, (planeOfCircle_norm_CIRCA s).le⟩,
+    · refine ⟨⟨planeOfCircle s, by rw [dist_zero_right]; exact (planeOfCircle_norm_CIRCA s).le⟩,
         diskRim_iff_FC39P0b.2 (planeOfCircle_norm_CIRCA s), ?_⟩
       change cycleHandleChart false (planeOfCircle s, t.val) = _
       rw [cycleHandleChart_false_eq_circle, planeOfCircle_norm_CIRCA, unitOf_planeOfCircle_CIRCB]
       rfl
     · refine ⟨⟨planeOfCircle (circleAntipode_CIRCA s),
-        (planeOfCircle_norm_CIRCA _).le⟩, diskRim_iff_FC39P0b.2 (planeOfCircle_norm_CIRCA _), ?_⟩
+        by rw [dist_zero_right]; exact (planeOfCircle_norm_CIRCA _).le⟩,
+        diskRim_iff_FC39P0b.2 (planeOfCircle_norm_CIRCA _), ?_⟩
       have hw0 : planeOfCircle (circleAntipode_CIRCA s) ≠ 0 :=
         norm_ne_zero_iff.1 (by rw [planeOfCircle_norm_CIRCA]; norm_num)
       change cycleHandleChart true (planeOfCircle (circleAntipode_CIRCA s), t.val) = _
