@@ -81,80 +81,89 @@ private theorem mfderiv_surjective_of_localDiffeomorph_X127
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2) f x) :=
   (hf.mfderivToContinuousLinearEquiv (by simp) x).surjective
 
-theorem hopfMap_mfderiv_surjective_X127 (x : SphereCarrier.{0}) :
+private theorem hopfMap_mfderiv_surjective_lower_X127 (x : SphereCarrier.{0})
+    (hb' : sphereTwoHeight (hopfMap x) ≠ 1) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2) hopfMap x) := by
   let b : SphereTwoLift.{0} := hopfMap x
-  by_cases hb : sphereTwoHeight b = -1
-  · have hb' : sphereTwoHeight b ≠ 1 := by rw [hb]; norm_num
-    let w : Circle := unitOf (sphereSecond x)
-    let q : hopfLower.{0} := ⟨b, hb'⟩
-    let s : hopfLower.{0} → SphereCarrier.{0} := fun p => hopfLowerSection (p, w)
-    have hs : ContMDiff (𝓡 2) (𝓡 3) ∞ s :=
-      contMDiff_hopfLowerSection.comp (contMDiff_id.prodMk contMDiff_const)
-    have hcomp : hopfMap ∘ s = (Subtype.val : hopfLower.{0} → SphereTwoLift.{0}) := by
-      funext p
-      exact hopfMap_hopfLowerSection (p, w)
-    have hpoint : s q = x := (eq_hopfLowerPoint hb' rfl).symm
-    have hlocal := DifferentialGeometry.isLocalDiffeomorph_subtype_val
-      (I := 𝓡 2) hopfLower.{0}
-    have hchain := mfderiv_comp q
-      (contMDiff_hopfMap.mdifferentiableAt (by simp))
-      (hs.mdifferentiableAt (by simp))
-    rw [hcomp] at hchain
-    rw [← hpoint]
-    intro y
-    obtain ⟨v, hv⟩ :=
-      (hlocal.mfderivToContinuousLinearEquiv (by simp) q).surjective y
-    refine ⟨mfderiv (𝓡 2) (𝓡 3) s q v, ?_⟩
-    have hc := congrArg (fun L => L v) hchain
-    change mfderiv (𝓡 2) (𝓡 2)
+  let w : Circle := unitOf (sphereSecond x)
+  let q : hopfLower.{0} := ⟨b, hb'⟩
+  let s : hopfLower.{0} → SphereCarrier.{0} := fun p => hopfLowerSection (p, w)
+  have hs : ContMDiff (𝓡 2) (𝓡 3) ∞ s :=
+    contMDiff_hopfLowerSection.comp (contMDiff_id.prodMk contMDiff_const)
+  have hcomp : hopfMap ∘ s = (Subtype.val : hopfLower.{0} → SphereTwoLift.{0}) := by
+    funext p
+    exact hopfMap_hopfLowerSection (p, w)
+  have hpoint : s q = x := (eq_hopfLowerPoint hb' rfl).symm
+  have hlocal := DifferentialGeometry.isLocalDiffeomorph_subtype_val
+    (I := 𝓡 2) hopfLower.{0}
+  have hchain := mfderiv_comp q
+    (contMDiff_hopfMap.mdifferentiableAt (by simp))
+    (hs.mdifferentiableAt (by simp))
+  rw [hcomp] at hchain
+  rw [← hpoint]
+  intro y
+  obtain ⟨v, hv⟩ :=
+    (hlocal.mfderivToContinuousLinearEquiv (by simp) q).surjective y
+  refine ⟨mfderiv (𝓡 2) (𝓡 3) s q v, ?_⟩
+  have hc := congrArg (fun L => L v) hchain
+  change mfderiv (𝓡 2) (𝓡 2)
+    (Subtype.val : hopfLower.{0} → SphereTwoLift.{0}) q v =
+      mfderiv (𝓡 3) (𝓡 2) hopfMap (s q)
+        (mfderiv (𝓡 2) (𝓡 3) s q v) at hc
+  have hcoe := hlocal.mfderivToContinuousLinearEquiv_coe (by simp) q
+  have hcoe_v : mfderiv (𝓡 2) (𝓡 2)
       (Subtype.val : hopfLower.{0} → SphereTwoLift.{0}) q v =
-        mfderiv (𝓡 3) (𝓡 2) hopfMap (s q)
-          (mfderiv (𝓡 2) (𝓡 3) s q v) at hc
-    have hcoe := hlocal.mfderivToContinuousLinearEquiv_coe (by simp) q
-    have hcoe_v : mfderiv (𝓡 2) (𝓡 2)
-        (Subtype.val : hopfLower.{0} → SphereTwoLift.{0}) q v =
-          (hlocal.mfderivToContinuousLinearEquiv (by simp) q) v :=
-      (congrArg (fun L => L v) hcoe).symm
-    have hv' : mfderiv (𝓡 2) (𝓡 2)
-        (Subtype.val : hopfLower.{0} → SphereTwoLift.{0}) q v = y :=
-      Eq.trans hcoe_v hv
-    exact hc.symm.trans hv'
-  · have hb' : sphereTwoHeight b ≠ -1 := hb
-    let w : Circle := unitOf (sphereFirst x)
-    let q : hopfUpper.{0} := ⟨b, hb'⟩
-    let s : hopfUpper.{0} → SphereCarrier.{0} := fun p => hopfUpperSection (p, w)
-    have hs : ContMDiff (𝓡 2) (𝓡 3) ∞ s :=
-      contMDiff_hopfUpperSection.comp (contMDiff_id.prodMk contMDiff_const)
-    have hcomp : hopfMap ∘ s = (Subtype.val : hopfUpper.{0} → SphereTwoLift.{0}) := by
-      funext p
-      exact hopfMap_hopfUpperSection (p, w)
-    have hpoint : s q = x := (eq_hopfUpperPoint hb' rfl).symm
-    have hlocal := DifferentialGeometry.isLocalDiffeomorph_subtype_val
-      (I := 𝓡 2) hopfUpper.{0}
-    have hchain := mfderiv_comp q
-      (contMDiff_hopfMap.mdifferentiableAt (by simp))
-      (hs.mdifferentiableAt (by simp))
-    rw [hcomp] at hchain
-    rw [← hpoint]
-    intro y
-    obtain ⟨v, hv⟩ :=
-      (hlocal.mfderivToContinuousLinearEquiv (by simp) q).surjective y
-    refine ⟨mfderiv (𝓡 2) (𝓡 3) s q v, ?_⟩
-    have hc := congrArg (fun L => L v) hchain
-    change mfderiv (𝓡 2) (𝓡 2)
+        (hlocal.mfderivToContinuousLinearEquiv (by simp) q) v :=
+    (congrArg (fun L => L v) hcoe).symm
+  have hv' : mfderiv (𝓡 2) (𝓡 2)
+      (Subtype.val : hopfLower.{0} → SphereTwoLift.{0}) q v = y :=
+    Eq.trans hcoe_v hv
+  exact hc.symm.trans hv'
+
+private theorem hopfMap_mfderiv_surjective_upper_X127 (x : SphereCarrier.{0})
+    (hb' : sphereTwoHeight (hopfMap x) ≠ -1) :
+    Function.Surjective (mfderiv (𝓡 3) (𝓡 2) hopfMap x) := by
+  let b : SphereTwoLift.{0} := hopfMap x
+  let w : Circle := unitOf (sphereFirst x)
+  let q : hopfUpper.{0} := ⟨b, hb'⟩
+  let s : hopfUpper.{0} → SphereCarrier.{0} := fun p => hopfUpperSection (p, w)
+  have hs : ContMDiff (𝓡 2) (𝓡 3) ∞ s :=
+    contMDiff_hopfUpperSection.comp (contMDiff_id.prodMk contMDiff_const)
+  have hcomp : hopfMap ∘ s = (Subtype.val : hopfUpper.{0} → SphereTwoLift.{0}) := by
+    funext p
+    exact hopfMap_hopfUpperSection (p, w)
+  have hpoint : s q = x := (eq_hopfUpperPoint hb' rfl).symm
+  have hlocal := DifferentialGeometry.isLocalDiffeomorph_subtype_val
+    (I := 𝓡 2) hopfUpper.{0}
+  have hchain := mfderiv_comp q
+    (contMDiff_hopfMap.mdifferentiableAt (by simp))
+    (hs.mdifferentiableAt (by simp))
+  rw [hcomp] at hchain
+  rw [← hpoint]
+  intro y
+  obtain ⟨v, hv⟩ :=
+    (hlocal.mfderivToContinuousLinearEquiv (by simp) q).surjective y
+  refine ⟨mfderiv (𝓡 2) (𝓡 3) s q v, ?_⟩
+  have hc := congrArg (fun L => L v) hchain
+  change mfderiv (𝓡 2) (𝓡 2)
+    (Subtype.val : hopfUpper.{0} → SphereTwoLift.{0}) q v =
+      mfderiv (𝓡 3) (𝓡 2) hopfMap (s q)
+        (mfderiv (𝓡 2) (𝓡 3) s q v) at hc
+  have hcoe := hlocal.mfderivToContinuousLinearEquiv_coe (by simp) q
+  have hcoe_v : mfderiv (𝓡 2) (𝓡 2)
       (Subtype.val : hopfUpper.{0} → SphereTwoLift.{0}) q v =
-        mfderiv (𝓡 3) (𝓡 2) hopfMap (s q)
-          (mfderiv (𝓡 2) (𝓡 3) s q v) at hc
-    have hcoe := hlocal.mfderivToContinuousLinearEquiv_coe (by simp) q
-    have hcoe_v : mfderiv (𝓡 2) (𝓡 2)
-        (Subtype.val : hopfUpper.{0} → SphereTwoLift.{0}) q v =
-          (hlocal.mfderivToContinuousLinearEquiv (by simp) q) v :=
-      (congrArg (fun L => L v) hcoe).symm
-    have hv' : mfderiv (𝓡 2) (𝓡 2)
-        (Subtype.val : hopfUpper.{0} → SphereTwoLift.{0}) q v = y :=
-      Eq.trans hcoe_v hv
-    exact hc.symm.trans hv'
+        (hlocal.mfderivToContinuousLinearEquiv (by simp) q) v :=
+    (congrArg (fun L => L v) hcoe).symm
+  have hv' : mfderiv (𝓡 2) (𝓡 2)
+      (Subtype.val : hopfUpper.{0} → SphereTwoLift.{0}) q v = y :=
+    Eq.trans hcoe_v hv
+  exact hc.symm.trans hv'
+
+theorem hopfMap_mfderiv_surjective_X127 (x : SphereCarrier.{0}) :
+    Function.Surjective (mfderiv (𝓡 3) (𝓡 2) hopfMap x) := by
+  by_cases hb : sphereTwoHeight (hopfMap x) = -1
+  · exact hopfMap_mfderiv_surjective_lower_X127 x (by rw [hb]; norm_num)
+  · exact hopfMap_mfderiv_surjective_upper_X127 x hb
 
 
 private theorem mfderiv_comp_surjective_X127
