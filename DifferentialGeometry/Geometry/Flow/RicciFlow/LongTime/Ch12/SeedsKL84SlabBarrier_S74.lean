@@ -99,8 +99,11 @@ theorem incoming_scalar_backward_barrier_S74 {P : OrientedThreeStage.{u}} {a s :
     linarith
   have hcont : Tendsto ψ (𝓝[>] (0 : ℝ)) (𝓝 (ψ 0)) := by
     have : ContinuousAt ψ 0 := by
-      refine ContinuousAt.inv₀ (by fun_prop) ?_
-      simp only [add_zero]
+      show ContinuousAt (fun ε : ℝ => (β - 2 * C * (σ0 + ε + (s - t)))⁻¹) 0
+      refine ContinuousAt.inv₀ (continuous_const.sub (continuous_const.mul
+        ((continuous_const.add continuous_id).add continuous_const))).continuousAt ?_
+      show β - 2 * C * (σ0 + 0 + (s - t)) ≠ 0
+      rw [add_zero]
       exact hden0pos.ne'
     exact this.tendsto.mono_left nhdsWithin_le_nhds
   have := ge_of_tendsto hcont hev
