@@ -310,7 +310,7 @@ theorem boundaryCappingCore_range : range qcore = (qopen)ᶜ := by
       have hn : ¬‖a.val‖ < 1 := by
         intro ha
         exact hy (mem_iUnion.mpr ⟨i, a, ha, rfl⟩)
-      have he : ‖a.val‖ = 1 := le_antisymm a.property (not_lt.mp hn)
+      have he : ‖a.val‖ = 1 := le_antisymm (by rw [← dist_zero_right]; exact a.property) (not_lt.mp hn)
       let z : ClosureSphere.{u} := ULift.up ⟨a.val, by simpa using he⟩
       have hz : closureSphereToBall z = a := Subtype.ext rfl
       refine ⟨(P0).quotientMap (Sum.inr (B.sphere i (K.attaching i z, halfZero))), ?_⟩
