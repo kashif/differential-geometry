@@ -53,7 +53,7 @@ theorem map_center_mem_rim (hχ : RimProductAt χ H b) (θ : Circle) :
   have hn : ‖ρ 0 • A (planeOfCircle θ)‖ = 1 := by
     rw [hρ0, one_smul, LinearIsometryEquiv.norm_map, norm_planeOfCircle]
   let w : ClosedCell 2 := ⟨ρ 0 • A (planeOfCircle θ), by
-    rw [hn]⟩
+    rw [dist_zero_right, hn]⟩
   refine ⟨w, mem_diskRim_iff.mpr hn, ?_⟩
   symm
   apply heq θ 0 0 w (iccEnd b) (by linarith) le_rfl le_rfl (by linarith) rfl
@@ -79,7 +79,7 @@ theorem exists_map_mem_endDisk (hχ : RimProductAt χ H b) :
     rw [norm_smul, LinearIsometryEquiv.norm_map, norm_planeOfCircle, mul_one,
       Real.norm_of_nonneg hpos.le]
   let w : ClosedCell 2 := ⟨ρ x • A (planeOfCircle θ), by
-    rw [hn]
+    rw [dist_zero_right, hn]
     exact hle⟩
   refine ⟨w, ?_⟩
   symm
