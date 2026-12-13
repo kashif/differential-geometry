@@ -178,8 +178,9 @@ theorem frontier_circleCbase_XPI {c : circleBaseOpens_XPI}
   have hcC : c ∈ circleCbase_XPI := isCompact_circleCbase_XPI.isClosed.frontier_subset hc
   by_contra h
   simp only [not_or] at h
-  have hopen : IsOpen {c' : circleBaseOpens_XPI | 3 / 2 < ‖c'.val‖ ∧ ‖c'.val‖ < 2} :=
-    (isOpen_lt continuous_const (continuous_norm.comp continuous_subtype_val)).inter
+  have hopen : IsOpen {c' : circleBaseOpens_XPI | 3 / 2 < ‖c'.val‖ ∧ ‖c'.val‖ < 2} := by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const (continuous_norm.comp continuous_subtype_val)).inter
       (isOpen_lt (continuous_norm.comp continuous_subtype_val) continuous_const)
   have hsub : {c' : circleBaseOpens_XPI | 3 / 2 < ‖c'.val‖ ∧ ‖c'.val‖ < 2} ⊆ circleCbase_XPI :=
     fun c' hc' => ⟨hc'.1.le, hc'.2.le⟩
@@ -255,8 +256,12 @@ theorem local_face_at_XPI (c : circleBaseOpens_XPI) (F : extportSlim_XPI.Residua
     change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (faceFn_XPI (.horizontal F)) c
       ((r / (σ * (2 * ‖c.val‖ ^ 2))) • c.val) = r
     rw [hφ, (hasMFDerivAt_baseRadialFn_XPI a σ c).mfderiv]
-    change σ * ((2 : ℕ) • inner ℝ c.val ((r / (σ * (2 * ‖c.val‖ ^ 2))) • c.val)) = r
-    rw [inner_smul_right, real_inner_self_eq_norm_sq, nsmul_eq_mul, Nat.cast_ofNat]
+    have key : ∀ k : ℝ, ((σ • (2 • (innerSL ℝ c.val).comp (ContinuousLinearMap.id ℝ E2))).comp
+        (ContinuousLinearMap.id ℝ E2)) (k • c.val) = σ * (2 * (k * ‖c.val‖ ^ 2)) := fun k => by
+      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
+        ContinuousLinearMap.smul_apply, innerSL_apply_apply, smul_eq_mul, nsmul_eq_mul,
+        Nat.cast_ofNat, inner_smul_right, real_inner_self_eq_norm_sq]
+    refine (key _).trans ?_
     have hn : ‖c.val‖ ≠ 0 := by rw [hc]; exact hρ.ne'
     field_simp
   · rw [hU]
