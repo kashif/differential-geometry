@@ -63,8 +63,9 @@ theorem contDiffOn_circPlaneMap (σ σ' : Bool) : ContDiffOn ℝ ∞ (circPlaneM
     ((contDiffAt_circCornerInv true σ' hv.2).comp v contDiffAt_snd)).contDiffWithinAt
 
 theorem isOpen_circPlaneTarget (σ σ' : Bool) : IsOpen (circPlaneTarget σ σ') := by
-  have hQ : IsOpen {u : ℝ × ℝ | 0 < u.1 ∧ 0 < u.2} :=
-    (isOpen_lt continuous_const continuous_fst).inter (isOpen_lt continuous_const continuous_snd)
+  have hQ : IsOpen {u : ℝ × ℝ | 0 < u.1 ∧ 0 < u.2} := by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_fst).inter (isOpen_lt continuous_const continuous_snd)
   have h := (contDiffOn_circPlaneInv σ σ').continuousOn.isOpen_inter_preimage hQ
     ((isOpen_Ioo (a := (-2 : ℝ)) (b := 2)).prod (isOpen_Ioo (a := (-2 : ℝ)) (b := 2)))
   convert h using 1
