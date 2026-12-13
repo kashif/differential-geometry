@@ -279,8 +279,8 @@ theorem edge_pair_surjective_of_coord_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw
       mvfderiv 𝓘(ℝ, E3) Ĉ.edgeHeightGlobal_EFE x.1 v := fun v => by
     have h1 : mvfderiv 𝓘(ℝ, E3) Ĉ.edgeHeight_EFE x =
         mvfderiv 𝓘(ℝ, E3) Ĉ.edgeHeightGlobal_EFE x.1 :=
-      mvfderiv_comp_subtype_val_EFE Ĉ.edgeSource_EFE (fun _ => rfl) x
-        (Ĉ.contMDiff_edgeHeightGlobal_EFE.contMDiffAt.mdifferentiableAt (by simp))
+      mvfderiv_comp_subtype_val_EFE (f := Ĉ.edgeHeightGlobal_EFE) (g := Ĉ.edgeHeight_EFE)
+        Ĉ.edgeSource_EFE (fun _ => rfl) x (Ĉ.contMDiff_edgeHeightGlobal_EFE.contMDiffAt.mdifferentiableAt (by simp))
     rw [← h1]
     rfl
   have hB : Module.finrank ℝ (TangentSpace (𝓡 1) (Ĉ.edgeProj_EFE x)) = 1 := by
