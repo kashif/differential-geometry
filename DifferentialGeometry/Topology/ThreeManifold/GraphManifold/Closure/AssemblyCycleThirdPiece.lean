@@ -568,14 +568,18 @@ theorem disjoint_rimChart_target_of_interior {S : Set W.Carrier}
   · rcases lt_or_gt_of_ne hp1 with hx | hx
     · have hmem := D.rimChart_mem_interior (T := range (D.handle h).map)
         (O := {v | 0 < v.2 ∧ v.1 < 0})
-        ((isOpen_lt continuous_const continuous_snd).inter
-          (isOpen_lt continuous_fst continuous_const))
+        (by
+          rw [Set.ofPred_and]
+          exact (isOpen_lt continuous_const continuous_snd).inter
+            (isOpen_lt continuous_fst continuous_const))
         (fun q hq hqO => (D.rim_handle h b hq).mpr ⟨hqO.1.le, hqO.2.le⟩) hpsrc ⟨hy, hx⟩
       exact Set.disjoint_left.mp hH hpS hmem
     · have hmem := D.rimChart_mem_interior (T := D.circ.region)
         (O := {v | 0 < v.1 ∧ 0 < v.2})
-        ((isOpen_lt continuous_const continuous_fst).inter
-          (isOpen_lt continuous_const continuous_snd))
+        (by
+          rw [Set.ofPred_and]
+          exact (isOpen_lt continuous_const continuous_fst).inter
+            (isOpen_lt continuous_const continuous_snd))
         (fun q hq hqO => (D.rim_region h b hq).mpr ⟨hqO.1.le, hqO.2.le⟩) hpsrc ⟨hx, hy⟩
       exact Set.disjoint_left.mp hR hpS hmem
 
