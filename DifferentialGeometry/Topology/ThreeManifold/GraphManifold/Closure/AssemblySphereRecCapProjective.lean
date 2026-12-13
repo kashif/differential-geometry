@@ -258,7 +258,7 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
     constructor
     · rintro ⟨x, hx, rfl⟩
       have hxn : ‖x‖ = 1 := mem_sphere_zero_iff_norm.mp hx
-      let xc : ClosedCell 3 := ⟨x, hxn.le⟩
+      let xc : ClosedCell 3 := ⟨x, by rw [dist_zero_right]; exact hxn.le⟩
       obtain ⟨q, hq⟩ := hcapsphere xc hxn
       have hqb : (𝓡∂ 3).IsBoundaryPoint q := (hLcap q).mp (hq ▸ ⟨xc, rfl⟩)
       obtain ⟨z, hz, hzq⟩ := (hbdf q).mp hqb
@@ -284,7 +284,7 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
   have hinter : range F₀ ∩ G₀ '' Metric.closedBall 0 1 ⊆ G₀ '' Metric.sphere 0 1 := by
     rintro y ⟨⟨p, rfl⟩, ⟨x, hx, hxy⟩⟩
     obtain ⟨q, -, hqg⟩ := hF₀q p
-    let xc : ClosedCell 3 := ⟨x, mem_closedBall_zero_iff.mp hx⟩
+    let xc : ClosedCell 3 := ⟨x, hx⟩
     have hxq : X.capping.cap J xc = L.map q := by
       rw [← hcapval, ← hgval, ← hqg, ← hxy, hG₀eq xc]
     have hxn : ‖x‖ = 1 := hcapcore xc ⟨q, hxq.symm⟩
@@ -368,7 +368,7 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
           refine hqb (hq'f ▸ hcb ?_)
           rw [norm_shellRadial]
           linarith
-      · let xc : ClosedCell 3 := ⟨x, mem_closedBall_zero_iff.mp hx⟩
+      · let xc : ClosedCell 3 := ⟨x, hx⟩
         have hxq : L.map q = X.capping.cap J xc := by
           rw [← hcapval, ← hgval, ← hxy, hG₀eq xc]
         obtain ⟨w, hw, hwq⟩ := (hbdf q).mp ((hLcap q).mp ⟨xc, hxq.symm⟩)
@@ -397,7 +397,7 @@ theorem nonempty_closedDiffeomorph_of_capUnion {Y : ConnectedClosedOrientedManif
         rw [← hpz] at hp1
         exact (lt_irrefl _) hp1
       · have hyx : y = cap' x := Subtype.ext hx.symm
-        refine ⟨Or.inr ⟨x.val, mem_closedBall_zero_iff.mpr x.2, (hG₀eq x).trans hyx.symm⟩, ?_⟩
+        refine ⟨Or.inr ⟨x.val, x.2, (hG₀eq x).trans hyx.symm⟩, ?_⟩
         rintro ⟨z, hz⟩
         have hz' : F₀ (z, iccOne) = y := hz
         obtain ⟨q, hqf, hqg⟩ := hF₀q (z, iccOne)
