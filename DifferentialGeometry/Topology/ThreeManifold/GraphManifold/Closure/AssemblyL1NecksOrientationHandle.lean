@@ -77,7 +77,7 @@ theorem exists_handleLift {Φ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanS
       ∀ᶠ q' in 𝓝 q, Prod.map Subtype.val Subtype.val (Ψ q') = Φ q' := by
   classical
   let Ψ₁ : EuclideanSpace ℝ (Fin 2) × ℝ → ClosedCell 2 := fun q' =>
-    if h : ‖(Φ q').1‖ ≤ 1 then ⟨(Φ q').1, h⟩ else ⟨0, by simp⟩
+    if h : ‖(Φ q').1‖ ≤ 1 then ⟨(Φ q').1, by rw [dist_zero_right]; exact h⟩ else ⟨0, by simp⟩
   let Ψ₂ : EuclideanSpace ℝ (Fin 2) × ℝ → Icc (0 : ℝ) 1 := fun q' =>
     Set.projIcc (0 : ℝ) 1 zero_le_one (Φ q').2
   have hev₁ : (Subtype.val ∘ Ψ₁) =ᶠ[𝓝 q] fun q' => (Φ q').1 := by
@@ -94,7 +94,7 @@ theorem exists_handleLift {Φ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanS
   · have himm := (isSmoothEmbedding_closedCell_inclusion 1).isImmersion.isImmersionAt (Ψ₁ q)
     refine (ContMDiffAt.iff_comp_isImmersionAt (f := Ψ₁) (x := q) himm).mpr
       ⟨?_, hs₁.congr_of_eventuallyEq hev₁⟩
-    exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr
+    exact (⟨rfl⟩ : Topology.IsInducing (Subtype.val : ClosedCell 2 → _)).continuousAt_iff.mpr
       (hs₁.continuousAt.congr hev₁.symm)
   · have himm := (isSmoothEmbedding_subtypeVal_Icc (x := (0 : ℝ)) (y := 1)
       (n := ∞)).isImmersion.isImmersionAt (Ψ₂ q)
@@ -240,7 +240,7 @@ theorem EdgeHandle.neckPreservesAt_iff_of_product {W : CompactCarrier.{u}} (H : 
     obtain ⟨h1, h2, h3, -⟩ := hq
     have hq1 : ((Ψ q).1 : EuclideanSpace ℝ (Fin 2)) = (Φ q).1 := congrArg Prod.fst hΨq
     have hq2 : ((Ψ q).2 : ℝ) = (Φ q).2 := congrArg Prod.snd hΨq
-    exact hprod ⟨q.1, h1.le⟩ q.2 (Ψ q).1 (Ψ q).2 h2.le h3 hq1 hq2
+    exact hprod ⟨q.1, by rw [dist_zero_right]; exact h1.le⟩ q.2 (Ψ q).1 (Ψ q).2 h2.le h3 hq1 hq2
   -- the source contains the segment from `0` to `(0, δ / 2)`
   have hseg : ((fun t : ℝ => ((0 : EuclideanSpace ℝ (Fin 2)), t)) '' Icc 0 (δ / 2)) ⊆
       N.source := by
@@ -340,10 +340,8 @@ theorem neckPreservesAt_iff_det_mul_neg {W : CompactCarrier.{u}} (H : EdgeHandle
     (NeckPreservesAt N₀ 0 ↔ NeckPreservesAt N₁ 0) ↔
       LinearMap.det A₀.toLinearMap * LinearMap.det A₁.toLinearMap < 0 := by
   let _ : PreconnectedSpace (ClosedCell 2) := by
-    have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
-      simpa only [Metric.closedBall, dist_zero_right] using
-        (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
-    exact Subtype.preconnectedSpace hconv.isPreconnected
+    exact Subtype.preconnectedSpace
+      (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ)).isPreconnected
   let _ : PreconnectedSpace (Icc (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Icc
   obtain ⟨x₀, hx₀⟩ := H.neckPreservesAt_iff_of_product N₀ hδ hδ₀ hN₀ A₀ P₀ T₀ hP₀ hT₀
     (hP₀pos 0 le_rfl zero_le_one) hT₀0 hT₀d hT₀1 false hprod₀
