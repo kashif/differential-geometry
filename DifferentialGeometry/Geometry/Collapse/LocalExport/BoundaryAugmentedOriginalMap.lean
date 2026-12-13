@@ -172,8 +172,10 @@ theorem block_eq_zero_of_notMem_collarBand_BAUGA {x : W.Carrier}
   indicator_of_notMem hx _
 
 theorem isOpen_collarBand_BAUGA : IsOpen (P.collarBand_BAUGA b) :=
-  (P.cusp.collar b).isOpen_image ((isOpen_lt continuous_const continuous_cusp_height).inter
-    (isOpen_lt continuous_cusp_height continuous_const))
+  (P.cusp.collar b).isOpen_image (by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_cusp_height).inter
+      (isOpen_lt continuous_cusp_height continuous_const))
     fun p hp => cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp.2.le
 
 /-- **BCG05's marker on `Safe_b`**: there the actual boundary block is `(η_b, 1)`. -/
