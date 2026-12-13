@@ -494,7 +494,7 @@ private theorem scalar_derivative_bounds_of_local_canonicalWitness {M : Type u}
   have hderiv : derivWithin (fun s => Sh.scalar s x) (Iic 0) 0 =
       R⁻¹ ^ 2 * derivWithin (fun v => S.scalar v y) (Iic t) t := by
     rw [hev0.derivWithin_eq (hscal 0 h0mem ht0)]
-    exact derivWithin_parabolic_scalar_Iic _ _ _ hR hdiff
+    exact derivWithin_parabolic_scalar_Iic (fun v => S.scalar v y) t R hR hdiff
   have hK := K.time_derivative
   rw [hderiv, hQ1, abs_mul, abs_of_pos (by positivity)] at hK
   refine ⟨?_, ?_⟩
