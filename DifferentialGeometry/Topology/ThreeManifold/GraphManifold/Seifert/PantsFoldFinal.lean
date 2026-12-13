@@ -259,8 +259,9 @@ theorem exists_bridgeSigma_lt {s : ℝ} (hs : 1 / 2 < s) :
     nlinarith
   linarith
 
-theorem isOpen_triangleInterior : IsOpen triangleInterior :=
-  (isOpen_lt continuous_const Complex.continuous_im).inter
+theorem isOpen_triangleInterior : IsOpen triangleInterior := by
+  simp only [triangleInterior, Set.setOf_and]
+  exact (isOpen_lt continuous_const Complex.continuous_im).inter
     ((isOpen_lt continuous_const Complex.continuous_re).inter
       ((isOpen_lt Complex.continuous_re continuous_const).inter
         (isOpen_lt continuous_const continuous_wallTwo)))
