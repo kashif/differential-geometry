@@ -148,7 +148,7 @@ theorem exists_foldData_flat (σ : CompactShape) (h : σ.curv = .flat) : Nonempt
     have hs := τ.strip_of_near 2 τ.wallSide_two_vertexOne
       (by rw [sub_self, norm_zero]; exact τ.cornerShrink_pos)
     rw [hfar _ (τ.coreRadius_lt_of_strip hs), τ.preFold_eq_apexOne (by
-      change ‖_ - _‖ < _
+      show ‖τ.vertexOne - τ.vertexOne‖ < τ.germRadius
       rw [sub_self, norm_zero]
       exact τ.params.2.2.2.2.2.2.2.2.2.2.2.2.1), EuclidShape.apexOne, τ.rotOne_vertexOne,
       zero_pow (by have := τ.two_le_p₁; omega)]
@@ -157,7 +157,7 @@ theorem exists_foldData_flat (σ : CompactShape) (h : σ.curv = .flat) : Nonempt
     have hs := τ.strip_of_near 2 τ.wallSide_two_vertexTwo
       (by rw [sub_self, norm_zero]; exact τ.cornerShrink_pos)
     rw [hfar _ (τ.coreRadius_lt_of_strip hs), τ.preFold_eq_apexTwo (by
-      change ‖_ - _‖ < _
+      show ‖τ.vertexTwo - τ.vertexTwo‖ < τ.germRadius
       rw [sub_self, norm_zero]
       exact τ.params.2.2.2.2.2.2.2.2.2.2.2.2.1), EuclidShape.apexTwo, τ.rotTwo_vertexTwo,
       zero_pow (by have := τ.two_le_p₂; omega)]
