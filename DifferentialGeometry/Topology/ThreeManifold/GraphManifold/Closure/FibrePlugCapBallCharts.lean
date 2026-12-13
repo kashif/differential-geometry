@@ -187,7 +187,7 @@ theorem boundedPlugCapBallMap_cell (i : Fin 2) (x : ClosedCell 3) :
   let B := capBallB d hs hI A hA hav
   rw [boundedPlugCapBallMap, B.capBallAmbientExtension_cell,
     boundedPlugSideBallMap_cap _ _ _ _ _ _ _ _ _ _ _
-      (B.sphereCapOrientationData.reparameterization i x).property]
+      (B.sphereCapOrientationData.reparameterization i x).norm_le]
   rw [B.boundedPlugWholeCap_eq]
   change B.sphereCapBall i _ = B.sphereCapBall i
     (B.sphereCapOrientationData.reparameterization i
@@ -215,11 +215,11 @@ theorem boundedPlugCapBallChart_closedUnit_image (i : Fin 2) :
   · rintro ⟨x, hx, rfl⟩
     rw [boundedPlugCapBallChart_apply]
     exact ⟨boundedPlugCapCellCorrection d hs hI A hA hav i
-      ⟨x, mem_closedBall_zero_iff.mp hx⟩,
+      ⟨x, hx⟩,
       (boundedPlugCapBallMap_cell d hs hI A hA hav E h hlin i _).symm⟩
   · rintro ⟨x, rfl⟩
     let Q := boundedPlugCapCellCorrection d hs hI A hA hav i
-    refine ⟨(Q.symm x).val, mem_closedBall_zero_iff.mpr (Q.symm x).property, ?_⟩
+    refine ⟨(Q.symm x).val, (Q.symm x).property, ?_⟩
     rw [boundedPlugCapBallChart_apply, boundedPlugCapBallMap_cell]
     exact congrArg _ (Q.apply_symm_apply x)
 
@@ -231,7 +231,7 @@ theorem boundedPlugCapBallChart_openUnit_image (i : Fin 2) :
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    let x' : ClosedCell 3 := ⟨x, (mem_ball_zero_iff.mp hx).le⟩
+    let x' : ClosedCell 3 := ⟨x, hx.le⟩
     refine ⟨boundedPlugCapCellCorrection d hs hI A hA hav i x', ?_, ?_⟩
     · exact (boundedPlugCapCellCorrection_interior d hs hI A hA hav i x').mpr
         (mem_ball_zero_iff.mp hx)
@@ -260,7 +260,7 @@ theorem boundedPlugCapBallChart_boundary (i : Fin 2) (z : ClosureSphere.{u}) :
   rw [B.sphereCapOrientationData.boundary] at hv
   change B.capBallAmbientExtension i z.down.val = _ at hv
   rw [hv, boundedPlugSideBallMap_cap _ _ _ _ _ _ _ _ _ _ _ (by
-    exact (closureSphereToBall _).property), B.boundedPlugWholeCap_boundary]
+    exact (closureSphereToBall _).norm_le), B.boundedPlugWholeCap_boundary]
   rfl
 
 
@@ -282,7 +282,7 @@ private theorem boundedPlugCapBallMap_center (i : Fin 2) :
     exact ht
   filter_upwards [boundedPlugCapRadialDiffeomorph_center.comp_tendsto ht] with x hx
   rw [boundedPlugCapBallMap, B.capBallAmbientExtension_cell,
-    boundedPlugSideBallMap_cap _ _ _ _ _ _ _ _ _ _ _ (D x).property,
+    boundedPlugSideBallMap_cap _ _ _ _ _ _ _ _ _ _ _ (D x).norm_le,
     B.boundedPlugWholeCap_eq]
   change B.sphereCapBall i (boundedPlugCapBallDiffeomorph (D x)) = B.sphereCapBall i (D x)
   apply congrArg (B.sphereCapBall i)
@@ -384,7 +384,7 @@ theorem boundedPlugCapBallChart_positive (i : Fin 2)
   have hconnected : IsConnected (U : Set (EuclideanSpace ℝ (Fin 3))) := by
     change IsConnected P.source
     rw [boundedPlugCapBallChart_source]
-    exact (convex_ball 0 (5 / 2)).isConnected ⟨0, by simp⟩
+    exact Metric.isConnected_ball (by norm_num : (0 : ℝ) < 5 / 2)
   have : ConnectedSpace U := isConnected_iff_connectedSpace.mp hconnected
   let z : U := ⟨0, by change 0 ∈ P.source; rw [boundedPlugCapBallChart_source]; simp⟩
   have he (y : U) : ((hf y).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv =
