@@ -367,11 +367,19 @@ theorem contMDiffOn_edgeInv_STR :
   have ht : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℝ) ∞ (fun p : SphereCarrier.{0} => tOf_STR (sphereSecond p))
       edgeTarget_STR := by
     have hQ : ContDiffOn ℝ ∞ tOf_STR {q : ℂ | kap_STR < ‖q‖ ∧ q.re < ‖q‖} :=
-      fun q hq => (contDiffAt_tOf_STR hq.1 hq.2).contDiffWithinAt
-    exact hQ.contMDiffOn.comp contMDiff_sphereSecond.contMDiffOn
-      (fun p hp => ⟨kap_lt_norm_second_STR hp, hp.2⟩)
-  exact contDiff_ofCoords_STI.contMDiff.comp_contMDiffOn
+      fun q (hq : kap_STR < ‖q‖ ∧ q.re < ‖q‖) => (contDiffAt_tOf_STR hq.1 hq.2).contDiffWithinAt
+    refine hQ.contMDiffOn.comp contMDiff_sphereSecond.contMDiffOn ?_
+    intro p hp
+    have hp' : ‖sphereFirst p‖ ^ 2 < 1 / 4 ∧ (sphereSecond p).re < ‖sphereSecond p‖ := hp
+    exact (⟨kap_lt_norm_second_STR hp, hp'.2⟩ :
+      kap_STR < ‖sphereSecond p‖ ∧ (sphereSecond p).re < ‖sphereSecond p‖)
+  have h := ContMDiff.comp_contMDiffOn
+    (g := fun x : ℝ × ℝ × ℝ => ofCoords_STI x.1 x.2.1 x.2.2)
+    (f := fun p : SphereCarrier.{0} =>
+      (4 * (sphereFirst p).re, 4 * (sphereFirst p).im, tOf_STR (sphereSecond p)))
+    contDiff_ofCoords_STI.contMDiff
     (hre.contMDiffOn.prodMk_space (him.contMDiffOn.prodMk_space ht))
+  exact h
 
 /-- **The edge chart**: a partial diffeomorphism from `{x₀² + x₁² < 4} ⊆ ℝ³` onto
 `{‖z₁‖² < 1/4, Re z₂ < ‖z₂‖} ⊆ S³`. -/
