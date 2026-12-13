@@ -151,7 +151,9 @@ theorem zsp03_local_domain_ZSP35 (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : 
       exact hneg
     have hyint : y ∈ interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := by
       rw [mem_interior]
-      exact ⟨_, fun z hz => ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2), hopen, hyV.1, hry⟩
+      refine ⟨_, ?_, hopen, hyV.1, hry⟩
+      intro z hz
+      exact ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2)
     exact hyM (interior_mono (C.zspDomain_subset_zeroUnion_ZSP35 k) hyint)
   · intro hpos
     obtain ⟨y, hyw⟩ := honto w hwB
@@ -221,7 +223,7 @@ theorem zsp03_slim_local_domain_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw ca
     ∃ N : Set (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), IsOpen N ∧
       C.slimMap_ZSP35 q ∈ N ∧
       ∀ w ∈ N ∩ C.slimBs_ZSP35, (w ∈ C.slimC3_ZSP35 ↔ 0 ≤ zspBaseFun_ZSP35 P k w) :=
-  C.toGaf02ChainE.zsp03_local_domain_ZSP35 hεr C.continuous_slimMap_ZSP35
+  C.toGaf02ChainE.zsp03_local_domain_ZSP35 hεr C.continuous_slimMap_ZSP35 (B := C.slimBs_ZSP35)
     (fun w hw => C.toGaf02ChainE.gaf07_slim_onto_GAFC w hw.1) k
     (fun _ hy => C.toGaf02ChainE.zsp03_whole_fibre_ZSP35 hεr 2 k hq hy)
     (C.baseFun_slimMap_ZSP35 k)
@@ -241,6 +243,7 @@ theorem zsp03_circle_local_domain_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw 
                   (C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets)) ↔
           0 ≤ zspBaseFun_ZSP35 P k w) :=
   C.toGaf02ChainE.zsp03_local_domain_ZSP35 hεr
+    (B := C.toChain.finalBase_BAS 0 ∩ gaf07CircleRatio_G47 P.toLocalChartPackets)
     ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection.continuous.comp
       C.toChain.stage_smooth.2.2.continuous)
     (fun w hw => C.toGaf02ChainE.gaf07_circle_onto_GAFC w hw.1) k
