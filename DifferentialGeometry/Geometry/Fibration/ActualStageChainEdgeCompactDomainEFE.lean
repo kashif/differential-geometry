@@ -212,9 +212,8 @@ open DifferentialGeometry.Topology.Handle in
 theorem isPreconnected_range_closedCell_EFE {Y : Type*} [TopologicalSpace Y]
     {φ : ClosedCell 2 → Y} (hφ : Continuous φ) :
     IsPreconnected (range φ) ∧ (range φ).Nonempty := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
+  have hconv : Convex ℝ (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+    convex_closedBall _ _
   let _ : PreconnectedSpace (ClosedCell 2) := Subtype.preconnectedSpace hconv.isPreconnected
   exact ⟨isPreconnected_range hφ, ⟨φ ⟨0, by simp⟩, mem_range_self _⟩⟩
 
