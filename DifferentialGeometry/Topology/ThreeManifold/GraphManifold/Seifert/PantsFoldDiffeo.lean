@@ -117,10 +117,13 @@ theorem injective_fderiv_pantsFold (hJ : PantsFoldJacobianBound) {u : ℂ} (hu :
   obtain ⟨S, hSinj, hS⟩ := exists_hasFDerivAt_foldSign w
   have hcore : HasFDerivAt foldCore (fderiv ℝ foldCore (ζ : ℂ)) (ζ : ℂ) :=
     ((contDiffAt_foldCore ζ.im_pos (foldDenom_pos hζ)).differentiableAt (by decide)).hasFDerivAt
-  have hsm : HasFDerivAt (fun v : ℂ => ((w • ofComplex v : ℍ) : ℂ)) (smulFDeriv w z₀) u :=
-    (hasStrictFDerivAt_smul w z₀).hasFDerivAt
-  have h1 := hcore.comp u hsm
-  have hcomp := (hS (foldCore (ζ : ℂ))).comp u h1
+  have hsm : HasFDerivAt (fun v : ℂ => ((w • ofComplex v : ℍ) : ℂ)) (smulFDeriv w z₀) u := by
+    have h := (hasStrictFDerivAt_smul w z₀).hasFDerivAt
+    exact h
+  have h1 := HasFDerivAt.comp (g := foldCore) (f := fun v : ℂ => ((w • ofComplex v : ℍ) : ℂ)) u
+    hcore hsm
+  have hcomp := HasFDerivAt.comp (g := foldSign w)
+    (f := foldCore ∘ fun v : ℂ => ((w • ofComplex v : ℍ) : ℂ)) u (hS (foldCore (ζ : ℂ))) h1
   rw [(hcomp.congr_of_eventuallyEq (pantsFold_ofComplex_eventuallyEq hu)).fderiv]
   exact hSinj.comp ((injective_of_det_pos (hJ _ hζ)).comp (injective_smulFDeriv w z₀))
 
