@@ -315,7 +315,7 @@ theorem exists_dihedralEndPartial (L : ℝ) (hL : 0 < L) (b : Bool)
   have hne : (dihedralEndDomain L).Nonempty := by
     refine ⟨dihedralEndProjection
       (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0)), ?_⟩
-    change dihedralEndHeight _ < L / 2
+    rw [dihedralEndDomain, Set.mem_setOf_eq]
     rw [dihedralEndHeight_projection]
     change |(0 : ℝ)| < L / 2
     simpa only [abs_zero] using half_pos hL
