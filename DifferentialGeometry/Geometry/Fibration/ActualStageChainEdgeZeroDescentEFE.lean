@@ -147,7 +147,8 @@ theorem zero_face_pointwise_gen_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hε
       exact hneg
     have hyint : y ∈ interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := by
       rw [mem_interior]
-      exact ⟨_, fun z hz => ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2), hopen, hyV.1, hry⟩
+      refine ⟨_, ?_, hopen, hyV.1, hry⟩
+      exact fun z hz => ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2)
     exact hyM (interior_mono (Ĉ.zspDomain_subset_zeroUnion_ZSP35 k) hyint)
   · intro hpos hyi
     have hry : 0 ≤ ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
