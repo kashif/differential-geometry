@@ -132,7 +132,7 @@ theorem transportRegularFibreTube_openDisc_image :
   G.transportRegularFibreTube_image φ h3 hI {p | ‖p.1.down‖ < 1}
     (fun p hp => h3 (by
       change ‖p.1.down‖ ≤ 3
-      exact le_trans (le_of_lt hp) (by norm_num)))
+      exact le_trans (le_of_lt hp) (by norm_num : (1:ℝ) ≤ 3)))
 
 theorem exists_rawSaturatedFibreTube (i : Fin G.components.count) :
     ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model (G.fibration i).base.kind)
