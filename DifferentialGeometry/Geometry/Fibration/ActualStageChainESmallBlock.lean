@@ -153,7 +153,7 @@ theorem ref_scale_zero_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   have hsm := C.toChain.small_BAS
   have hps := C.planes₀.pre_spec ⟨i, hi⟩
   have hsc := scale_mem_of_dist_lt_KC P.toLocalChartFamily.lipschitz_scale hΛ
-    (hρ (C.planes₀.ref ⟨i, hi⟩).1) hps.1 (by nlinarith)
+    (hρ (C.planes₀.ref ⟨i, hi⟩).1) hps.1 (show Λ * 200 ≤ 1 / 4 by nlinarith)
   have hr := C.sel_le_of_preimage_BASP hi hps.2.2
   linarith [hsc.2]
 
@@ -167,7 +167,7 @@ theorem ref_scale_one_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   have hsm := C.toChain.small_BAS
   have hps := C.planes₁.pre_spec ⟨i, hi⟩
   have hsc := scale_mem_of_dist_lt_KC P.toLocalChartFamily.lipschitz_scale hΛ
-    (hρ (C.planes₁.ref ⟨i, hi⟩).1) hps.1 (by nlinarith)
+    (hρ (C.planes₁.ref ⟨i, hi⟩).1) hps.1 (show Λ * (100 * Δ) ≤ 1 / 4 by nlinarith)
   have hr := C.sel_le_of_preimage_BASP hi hps.2.2.2
   linarith [hsc.2]
 
@@ -181,7 +181,7 @@ theorem ref_scale_two_BASP (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   have hsm := C.toChain.small_BAS
   have hps := C.planes₂.pre_spec ⟨i, hi⟩
   have hsc := scale_mem_of_dist_lt_KC P.toLocalChartFamily.lipschitz_scale hΛ
-    (hρ (C.planes₂.ref ⟨i, hi⟩).1) hps.1 (by norm_num at hsm ⊢; linarith)
+    (hρ (C.planes₂.ref ⟨i, hi⟩).1) hps.1 (show Λ * (10 ^ 6 * Δ) ≤ 1 / 4 by norm_num at hsm ⊢; linarith)
   have hr := C.sel_le_of_preimage_BASP hi hps.2.2
   linarith [hsc.2]
 
