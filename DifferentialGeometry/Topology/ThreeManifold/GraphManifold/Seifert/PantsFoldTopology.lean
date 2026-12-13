@@ -212,7 +212,7 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
 
 theorem image_mem_nhds_of_det_ne_zero {F : ℂ → ℂ} {z : ℂ} {s : Set ℂ} (hs : s ∈ 𝓝 z)
     (hF : ContDiffAt ℝ ∞ F z) (hdet : (fderiv ℝ F z).det ≠ 0) : F '' s ∈ 𝓝 (F z) := by
-  have hstrict := hF.hasStrictFDerivAt (by decide)
+  have hstrict := hF.hasStrictFDerivAt (hF.differentiableAt (by decide)).hasFDerivAt (by decide)
   have hrange : LinearMap.range (fderiv ℝ F z : ℂ →ₗ[ℝ] ℂ) = ⊤ := by
     have hu : IsUnit ((fderiv ℝ F z) : ℂ →ₗ[ℝ] ℂ) :=
       (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hdet)
