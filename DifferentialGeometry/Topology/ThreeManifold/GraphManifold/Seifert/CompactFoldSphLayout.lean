@@ -166,13 +166,13 @@ theorem sphInCore_of_band {z : ℂ} (hz : z ∈ σ.triangle)
     have hu' : t - c₁ = u * (1 + t * c₁) := (div_eq_iff hct.ne').1 hu
     have hP : c₁ ≤ (t - x) + c₁ * (1 + t * x) := by
       have : (0 : ℝ) ≤ c₁ * t * x := mul_nonneg (mul_nonneg (by linarith) ht'.le) hx0
-      nlinarith
+      nlinarith only [this, hxt]
     have hfac : (1 + t * c₁) * (u - x) * ((t - x) + c₁ * (1 + t * x)) ≥ -y ^ 2 := by
       have e : (1 + t * c₁) * (u - x) = (t - x) - c₁ * (1 + t * x) := by
         linear_combination (-1 : ℝ) * hu'
       rw [e]
       have : c₁ ^ 2 * t ^ 2 * y ^ 2 ≥ 0 := by positivity
-      nlinarith
+      nlinarith only [hq, this]
     have hyb : y ^ 2 ≤ (σ.sphScale / 8) ^ 2 := by
       rw [hβ'] at hy2
       exact pow_le_pow_left₀ hy0.le hy2 2
@@ -191,7 +191,7 @@ theorem sphInCore_of_band {z : ℂ} (hz : z ∈ σ.triangle)
         -((1 + t * c₁) * (u - x) * ((t - x) + c₁ * (1 + t * x))) := by ring
     have hC := mul_lt_mul_of_pos_left hc1s (by positivity : (0 : ℝ) < σ.sphScale / 512)
     have hs2 : 0 < σ.sphScale * σ.sphScale := mul_pos hs0 hs0
-    nlinarith
+    nlinarith only [hB, e2, hfac, hC, hyb]
   have hd0 : 0 < d := by rw [hdd]; positivity
   have hdτ : d ≤ τ₂ / 4096 := by rw [hdd]; linarith
   have hτd1 : τ₂ * d ≤ d := by
