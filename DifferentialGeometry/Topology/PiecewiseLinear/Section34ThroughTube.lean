@@ -321,7 +321,7 @@ theorem exists_isPLBall_sdiff_interior_tube {X W K U : Set E3} (S : Finset (E3 �
     S.image Prod.fst ∪ S.image Prod.snd with hF
   set ℋ : Set (Set E3) := (fun τ : Finset E3 => {x : E3 | inner ℝ (nrm τ) x =
     inner ℝ (nrm τ) (g τ)}) '' {τ | (τ ∈ LX.faces ∨ τ ∈ LW.faces) ∧ τ.card = 3} with hℋ
-  have hℋf : ℋ.Finite := ((hLXf.union hLWf).subset fun τ hτ => hτ.1).image _
+  have hℋf : ℋ.Finite := ((hLXf.union hLWf).subset fun τ (hτ : τ ∈ {τ : Finset E3 | (τ ∈ LX.faces ∨ τ ∈ LW.faces) ∧ τ.card = 3}) => hτ.1).image _
   have hℋc : ∀ B ∈ ℋ, IsClosed B := by
     rintro _ ⟨τ, -, rfl⟩
     exact isClosed_eq (continuous_const.inner continuous_id) continuous_const
