@@ -150,7 +150,8 @@ theorem zsp03_slim_boundary_eq_ZSP35
   have hopen := hrc.isOpen_inter_preimage hO (isOpen_Iio (a := (0 : ℝ)))
   have hyint : y ∈ interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := by
     rw [mem_interior]
-    exact ⟨_, fun z hz => ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2), hopen, hyO, hry⟩
+    exact ⟨_, fun z hz => ((hOprop z (Set.mem_of_mem_inter_left hz)).2.2).mpr
+      (le_of_lt (Set.mem_of_mem_inter_right hz)), hopen, hyO, hry⟩
   exact hyM (interior_mono (subset_iUnion (fun k : P.zero.finite_centres.toFinset =>
     zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) k) hyint)
 
