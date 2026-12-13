@@ -138,8 +138,10 @@ theorem exists_partialDiffeomorph_of_sphereIcc_middle
       φ.source = {p | 0 < p.2 ∧ p.2 < 1} ∧
       ∀ p (hp : p.2 ∈ Icc (0 : ℝ) 1), p ∈ φ.source → φ p = F₀ (p.1, ⟨p.2, hp⟩) := by
   let V : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) := {p | 0 < p.2 ∧ p.2 < 1}
-  have hV : IsOpen V := (isOpen_lt continuous_const continuous_snd).inter
-    (isOpen_lt continuous_snd continuous_const)
+  have hV : IsOpen V := by
+    simp only [V, Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter
+      (isOpen_lt continuous_snd continuous_const)
   let ι : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ →
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 :=
     Prod.map id (Set.projIcc (0 : ℝ) 1 zero_le_one)
