@@ -316,7 +316,7 @@ theorem edgeSlab_polarEndDisk_GRIM {P : EdgeBundle W} (M : EdgeComponentModels P
       |‖(w : EuclideanSpace ℝ (Fin 2))‖ - 1| < δ := by
     intro w hw
     rw [abs_lt]
-    exact ⟨by linarith, by linarith [w.2]⟩
+    exact ⟨by linarith, by linarith [w.norm_le]⟩
   refine ⟨δ, hδ0, hδη, ι₀ ∘ d, ?_, hι₀inj.comp d.injective, ?_, ?_, ?_, ?_, ?_, C, ?_, hCinj, ?_,
     ?_, fun w hw => hCD w hw⟩
   · exact Ψ.symm.contMDiff.comp (hι₀.comp d.contMDiff)
