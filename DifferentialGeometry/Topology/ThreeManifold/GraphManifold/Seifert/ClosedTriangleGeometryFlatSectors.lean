@@ -99,7 +99,7 @@ theorem norm_f_of_mem_discThree {z : ℂ} (hd : z ∈ discThree D) (h0 : z ≠ 0
     norm_pow, norm_div, Complex.norm_conj, Complex.norm_real, norm_norm,
     div_self (norm_ne_zero_iff.mpr h0), one_pow, mul_one]
   have hn : ‖z‖ ^ σ.p₃ ≤ 1 :=
-    pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans (by linarith [radThree_le_half D]))
+    pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans ((radThree_le_half D).trans (by norm_num)))
   rw [Real.norm_of_nonneg (by linarith)]
   linarith
 
