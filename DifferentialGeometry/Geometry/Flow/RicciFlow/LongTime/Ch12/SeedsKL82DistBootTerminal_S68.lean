@@ -86,12 +86,12 @@ theorem incoming_dist_boot_terminal_S68
           exact ENNReal.ofReal_ne_top
         exact (ENNReal.continuousAt_toReal hfin').comp_continuousWithinAt
           (f := fun z => metricPathELength (S.base.metric z) γ 0 1) (hcont v hv)
-      · fun_prop
+      · exact (continuous_const.mul (continuous_sub_right a).sqrt).continuousOn
     have hterminalmetric : S.base.metric e = L.metric := L.extendedMetric_terminal
     -- the margin holds for the length of `γ` near the terminal time
     have hF : ContinuousOn (fun v => (metricPathELength (S.base.metric v) γ 0 1).toReal +
         16 * Real.sqrt (C / 3) * Real.sqrt (v - a) + Real.sqrt (3 * (v - a) / C)) (Icc c e) :=
-      hcR.add (by fun_prop : Continuous fun v : ℝ => Real.sqrt (3 * (v - a) / C)).continuousOn
+      hcR.add ((continuous_const.mul (continuous_sub_right a)).div_const C).sqrt.continuousOn
     have hFe : (metricPathELength (S.base.metric e) γ 0 1).toReal +
         16 * Real.sqrt (C / 3) * Real.sqrt (e - a) + Real.sqrt (3 * (e - a) / C) < R0 := by
       rw [hterminalmetric]
@@ -127,16 +127,21 @@ theorem incoming_dist_boot_terminal_S68
         have : (metricPathELength (S.base.metric v) γ 0 1).toReal +
           16 * Real.sqrt (C / 3) * Real.sqrt (v - a) + Real.sqrt (3 * (v - a) / C) < R0 := hFv
         linarith
-      have hh := dist_boot_slab_S68 G.flow G.equation hC hac hvc.le
-        (fun z hz => ⟨hbc.trans hz.1, hz.2.trans_lt hv.2⟩)
-        (fun z hz => ⟨hbc.trans_lt hz.1, hz.2.trans_lt hv.2⟩)
+      have hh := dist_boot_slab_S68 G.flow G.equation (v0 := c) (v1 := v) hC hac hvc.le
+        (fun z (hz : z ∈ Icc c v) => ⟨hbc.trans hz.1, hz.2.trans_lt hv.2⟩)
+        (fun z (hz : z ∈ Ioc c v) => ⟨hbc.trans_lt hz.1, hz.2.trans_lt hv.2⟩)
         (fun _ _ => RiemannianMetricComplete.of_compact _) x.val y.val hyc hmarg
-        (fun v' hv' z w hz => hRic v' ⟨hv'.1, hv'.2.trans_lt hv.2⟩ z w hz)
+        (fun v' (hv' : v' ∈ Ioc c v) z w hz => hRic v' ⟨hv'.1, hv'.2.trans_lt hv.2⟩ z w hz)
         c ⟨le_rfl, hvc.le⟩
       linarith
-    have hclosed := le_on_closure hbound continuousOn_const
-      (by rw [closure_Ioo hc'e.ne]; exact hcR.mono (Icc_subset_Icc_left (le_max_left _ _)))
-      (x := e) (by rw [closure_Ioo hc'e.ne]; exact ⟨hc'e.le, le_rfl⟩)
+    have hcl : closure (Ioo (max c (e - ε)) e) = Icc (max c (e - ε)) e := closure_Ioo hc'e.ne
+    have hclosed : (riemannianEDistOf (G.flow.base.metric c) x.val y.val).toReal +
+          16 * Real.sqrt (C / 3) * Real.sqrt (c - a) ≤
+        (metricPathELength (S.base.metric e) γ 0 1).toReal +
+          16 * Real.sqrt (C / 3) * Real.sqrt (e - a) :=
+      le_on_closure hbound continuousOn_const
+        (by rw [hcl]; exact hcR.mono (Icc_subset_Icc_left (le_max_left _ _)))
+        (by rw [hcl]; exact ⟨hc'e.le, le_rfl⟩)
     rw [hterminalmetric] at hclosed
     exact ⟨hclosed.trans (add_le_add (ENNReal.toReal_lt_of_lt_ofReal hlen').le le_rfl), hfin c⟩
   -- room: the margin is strict, so some `ℓ' > ℓ` fits
