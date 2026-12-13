@@ -298,6 +298,9 @@ theorem patchOne_out : ∀ z ∈ patchOne K, z ∉ K.σ.triangle →
   rw [CompactShape.wallSide_refl_one_sph]
   exact neg_pos.mpr h1
 
+section
+attribute [local irreducible] CompactShape.wallSide Complex.normSq
+
 theorem patchTwo_out : ∀ z ∈ patchTwo K, z ∉ K.σ.triangle →
     K.σ.refl 2 z ∈ K.σ.openTriangle := by
   rintro z ⟨hV, hg, hg', -⟩ hT
@@ -313,6 +316,8 @@ theorem patchTwo_out : ∀ z ∈ patchTwo K, z ∉ K.σ.triangle →
     normSq_pos.mpr (CompactShape.one_add_vertexTwo_mul_refl_two_sph K.hσ hc)
   rw [CompactShape.wallSide_refl_two_sph' K.hσ hc, neg_mul, neg_pos]
   exact mul_neg_of_pos_of_neg (div_pos hp2 hp1) h2
+
+end
 
 end Specs
 
