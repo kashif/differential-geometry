@@ -267,11 +267,7 @@ theorem rim_local_chart_JN74
     refine hzO (hfibre z' ?_ hzTT)
     apply Subtype.ext
     apply Subtype.ext
-    have h1 := hzw
-    rw [← C.edgeValB_edgeProj_EFE z', C.edgeValB_edgeProj_EFE x₀] at h1
-    change (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E z'.1) =
-      (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E x₀.1)
-    exact h1
+    exact hzw.trans (C.edgeValB_edgeProj_EFE x₀)
   · rintro y ⟨hyK, hyW⟩ hyT
     have hyO : (y : X) ∈ O₁ := by
       by_contra hnot
@@ -279,7 +275,7 @@ theorem rim_local_chart_JN74
       refine ⟨y.1, ⟨⟨y, ⟨interior_subset hyK, hyT.le⟩, rfl⟩, hyT, hnot⟩, ?_⟩
       exact (C.edgeValB_edgeProj_EFE y).symm
     obtain ⟨w, hw, hwy⟩ := hyO
-    have hy : (y : X) ∈ C.circleDomain_EFE := hwy ▸ w.2
+    have hy : (y : X) ∈ C.circleDomain_EFE := by rw [← hwy]; exact w.2
     have hyw : C.circleProj_EFE ⟨y.1, hy⟩ = C.circleProj_EFE w :=
       congrArg C.circleProj_EFE (Subtype.ext hwy.symm)
     have hsrc : C.circleProj_EFE ⟨y.1, hy⟩ ∈ Φ.source := by
@@ -289,7 +285,8 @@ theorem rim_local_chart_JN74
     refine ⟨hy, hsrc, ?_⟩
     refine hΦy.trans ?_
     have hT' : C.edgeHeightGlobal_EFE y.1 = 4 * Δ := hyT
-    rw [hT', sub_self, ← C.edgeValB_edgeProj_EFE y]
+    exact Prod.ext (show C.edgeHeightGlobal_EFE y.1 - 4 * Δ = 0 by rw [hT', sub_self])
+      (congrArg ℓ (C.edgeValB_edgeProj_EFE y).symm)
 
 
 /-- **The rim base is smooth** (chain level, field `rimBase_smooth` of `JunctionRimFacts74` before
