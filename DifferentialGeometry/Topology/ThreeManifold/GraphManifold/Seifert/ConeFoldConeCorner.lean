@@ -318,8 +318,10 @@ theorem exists_hasDerivAt_angleCone (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤ p
   obtain ⟨d₂, hd₂, h₂⟩ := σ.exists_hasDerivAt_angleTwoCone hθ hz2
   have hφd := σ.hasDerivAt_discAngle_circle hz1
   set τ₀ := coneStep a b (σ.etaOne z) with hτ₀
-  have hlam := (hasDerivAt_coneStep φa φb (discAngle (σ.discOne
-    (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) 0)))).comp (0 : ℝ) hφd
+  have hlam := HasDerivAt.comp (h₂ := coneStep φa φb) (h := fun t : ℝ =>
+    discAngle (σ.discOne (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) t))) (0 : ℝ)
+    (hasDerivAt_coneStep φa φb (discAngle (σ.discOne
+      (circleCurve σ.vertexOne (coneDisc σ.vertexOne z) 0)))) hφd
   have h := ((hasDerivAt_const (0 : ℝ) (1 - τ₀)).mul ((hasDerivAt_const (0 : ℝ) Real.pi).sub
     (hφd.const_mul (p : ℝ)))).add ((hasDerivAt_const (0 : ℝ) τ₀).mul
       ((((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub hlam).mul h₁).add (hlam.mul h₂)))
