@@ -71,9 +71,9 @@ theorem isPoincareStandard_component_of_capCore_union_cap
     ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
-      exact ⟨⟨x, mem_closedBall_zero_iff.mp hx⟩, (hBf _).symm⟩
+      exact ⟨⟨x, hx⟩, (hBf _).symm⟩
     · rintro ⟨x, rfl⟩
-      exact ⟨x.val, mem_closedBall_zero_iff.mpr x.property, hBf x⟩
+      exact ⟨x.val, x.property, hBf x⟩
   have hcov : B '' Metric.closedBall (0 : ThreeSpace) 1 ∪
       (Subtype.val ⁻¹' K : Set U) = univ := by
     rw [hBimage]
@@ -111,9 +111,9 @@ theorem exists_cap_partialDiffeomorph (b : T.Boundary) :
   · ext y
     constructor
     · rintro ⟨z, hz, rfl⟩
-      exact ⟨⟨z, mem_closedBall_zero_iff.mp hz⟩, (hGeq _).symm⟩
+      exact ⟨⟨z, hz⟩, (hGeq _).symm⟩
     · rintro ⟨z, rfl⟩
-      exact ⟨z.val, mem_closedBall_zero_iff.mpr z.property, hGeq z⟩
+      exact ⟨z.val, z.property, hGeq z⟩
   · ext y
     constructor
     · rintro ⟨z, hz, rfl⟩
@@ -143,8 +143,8 @@ theorem nonempty_capCore_union_caps_of_finite_ball_complement
         (∀ b ∈ s, ∃ (D : ThreeSpace ≃ₘ[ℝ] ThreeSpace)
           (hD : D '' closedBall (0 : ThreeSpace) 1 = closedBall (0 : ThreeSpace) 1),
           ∀ z : ClosedCell 3,
-            J (B b z.val) = C.cap b ⟨D z.val, mem_closedBall_zero_iff.mp
-              (hD ▸ mem_image_of_mem D (mem_closedBall_zero_iff.mpr z.property))⟩) ∧
+            J (B b z.val) = C.cap b ⟨D z.val,
+              (hD ▸ mem_image_of_mem D z.property : D z.val ∈ closedBall (0 : ThreeSpace) 1)⟩) ∧
         ∃ O : Set M.Carrier, IsOpen O ∧
           (Subtype.val : T.core → M.Carrier) '' connectedComponent x ⊆ O ∧
           ∀ (z : T.core), z.val ∈ O → J z.val = C.coreInclusion z := by
@@ -201,8 +201,9 @@ theorem nonempty_capCore_union_caps_of_finite_ball_complement
     obtain ⟨D, hD, hDb⟩ := hballs b hb
     refine ⟨D, hD, ?_⟩
     intro z
-    let z' : ClosedCell 3 := ⟨D z.val, mem_closedBall_zero_iff.mp (hD ▸ mem_image_of_mem D (mem_closedBall_zero_iff.mpr z.property))⟩
-    exact (hDb z.val (mem_closedBall_zero_iff.mpr z.property)).trans (hGeq b z')
+    let z' : ClosedCell 3 := ⟨D z.val,
+      (hD ▸ mem_image_of_mem D z.property : D z.val ∈ closedBall (0 : ThreeSpace) 1)⟩
+    exact (hDb z.val (z.property)).trans (hGeq b z')
   · rwa [← hcomp]
   · intro z hz
     exact (hJP hz).trans (hPeq z)
