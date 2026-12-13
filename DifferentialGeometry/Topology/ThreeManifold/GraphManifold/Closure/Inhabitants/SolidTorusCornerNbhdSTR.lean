@@ -39,6 +39,7 @@ def patch_STR : TopologicalSpace.Opens rows_STR.circle.Base :=
     have h2 : Continuous fun c : rows_STR.circle.Base => |reL_STR (vOf_STR c) - 4 / 5| :=
       continuous_abs.comp ((reL_STR.continuous.comp contMDiff_vOf_STR.continuous).sub
         continuous_const)
+    rw [Set.ofPred_and]
     exact (isOpen_lt continuous_const h1).inter (isOpen_lt h2 continuous_const)⟩
 
 /-- The neighbourhood of the rim fibres in the circle domain. -/
