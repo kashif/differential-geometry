@@ -86,7 +86,7 @@ theorem exists_lateral_disk_with_matching_rim_arcs
     exists_lateral_disk_between_spanning_arcs hr hab hα hβ hδ hα₀ hα₁ hβ₀ hβ₁ hδ₀ hδ₁
       (hZside x) (hZside y) hAP (hZa x) (hZb x) (hZa y) (hZb y) (hdis hxy)
   have hrP : r '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
+    (image_mono (fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1)).trans hr.image_eq.subset
   obtain ⟨hB, hout⟩ := hδ.top_arc_eq_of_disjoint_spanning_family hrP hδ₀ hδ₁ hZ hZside hZa
     (fun z => ((hZb z).symm.subset rfl).1) hdis hF.isConnected.isPreconnected htop
     ((hcorners.symm.subset (Or.inl rfl)).2) ((hcorners.symm.subset (Or.inr rfl)).2) havoid
