@@ -33,9 +33,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 /-- The closed cell is preconnected (convexity). -/
 theorem closedCell_preconnectedSpace_BCF (n : ℕ) : PreconnectedSpace (ClosedCell n) := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin n)) (1 : ℝ))
+  have hconv := convex_closedBall (0 : EuclideanSpace ℝ (Fin n)) (1 : ℝ)
   exact Subtype.preconnectedSpace hconv.isPreconnected
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
