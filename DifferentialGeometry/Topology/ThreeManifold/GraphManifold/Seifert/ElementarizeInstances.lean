@@ -191,7 +191,7 @@ theorem fold_collar_outer (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
   dsimp only [fold, collar, matching, torusInvFirst_apply]
   change ((unitOf _, t.2), AnnulusStraightening.cexp (radialPhase _)) = _
   rw [hz, unitOf_smul hr]
-  congr 1
+  refine Prod.ext rfl ?_
   rw [radialPhase, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr.le]
   have he : ((3 - s / 4) - 1 / 2) / (5 / 2) = -s / 10 + (1 : ℤ) := by
     push_cast
@@ -216,10 +216,9 @@ theorem fold_collar_inner (t : Torus) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
   dsimp only [fold, collar, matching, torusInvFirst_apply]
   change ((unitOf _, t.2), AnnulusStraightening.cexp (radialPhase _)) = _
   rw [hz, unitOf_smul hr]
-  congr 1
+  refine Prod.ext rfl ?_
   rw [radialPhase, norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr.le]
-  congr 1
-  ring
+  exact congrArg AnnulusStraightening.cexp (by ring)
 
 theorem seam_negative (t : Torus) {s : ℝ} (hs : s ≤ 0) (hs1 : -1 < s) :
     seamMap (t, s) = fold.{u} (collar 0 (t, halfPoint (-s) (neg_nonneg.mpr hs))) := by
