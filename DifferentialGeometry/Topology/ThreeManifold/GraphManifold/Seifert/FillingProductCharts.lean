@@ -1438,7 +1438,7 @@ theorem outerFillingCapModel_smooth (q : ℤ) :
   intro x
   have hx : outerFillingCapNormalize x ∈ (normalOuterTubeAtlas q 0).source := by
     rw [normalOuterTubeAtlas_source]
-    exact lt_of_le_of_lt (outerFillingCapNormalize_norm x) (by norm_num)
+    exact lt_of_le_of_lt (outerFillingCapNormalize_norm x) (by norm_num : (1 : ℝ) < 5 / 4)
   exact ((normalOuterTubeAtlas q 0).contMDiffOn.contMDiffAt
     ((normalOuterTubeAtlas q 0).open_source.mem_nhds hx)).comp x
       outerFillingCapNormalize_smooth.contMDiffAt
@@ -1470,16 +1470,16 @@ theorem outerFillingCapModel_injective (q : ℤ) :
   apply outerFillingCapNormalize_injective
   apply (normalOuterTubeAtlas q 0).injOn ?_ ?_ h
   · rw [normalOuterTubeAtlas_source]
-    exact lt_of_le_of_lt (outerFillingCapNormalize_norm x) (by norm_num)
+    exact lt_of_le_of_lt (outerFillingCapNormalize_norm x) (by norm_num : (1 : ℝ) < 5 / 4)
   · rw [normalOuterTubeAtlas_source]
-    exact lt_of_le_of_lt (outerFillingCapNormalize_norm y) (by norm_num)
+    exact lt_of_le_of_lt (outerFillingCapNormalize_norm y) (by norm_num : (1 : ℝ) < 5 / 4)
 
 theorem outerFillingCapModel_apply_val (q : ℤ) (x : solidSet.{u}) :
     (outerFillingCapModel q x).val =
       (ULift.up (normalOuterTubeMap q 0 (outerFillingCapNormalize x)).1,
         (normalOuterTubeMap q 0 (outerFillingCapNormalize x)).2) :=
   normalOuterTubeAtlas_apply_val q 0 _
-    (lt_of_le_of_lt (outerFillingCapNormalize_norm x) (by norm_num))
+    (lt_of_le_of_lt (outerFillingCapNormalize_norm x) (by norm_num : (1 : ℝ) < 5 / 4))
 
 def outerFillingCapUnit (x : solidSet.{u}) : UnitDisc.{0} :=
   ULift.up ⟨(outerFillingCapNormalize x).1, by
@@ -2229,7 +2229,7 @@ theorem NormalFillingTrivializations.outerModelHomeomorph_inverse_cap_smooth
       (normalOuterTubeAtlas q 0 y) := by
   apply smoothAt_of_partial_comp (normalOuterTubeAtlas q 0)
     (X.outerModelHomeomorph hport hlin).symm
-    (by rw [normalOuterTubeAtlas_source]; exact lt_trans hy (by norm_num))
+    (by rw [normalOuterTubeAtlas_source]; exact lt_trans hy (by norm_num : (1 : ℝ) < 5 / 4))
   have hg : ContMDiff PlaneCircleModel W.model ∞
       (fun z : outerFillingOpenCap =>
         (X.outerModelHomeomorph hport hlin).symm (normalOuterTubeAtlas q 0 z.val)) := by
