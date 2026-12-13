@@ -146,7 +146,7 @@ theorem ancientKappaThree_controlledBall_pole_reducedCost
     have h := F.isSolution.scalarCont.comp
       (((continuous_const.sub continuous_id).prodMk continuous_const).continuousOn)
       hmaps
-    simpa only [Function.comp_def, Pi.sub_apply, id_eq] using h
+    exact h
   have h := reducedCost_at_pole_le F.S 0 htau hscalar p hbound hcontinuous
   convert h using 1
   field_simp [hr.ne']
