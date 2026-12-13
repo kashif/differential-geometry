@@ -57,7 +57,7 @@ theorem scalar_ge_of_initial_scalar_ge_on_closed_slab
       rw [hclosure]
       exact ⟨has.le, le_rfl⟩
     have hs := le_on_closure (f := fun _ : ℝ => -3 / (2 * c)) (g := fun u => S.scalar u x)
-      (fun u hu => hIco u ⟨hu.1.le, hu.2⟩)
+      (fun u (hu : u ∈ Ioo a s) => hIco u ⟨hu.1.le, hu.2⟩)
       (by rw [hclosure]; exact continuousOn_const) (by rw [hclosure]; exact hcont) hmem
     rw [hts]
     exact hs
