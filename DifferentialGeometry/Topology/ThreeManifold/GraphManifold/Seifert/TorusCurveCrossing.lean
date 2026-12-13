@@ -143,7 +143,8 @@ variable {h : ℝ → ℝ}
 theorem exists_strictMonoOn_of_deriv_pos (hh : ContDiff ℝ 1 h) {t : ℝ} (ht : 0 < deriv h t) :
     ∃ δ > 0, StrictMonoOn h (Ioo (t - δ) (t + δ)) := by
   have hc : Continuous (deriv h) := hh.continuous_deriv le_rfl
-  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp (isOpen_lt continuous_const hc) t ht
+  obtain ⟨δ, hδ, hball⟩ :=
+    Metric.isOpen_iff.mp (isOpen_lt (f := fun _ => (0 : ℝ)) continuous_const hc) t ht
   refine ⟨δ, hδ, strictMonoOn_of_deriv_pos (convex_Ioo _ _) hh.continuous.continuousOn ?_⟩
   intro x hx
   rw [interior_Ioo] at hx
