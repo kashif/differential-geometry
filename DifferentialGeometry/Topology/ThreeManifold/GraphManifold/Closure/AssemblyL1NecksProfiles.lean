@@ -82,7 +82,7 @@ theorem contMDiffOn_planeUnit :
 
 /-- `w` as a point of the closed disk when `‖w‖ ≤ 1`, the centre otherwise. -/
 def diskClamp (w : EuclideanSpace ℝ (Fin 2)) : ClosedCell 2 :=
-  if h : ‖w‖ ≤ 1 then ⟨w, h⟩ else ⟨0, by simp⟩
+  if h : ‖w‖ ≤ 1 then ⟨w, by rw [dist_zero_right]; exact h⟩ else ⟨0, by simp⟩
 
 theorem diskClamp_val {w : EuclideanSpace ℝ (Fin 2)} (h : ‖w‖ ≤ 1) :
     (diskClamp w : EuclideanSpace ℝ (Fin 2)) = w := by
