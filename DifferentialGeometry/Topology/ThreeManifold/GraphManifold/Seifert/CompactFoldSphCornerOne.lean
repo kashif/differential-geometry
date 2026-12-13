@@ -75,7 +75,11 @@ theorem eventually_rotTwo_sphCirc_one {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z
   have hne : ∀ᶠ t in 𝓝 (0 : ℝ),
       1 + (σ.sphTOneTwo : ℂ) * σ.rotTwo (sphCirc σ.vertexOne z t) ≠ 0 := by
     have hc : ContinuousAt (fun t => 1 + (σ.sphTOneTwo : ℂ) * σ.rotTwo (sphCirc σ.vertexOne z t))
-        0 := continuousAt_const.add (continuousAt_const.mul hRc)
+        0 :=
+      ContinuousAt.add (f := fun _ => (1 : ℂ))
+        (g := fun t => (σ.sphTOneTwo : ℂ) * σ.rotTwo (sphCirc σ.vertexOne z t)) continuousAt_const
+        (ContinuousAt.mul (f := fun _ => (σ.sphTOneTwo : ℂ))
+          (g := fun t => σ.rotTwo (sphCirc σ.vertexOne z t)) continuousAt_const hRc)
     have h0 : (fun t => 1 + (σ.sphTOneTwo : ℂ) * σ.rotTwo (sphCirc σ.vertexOne z t)) 0 ≠ 0 := by
       simp only [sphCirc_zero hv1]
       exact hζ
@@ -228,7 +232,8 @@ theorem contDiffAt_sphCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ σ.sph
     have hpos : 1 + ‖σ.rotOne z‖ * σ.sphTau 0 ≠ 0 := by
       have := mul_nonneg (norm_nonneg (σ.rotOne z)) (sphTau_pos hs 0).le
       linarith
-    exact (contDiff_sphInnerRadial_at σ.p₁ a b hpos).comp z hd
+    exact ContDiffAt.comp (g := sphInnerRadial σ.p₁ a b (σ.sphTau 0))
+      (f := fun u => ‖σ.rotOne u‖) z (contDiff_sphInnerRadial_at σ.p₁ a b hpos) hd
   have hΘ := contDiffAt_sphAngleCornerOne hs a b β β' hz1 hz2 hψ hpos1 hpos2
   have hof : ContDiff ℝ ∞ (fun t : ℝ => (t : ℂ)) := ofRealCLM.contDiff
   exact contDiffAt_const.add ((hof.contDiffAt.comp z hS).mul
@@ -255,8 +260,9 @@ theorem exists_hasDerivAt_sphAngleCornerOne_circ {a b β β' : ℝ} (hβ : β < 
       (deriv (coneStep β β') (σ.sphSideTwo z) *
         (((σ.rotTwo z - σ.sphTOneTwo) * (1 + σ.sphTOneTwo * σ.rotTwo z)).re /
           (1 + σ.sphTOneTwo ^ 2))) 0 := by
-    have h := (hasDerivAt_coneStep β β' (σ.sphSideTwo (sphCirc σ.vertexOne z 0))).comp
-      (0 : ℝ) hY
+    have h := HasDerivAt.comp (h₂ := coneStep β β')
+      (h := fun t => σ.sphSideTwo (sphCirc σ.vertexOne z t)) (0 : ℝ)
+      (hasDerivAt_coneStep β β' (σ.sphSideTwo (sphCirc σ.vertexOne z 0))) hY
     rw [sphCirc_zero hv1] at h
     exact h
   have hsw' : deriv (coneStep β β') (σ.sphSideTwo z) *
