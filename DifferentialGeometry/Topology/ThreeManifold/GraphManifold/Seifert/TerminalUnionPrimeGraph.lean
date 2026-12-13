@@ -284,11 +284,14 @@ theorem bijective_pieceInteriorToPiece (i : Fin G.components.count)
     (y : G.cutCarrier.pieceInterior (G.components.piece i)) :
     Function.Bijective (FundamentalGroup.map (G.pieceInteriorToPiece i) y) := by
   let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (G.pieceInteriorHomotopyEquiv i)
-  change Function.Bijective (E.functor.map :
-    (FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y) →
-      (E.functor.obj (FundamentalGroupoid.mk y) ⟶
-        E.functor.obj (FundamentalGroupoid.mk y)))
-  exact E.fullyFaithfulFunctor.map_bijective _ _
+  have hb := E.fullyFaithfulFunctor.map_bijective (FundamentalGroupoid.mk y)
+    (FundamentalGroupoid.mk y)
+  refine ⟨fun a b h => ?_, fun g => ?_⟩
+  · obtain ⟨a⟩ := a
+    obtain ⟨b⟩ := b
+    exact congrArg CategoryTheory.End.of (hb.injective (congrArg CategoryTheory.End.asHom h))
+  · obtain ⟨a, ha⟩ := hb.surjective g.asHom
+    exact ⟨.of a, CategoryTheory.End.ext ha⟩
 
 theorem bijective_pieceInteriorToCutOpen (hext : G.externalCount = 0)
     (i : Fin G.components.count) (x : G.cutCarrier.pieceInterior (G.components.piece i)) :
