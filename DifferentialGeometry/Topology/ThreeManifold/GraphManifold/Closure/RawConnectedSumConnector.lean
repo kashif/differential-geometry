@@ -184,7 +184,8 @@ theorem exists_rawConnectedSumIdentification
       J1 (B1.tori.collar 0 (f1 t, halfPoint s hs0)) = qR (t, s / (δ1 * δ2)) := by
     intro t s hs0 hsδ
     have hp : (f1 t, halfPoint s hs0) ∈ halfCollarSource :=
-      hsδ.trans_le (by nlinarith [mul_le_mul hδ11 hδ21 hδ2.le (by norm_num : (0 : ℝ) ≤ 1)])
+      hsδ.trans_le (show δ1 * δ2 ≤ 1 by
+        nlinarith [mul_le_mul hδ11 hδ21 hδ2.le (by norm_num : (0 : ℝ) ≤ 1)])
     exact (congrArg Mid (E.plugCutFactor_collar h hlin d hs hI heq hc hn hρ hρ1 havρ
       1 (f1 t, halfPoint s hs0) hp)).trans (huR t s hs0 hsδ).symm
   have hsL : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fL ∘ c0.toBallChart.interiorToPunctured) :=
