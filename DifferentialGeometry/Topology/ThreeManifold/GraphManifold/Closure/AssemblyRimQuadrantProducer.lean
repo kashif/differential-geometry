@@ -76,7 +76,8 @@ def rimQuadrant (h : Fin D.handleCount) (b : Bool) : Set W.Carrier :=
 
 theorem isOpen_rimQuadrant (h : Fin D.handleCount) (b : Bool) : IsOpen (D.rimQuadrant h b) := by
   apply (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source _
-    (fun p hp => hp.1)
+    (fun p (hp : p ∈ {p | p ∈ (D.rimChart h b).source ∧ 0 < p.2.1 ∧ 0 < p.2.2}) => hp.1)
+  rw [Set.ofPred_and, Set.ofPred_mem_eq, Set.ofPred_and]
   exact (D.rimChart h b).open_source.inter
     ((isOpen_lt continuous_const (continuous_fst.comp continuous_snd)).inter
       (isOpen_lt continuous_const (continuous_snd.comp continuous_snd)))
