@@ -43,8 +43,7 @@ private def ballBoundarySphere : ((𝓡∂ 3).boundary (ClosedCell 3))
         q.property
     exact mem_sphere_zero_iff_norm.mpr hq⟩
   invFun q := ⟨⟨q.val, by
-    have hq := mem_sphere_zero_iff_norm.mp q.property
-    exact hq.le⟩, by
+    exact q.property.le⟩, by
     rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2]
     exact mem_sphere_zero_iff_norm.mp q.property⟩
   left_inv q := by apply Subtype.ext; apply Subtype.ext; rfl
