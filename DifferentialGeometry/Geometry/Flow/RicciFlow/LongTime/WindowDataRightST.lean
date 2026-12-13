@@ -81,7 +81,7 @@ theorem window_data_right_of_no_event_ST (cores : PersistentHyperbolicCores F K)
   obtain ⟨l, u, ⟨hl, hu⟩, hIoo⟩ :=
     mem_nhds_iff_exists_Ioo_subset.mp (hJ'.mem_nhds ⟨⟨hτJ, ht₀⟩, hab⟩)
   have htb : t₀ < (t₀ + u) / 2 := by linarith
-  have hb1 : (t₀ + u) / 2 < b₁ := (hIoo ⟨by linarith, by linarith⟩).2
+  have hb1 : (t₀ + u) / 2 < b₁ := (@hIoo ((t₀ + u) / 2) ⟨by linarith, by linarith⟩).2
   have hIcc : Icc t₀ ((t₀ + u) / 2) ⊆ J ∩ Ioi E.start ∩ Iio b₁ := fun t ht =>
     hIoo ⟨by linarith [ht.1], by linarith [ht.2]⟩
   set b := (t₀ + u) / 2 with hbdef
