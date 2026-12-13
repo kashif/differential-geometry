@@ -379,26 +379,26 @@ theorem norm_tubeOne_fst (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x 
     ‖(K.tubeOne x).1‖ < 1 := by
   change ‖K.σ.rotOne (planeOf x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one, norm_rotOne]
-  exact lt_of_lt_of_le hd (by linarith [radOne_le_half K.D])
+  exact lt_of_lt_of_le hd ((radOne_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeTwo_fst (K : FlatDatum) {x : ModelCoordinates} (hd : planeOf x ∈ discTwo K.D) :
     ‖(K.tubeTwo x).1‖ < 1 := by
   change ‖K.σ.rotTwo (planeOf x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one, norm_rotTwo]
-  exact lt_of_lt_of_le hd (by linarith [radTwo_le_half K.D])
+  exact lt_of_lt_of_le hd ((radTwo_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeThree_fst (K : FlatDatum) {x : ModelCoordinates}
     (hd : planeOf x ∈ discThree K.D) : ‖(K.tubeThree x).1‖ < 1 := by
   change ‖(Circle.exp (Real.pi / K.σ.p₃) : ℂ) * planeOf x * _‖ < 1
   rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul, mul_one]
-  exact lt_of_lt_of_le hd (by linarith [radThree_le_half K.D])
+  exact lt_of_lt_of_le hd ((radThree_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeOne_rotThreeInv_fst (K : FlatDatum) {x : ModelCoordinates}
     (hd : conj (planeOf x) ∈ discOne K.D) : ‖(K.tubeOne (K.rotThreeInv x)).1‖ < 1 := by
   change ‖K.σ.rotOne (planeOf (K.rotThreeInv x)) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one, FlatDatum.rotThreeInv, planeOf_ofPlane,
     K.σ.rotOne_refl_one, Complex.norm_conj, norm_rotOne]
-  exact lt_of_lt_of_le hd (by linarith [radOne_le_half K.D])
+  exact lt_of_lt_of_le hd ((radOne_le_half K.D).trans (by norm_num))
 
 theorem tubeOne_fst_ne_zero (K : FlatDatum) {x : ModelCoordinates}
     (h : K.σ.rotOne (planeOf x) ≠ 0) : (K.tubeOne x).1 ≠ 0 :=
