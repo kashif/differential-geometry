@@ -127,7 +127,10 @@ theorem exists_capWindowPoint_nonNeck_spatialCanonicalWitness (P₀ : OrientedTh
     refine (hgrad w).trans ?_
     have hRpos : 0 ≤ Gk.flow.scalar t (Ξ z).val.val := (hqcan.trans hRy).le
     gcongr
-    all_goals first | exact le_max_right _ _ | exact le_rfl
+    all_goals first
+      | exact mul_nonneg ((zero_le_one.trans hCw).trans (le_max_left _ _)) hRpos
+      | exact le_max_right _ _
+      | exact le_refl _
   have hgS := abs_mfderiv_metricScalarAt_localPullMetric_scaleMetric_le
     (Gk.flow.base.metric t) (fun w => (Ξ w).val.val) hΦ hq z hgradY
   have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace I3 v),
