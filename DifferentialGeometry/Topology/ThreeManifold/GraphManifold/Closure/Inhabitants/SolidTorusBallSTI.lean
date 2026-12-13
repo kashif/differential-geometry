@@ -59,7 +59,7 @@ theorem capS_apply_STI (x : ClosedCell 3) :
 
 theorem norm_cap_arg_STI (x : ClosedCell 3) : ‖capRadius_STI • x.val‖ ≤ 3 / 5 := by
   rw [norm_smul, capRadius_STI, Real.norm_eq_abs, abs_of_pos (by norm_num)]
-  have := x.property
+  have := x.norm_le
   nlinarith
 
 theorem cap_closedBall_STI : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) capRadius_STI ⊆
@@ -287,9 +287,9 @@ theorem exists_cap_preimage_STI {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond p.
       have := not_le.mp hcon
       nlinarith [norm_nonneg (graphInv_STI p.val)]
     nlinarith
-  refine ⟨⟨(5 / 3 : ℝ) • graphInv_STI p.val, hle⟩, ?_, ?_⟩
+  refine ⟨⟨(5 / 3 : ℝ) • graphInv_STI p.val, by rw [dist_zero_right]; exact hle⟩, ?_, ?_⟩
   · apply Subtype.ext
-    change capS_STI ⟨(5 / 3 : ℝ) • graphInv_STI p.val, hle⟩ = p.val
+    change capS_STI ⟨(5 / 3 : ℝ) • graphInv_STI p.val, by rw [dist_zero_right]; exact hle⟩ = p.val
     rw [capS_apply_STI]
     change graphChart_STI (capRadius_STI • (5 / 3 : ℝ) • graphInv_STI p.val) = p.val
     rw [smul_smul, show capRadius_STI * (5 / 3 : ℝ) = 1 by norm_num [capRadius_STI], one_smul]
@@ -308,7 +308,7 @@ theorem range_capPiece_STI : range capPiece_STI.map = {p | ratioBall_STI p ≤ 0
     change 4 / 5 ≤ (sphereSecond (capS_STI x)).re
     rw [re_second_capS_STI]
     apply Real.le_sqrt_of_sq_le
-    have := x.property
+    have := x.norm_le
     nlinarith [norm_nonneg x.val]
   · intro hp
     obtain ⟨x, hx, -⟩ := exists_cap_preimage_STI (ratioBall_le_zero_iff_STI.1 hp)
