@@ -57,9 +57,7 @@ theorem endDisk_nonempty (H : EdgeHandle W) (b : Bool) : (H.endDisk b).Nonempty 
   ⟨_, ⟨⟨0, by simp⟩, rfl⟩⟩
 
 theorem isPreconnected_range_map (H : EdgeHandle W) : IsPreconnected (range H.map) := by
-  have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set _) := by
-    simpa only [Metric.closedBall, dist_zero_right] using
-      (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ))
+  have hconv := convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) (1 : ℝ)
   let _ : PreconnectedSpace (ClosedCell 2) := Subtype.preconnectedSpace hconv.isPreconnected
   let _ : PreconnectedSpace (Icc (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Icc
   exact isPreconnected_range H.smooth.continuous
