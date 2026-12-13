@@ -235,7 +235,8 @@ theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
       · change circleAntipode_CIRCA (unitOf (Complex.orthonormalBasisOneI.repr.symm
           (planeOfCircle (circleAntipode_CIRCA s)))) = s
         rw [unitOf_planeOfCircle_CIRCB, circleAntipode_antipode_CIRCA]
-    let w : ClosedCell 2 := ⟨planeOfCircle θ₀, (planeOfCircle_norm_CIRCA θ₀).le⟩
+    let w : ClosedCell 2 :=
+      ⟨planeOfCircle θ₀, by rw [dist_zero_right]; exact (planeOfCircle_norm_CIRCA θ₀).le⟩
     let t : Icc (0 : ℝ) 1 := ⟨handleRadiusParam b t₀, handleRadiusParam_mem_Icc b ht₀⟩
     have hc' : c.val = sphereCircleEquiv.symm
         (circEndVal b, cycleHandleRadius (handleRadiusParam b (handleRadiusParam b t₀))) := by
