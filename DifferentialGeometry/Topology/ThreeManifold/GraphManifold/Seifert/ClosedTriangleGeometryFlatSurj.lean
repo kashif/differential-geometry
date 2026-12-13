@@ -140,8 +140,11 @@ theorem flatMap_of_conjTriangle {x : ModelCoordinates}
       planeOf x ∈ discTwo (𝒦).D ∨ planeOf x ∈ discThree (𝒦).D, x ∈ flatDomain (𝒦) := by
     intro h
     change planeOf x ∈ flatBase (𝒦)
-    simp only [flatBase, mem_union, mem_ofPred_eq]
-    tauto
+    rcases h with h | h | h | h
+    · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inr h))))
+    · exact Or.inl (Or.inl (Or.inr h))
+    · exact Or.inl (Or.inr h)
+    · exact Or.inr h
   have hconj : ∀ {S : Set ℂ}, (∀ w ∈ S, conj w ∈ S) → conj (planeOf x) ∈ S → planeOf x ∈ S :=
     fun hS h => by simpa using hS _ h
   rcases hcov with ((hm | hd) | hd) | hd
