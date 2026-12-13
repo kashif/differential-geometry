@@ -138,11 +138,11 @@ theorem rim_eq_circleFibre_of_mem_source_OF1
       refine ⟨ed.symm (cellBoundaryInclusion 2 x), ?_, rfl⟩
       change ‖(ed (ed.symm (cellBoundaryInclusion 2 x))).1‖ = 1
       rw [Homeomorph.apply_symm_apply]
-      exact x.2
+      exact x.norm_eq
     · rintro ⟨u, hu, rfl⟩
-      refine ⟨⟨(ed u).1, hu⟩, ?_⟩
+      refine ⟨⟨(ed u).1, by rw [dist_zero_right]; exact hu⟩, ?_⟩
       change (ed.symm ⟨(ed u).1, _⟩).val = u.val
-      have : (⟨(ed u).1, le_of_eq hu⟩ : ClosedCell 2) = ed u := rfl
+      have : (⟨(ed u).1, (ed u).2⟩ : ClosedCell 2) = ed u := rfl
       rw [this, Homeomorph.symm_apply_apply]
   have hsub : range f ⊆ range d := by
     rw [hrf, hrd]
