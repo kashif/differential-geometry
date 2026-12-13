@@ -286,7 +286,8 @@ theorem contDiffAt_Ψ₂_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     (cb.2.1.1 _ hscale).contDiffAt (hopen.mem_nhds hscale)
   refine contDiffAt_adjust_of_tube_BAS _ _ _ hψ fun hz => ?_
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.1 hz
-  exact C.slot_contDiffAt_BAS 1 hx hy
+  have h := C.slot_contDiffAt_BAS 1 hx hy
+  exact h
 
 /-- **Image-neighbourhood smoothness of `Ψ₃` at `g₂ p`** (D66-7: native-tube smoothness on the
 closed support, identity off it; `ψ₃` is smooth). -/
@@ -295,7 +296,8 @@ theorem contDiffAt_Ψ₃_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
   have cb := C.cutoff_bindings
   refine contDiffAt_adjust_of_tube_BAS _ _ _ cb.2.2.1.contDiffAt fun hz => ?_
   obtain ⟨hx, hy⟩ := (C.stage_input_mem_tube p).2.2 hz
-  exact C.slot_contDiffAt_BAS 2 hx hy
+  have h := C.slot_contDiffAt_BAS 2 hx hy
+  exact h
 
 /-- **The later transports are smooth at the stage images**: `Θ_st` is smooth at `f_st p` for
 every `p` (`Θ₁` at `g₁ p`, `Θ₂ = Ψ₃₂` at `π₂ g₂ p` by the `π₂`-invariance, `Θ₃ = id`). -/
