@@ -243,7 +243,9 @@ variable (P : EdgeBundle W)
 theorem isPreconnected_disk_GSAFE (c : P.Base) : IsPreconnected (P.disk c) := by
   obtain ⟨φ, hφ, hrange⟩ := P.fibre_disk c
   rw [disk, ← hrange]
-  exact isPreconnected_range_closedBall_GSAFE hφ.isEmbedding.continuous
+  haveI : PreconnectedSpace (ClosedCell 2) :=
+    Subtype.preconnectedSpace (convex_closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1).isPreconnected
+  exact isPreconnected_range hφ.isEmbedding.continuous
 
 theorem disk_subset_edgePiece_GSAFE {c : P.Base} (hc : c ∈ P.cbase) : P.disk c ⊆ P.edgePiece := by
   rintro _ ⟨x, ⟨hx, hxl⟩, rfl⟩
