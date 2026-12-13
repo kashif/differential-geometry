@@ -243,7 +243,9 @@ theorem hasDerivAt_lensSwitch_circOne (β β' : ℝ) (z : ℂ) :
       (deriv (coneStep β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)) 0 := by
   have hW := σ.hasDerivAt_wallSide_two_curve (hasDerivAt_circ σ.vertexOne z)
   rw [σ.wall_deriv_one_two z] at hW
-  have h := (hasDerivAt_coneStep β β' (σ.wallSide 2 (circ σ.vertexOne z 0))).comp (0 : ℝ) hW
+  have h := HasDerivAt.comp (h₂ := coneStep β β') (h := fun t : ℝ =>
+    σ.wallSide 2 (circ σ.vertexOne z t)) (0 : ℝ)
+    (hasDerivAt_coneStep β β' (σ.wallSide 2 (circ σ.vertexOne z 0))) hW
   rw [circ_zero] at h
   exact h
 
@@ -482,7 +484,9 @@ theorem hasDerivAt_lensSwitch_circTwo (β β' : ℝ) (z : ℂ) :
       (deriv (coneStep β β') (σ.wallSide 2 z) * (σ.rotTwo z).re) 0 := by
   have hW := σ.hasDerivAt_wallSide_two_curve (hasDerivAt_circ σ.vertexTwo z)
   rw [σ.wall_deriv_two_two z] at hW
-  have h := (hasDerivAt_coneStep β β' (σ.wallSide 2 (circ σ.vertexTwo z 0))).comp (0 : ℝ) hW
+  have h := HasDerivAt.comp (h₂ := coneStep β β') (h := fun t : ℝ =>
+    σ.wallSide 2 (circ σ.vertexTwo z t)) (0 : ℝ)
+    (hasDerivAt_coneStep β β' (σ.wallSide 2 (circ σ.vertexTwo z 0))) hW
   rw [circ_zero] at h
   exact h
 
@@ -722,7 +726,9 @@ theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
     have h := ((((hψd.const_mul 2).div_const σ.θ₃).sub_const 1).const_mul w).add
       ((hc1.sub hc0).const_mul (w / δ))
     exact h
-  have hN := (hasDerivAt_coneStep (-w) w (σ.blendThree w δ (circ 0 z 0))).comp (0 : ℝ) hB
+  have hN := HasDerivAt.comp (h₂ := coneStep (-w) w) (h := fun t : ℝ =>
+    σ.blendThree w δ (circ 0 z t)) (0 : ℝ)
+    (hasDerivAt_coneStep (-w) w (σ.blendThree w δ (circ 0 z 0))) hB
   rw [circ_zero] at hN
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
