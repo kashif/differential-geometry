@@ -305,7 +305,7 @@ theorem contMDiff_lensInteriorBackward_val :
       ContMDiff.inr.contMDiffAt.comp w
         (((lensRightCover p q hpq).contMDiffAt_pieceOf hR).comp w hval)
     apply h1.congr_of_eventuallyEq
-    filter_upwards [(isOpen_lt continuous_const hcont).mem_nhds hpos] with v hv
+    filter_upwards [(isOpen_lt continuous_const hcont).mem_nhds (Set.mem_setOf.mpr hpos)] with v hv
     have hv' : 0 < (lensLeftCover p q hpq).height v.val := hv
     have hn : ¬ (lensLeftCover p q hpq).height v.val < 0 := not_lt.mpr hv'.le
     have hR' : (lensRightCover p q hpq).height v.val ≤ 0 := by
