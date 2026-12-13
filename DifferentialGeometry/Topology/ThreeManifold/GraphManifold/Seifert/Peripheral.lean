@@ -209,17 +209,18 @@ theorem fundamentalGroupEquiv_map_portMap (P : ProductFibredPiece T i k) (j : Fi
         (FundamentalGroup.map (P.portMap j) x g) =
       Prod.map (FundamentalGroup.map (P.base.boundaryCircle j) x.1) id
         (fundamentalGroupProdEquiv x.1 x.2 g) := by
-  have h : FundamentalGroup.map (P.portMap j) x g =
+  obtain ⟨g⟩ := g
+  have h : FundamentalGroup.map (P.portMap j) x ⟨g⟩ =
       MulEquiv.ofBijective _
         (P.bijective_map_trivializationMap (P.base.boundaryCircle j x.1, x.2))
         (FundamentalGroup.map ((P.base.boundaryCircle j).prodMap (ContinuousMap.id Circle)) x
-          g) := by
+          ⟨g⟩) := by
     induction g using Path.Homotopic.Quotient.ind with
     | mk p => rfl
   have h' : (MulEquiv.ofBijective _
       (P.bijective_map_trivializationMap (P.base.boundaryCircle j x.1, x.2))).symm
-      (FundamentalGroup.map (P.portMap j) x g) =
-      FundamentalGroup.map ((P.base.boundaryCircle j).prodMap (ContinuousMap.id Circle)) x g := by
+      (FundamentalGroup.map (P.portMap j) x ⟨g⟩) =
+      FundamentalGroup.map ((P.base.boundaryCircle j).prodMap (ContinuousMap.id Circle)) x ⟨g⟩ := by
     rw [h]
     exact MulEquiv.symm_apply_apply _ _
   refine (congrArg (fundamentalGroupProdEquiv _ _) h').trans ?_
