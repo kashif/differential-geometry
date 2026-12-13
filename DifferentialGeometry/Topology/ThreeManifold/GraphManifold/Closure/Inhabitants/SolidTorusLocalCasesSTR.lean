@@ -57,8 +57,9 @@ theorem frontier_active_STR (c : rows_STR.circle.Base) (hc : c ∈ frontier rows
   have hs2 := lt_of_le_of_ne h2 hcon.2.1
   have hs3 := lt_of_le_of_ne h3 hcon.2.2
   have ho : IsOpen {c' : rows_STR.circle.Base | phiL_STR labCusp_STR c' < 0 ∧
-      phiL_STR labVert_STR c' < 0 ∧ phiL_STR labBall_STR c' < 0} :=
-    (isOpen_lt (continuous_phiL_STR _) continuous_const).inter
+      phiL_STR labVert_STR c' < 0 ∧ phiL_STR labBall_STR c' < 0} := by
+    rw [Set.ofPred_and, Set.ofPred_and]
+    exact (isOpen_lt (continuous_phiL_STR _) continuous_const).inter
       ((isOpen_lt (continuous_phiL_STR _) continuous_const).inter
         (isOpen_lt (continuous_phiL_STR _) continuous_const))
   have hsub : {c' : rows_STR.circle.Base | phiL_STR labCusp_STR c' < 0 ∧
