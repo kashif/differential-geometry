@@ -105,7 +105,7 @@ theorem IsCylindricalDiagram.exists_returning_disk_of_nullhomotopic_circle_of_he
     hJ.exists_upper_returning_arc_of_integer_height_marks hn p (fun i => (hp i).1)
       hpinj hg hmarks hcross
   have hbase : d '' stdSimplexBoundary 2 ⊆ P :=
-    (image_mono fun _ hx => hx.1).trans hd.image_eq.subset
+    (image_mono fun _ (hx : _ ∈ stdSimplexBoundary 2) => hx.1).trans hd.image_eq.subset
   have hβside : β '' Icc 0 1 ⊆ f' '' ((d '' stdSimplexBoundary 2) ×ˢ Icc 0 1) := by
     rw [hcarriers _ hbase]
     exact hβJ.trans hJside
