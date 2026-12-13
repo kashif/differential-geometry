@@ -539,7 +539,8 @@ theorem exists_boundaryCurve_ECM (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g
     have hθ'd : HasDerivAt (fun s : ℝ => θ y + σ s) 1 0 := by
       have h1 : HasDerivAt (fun s : ℝ => s / r) (1 / r) 0 := by
         simpa using (hasDerivAt_id (0 : ℝ)).div_const r
-      have h2 := ((Real.hasDerivAt_sin (0 / r)).comp (0 : ℝ) h1).const_mul r
+      have h2 := (HasDerivAt.comp (h₂ := Real.sin) (h := fun s : ℝ => s / r) (0 : ℝ)
+        (Real.hasDerivAt_sin (0 / r)) h1).const_mul r
       have h3 := h2.const_add (θ y)
       have h4 : r * (Real.cos (0 / r) * (1 / r)) = 1 := by
         simp [hr0.ne']
