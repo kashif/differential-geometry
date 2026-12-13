@@ -138,11 +138,11 @@ private theorem sphereBallsMap_range :
     refine ⟨(2 : ℝ) • x.val, ?_, rfl⟩
     rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs]
     norm_num
-    linarith [x.property]
+    linarith [x.norm_le]
   · rintro ⟨x, hx, rfl⟩
     have hn : ‖x‖ ≤ 2 := mem_closedBall_zero_iff.mp hx
     let z : ClosedCell 3 := ⟨(2 : ℝ)⁻¹ • x, by
-      rw [norm_smul, Real.norm_eq_abs]
+      rw [dist_zero_right, norm_smul, Real.norm_eq_abs]
       norm_num
       linarith⟩
     refine ⟨z, ?_⟩
@@ -251,7 +251,7 @@ theorem standardS3Equator_eq :
   ext y
   constructor
   · rintro ⟨z, rfl⟩
-    change (sphereBallsMap (⟨z.down.val, (norm_eq_of_mem_sphere z.down).le⟩ :
+    change (sphereBallsMap (⟨z.down.val, z.down.2.le⟩ :
       ClosedCell 3)).val 0 = 0
     exact (sphereBallsMap_height_zero).mpr (norm_eq_of_mem_sphere z.down)
   · intro hy
