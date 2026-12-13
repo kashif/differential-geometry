@@ -119,8 +119,10 @@ theorem CuspEmbedding.contMDiff_indicator_boundaryBlock_height (e : CuspEmbeddin
       ((e.toFun '' {p : CuspHalfSpace | 2 < p.2.val 0 ∧ p.2.val 0 < 98}).indicator
         (fun x => boundaryBlock (η x))) := by
   have hO : IsOpen (e.toFun '' {p : CuspHalfSpace | 2 < p.2.val 0 ∧ p.2.val 0 < 98}) :=
-    e.isOpen_image ((isOpen_lt continuous_const continuous_cusp_height).inter
-      (isOpen_lt continuous_cusp_height continuous_const))
+    e.isOpen_image (by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const continuous_cusp_height).inter
+        (isOpen_lt continuous_cusp_height continuous_const))
       fun p hp => cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp.2.le
   have hT : IsClosed (e.toFun '' {p : CuspHalfSpace | 20 - ε ≤ p.2.val 0 ∧ p.2.val 0 ≤ 90 + ε}) :=
     (e.isCompact_image_band (by norm_num [cuspDepth]; linarith)).isClosed
