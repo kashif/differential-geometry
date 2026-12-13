@@ -87,9 +87,10 @@ theorem interior_cuspUnion_XPI :
           scalePt_XPI x r ∈ {x : carrierW_XPI.Carrier | rad_XPI x ≤ 1 ∨ 2 ≤ rad_XPI x})
       rw [rad_scalePt_of_mem_XPI x hr3 (by linarith)] at hy
       rcases hy with hy | hy <;> linarith
-  · exact interior_maximal (fun x hx => hx.imp le_of_lt le_of_lt)
-      ((isOpen_lt continuous_rad_XPI continuous_const).union
-        (isOpen_lt continuous_const continuous_rad_XPI))
+  · refine interior_maximal (fun x hx => hx.imp le_of_lt le_of_lt) ?_
+    rw [Set.ofPred_or]
+    exact (isOpen_lt continuous_rad_XPI continuous_const).union
+      (isOpen_lt continuous_const continuous_rad_XPI)
 
 /-- **`M₁ = {1 ≤ rad ≤ 2}`.** -/
 theorem regionM1_XPI :
@@ -269,11 +270,12 @@ theorem frontier_M2_XPI :
     apply Subset.antisymm
     · rw [show {x : carrierW_XPI.Carrier | 3 / 2 ≤ rad_XPI x ∧ rad_XPI x ≤ 2} =
           {x | 3 / 2 ≤ rad_XPI x} ∩ {x | rad_XPI x ≤ 2} from rfl, interior_inter]
-      exact fun x hx => ⟨interior_le_rad_XPI (by norm_num) hx.1,
-        interior_rad_le_XPI (by norm_num) hx.2⟩
-    · exact interior_maximal (fun x hx => ⟨hx.1.le, hx.2.le⟩)
-        ((isOpen_lt continuous_const continuous_rad_XPI).inter
-          (isOpen_lt continuous_rad_XPI continuous_const))
+      exact fun x hx => ⟨interior_le_rad_XPI (by norm_num : (1 / 2 : ℝ) < 3 / 2) hx.1,
+        interior_rad_le_XPI (by norm_num : (2 : ℝ) < 3) hx.2⟩
+    · refine interior_maximal (fun x hx => ⟨hx.1.le, hx.2.le⟩) ?_
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const continuous_rad_XPI).inter
+        (isOpen_lt continuous_rad_XPI continuous_const)
   rw [hcl.frontier_eq, hint]
   ext x
   simp only [Set.mem_sdiff, Set.mem_ofPred_eq, not_and, not_lt]
