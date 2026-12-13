@@ -41,7 +41,7 @@ theorem loopBallWholeFace_chart : loopBallWholeFace = loopActualBallChart ''
     refine ⟨x.val,hx,?_⟩
     exact loopActualBallChart_ball x
   · rintro ⟨x,hx,rfl⟩
-    let xb : ClosedCell 3 := ⟨x,hx.le⟩
+    let xb : ClosedCell 3 := ⟨x,by rw [dist_zero_right]; exact hx.le⟩
     refine ⟨xb,?_,?_⟩
     · change xb ∈ (𝓡∂ 3).boundary (ClosedCell 3)
       rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2]
@@ -97,7 +97,7 @@ private theorem spherePartition_capEnd (b : Bool) (x : ClosedCell 3) (hx : ‖x.
     (hs : if b then 3 / 5 ≤ (ballCoord x.val).2 else (ballCoord x.val).2 ≤ -3 / 5) :
     (standardLoopBallHandleCycle.ball ⟨0,standardLoopBallHandleCycle.len_pos⟩).map x ∈
     (standardLoopBallHandleCycle.handle ⟨0,standardLoopBallHandleCycle.len_pos⟩).endDisk b := by
-  let w : ClosedCell 2 := ⟨(capMap b x.val).1,spherePartition_capNorm b x hx hs⟩
+  let w : ClosedCell 2 := ⟨(capMap b x.val).1,by rw [dist_zero_right]; exact spherePartition_capNorm b x hx hs⟩
   let yh := (w,iccEnd b)
   have he : handleEnd b yh = capMap b x.val := by
     apply Prod.ext
