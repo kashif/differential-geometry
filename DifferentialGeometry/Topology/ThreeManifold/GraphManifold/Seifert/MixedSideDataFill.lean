@@ -349,7 +349,8 @@ theorem fake_eq_real {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) (hV : S.G.symm (to
   have hGx : S.G x = torusPD q := S.G.apply_symm_apply _
   rw [S.G_shell x hV] at hGx
   have hq : σ.liftInv h SD hlin t ((σ.splitCharts SD hlin).tubeMap (shellDir t x)) = q :=
-    torusPD_injOn (show ‖_‖ < 4 by linarith [h1.1]) (show ‖q.1‖ < 4 by linarith) hGx
+    torusPD_injOn (by rw [Set.mem_ofPred_eq]; linarith [h1.1])
+      (by rw [Set.mem_ofPred_eq]; linarith) hGx
   rw [hq] at h2
   rw [h2]
   have hx0 : x ≠ 0 := fun h0 => by have := hxs.1; rw [h0, norm_zero] at this; linarith
