@@ -727,7 +727,7 @@ noncomputable def capExampleEdgeChart :
         have hrad100 : dist z x < 100 * 50 := by simpa using hz
         have hrad : dist z x < 5000 := by nlinarith
         have hz10000 : z ∈ ball x 10000 :=
-          lt_of_lt_of_le hrad (by norm_num)
+          lt_of_lt_of_le hrad (by norm_num : (5000 : ℝ) ≤ 10000)
         have hnative := actual_native_geodesic_test capChartCenter x y z hx
           hlowF hy100 hz10000 (by simpa using hsep) W hW hgeo
         change ‖1 • mvfderiv (I := 𝓡 3) J y W -
