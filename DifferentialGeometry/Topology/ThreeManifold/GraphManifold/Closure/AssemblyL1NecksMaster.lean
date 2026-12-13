@@ -82,7 +82,7 @@ theorem contMDiffAt_diskClamp_master {w : EuclideanSpace ℝ (Fin 2)} (hw : ‖w
     ((DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion
       1).isImmersion.isImmersionAt (diskClamp w))).mpr
   refine ⟨?_, ?_⟩
-  · exact (Topology.IsInducing.subtypeVal.continuousAt_iff).mpr
+  · exact (⟨rfl⟩ : Topology.IsInducing (Subtype.val : ClosedCell 2 → _)).continuousAt_iff.mpr
       (continuousAt_id.congr hev.symm)
   · exact hev.contMDiffAt_iff.mpr contMDiffAt_id
 
@@ -104,8 +104,9 @@ theorem handleRead_master_eventuallyEq {p : EuclideanSpace ℝ (Fin 2) × ℝ} (
     (hp2 : p.2 ∈ Ioo (0 : ℝ) 1) :
     (Prod.map Subtype.val Subtype.val ∘ handleRead_master :
       EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2) × ℝ) =ᶠ[𝓝 p] id := by
-  have hU : IsOpen {p : EuclideanSpace ℝ (Fin 2) × ℝ | ‖p.1‖ < 1 ∧ 0 < p.2 ∧ p.2 < 1} :=
-    (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
+  have hU : IsOpen {p : EuclideanSpace ℝ (Fin 2) × ℝ | ‖p.1‖ < 1 ∧ 0 < p.2 ∧ p.2 < 1} := by
+    rw [Set.ofPred_and, Set.ofPred_and]
+    exact (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
       ((isOpen_lt continuous_const continuous_snd).inter
         (isOpen_lt continuous_snd continuous_const))
   filter_upwards [hU.mem_nhds ⟨hp1, hp2.1, hp2.2⟩] with x hx
@@ -145,8 +146,9 @@ theorem EdgeHandle.isLocalDiffeomorphAt_handleRead_master {W : CompactCarrier.{u
     (hp2 : p.2 ∈ Ioo (0 : ℝ) 1) :
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞
       (H.map ∘ handleRead_master) p := by
-  have hU : IsOpen {p : EuclideanSpace ℝ (Fin 2) × ℝ | ‖p.1‖ < 1 ∧ 0 < p.2 ∧ p.2 < 1} :=
-    (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
+  have hU : IsOpen {p : EuclideanSpace ℝ (Fin 2) × ℝ | ‖p.1‖ < 1 ∧ 0 < p.2 ∧ p.2 < 1} := by
+    rw [Set.ofPred_and, Set.ofPred_and]
+    exact (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
       ((isOpen_lt continuous_const continuous_snd).inter
         (isOpen_lt continuous_snd continuous_const))
   refine isLocalDiffeomorphAt_of_bijective_of_isInteriorPoint hU ⟨hp1, hp2.1, hp2.2⟩ ?_ ?_ ?_
@@ -446,7 +448,7 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
       exact ⟨abs_lt.mpr ⟨by linarith, by linarith⟩, abs_lt.mpr ⟨hq2, by linarith⟩⟩
     refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
       (isLocalDiffeomorphAt_rimForm_master (C.rimChart k b) hf hfd hq0 hsrc)
-    filter_upwards [(isOpen_lt continuous_const (continuous_norm.comp continuous_fst)).mem_nhds hz]
+    filter_upwards [((continuous_norm.comp continuous_fst).tendsto q).eventually_const_lt hz]
       with q' hq'
     exact masterMap_of_lt _ _ _ _ _ _ _ _ _ hq'
   · have hz' : ‖q.1‖ ≤ 59 / 64 := not_lt.mp hz
@@ -464,8 +466,9 @@ theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarrier.{u}}
         (norm_handleDiskMap_lt_one A hP hP1 hPpos hPmono (by linarith))
         (endCoord_mem_Ioo_master b hσs.1 hσs.2)
       refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hΦ.comp _ _ hR)
-      have hU : IsOpen {q : EuclideanSpace ℝ (Fin 2) × ℝ | ‖q.1‖ < 1 ∧ 0 < q.2 ∧ q.2 < a} :=
-        (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
+      have hU : IsOpen {q : EuclideanSpace ℝ (Fin 2) × ℝ | ‖q.1‖ < 1 ∧ 0 < q.2 ∧ q.2 < a} := by
+        rw [Set.ofPred_and, Set.ofPred_and]
+        exact (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
           ((isOpen_lt continuous_const continuous_snd).inter
             (isOpen_lt continuous_snd continuous_const))
       filter_upwards [hU.mem_nhds ⟨by linarith, hs, hqa⟩] with q' hq'
@@ -574,7 +577,7 @@ theorem ballChart_not_mem_boundary_master {W : CompactCarrier.{u}} (B : PieceEmb
   rw [image_boundary_eq_range_of_ball B e]
   rintro ⟨z, hz⟩
   have hz1 : ‖(z : EuclideanSpace ℝ (Fin 3))‖ = 1 := mem_sphere_zero_iff_norm.mp z.2
-  have hz' : Bh (z : EuclideanSpace ℝ (Fin 3)) = Bh y := (hBhball ⟨z.1, hz1.le⟩).trans hz
+  have hz' : Bh (z : EuclideanSpace ℝ (Fin 3)) = Bh y := (hBhball ⟨z.1, by rw [dist_zero_right]; exact hz1.le⟩).trans hz
   have h := Bh.toPartialEquiv.injOn (hBhsrc (mem_closedBall_zero_iff.mpr hz1.le))
     (hBhsrc (mem_closedBall_zero_iff.mpr hy.le)) hz'
   rw [← h] at hy
@@ -586,7 +589,8 @@ theorem ballChart_mem_range_master {W : CompactCarrier.{u}} (B : PieceEmbedding 
     (Bh : PartialDiffeomorph (𝓡 3) W.model (EuclideanSpace ℝ (Fin 3)) W.Carrier ∞)
     (hBhball : ∀ x : ClosedCell 3, Bh x.val = B.map (e.symm x)) {y : EuclideanSpace ℝ (Fin 3)}
     (hy : ‖y‖ ≤ 1) : Bh y ∈ range B.map :=
-  ⟨e.symm ⟨y, hy⟩, (hBhball ⟨y, hy⟩).symm⟩
+  ⟨e.symm ⟨y, by rw [dist_zero_right]; exact hy⟩,
+    (hBhball ⟨y, by rw [dist_zero_right]; exact hy⟩).symm⟩
 
 /-! ## E2b -/
 
@@ -669,14 +673,16 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     have hσs : σ q.2 ∈ Ico (0 : ℝ) 1 :=
       ⟨nonneg_of_deriv_pos_Ico hσ hσ0 hσd ⟨h0, hqa⟩, hσ1 q.2 ⟨h0, hqa⟩⟩
     let w : ClosedCell 2 :=
-      ⟨handleDiskMap A P q.1, norm_handleDiskMap_le_one A hP hP1 hPpos hPmono h1⟩
+      ⟨handleDiskMap A P q.1, by
+        rw [dist_zero_right]; exact norm_handleDiskMap_le_one A hP hP1 hPpos hPmono h1⟩
     let t : Icc (0 : ℝ) 1 := ⟨endCoord b (σ q.2), endCoord_mem_Icc_master b hσs.1 hσs.2.le⟩
     exact ⟨w, t, rfl, rfl, hMH q h0 hqa h1 w t rfl rfl⟩
   have hMend : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, q.2 = 0 → ‖q.1‖ ≤ 1 →
       M q ∈ (C.handle k).endDisk b := by
     intro q h0 h1
     let w : ClosedCell 2 :=
-      ⟨handleDiskMap A P q.1, norm_handleDiskMap_le_one A hP hP1 hPpos hPmono h1⟩
+      ⟨handleDiskMap A P q.1, by
+        rw [dist_zero_right]; exact norm_handleDiskMap_le_one A hP hP1 hPpos hPmono h1⟩
     refine ⟨w, (hMH q h0.ge (by rw [h0]; exact ha0) h1 w (iccEnd b) rfl ?_).symm⟩
     rw [iccEnd_val_eq_endCoord_master, h0, hσ0]
   have hnz : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, 59 / 64 < ‖q.1‖ → q.1 ≠ 0 := by
