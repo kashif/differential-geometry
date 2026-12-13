@@ -272,8 +272,10 @@ theorem norm_mvfderiv_block_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε :
   by_cases hx : x ∈ tsupport (P.block b)
   · obtain ⟨p, hp, rfl, hp20, hp90⟩ := P.exists_of_mem_tsupport_block hx
     have hO : IsOpen ((P.cusp.collar b).toFun '' {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 98}) :=
-      (P.cusp.collar b).isOpen_image ((isOpen_lt continuous_const continuous_cusp_height).inter
-        (isOpen_lt continuous_cusp_height continuous_const))
+      (P.cusp.collar b).isOpen_image (by
+        rw [Set.ofPred_and]
+        exact (isOpen_lt continuous_const continuous_cusp_height).inter
+          (isOpen_lt continuous_cusp_height continuous_const))
         fun q hq => cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hq.2.le
     have hmem : (P.cusp.collar b).toFun p ∈ (P.cusp.collar b).toFun '' {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 98} :=
       ⟨p, ⟨by linarith [P.tolerance_le_one], by linarith [P.tolerance_le_one]⟩, rfl⟩
