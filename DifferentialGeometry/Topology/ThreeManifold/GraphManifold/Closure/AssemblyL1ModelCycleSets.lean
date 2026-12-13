@@ -62,7 +62,7 @@ theorem norm_ballMap_fst_le_sphere (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (c : ℝ
     (hh : 1 / 4 ≤ |(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2|) :
     ∃ s₀, 0 ≤ s₀ ∧ capCos s₀ = |(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2| ∧
       ‖(ballMap ε c (x : EuclideanSpace ℝ (Fin 3))).1‖ ≤ neckRadius ε s₀ 0 := by
-  have hx : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
+  have hx : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.norm_le
   have hh1 := (abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3))).trans hx
   obtain ⟨hr, hc⟩ := ballRadius_sphere hε hε' hh hh1
   refine ⟨_, by positivity, hc, ?_⟩
@@ -103,7 +103,7 @@ theorem modelNeck_mem_range_ball_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : ε 
       cases b <;> simp only [↓reduceIte, Bool.false_eq_true, add_sub_assoc]
     have hBv : B.2 = modelBase k - (ballCoord (x : EuclideanSpace ℝ (Fin 3))).2 := ballMap_snd _ _ _
     set h := (ballCoord (x : EuclideanSpace ℝ (Fin 3))).2
-    have hh1 : |h| ≤ 1 := (abs_ballCoord_snd_le _).trans x.2
+    have hh1 : |h| ≤ 1 := (abs_ballCoord_snd_le _).trans x.norm_le
     have hh1' := abs_le.mp hh1
     -- the height of the ball point
     have hheight : |h| = (1 + q.2) * capCos ‖q.1‖ := by
@@ -158,7 +158,7 @@ theorem modelNeck_mem_range_handle_iff (hlen : 0 < len) (hε : 0 < ε) (hε' : �
     rw [modelNeck_apply] at hq'
     have h := zoneSphere_injOn hε hε' hlen (modelBase k) (handleInclusion_mem_zoneDomain q')
       (neckFlip_mapsTo hε hε' b hq) hq'
-    have h1 : ‖(q'.1 : ModelPlane)‖ ≤ 1 := q'.1.2
+    have h1 : ‖(q'.1 : ModelPlane)‖ ≤ 1 := q'.1.norm_le
     have h2 := q'.2.2
     cases b
     · rw [neckFlip_false] at h
@@ -210,7 +210,7 @@ theorem modelNeck_pieces (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (
     rw [hxb] at hm
     have hBv : (ballMap ε (modelBase j) (x : EuclideanSpace ℝ (Fin 3))).2 =
         modelBase j - (ballCoord (x : EuclideanSpace ℝ (Fin 3))).2 := ballMap_snd _ _ _
-    have hh1 := abs_le.mp ((abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3))).trans x.2)
+    have hh1 := abs_le.mp ((abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3))).trans x.norm_le)
     rw [hBv] at hm
     unfold modelBase at hm
     cases b
@@ -259,8 +259,8 @@ theorem modelBall_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 8)
   obtain ⟨-, m, hm⟩ := modelSphere_eq_shift hlen (lt_of_le_of_lt hBr'.1 (by norm_num))
     (lt_of_le_of_lt hBr.1 (by norm_num)) hx'
   rw [ballMap_snd, ballMap_snd] at hm
-  have hh1 := abs_le.mp ((abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3))).trans x.2)
-  have hh1' := abs_le.mp ((abs_ballCoord_snd_le (x' : EuclideanSpace ℝ (Fin 3))).trans x'.2)
+  have hh1 := abs_le.mp ((abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3))).trans x.norm_le)
+  have hh1' := abs_le.mp ((abs_ballCoord_snd_le (x' : EuclideanSpace ℝ (Fin 3))).trans x'.norm_le)
   unfold modelBase at hm
   have hwin := eq_of_window (len := len) (a := ((j : ℕ) : ℤ)) (b := ((j' : ℕ) : ℤ)) (m := m)
     (x := -(ballCoord (x : EuclideanSpace ℝ (Fin 3))).2)
@@ -290,7 +290,7 @@ theorem modelHandle_disjoint (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 / 
 
 theorem handleEnd_mem_neckDomain_of_end (hε : 0 < ε) (b : Bool) {q : ClosedCell 2 × Icc (0 : ℝ) 1}
     (hq : q.2 = iccEnd b) : handleEnd b q ∈ neckDomain ε ∧ (handleEnd b q).2 = 0 := by
-  have h1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := q.1.2
+  have h1 : ‖(q.1 : ModelPlane)‖ ≤ 1 := q.1.norm_le
   have hv : (q.2 : ℝ) = if b then 1 else 0 := by
     rw [hq]
     cases b <;> rfl
@@ -327,7 +327,7 @@ theorem modelHandle_ball_inter (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 
     set t := (q.2 : ℝ) with ht
     set U := zoneHeight s t with hUdef
     set h := (ballCoord (x : EuclideanSpace ℝ (Fin 3))).2 with hh
-    have hs1 : s ≤ 1 := q.1.2
+    have hs1 : s ≤ 1 := q.1.norm_le
     have hs0 : 0 ≤ s := norm_nonneg _
     have ht01 := q.2.2
     have habs : |s| < 2 := by rw [abs_of_nonneg hs0]; linarith
@@ -344,7 +344,7 @@ theorem modelHandle_ball_inter (hlen : 0 < len) (hε : 0 < ε) (hε' : ε ≤ 1 
       have := (zoneHeight_strictMono habs).monotone ht01.2
       rw [zoneHeight_of_ge (s := s) (t := 1) (by norm_num), sub_self, add_zero, one_mul] at this
       exact this
-    have hh1 := abs_le.mp ((abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3))).trans x.2)
+    have hh1 := abs_le.mp ((abs_ballCoord_snd_le (x : EuclideanSpace ℝ (Fin 3))).trans x.norm_le)
     have hnormZ : ‖(zoneChartMap ε (modelBase k) (handleInclusion q)).1‖ = zoneRadius ε s U :=
       norm_zoneChartMap_fst hε hε' _ (handleInclusion_mem_zoneDomain q)
     have hnormB : ‖(ballMap ε (modelBase j) (x : EuclideanSpace ℝ (Fin 3))).1‖ =
