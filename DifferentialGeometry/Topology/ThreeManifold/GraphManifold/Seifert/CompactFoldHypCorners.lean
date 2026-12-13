@@ -573,8 +573,9 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
   obtain ⟨d₂, hd₂, h₂⟩ := exists_hasDerivAt_angleTwoAtOne h hz2 hpos2 hψ'
   have hψd := hasDerivAt_psiOne_hcirc h hz hψ
   have hL := hasDerivAt_lensCoord_hcircOne h hz
-  have hsw := (hasDerivAt_coneStep β β' (lensCoord σ (hcirc σ.vertexOne z 0))).comp
-    (0 : ℝ) hL
+  have hsw := HasDerivAt.comp (h₂ := coneStep β β') (h := fun t : ℝ =>
+    lensCoord σ (hcirc σ.vertexOne z t)) (0 : ℝ)
+    (hasDerivAt_coneStep β β' (lensCoord σ (hcirc σ.vertexOne z 0))) hL
   rw [hcirc_zero hv1 hz] at hsw
   have hden : 0 < 1 - normSq (σ.rotOne z) := by linarith [normSq_rotOne_lt_one h hz]
   set sw' := deriv (coneStep β β') (lensCoord σ z) *
@@ -808,8 +809,9 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
   obtain ⟨d₀, hd₀, h₀⟩ := exists_hasDerivAt_angleZeroAtTwo h hz0 hpos0 hψ'
   have hψd := hasDerivAt_psiTwo_hcirc h hz hz2.2.2.1
   have hL := hasDerivAt_lensCoord_hcircTwo h hz
-  have hsw := (hasDerivAt_coneStep β β' (lensCoord σ (hcirc σ.vertexTwo z 0))).comp
-    (0 : ℝ) hL
+  have hsw := HasDerivAt.comp (h₂ := coneStep β β') (h := fun t : ℝ =>
+    lensCoord σ (hcirc σ.vertexTwo z t)) (0 : ℝ)
+    (hasDerivAt_coneStep β β' (lensCoord σ (hcirc σ.vertexTwo z 0))) hL
   rw [hcirc_zero hv2 hz] at hsw
   have hden : 0 < 1 - normSq (σ.rotTwo z) := by linarith [normSq_rotTwo_lt_one h hz]
   set sw' := deriv (coneStep β β') (lensCoord σ z) *
@@ -1026,7 +1028,9 @@ theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
     have hh := ((((hψd.const_mul 2).div_const σ.θ₃).sub_const 1).const_mul w).add
       ((hC1.sub hC0).const_mul (w / δ))
     exact hh
-  have hN := (hasDerivAt_coneStep (-w) w (blendThree σ w δ (hcirc 0 z 0))).comp (0 : ℝ) hB
+  have hN := HasDerivAt.comp (h₂ := coneStep (-w) w) (h := fun t : ℝ =>
+    blendThree σ w δ (hcirc 0 z t)) (0 : ℝ)
+    (hasDerivAt_coneStep (-w) w (blendThree σ w δ (hcirc 0 z 0))) hB
   rw [hcirc_zero h00 hz] at hN
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
