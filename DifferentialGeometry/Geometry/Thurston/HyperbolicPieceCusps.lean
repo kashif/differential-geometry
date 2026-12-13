@@ -111,7 +111,7 @@ def collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) :
 
 theorem collarDeckHom_inv_smul (e : p ⁻¹' {φ (t₀, s₀)}) (a : FundamentalGroup Torus t₀) :
     (collarDeckHom hp hsurj hφ s₀ t₀ e a)⁻¹ • (e : E3) =
-      hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a) e :=
+      hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a).asHom e :=
   fundamentalGroupEquivDeck'_smul hp hsurj e _
 
 private theorem connectedSpace_ioo : ContractibleSpace (Ioo (0 : ℝ) 1) :=
@@ -127,6 +127,7 @@ theorem collarDeckHom_mem_stabilizer (e : p ⁻¹' {φ (t₀, s₀)}) (a : Funda
       rw [e.2]
       exact ⟨_, rfl⟩),
     collarDeckHom_inv_smul]
+  obtain ⟨a⟩ := a
   induction a using Path.Homotopic.Quotient.ind with
   | mk α =>
     change (hp.monodromy (Path.Homotopic.Quotient.mk (α.map (collarTorus hφ s₀).continuous))
@@ -187,10 +188,10 @@ theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDe
     have h := congrArg Subtype.val (H.apply_symm_apply ⟨β t, hδW t⟩)
     exact h
   let a : FundamentalGroup Torus t₀ :=
-    Path.Homotopic.Quotient.mk (γ'.map continuous_fst)
+    CategoryTheory.End.of (Path.Homotopic.Quotient.mk (γ'.map continuous_fst))
   refine ⟨a, ?_⟩
   have hβ : (Path.Homotopic.Quotient.mk β : Path.Homotopic.Quotient _ _) =
-      FundamentalGroup.map (collarTorus hφ s₀) t₀ a := by
+      (FundamentalGroup.map (collarTorus hφ s₀) t₀ a).asHom := by
     have h1 : (Path.Homotopic.Quotient.mk β : Path.Homotopic.Quotient _ _) =
         (Path.Homotopic.Quotient.mk γ').map ⟨φ, hφ.continuous⟩ := by
       apply congrArg Path.Homotopic.Quotient.mk
@@ -201,10 +202,8 @@ theorem mem_range_collarDeckHom (e : p ⁻¹' {φ (t₀, s₀)}) (g : coveringDe
         Path.Homotopic.Quotient.mk (Path.refl s₀) := Subsingleton.elim _ _
     rw [h2]
     rfl
-  have hmono : (hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a) e : E3) =
+  have hmono : (hp.monodromy (FundamentalGroup.map (collarTorus hφ s₀) t₀ a).asHom e : E3) =
       g⁻¹ • (e : E3) := by
-    change (hp.monodromy (FundamentalGroup.toPath
-      (FundamentalGroup.map (collarTorus hφ s₀) t₀ a)) e : E3) = _
     rw [← hβ]
     exact monodromy_val_of_lift hp β e δ rfl δ.source ▸ δ.target
   rw [← collarDeckHom_inv_smul hp hsurj hφ s₀ t₀ e a] at hmono
