@@ -57,7 +57,7 @@ theorem zero_ball_localization {c : W.Carrier} {r : ℝ} (hr : 0 < r) {p : CuspH
       5 < P.height i y ∧ P.height i y < 95 ∧
       ∀ u w : TangentSpace W.model y, metricRm04StandardAt g y u w w u ≤
         -(1 / 8) * (g.inner y u u * g.inner y w w - g.inner y u w ^ 2) := by
-  have hpd : p ∈ cuspDomain := lt_of_le_of_lt hp (by norm_num [cuspDepth])
+  have hpd : p ∈ cuspDomain := lt_of_le_of_lt hp (show (91:ℝ) < cuspDepth by rw [cuspDepth]; norm_num)
   obtain ⟨v, w, hvw⟩ := exists_carrier_gram_pos W g ((P.cusp.collar i).toFun p)
   obtain ⟨-, h20, hball⟩ := boundary_localization W g hr v w hvw hlower
     (P.pinching i p hpd v w).2 hc
