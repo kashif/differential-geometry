@@ -82,7 +82,7 @@ theorem loopBallArcBase_handleNonpos (t : Set.Icc (0 : ℝ) 1) :
   let y := loopActualHandleChart.symm (loopCircleSection z)
   have hpos := loopHandleDefining_positive hp
   have htime := loopHandlePositive_ballZero_time hp (loopBallArcBase_ballZero t)
-  let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨y.1,hpos.2.1.le⟩,⟨y.2,htime⟩)
+  let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨y.1,by rw [dist_zero_right]; exact hpos.2.1.le⟩,⟨y.2,htime⟩)
   have hyv : loopActualHandleChart y = loopCircleSection z :=
     loopActualHandleChart.right_inv hpos.1
   have hym : (standardLoopBallHandleCycle.handle
