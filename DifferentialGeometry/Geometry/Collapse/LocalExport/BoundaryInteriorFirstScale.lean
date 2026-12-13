@@ -56,8 +56,8 @@ theorem firstPositiveCrossing_congr_of_witness_BDRY1 {V₁ V₂ F : ℝ → ℝ}
     refine le_antisymm (csInf_le_csInf hbdd ⟨r₀, hmem⟩ inter_subset_left) ?_
     refine le_csInf ⟨r₀, hmem.1⟩ fun x hx => ?_
     rcases le_or_gt x r₀ with hxr | hxr
-    · exact csInf_le ⟨0, fun r hr => hr.1.1.le⟩ ⟨hx, hxr⟩
-    · exact (csInf_le ⟨0, fun r hr => hr.1.1.le⟩ hmem).trans hxr.le
+    · exact csInf_le (hbdd.mono inter_subset_left) ⟨hx, hxr⟩
+    · exact (csInf_le (hbdd.mono inter_subset_left) hmem).trans hxr.le
   rw [key V₁ (fun _ _ _ => rfl), key V₂ (fun r hr hle => (hagree r hr hle).symm)]
 
 variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
