@@ -251,6 +251,7 @@ theorem exists_regional_circleFamily_residual_BE1 :
           rintro j ⟨hj, hx⟩
           rw [mem_ofPred_eq, dite_eq_left hj] at hx
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
+          show (200 : ℝ) * ρ j ≤ 2000000 * ρ j
           linarith [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
   choose Yc mYc ac Fc hFc using fun j (hj : j ∈ J) => (hcc j hj).2.2.2.2.2
