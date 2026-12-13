@@ -16,16 +16,20 @@ local instance carrierSmooth_RankX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carri
   exact inferInstance
 
 def radialNegativeSeam : TopologicalSpace.Opens (Torus × ℝ) :=
-  ⟨{q | -1 < q.2 ∧ q.2 < 0},
-    (isOpen_lt continuous_const continuous_snd).inter
+  ⟨{q | -1 < q.2 ∧ q.2 < 0}, by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter
       (isOpen_lt continuous_snd continuous_const)⟩
+
+theorem mem_radialNegativeSeam (q : radialNegativeSeam) : -1 < q.val.2 ∧ q.val.2 < 0 :=
+  q.property
 
 def negativeSeamToSphere (q : radialNegativeSeam) : radialSphereInterior :=
   ⟨cliffordSeamMap q.val, by
     change cliffordHeight (cliffordSeamMap q.val) < 0
     rw [cliffordHeight_cliffordSeamMap,
-      seamClamp_of_mem q.property.1.le (q.property.2.trans_le (by norm_num)).le]
-    exact q.property.2⟩
+      seamClamp_of_mem (mem_radialNegativeSeam q).1.le ((mem_radialNegativeSeam q).2.trans_le (by norm_num)).le]
+    exact (mem_radialNegativeSeam q).2⟩
 
 theorem negativeSeamToSphere_smooth :
     ContMDiff signedCollarModel (𝓡 3) ∞ negativeSeamToSphere := by
@@ -33,7 +37,7 @@ theorem negativeSeamToSphere_smooth :
     radialSphereInterior negativeSeamToSphere).mp
   intro q
   have hq : q.val ∈ cliffordSeam.{0}.source :=
-    ⟨q.property.1, q.property.2.trans (by norm_num)⟩
+    ⟨(mem_radialNegativeSeam q).1, (mem_radialNegativeSeam q).2.trans (by norm_num)⟩
   exact (cliffordSeam.{0}.contMDiffOn_toFun.contMDiffAt
     (cliffordSeam.{0}.open_source.mem_nhds hq)).comp q contMDiff_subtype_val.contMDiffAt
 
@@ -48,13 +52,13 @@ theorem height_negativeSeam (q : radialNegativeSeam) :
     height (negativeSeamToCarrier q) = q.val.2 := by
   change cliffordHeight (cliffordSeamMap q.val) = q.val.2
   rw [cliffordHeight_cliffordSeamMap,
-    seamClamp_of_mem q.property.1.le (q.property.2.trans_le (by norm_num)).le]
+    seamClamp_of_mem (mem_radialNegativeSeam q).1.le ((mem_radialNegativeSeam q).2.trans_le (by norm_num)).le]
 
 theorem edgeLongitude_negativeSeam (q : radialNegativeSeam) :
     edgeLongitude (negativeSeamToCarrier q) = q.val.1.2 := by
   change unitOf (sphereSecond (cliffordSeamMap q.val)) = q.val.1.2
   rw [sphereSecond_cliffordSeamMap]
-  exact unitOf_smul (seamSecond_pos (q.property.2.trans (by norm_num))) _
+  exact unitOf_smul (seamSecond_pos ((mem_radialNegativeSeam q).2.trans (by norm_num))) _
 
 def edgeCircleHeight (p : carrier.Carrier) : Circle × ℝ := (edgeLongitude p, height p)
 
@@ -122,7 +126,8 @@ theorem exists_negativeSeam_at (p : carrier.Carrier)
       rw [hz, norm_zero, zero_pow (by decide)] at hh
       change cliffordHeight p.val < 0 at hn
       linarith
-  let q : radialNegativeSeam := ⟨cliffordSeamInv p.val, ⟨hp, hn⟩⟩
+  let q : radialNegativeSeam := ⟨cliffordSeamInv p.val,
+    (show -1 < (cliffordSeamInv p.val).2 ∧ (cliffordSeamInv p.val).2 < 0 from ⟨hp, hn⟩)⟩
   refine ⟨q, ?_⟩
   apply Subtype.ext
   exact cliffordSeam.{0}.right_inv ht
