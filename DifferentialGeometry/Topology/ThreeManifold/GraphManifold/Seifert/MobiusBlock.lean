@@ -588,10 +588,11 @@ theorem contDiffAt_coneScales {q : ℂ × ℂ} (hq : coneSumP q ≠ 0) :
   have h0 := coneTauP_nonneg q
   have h1 : ContDiffAt ℝ ∞ (fun q => 1 + coneTauP q) q := contDiffAt_const.add hτ
   have hTp : 0 < ‖coneSumP q‖ := norm_pos_iff.mpr hq
-  refine ⟨((h1.mul hT).inv (mul_pos (by linarith) hTp).ne').sqrt ?_,
-    (h1.inv (by linarith)).sqrt ?_⟩
-  · exact (inv_pos.mpr (mul_pos (by linarith) hTp)).ne'
-  · exact (inv_pos.mpr (by linarith)).ne'
+  have h1p : 0 < 1 + coneTauP q := by linarith
+  refine ⟨((h1.mul hT).inv (mul_pos h1p hTp).ne').sqrt ?_,
+    (h1.inv h1p.ne').sqrt ?_⟩
+  · exact (inv_pos.mpr (mul_pos h1p hTp)).ne'
+  · exact (inv_pos.mpr h1p).ne'
 
 def conePair (y : PlaneLift.{u} × Circle) : ℂ × ℂ := (y.1.down, ((y.2⁻¹ : Circle) : ℂ))
 
