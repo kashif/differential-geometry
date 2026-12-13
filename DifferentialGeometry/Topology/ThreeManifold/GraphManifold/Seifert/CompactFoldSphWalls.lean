@@ -153,8 +153,7 @@ theorem continuousAt_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2) :
   have hc : ContinuousAt (fun w => (w + σ.vertexTwo) / (1 - conj σ.vertexTwo * w))
       (σ.reflTwoAux z) := by
     have hne : 1 - conj σ.vertexTwo * σ.reflTwoAux z ≠ 0 := by rwa [conj_vertexTwo_sph]
-    exact (continuousAt_id.add continuousAt_const).div
-      (continuousAt_const.sub (continuousAt_const.mul continuousAt_id)) hne
+    fun_prop (disch := exact hne)
   exact hc.comp (f := σ.reflTwoAux) (continuousAt_reflTwoAux_sph hs h1)
 
 theorem isOpen_reflChart_sph (i : Fin 3) : IsOpen (σ.reflChart i) := by
@@ -892,6 +891,7 @@ theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerT
   exact sphCornerThree_refl_one hs _ _ _ _ a4 a8 a9 (Or.inr ⟨coneStep_eq_one (by linarith) a7.le,
     coneStep_eq_one (by linarith) b7.le⟩)
 
+set_option linter.constructorNameAsVariable false in
 theorem sphFoldChain_refl_two {P : SphFoldParams} (hβ : P.switchStart < P.switchEnd)
     (hL : P.lens ≤ P.switchStart) {G : Set ℂ} {z : ℂ} (hz : z ∈ σ.sphWallNbhd G P 2) :
     σ.sphFoldChain P (σ.refl 2 z) = conj (σ.sphFoldChain P z) := by
