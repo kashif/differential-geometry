@@ -317,7 +317,8 @@ theorem continuous_radPath_STR (x₀ : EuclideanSpace ℝ (Fin 3)) :
     Continuous (radPath_STR x₀) := by
   have hf : Continuous fun ε : ℝ => (((1 + ε) * x₀ 0, (1 + ε) * x₀ 1, x₀ 2) : ℝ × ℝ × ℝ) := by
     fun_prop
-  exact contDiff_ofCoords_STI.continuous.comp hf
+  exact contDiff_ofCoords_STI.continuous.comp
+    (f := fun ε : ℝ => (((1 + ε) * x₀ 0, (1 + ε) * x₀ 1, x₀ 2) : ℝ × ℝ × ℝ)) hf
 
 /-- Near a point of the level `h = -7/8` of `M₁ ∩ M^edge`, there are points of `M₁` above the
 level (the radial dilation of the disk coordinate in the edge chart). -/
