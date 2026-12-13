@@ -30,8 +30,12 @@ theorem collar_interior_CPA2 (k : Fin T.count) {q : Torus × EuclideanHalfSpace 
 
 /-- The open slab `|t| < 1` of `T² × ℝ`. -/
 def thetaDom_CPA2 : TopologicalSpace.Opens (Torus × ℝ) :=
-  ⟨{y | -1 < y.2 ∧ y.2 < 1}, (isOpen_lt continuous_const continuous_snd).inter
-    (isOpen_lt continuous_snd continuous_const)⟩
+  ⟨{y | -1 < y.2 ∧ y.2 < 1}, by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter
+      (isOpen_lt continuous_snd continuous_const)⟩
+
+theorem mem_thetaDom_CPA2 {y : Torus × ℝ} : y ∈ thetaDom_CPA2 ↔ -1 < y.2 ∧ y.2 < 1 := Iff.rfl
 
 /-- A bicollar of the `k`-th boundary torus: the cusp on the side `t ≥ 0`, the core collar on the
 side `t ≤ 0`. -/
@@ -77,8 +81,8 @@ theorem continuous_theta_CPA2 (k : Fin T.count) :
         (continuous_halfSpaceOneLift_CPA2.comp (continuous_snd.comp continuous_subtype_val).neg))
       fun z => ?_
     rw [T.boundary.source_eq]
-    have h1 : z.val.2 < 1 := z.2.2
-    have h2 : -1 < z.val.2 := z.2.1
+    have h1 : z.val.2 < 1 := (mem_thetaDom_CPA2.mp z.2).2
+    have h2 : -1 < z.val.2 := (mem_thetaDom_CPA2.mp z.2).1
     change max (-z.val.2) 0 < 1
     exact max_lt (by linarith) one_pos
   have h := Continuous.if_le (f := fun _ : thetaDom_CPA2 => (0 : ℝ)) (g := fun z => z.val.2)
@@ -140,8 +144,10 @@ theorem injective_theta_CPA2 (k : Fin T.count) :
     intro t ht h1
     rw [lift_height_CPA2 (by linarith)]; linarith
   intro z z' h
-  obtain ⟨⟨y1, y2⟩, hz1, hz2⟩ := z
-  obtain ⟨⟨y1', y2'⟩, hz1', hz2'⟩ := z'
+  obtain ⟨⟨y1, y2⟩, hz⟩ := z
+  obtain ⟨⟨y1', y2'⟩, hz'⟩ := z'
+  obtain ⟨hz1, hz2⟩ := mem_thetaDom_CPA2.mp hz
+  obtain ⟨hz1', hz2'⟩ := mem_thetaDom_CPA2.mp hz'
   simp only at hz1 hz2 hz1' hz2' h
   apply Subtype.ext
   by_cases h0 : 0 ≤ y2 <;> by_cases h0' : 0 ≤ y2'
@@ -179,7 +185,7 @@ theorem exists_nhds_disjoint_boundary_CPA2 (k i : Fin T.count) (hik : i ≠ k) (
   have hsrc : ∀ {t : ℝ}, t < 0 → -1 < t → (halfSpaceOneLift (-t)).val 0 < 1 := by
     intro t ht h1
     rw [lift_height_CPA2 (by linarith)]; linarith
-  let z₀ : thetaDom_CPA2 := ⟨(x, 0), by constructor <;> norm_num⟩
+  let z₀ : thetaDom_CPA2 := ⟨(x, 0), mem_thetaDom_CPA2.mpr (by constructor <;> norm_num)⟩
   have hz₀ : signedCollarModel.IsInteriorPoint z₀ := BoundarylessManifold.isInteriorPoint
   have hnhds := image_interior_mem_nhds_CPA2 (N := H.Carrier) signedCollarModel
     (by simp [Module.finrank_prod]) (e := fun z : thetaDom_CPA2 => theta_CPA2 T k z.val)
@@ -190,7 +196,8 @@ theorem exists_nhds_disjoint_boundary_CPA2 (k i : Fin T.count) (hik : i ≠ k) (
     exact Filter.mem_of_superset hnhds (image_subset_range _ _)
   · rw [Set.disjoint_left]
     rintro _ ⟨z, rfl⟩ ⟨q, hq⟩
-    obtain ⟨⟨y1, y2⟩, hz1, hz2⟩ := z
+    obtain ⟨⟨y1, y2⟩, hz⟩ := z
+    obtain ⟨hz1, hz2⟩ := mem_thetaDom_CPA2.mp hz
     by_cases h0 : 0 ≤ y2
     · have h := hq
       change T.cuspMap i q = theta_CPA2 T k (y1, y2) at h
