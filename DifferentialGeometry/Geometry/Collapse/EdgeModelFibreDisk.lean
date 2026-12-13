@@ -279,23 +279,15 @@ theorem edgeModelCylinder_regular_boundary {z₀ : Z} {h : Z → ℝ} {W : Set Z
 omit [ChartedSpace H' Z] in
 /-- The closed unit `2`-cell is connected. -/
 theorem closedCell_two_connectedSpace : ConnectedSpace (ClosedCell 2) := by
-  have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = closedBall 0 1 := by
-    ext x
-    simp
-  have hc : IsConnected {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact (convex_closedBall 0 1).isConnected (nonempty_closedBall.mpr zero_le_one)
+  have hc : IsConnected (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+    (convex_closedBall 0 1).isConnected (nonempty_closedBall.mpr zero_le_one)
   exact isConnected_iff_connectedSpace.mp hc
 
 omit [ChartedSpace H' Z] in
 /-- The closed unit `2`-cell is compact. -/
 theorem closedCell_two_compactSpace : CompactSpace (ClosedCell 2) := by
-  have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = closedBall 0 1 := by
-    ext x
-    simp
-  have hc : IsCompact {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact isCompact_closedBall 0 1
+  have hc : IsCompact (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+    isCompact_closedBall 0 1
   exact isCompact_iff_compactSpace.mp hc
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
