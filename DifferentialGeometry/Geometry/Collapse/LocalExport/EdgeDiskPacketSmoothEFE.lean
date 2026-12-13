@@ -82,7 +82,7 @@ theorem EdgeDiskPacket.exists_slice_embedding_EFE
   have hinc : IsSmoothEmbedding (𝓡∂ 2) (𝓡 2) ∞
       (Subtype.val : ClosedCell 2 → E2) := Handle.closedCellInclusion_isSmoothEmbedding 1
   have hmem : ∀ z : ClosedCell 2, (z : E2) ∈ j.source := fun z =>
-    hjs (by rw [mem_closedBall_zero_iff]; exact z.2)
+    hjs z.2
   have hloc : IsLocalDiffeomorphOn (𝓡 2) (𝓡 2) ∞ j (range (Subtype.val : ClosedCell 2 → E2)) := by
     rintro ⟨y, hy⟩
     obtain ⟨z, rfl⟩ := hy
@@ -168,7 +168,7 @@ theorem EdgeDiskPacket.exists_smoothDisk_EFE
     constructor
     · rintro ⟨x, rfl⟩
       rw [Function.comp_apply, Function.comp_apply, hval]
-      have hzb : (𝓡∂ 2).IsBoundaryPoint (cellBoundaryInclusion 2 x) := (hbd _).mpr x.2
+      have hzb : (𝓡∂ 2).IsBoundaryPoint (cellBoundaryInclusion 2 x) := (hbd _).mpr x.norm_eq
       have hHH := P.boundary_level.1 (P.diskModel (cellBoundaryInclusion 2 x)) ((hDb _).mpr hzb)
       exact ⟨hslab _, (P.diskModel (cellBoundaryInclusion 2 x)).2.1, hHH⟩
     · rintro ⟨hy, hc, hH⟩
@@ -179,7 +179,7 @@ theorem EdgeDiskPacket.exists_smoothDisk_EFE
         refine (hDb _).mp ?_
         rw [Diffeomorph.apply_symm_apply]
         exact hwb
-      refine ⟨⟨((P.diskModel.symm w : ClosedCell 2) : E2), (hbd _).mp hzb⟩, ?_⟩
+      refine ⟨⟨((P.diskModel.symm w : ClosedCell 2) : E2), by rw [dist_zero_right]; exact (hbd _).mp hzb⟩, ?_⟩
       rw [Function.comp_apply, Function.comp_apply, hval]
       change (((P.diskModel (P.diskModel.symm w)).1 : P.slabOpen) : M) = y
       rw [Diffeomorph.apply_symm_apply]
