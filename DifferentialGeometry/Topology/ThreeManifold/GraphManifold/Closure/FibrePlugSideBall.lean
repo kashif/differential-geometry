@@ -89,7 +89,8 @@ private theorem boundedPlugCapInteriorChart_mem (i : Fin B.sphereCount)
 
 private theorem boundedPlugCapInteriorChart_apply (i : Fin B.sphereCount)
     (x : EuclideanSpace ℝ (Fin 3)) (hx : ‖x‖ < 1) :
-    boundedPlugCapInteriorChart B i x = B.sphereCapBall i ⟨x, hx.le⟩ := by
+    boundedPlugCapInteriorChart B i x =
+      B.sphereCapBall i ⟨x, by rw [dist_zero_right]; exact hx.le⟩ := by
   let U := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3)
     boundedPlugOpenBall ⟨⟨0, by simp⟩⟩
   change B.sphereCapBall i (((closedCellInteriorDiffeomorph 2).symm (U.symm x)).val) = _
@@ -117,12 +118,13 @@ theorem boundedPlugSidePolar_source :
 
 def boundedPlugSideCapMap (i : Fin B.sphereCount) (x : EuclideanSpace ℝ (Fin 3)) :
     B.sphereCapCarrier.Carrier :=
-  if hx : ‖x‖ ≤ 1 then B.boundedPlugWholeCap i ⟨x, hx⟩
+  if hx : ‖x‖ ≤ 1 then B.boundedPlugWholeCap i ⟨x, by rw [dist_zero_right]; exact hx⟩
   else B.boundedPlugWholeCap i ⟨0, by simp⟩
 
 theorem boundedPlugSideCapMap_apply (i : Fin B.sphereCount)
     (x : EuclideanSpace ℝ (Fin 3)) (hx : ‖x‖ ≤ 1) :
-    boundedPlugSideCapMap B i x = B.boundedPlugWholeCap i ⟨x, hx⟩ := dite_eq_left hx
+    boundedPlugSideCapMap B i x =
+      B.boundedPlugWholeCap i ⟨x, by rw [dist_zero_right]; exact hx⟩ := dite_eq_left hx
 
 theorem boundedPlugSideCapMap_local (i : Fin B.sphereCount)
     (x : EuclideanSpace ℝ (Fin 3)) (hx : ‖x‖ < 1) :
@@ -146,7 +148,7 @@ theorem boundedPlugSideCapMap_local (i : Fin B.sphereCount)
     boundedPlugCapInteriorChart_apply B i _ (hn y hy), B.boundedPlugWholeCap_eq]
   apply congrArg (B.sphereCapBall i)
   apply Subtype.ext
-  exact boundedPlugCapBallDiffeomorph_apply ⟨y, hy.le⟩
+  exact boundedPlugCapBallDiffeomorph_apply ⟨y, by rw [dist_zero_right]; exact hy.le⟩
 
 variable {W : CompactCarrier.{u}}
   (d : PartialDiffeomorph sphereSignedCollarModel W.model
@@ -161,13 +163,15 @@ variable {W : CompactCarrier.{u}}
 def boundedPlugSideBallMap (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)) :
     (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCarrier.Carrier :=
   if hx : ‖x‖ ≤ 1 then
-    (boundedPlugCutBoundary d hs hI A hA hav).boundedPlugWholeCap i ⟨x, hx⟩
+    (boundedPlugCutBoundary d hs hI A hA hav).boundedPlugWholeCap i
+      ⟨x, by rw [dist_zero_right]; exact hx⟩
   else boundedPlugCapShell d hs hI A hA hav E h hlin i (boundedPlugSidePolar x)
 
 theorem boundedPlugSideBallMap_cap (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3))
     (hx : ‖x‖ ≤ 1) :
     boundedPlugSideBallMap d hs hI A hA hav E h hlin i x =
-      (boundedPlugCutBoundary d hs hI A hA hav).boundedPlugWholeCap i ⟨x, hx⟩ :=
+      (boundedPlugCutBoundary d hs hI A hA hav).boundedPlugWholeCap i
+        ⟨x, by rw [dist_zero_right]; exact hx⟩ :=
   dite_eq_left hx
 
 theorem boundedPlugSideBallMap_shell (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3))
@@ -196,7 +200,8 @@ theorem exists_boundedPlugSideBallMap_normal_germ :
   · rw [boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i x hc]
     rw [boundedPlugSidePolar_apply]
     have hr : boundedPlugCapRadialPoint (ULift.up (sphereDirection SplitTube.poleS2 x))
-        ‖x‖ (norm_nonneg x) hc = (⟨x, hc⟩ : ClosedCell 3) := by
+        ‖x‖ (norm_nonneg x) hc =
+          (⟨x, by rw [dist_zero_right]; exact hc⟩ : ClosedCell 3) := by
       apply Subtype.ext
       exact norm_smul_sphereDirection SplitTube.poleS2 hx0
     exact hr ▸ hg i (ULift.up (sphereDirection SplitTube.poleS2 x))
@@ -248,7 +253,7 @@ theorem boundedPlugSideBallMap_local (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)
         (boundedPlugCapShell_local d hs hI A hA hav E h hlin heq i
           (boundedPlugSidePolar x) hgt hx)
       apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (hg := hg)
-      filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds hgt] with y hy
+      filter_upwards [Ioi_mem_nhds hgt |> continuous_norm.continuousAt.preimage_mem_nhds] with y hy
       exact boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin i y hy
 
 include heq in
@@ -265,7 +270,8 @@ theorem boundedPlugSideBallMap_injOn (i : Fin 2) :
     · refine ⟨boundedPlugSidePolar x, ⟨mem_univ _, hx, hx1⟩, ?_⟩
       exact (boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin i x hx).symm
     · rw [he, boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i y hy]
-      exact (B.boundedPlugWholeCap_range i).subset ⟨⟨y, hy⟩, rfl⟩
+      exact (B.boundedPlugWholeCap_range i).subset
+        ⟨⟨y, by rw [dist_zero_right]; exact hy⟩, rfl⟩
   intro x hx y hy he
   have hx1 : ‖x‖ < 5 / 2 := mem_ball_zero_iff.mp hx
   have hy1 : ‖y‖ < 5 / 2 := mem_ball_zero_iff.mp hy
@@ -273,8 +279,8 @@ theorem boundedPlugSideBallMap_injOn (i : Fin 2) :
   · by_cases hyc : ‖y‖ ≤ 1
     · rw [boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i x hxc,
         boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i y hyc] at he
-      have hf := (B.boundedPlugWholeCap_eq i ⟨x, hxc⟩).symm.trans
-        (he.trans (B.boundedPlugWholeCap_eq i ⟨y, hyc⟩))
+      have hf := (B.boundedPlugWholeCap_eq i ⟨x, by rw [dist_zero_right]; exact hxc⟩).symm.trans
+        (he.trans (B.boundedPlugWholeCap_eq i ⟨y, by rw [dist_zero_right]; exact hyc⟩))
       have hh := boundedPlugCapBallDiffeomorph.injective (B.sphereCapBall_injective i hf)
       exact congrArg Subtype.val hh
     · exact (hn y x (lt_of_not_ge hyc) hy1 hxc he.symm).elim
@@ -306,11 +312,11 @@ theorem boundedPlugSideBallMap_cap_image (i : Fin 2) :
     rw [boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i x
       (mem_closedBall_zero_iff.mp hx)]
     exact (B.boundedPlugWholeCap_range i).subset
-      ⟨⟨x, mem_closedBall_zero_iff.mp hx⟩, rfl⟩
+      ⟨⟨x, hx⟩, rfl⟩
   · intro hy
     obtain ⟨x, hx⟩ := B.boundedPlugWholeCap_range i |>.symm.subset hy
-    refine ⟨x.val, mem_closedBall_zero_iff.mpr x.property, ?_⟩
-    rw [boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i x.val x.property]
+    refine ⟨x.val, x.property, ?_⟩
+    rw [boundedPlugSideBallMap_cap d hs hI A hA hav E h hlin i x.val x.norm_le]
     exact hx
 
 theorem boundedPlugSideBallMap_outer (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3))
