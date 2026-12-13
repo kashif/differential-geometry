@@ -182,10 +182,10 @@ theorem isPreconnected_outerBall_boundary :
     (isConnected_iff_connectedSpace.mp (isConnected_sphere (by
       rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)).toPreconnectedSpace
   have hR : IsPreconnected (range fun v : Metric.sphere (0 : E3) 1 =>
-      (⟨v.val, (norm_eq_of_mem_sphere v).le⟩ : ClosedCell 3)) :=
+      (⟨v.val, le_of_eq v.2⟩ : ClosedCell 3)) :=
     isPreconnected_range (continuous_subtype_val.subtype_mk _)
   have heq : (range fun v : Metric.sphere (0 : E3) 1 =>
-      (⟨v.val, (norm_eq_of_mem_sphere v).le⟩ : ClosedCell 3)) =
+      (⟨v.val, le_of_eq v.2⟩ : ClosedCell 3)) =
       (𝓡∂ 3).boundary (cycleBallPiece true).Piece := by
     ext x
     constructor
@@ -324,7 +324,7 @@ theorem sphere_boundaryM2 :
 
 /-- The boundary sphere of the closed unit ball. -/
 def ballSphereMap (z : Metric.sphere (0 : E3) 1) : ClosedCell 3 :=
-  ⟨z.val, (norm_eq_of_mem_sphere z).le⟩
+  ⟨z.val, le_of_eq z.2⟩
 
 /-- The boundary sphere of the closed unit ball is a smooth embedding (through the boundary
 manifold of the ball of radius `1/2`, `closedBallBoundaryDiffeomorph`). -/
