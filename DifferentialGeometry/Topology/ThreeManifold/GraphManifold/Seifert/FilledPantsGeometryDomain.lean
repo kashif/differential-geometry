@@ -68,9 +68,11 @@ theorem exists_disc_subset {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : S ∈ �
     ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im → ‖coneDisc v z‖ < r → z ∈ S := by
   set h : ℂ → ℂ := fun w => (v - conj v * w) / (1 - w)
   have hcont : ContinuousAt h 0 := by
-    apply ContinuousAt.div (continuousAt_const.sub (continuousAt_const.mul continuousAt_id))
-      (continuousAt_const.sub continuousAt_id)
-    simp
+    have hn : ContinuousAt (fun w : ℂ => v - conj v * w) 0 :=
+      continuousAt_const.sub (continuousAt_const.mul continuousAt_id)
+    have hd : ContinuousAt (fun w : ℂ => 1 - w) 0 := continuousAt_const.sub continuousAt_id
+    have hd0 : (1 : ℂ) - 0 ≠ 0 := by rw [sub_zero]; exact one_ne_zero
+    exact ContinuousAt.div (f := fun w : ℂ => v - conj v * w) (g := fun w : ℂ => 1 - w) hn hd hd0
   have h0 : h 0 = v := by simp [h]
   rw [← h0] at hS
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hcont.preimage_mem_nhds hS)
@@ -364,8 +366,13 @@ theorem continuousAt_refl' (σ : ConeShape) {z : ℂ} (hz : 0 < z.im) (i : Fin 3
   · exact (continuous_conj.neg).continuousAt
   · exact (continuous_const.sub continuous_conj).continuousAt
   · change ContinuousAt (fun w => (σ.centre : ℂ) + 1 / 16 / (conj w - σ.centre)) z
-    exact continuousAt_const.add (continuousAt_const.div
-      (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
+    have hg : ContinuousAt (fun w : ℂ => conj w - (σ.centre : ℂ)) z :=
+      continuous_conj.continuousAt.sub continuousAt_const
+    have hq : ContinuousAt (fun w : ℂ => 1 / 16 / (conj w - (σ.centre : ℂ))) z :=
+      ContinuousAt.div (f := fun _ : ℂ => (1 / 16 : ℂ)) (g := fun w : ℂ => conj w - (σ.centre : ℂ))
+        continuousAt_const hg (σ.conj_centre_ne hz)
+    exact ContinuousAt.add (f := fun _ : ℂ => (σ.centre : ℂ))
+      (g := fun w : ℂ => 1 / 16 / (conj w - (σ.centre : ℂ))) continuousAt_const hq
 
 theorem continuousAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     ContinuousAt (coneDisc v) z :=
@@ -410,13 +417,17 @@ theorem exists_radiusOne : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z
     change σ.width - σ.vertexOne.re = 0
     rw [vertexOne_re, sub_self]⟩
   have hw2 : σ.vertexOne ∈ σ.foldWall 2 := ⟨hT, wallSide_two_vertexOne' σ⟩
-  apply exists_disc_subset σ.vertexOne_im_pos
-  filter_upwards [D.isOpen_U.mem_nhds (D.triangle_subset_U hT), D.f_apexOne p₁ hθ₁,
-    (isOpen_lt continuous_const continuous_re).mem_nhds (show σ.width / 2 < σ.vertexOne.re by
-      rw [vertexOne_re]; linarith [σ.width_pos]),
-    (D.isOpen_V 1).mem_nhds (D.foldWall_subset_V 1 hw1),
-    (D.isOpen_V 2).mem_nhds (D.foldWall_subset_V 2 hw2)] with z h1 h2 h3 h4 h5
-  exact ⟨h1, h2, h3, h4, h5⟩
+  have hN : {z | z ∈ D.U ∧
+    D.f z = σ.coneApexOne p₁ z ∧ σ.width / 2 < z.re ∧ z ∈ D.V 1 ∧ z ∈ D.V 2} ∈
+      𝓝 σ.vertexOne := by
+    filter_upwards [D.isOpen_U.mem_nhds (D.triangle_subset_U hT), D.f_apexOne p₁ hθ₁,
+      (isOpen_lt continuous_const continuous_re).mem_nhds (show σ.width / 2 < σ.vertexOne.re by
+        rw [vertexOne_re]; linarith [σ.width_pos]),
+      (D.isOpen_V 1).mem_nhds (D.foldWall_subset_V 1 hw1),
+      (D.isOpen_V 2).mem_nhds (D.foldWall_subset_V 2 hw2)] with z h1 h2 h3 h4 h5
+    exact ⟨h1, h2, h3, h4, h5⟩
+  obtain ⟨r, hr, hr1, hS⟩ := exists_disc_subset σ.vertexOne_im_pos hN
+  exact ⟨r, hr, hr1, fun z hz hω => hS z hz hω⟩
 
 include hθ₂ in
 theorem exists_radiusTwo : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im →
@@ -436,14 +447,18 @@ theorem exists_radiusTwo : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z
     rw [vertexTwo_im]
     have := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
-  apply exists_disc_subset hv
-  filter_upwards [D.isOpen_U.mem_nhds (D.triangle_subset_U hT), D.f_apexTwo p₂ hθ₂,
-    (isOpen_lt (continuous_abs.comp continuous_re) continuous_const).mem_nhds
-      (show |σ.vertexTwo.re| < σ.width / 2 by
-        rw [vertexTwo_re, abs_zero]; linarith [σ.width_pos]),
-    (D.isOpen_V 0).mem_nhds (D.foldWall_subset_V 0 hw0),
-    (D.isOpen_V 2).mem_nhds (D.foldWall_subset_V 2 hw2)] with z h1 h2 h3 h4 h5
-  exact ⟨h1, h2, h3, h4, h5⟩
+  have hN : {z | z ∈ D.U ∧
+    D.f z = σ.coneApexTwo p₂ z ∧ |z.re| < σ.width / 2 ∧ z ∈ D.V 0 ∧ z ∈ D.V 2} ∈
+      𝓝 σ.vertexTwo := by
+    filter_upwards [D.isOpen_U.mem_nhds (D.triangle_subset_U hT), D.f_apexTwo p₂ hθ₂,
+      (isOpen_lt (continuous_abs.comp continuous_re) continuous_const).mem_nhds
+        (show |σ.vertexTwo.re| < σ.width / 2 by
+          rw [vertexTwo_re, abs_zero]; linarith [σ.width_pos]),
+      (D.isOpen_V 0).mem_nhds (D.foldWall_subset_V 0 hw0),
+      (D.isOpen_V 2).mem_nhds (D.foldWall_subset_V 2 hw2)] with z h1 h2 h3 h4 h5
+    exact ⟨h1, h2, h3, h4, h5⟩
+  obtain ⟨r, hr, hr1, hS⟩ := exists_disc_subset hv hN
+  exact ⟨r, hr, hr1, fun z hz hω => hS z hz hω⟩
 
 def radiusOne : ℝ := Classical.choose (exists_radiusOne D hθ₁)
 
