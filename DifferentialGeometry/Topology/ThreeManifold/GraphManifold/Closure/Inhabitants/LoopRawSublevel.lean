@@ -20,7 +20,7 @@ theorem loopBallDefining_raw {z : loopCircleBase}
   obtain ⟨x,hx⟩ := hp
   have hs : x.val ∈ loopActualBallChart.source := by
     rw [loopActualBallChart_source, Metric.mem_ball, dist_zero_right]
-    linarith [x.property]
+    linarith [x.norm_le]
   have he : loopActualBallChart x.val = loopCircleSection z :=
     (loopActualBallChart_ball x).trans hx
   have ht : loopCircleSection z ∈ loopActualBallChart.target :=
@@ -28,8 +28,8 @@ theorem loopBallDefining_raw {z : loopCircleBase}
   rw [loopBallDefining_target ht]
   have hi := loopActualBallChart.left_inv hs
   change loopActualBallChart.symm (loopActualBallChart x.val) = x.val at hi
-  rw [← he,hi,loopBallProfile_small (by linarith [x.property])]
-  linarith [x.property]
+  rw [← he,hi,loopBallProfile_small (by linarith [x.norm_le])]
+  linarith [x.norm_le]
 
 theorem loopHandleDefining_raw {z : loopCircleBase}
     (hp : loopCircleSection z ∈ Set.range
@@ -41,7 +41,7 @@ theorem loopHandleDefining_raw {z : loopCircleBase}
     rw [loopActualHandleChart_source]
     change ‖y.1.val‖ < 13/10 ∧ -1/4 < y.2.val ∧ y.2.val < 5/4
     constructor
-    · linarith [y.1.property]
+    · linarith [y.1.norm_le]
     · constructor <;> linarith [y.2.property.1,y.2.property.2]
   have he : loopActualHandleChart q = loopCircleSection z :=
     (loopActualHandleChart_handle y).trans hy
@@ -52,8 +52,8 @@ theorem loopHandleDefining_raw {z : loopCircleBase}
   change loopActualHandleChart.symm (loopActualHandleChart q) = q at hi
   rw [← he,hi]
   change 0 ≤ loopHandleProfile ‖y.1.val‖ y.2.val
-  rw [loopHandleProfile_middle (by linarith [y.1.property])
+  rw [loopHandleProfile_middle (by linarith [y.1.norm_le])
     ⟨by linarith [y.2.property.1],by linarith [y.2.property.2]⟩]
-  linarith [y.1.property]
+  linarith [y.1.norm_le]
 
 end GC.GraphManifold.Assembly
