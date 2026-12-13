@@ -818,9 +818,8 @@ theorem cappingAnnulusInverse_smooth :
         (unitOf (z.val.down - ((-(3 / 2) : ℝ) : ℂ)))
         ‖z.val.down - ((-(3 / 2) : ℝ) : ℂ)‖) y :=
     contMDiffAt_const.add (((hn.sub contMDiffAt_const).mul contMDiffAt_const).div₀
-      (hR.sub contMDiffAt_const) (ne_of_gt (by
-        linarith [cappingOuterRadius_gt_half
-          (unitOf (y.val.down - ((-(3 / 2) : ℝ) : ℂ)))])))
+      (hR.sub contMDiffAt_const) (ne_of_gt (sub_pos.mpr (cappingOuterRadius_gt_half
+        (unitOf (y.val.down - ((-(3 / 2) : ℝ) : ℂ)))))))
   exact contMDiff_planeLift_up.contMDiffAt.comp y
     (hs.smul (contMDiff_circle_coe.contMDiffAt.comp y hu))
 
@@ -1803,9 +1802,8 @@ theorem outerCappingAnnulusInverse_smooth :
         (unitOf (z.val.down - ((-(12 / 35) : ℝ) : ℂ)))
         ‖z.val.down - ((-(12 / 35) : ℝ) : ℂ)‖) y :=
     contMDiffAt_const.add (((hn.sub contMDiffAt_const).mul contMDiffAt_const).div₀
-      (hR.sub contMDiffAt_const) (ne_of_gt (by
-        linarith [outerCappingOuterRadius_gt_inner
-          (unitOf (y.val.down - ((-(12 / 35) : ℝ) : ℂ)))])))
+      (hR.sub contMDiffAt_const) (ne_of_gt (sub_pos.mpr (outerCappingOuterRadius_gt_inner
+        (unitOf (y.val.down - ((-(12 / 35) : ℝ) : ℂ)))))))
   exact contMDiff_planeLift_up.contMDiffAt.comp y
     (hs.smul (contMDiff_circle_coe.contMDiffAt.comp y hu))
 
