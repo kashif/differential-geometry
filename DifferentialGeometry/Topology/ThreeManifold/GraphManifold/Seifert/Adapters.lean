@@ -121,7 +121,7 @@ private theorem markedMap_cast_refl {X Y : Type*} [TopologicalSpace X] [Topologi
     (f : C(X, Y)) (x : X) {y : Y} (h : f x = y) :
     GC.Topology.markedMap f x ((Path.refl y).cast rfl h) = FundamentalGroup.mapOfEq f h := by
   subst h
-  ext a
+  refine MonoidHom.ext fun a => ?_
   change fundamentalGroupChangeBasepoint (Path.refl (f x)) (FundamentalGroup.map f x a) =
     FundamentalGroup.mapOfEq f rfl a
   rw [changeBasepoint_refl, FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
@@ -148,11 +148,12 @@ private theorem map_fst_mapOfEq_circleMapTorus (u : C(Circle, Circle)) (hu : u 1
     FundamentalGroup.map ContinuousMap.fst torusBase
         (FundamentalGroup.mapOfEq (circleMapTorus u) hf g) =
       FundamentalGroup.mapOfEq u hu (FundamentalGroup.map ContinuousMap.fst torusBase g) := by
+  obtain ⟨g⟩ := g
   induction g using Path.Homotopic.Quotient.ind with
   | mk p =>
     rw [FundamentalGroup.mapOfEq_apply]
     refine Eq.trans ?_ (FundamentalGroup.mapOfEq_apply u hu
-      (FundamentalGroup.map ContinuousMap.fst torusBase (Path.Homotopic.Quotient.mk p))).symm
+      (FundamentalGroup.map ContinuousMap.fst torusBase ⟨Path.Homotopic.Quotient.mk p⟩)).symm
     rfl
 
 theorem fundamentalGroupCircleEquivInt_mapOfEq (u : C(Circle, Circle)) (hu : u 1 = 1)
@@ -162,6 +163,7 @@ theorem fundamentalGroupCircleEquivInt_mapOfEq (u : C(Circle, Circle)) (hu : u 1
   have hf : circleMapTorus u torusBase = torusBase := by simp [circleMapTorus, hu]
   let g : FundamentalGroup Torus torusBase := FundamentalGroup.map circleSlice 1 a
   have h1 : FundamentalGroup.map ContinuousMap.fst torusBase g = a := by
+    obtain ⟨a⟩ := a
     induction a using Path.Homotopic.Quotient.ind
     rfl
   have h := congrFun (torusMapMatrix_mulVec (circleMapTorus u) g) 0
@@ -276,12 +278,12 @@ open GC.GraphManifold DifferentialGeometry.Topology.Manifold
 
 def unitDiscClosedCell : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCell 2 where
   toFun w := ⟨Complex.orthonormalBasisOneI.repr w.down.val, by
-    rw [LinearIsometryEquiv.norm_map]
+    rw [dist_zero_right, LinearIsometryEquiv.norm_map]
     exact (sq_le_one_iff₀ (norm_nonneg _)).mp w.down.2⟩
   invFun x := ULift.up ⟨Complex.orthonormalBasisOneI.repr.symm x.val, by
     change ‖_‖ ^ 2 ≤ 1
     rw [LinearIsometryEquiv.norm_map]
-    exact (sq_le_one_iff₀ (norm_nonneg _)).mpr x.2⟩
+    exact (sq_le_one_iff₀ (norm_nonneg _)).mpr x.norm_le⟩
   left_inv w := ULift.ext (Subtype.ext (Complex.orthonormalBasisOneI.repr.symm_apply_apply _))
   right_inv x := Subtype.ext (Complex.orthonormalBasisOneI.repr.apply_symm_apply x.val)
   contMDiff_toFun := by
@@ -297,7 +299,7 @@ def unitDiscClosedCell : UnitDisc.{u} ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ ClosedCel
         (⟨Complex.orthonormalBasisOneI.repr.symm x.val, by
           change ‖_‖ ^ 2 ≤ 1
           rw [LinearIsometryEquiv.norm_map]
-          exact (sq_le_one_iff₀ (norm_nonneg _)).mpr x.2⟩ : unitDiscSet)) :=
+          exact (sq_le_one_iff₀ (norm_nonneg _)).mpr x.norm_le⟩ : unitDiscSet)) :=
       (unitDiscAtlas.contMDiff_iff_subtype_val _).mpr
         (Complex.orthonormalBasisOneI.repr.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp
           (isSmoothEmbedding_closedCell_inclusion 1).contMDiff)
