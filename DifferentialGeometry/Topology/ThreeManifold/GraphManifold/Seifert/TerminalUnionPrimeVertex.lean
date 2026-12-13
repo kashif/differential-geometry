@@ -52,6 +52,7 @@ theorem map_id_path {x y : X} (p : Path x y) :
 
 theorem commute_turnLoop (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X)) (x : X)
     (g : FundamentalGroup X x) : g * turnLoop H x = turnLoop H x * g := by
+  obtain ⟨g⟩ := g
   induction g using Path.Homotopic.Quotient.ind with
   | mk p =>
     let ℓ : Path x x := H.evalAt x
@@ -59,14 +60,15 @@ theorem commute_turnLoop (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X)
       have h' := Path.Homotopic.map_trans_evalAt H p
       rw [map_id_path] at h'
       exact h'
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (ℓ.trans p) = Path.Homotopic.Quotient.mk (p.trans ℓ)
     exact Path.Homotopic.Quotient.eq.mpr h.symm
 
 theorem turnLoop_naturality (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X))
     (f : C(X, Y)) {x y : X} (γ : Path x y) :
     Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.mk (γ.map f.continuous))
-        (FundamentalGroup.map f y (turnLoop H y)) =
-      Path.Homotopic.Quotient.trans (FundamentalGroup.map f x (turnLoop H x))
+        (FundamentalGroup.map f y (turnLoop H y)).toPath =
+      Path.Homotopic.Quotient.trans (FundamentalGroup.map f x (turnLoop H x)).toPath
         (Path.Homotopic.Quotient.mk (γ.map f.continuous)) := by
   let ℓx : Path x x := H.evalAt x
   let ℓy : Path y y := H.evalAt y
@@ -86,19 +88,20 @@ variable {X : Type*} [TopologicalSpace X] {a b : X}
 
 theorem commute_iff_of_conj (γ : Path.Homotopic.Quotient a b) (za : FundamentalGroup X a)
     (zb : FundamentalGroup X b)
-    (h : Path.Homotopic.Quotient.trans γ zb = Path.Homotopic.Quotient.trans za γ) :
+    (h : Path.Homotopic.Quotient.trans γ zb.toPath = Path.Homotopic.Quotient.trans za.toPath γ) :
     (∀ g : FundamentalGroup X a, g * za = za * g) →
       ∀ g : FundamentalGroup X b, g * zb = zb * g := by
   intro hza g
   let γ' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b := γ
-  let za' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk a := za
-  let zb' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := zb
-  let g' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := g
+  let za' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk a := za.asHom
+  let zb' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := zb.asHom
+  let g' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := g.asHom
   have h' : γ' ≫ zb' = za' ≫ γ' := h
   have hz : zb' = Groupoid.inv γ' ≫ za' ≫ γ' := by
     rw [← h', ← Category.assoc, Groupoid.inv_comp, Category.id_comp]
-  have hc := hza (γ' ≫ g' ≫ Groupoid.inv γ')
+  have hc := congrArg CategoryTheory.End.asHom (hza (.of (γ' ≫ g' ≫ Groupoid.inv γ')))
   change za' ≫ γ' ≫ g' ≫ Groupoid.inv γ' = (γ' ≫ g' ≫ Groupoid.inv γ') ≫ za' at hc
+  apply CategoryTheory.End.ext
   change zb' ≫ g' = g' ≫ zb'
   rw [hz]
   calc (Groupoid.inv γ' ≫ za' ≫ γ') ≫ g'
@@ -111,14 +114,15 @@ theorem commute_iff_of_conj (γ : Path.Homotopic.Quotient a b) (za : Fundamental
 
 theorem eq_one_of_conj (γ : Path.Homotopic.Quotient a b) (za : FundamentalGroup X a)
     (zb : FundamentalGroup X b)
-    (h : Path.Homotopic.Quotient.trans γ zb = Path.Homotopic.Quotient.trans za γ)
+    (h : Path.Homotopic.Quotient.trans γ zb.toPath = Path.Homotopic.Quotient.trans za.toPath γ)
     (hb : zb = 1) : za = 1 := by
   let γ' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b := γ
-  let za' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk a := za
-  let zb' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := zb
+  let za' : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk a := za.asHom
+  let zb' : FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk b := zb.asHom
   have h' : γ' ≫ zb' = za' ≫ γ' := h
-  have hb' : zb' = 𝟙 _ := hb
+  have hb' : zb' = 𝟙 _ := congrArg CategoryTheory.End.asHom hb
   rw [hb', Category.comp_id] at h'
+  apply CategoryTheory.End.ext
   change za' = 𝟙 _
   have := congrArg (fun q => q ≫ Groupoid.inv γ') h'
   simp only [Groupoid.comp_inv, Category.assoc, Category.comp_id] at this
@@ -166,6 +170,7 @@ theorem circleTurnLoop_ne_one (u : Circle) :
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleTurnLoop u))) =
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath) := by
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk
       (((circleTurnLoop u).map (e.symm : C(Circle, UnitAddCircle)).continuous).cast
         he.symm he.symm) = _
@@ -308,6 +313,7 @@ theorem turn_portMap (P : ProductFibredPiece T i k) (j : Fin k) (θ : I) (x : To
 theorem turnLoop_portMap (P : ProductFibredPiece T i k) (j : Fin k) (x : Torus) :
     turnLoop P.turn (P.portMap j x) = FundamentalGroup.map (P.portMap j) x
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (torusTurnLoop x))) := by
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk (P.turn.evalAt (P.portMap j x)) =
     Path.Homotopic.Quotient.mk ((torusTurnLoop x).map (P.portMap j).continuous)
   congr 1
@@ -405,6 +411,7 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_one (h1 : d.fillingCount = 
   let c : FundamentalGroup ↑(G.leftRegion j ∩ G.rightRegion j) x :=
     FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ)
   have hcW : FundamentalGroup.map (subsetToAmbient _) x c = B.fibreClass p₀ := by
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (γ.map (subsetToAmbient _).continuous) =
       Path.Homotopic.Quotient.mk ((B.product.turn.evalAt p₀).map B.productToCarrier.continuous)
     congr 1
@@ -437,6 +444,7 @@ theorem exists_fibreClass_commute_of_fillingCount_eq_one (h1 : d.fillingCount = 
     exact fun a => commute_of_injective_isCyclic (FundamentalGroup.map fL _) (hfLb _).1 _ _
   have hcR : FundamentalGroup.map (interToRight (G.leftRegion j) (G.rightRegion j)) x c =
       FundamentalGroup.map incl p₀ (turnLoop B.product.turn p₀) := by
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk (γ.map (interToRight _ _).continuous) =
       Path.Homotopic.Quotient.mk ((B.product.turn.evalAt p₀).map incl.continuous)
     congr 1
