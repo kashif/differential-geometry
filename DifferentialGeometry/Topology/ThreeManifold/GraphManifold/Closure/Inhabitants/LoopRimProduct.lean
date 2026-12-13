@@ -107,7 +107,7 @@ private theorem loopEnd_boundary (b : Bool) : loopHandle.endDisk b ⊆
   have hn : (w.val, (0 : ℝ)) ∈ neckDomain (1 / 16) := by
     refine ⟨?_, by norm_num⟩
     change ‖w.val‖ < 1 + 2 * (1 / 16 : ℝ)
-    linarith [w.property]
+    linarith [w.norm_le]
   obtain ⟨v, hv, he⟩ := exists_capRegion_capMap_eq
     (show (0 : ℝ) < 1 / 16 by norm_num) (by norm_num) b hn le_rfl
   have hb : v ∈ (𝓡∂ 3).boundary (ClosedCell 3) := by
@@ -257,7 +257,7 @@ def standardLoopBallHandleCycle : BallHandleCycle (NoCuts.carrier standardThreeS
     (fun b p => by rw [loopRim_source]; simp only [mem_prod, mem_univ, true_and])
     (fun _b _p hp => loopRim_ball hp) (fun _b _p hp => loopRim_handle hp)
     loopRim_label loopRim_disjoint loopRounding (Function.const Bool 1)
-    (Function.const Bool zero_lt_one)
+    (fun _ => by norm_num)
     (fun b p hp => by
       change loopRounding (loopRim b p) = 1 * standardRimRounding p.2
       rw [one_mul]
