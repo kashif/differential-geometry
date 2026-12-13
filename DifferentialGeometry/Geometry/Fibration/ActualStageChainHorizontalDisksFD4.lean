@@ -148,7 +148,7 @@ theorem edge_horizontal_disks_FD4
     rw [hdisk x] at hz
     obtain ⟨x', ⟨hx'1, hx'2⟩, rfl⟩ := hz
     rw [hHeq]
-    exact ⟨x', ⟨hx'2, hx'1 ▸ hxf⟩, rfl⟩
+    exact ⟨x', ⟨hx'2, by rw [hx'1]; exact hxf⟩, rfl⟩
   have hself : ∀ y ∈ C.edgeHorizontal_FD4 K₃ Δ, y ∈ C.edgeDisk_FD4 Δ y := by
     intro y hy
     obtain ⟨x, rfl, hxT, -⟩ := hpt y hy
