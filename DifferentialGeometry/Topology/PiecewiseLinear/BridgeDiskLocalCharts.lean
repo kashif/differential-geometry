@@ -42,7 +42,8 @@ theorem IsBridgeDisk.exists_conical_endpoint_model
   obtain ⟨q, hq, hBC, hbase, _, _, _⟩ := hcopy
   have hAB : A ⊆ B := by
     rw [← hbase]
-    exact (image_mono (fun _ hz => hz.1)).trans hq.image_eq.subset
+    exact (image_mono fun x (hz : x ∈ standardTriangleBase) => (Set.mem_setOf.mp hz).1).trans
+      hq.image_eq.subset
   have hxβ : x ∈ B ∩ frontier C := ⟨hAB hxA, hxfront⟩
   obtain ⟨T, hTfin, hCT, hTC, hTB, hTA, hTβ, _, _, hxT⟩ :=
     h.exists_compatible_triangulation hC.isPolyhedron hxβ
