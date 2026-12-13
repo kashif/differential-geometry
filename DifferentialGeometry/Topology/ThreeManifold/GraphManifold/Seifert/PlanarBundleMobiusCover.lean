@@ -320,7 +320,8 @@ theorem contDiffAt_ht {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ ht w :=
   ((contDiffAt_const.mul (contDiffAt_norm ℝ hw)).sub contDiffAt_const).div_const _
 
 theorem contDiffAt_model {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ model w :=
-  contDiff_modelOf.contDiffAt.comp w ((contDiffAt_dir hw).prodMk (contDiffAt_ht hw))
+  contDiff_modelOf.contDiffAt.comp (g := fun p : ℂ × ℝ => modelOf p.1 p.2)
+    (f := fun w => (dir w, ht w)) w ((contDiffAt_dir hw).prodMk (contDiffAt_ht hw))
 
 theorem contDiffAt_deck {w : ℂ} (hw : w ≠ 0) : ContDiffAt ℝ ∞ deck w :=
   (((contDiffAt_const.sub (contDiffAt_norm ℝ hw)).div (contDiffAt_norm ℝ hw)
@@ -405,7 +406,8 @@ theorem injective_annEmb : Function.Injective annEmb.{u} :=
   isSmoothEmbedding_annEmb.isEmbedding.injective
 
 def annMk (w : ℂ) (hw : w ∈ annulus) : annulusSurface.{u}.Carrier :=
-  ⟨ULift.up w, (mem_planarSet_iff (Or.inl rfl) (ULift.up w)).mpr (planarModel_two_eq ▸ hw)⟩
+  ⟨ULift.up.{u} w, (mem_planarSet_iff.{u} (Or.inl rfl) (ULift.up.{u} w)).mpr
+    (planarModel_two_eq ▸ hw)⟩
 
 theorem annEmb_annMk (w : ℂ) (hw : w ∈ annulus) : annEmb (annMk.{u} w hw) = w := rfl
 
