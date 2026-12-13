@@ -65,8 +65,11 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : 0 < z.im) : ContinuousAt (
   · exact (continuous_conj.neg).continuousAt
   · exact (continuous_const.sub continuous_conj).continuousAt
   · change ContinuousAt (fun z : ℂ => (σ.centre : ℂ) + 1 / 16 / (conj z - σ.centre)) z
-    exact continuousAt_const.add (continuousAt_const.div
-      (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
+    exact continuousAt_const.add (f := fun _ : ℂ => (σ.centre : ℂ))
+      (g := fun z : ℂ => 1 / 16 / (conj z - σ.centre))
+      (continuousAt_const.div (f := fun _ : ℂ => (1 / 16 : ℂ))
+        (g := fun z : ℂ => conj z - (σ.centre : ℂ))
+        (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
 
 /-! ### The wall sets -/
 
