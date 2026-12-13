@@ -44,8 +44,9 @@ def radialCircleBase : TopologicalSpace.Opens loopCircleBase :=
     isOpen_lt continuous_const ((continuous_norm.comp continuous_subtype_val).pow 2)⟩
 
 def radialCircleDomain : TopologicalSpace.Opens carrier.Carrier :=
-  ⟨{p | -1 < height p ∧ height p < 0},
-    (isOpen_lt continuous_const height_continuous).inter
+  ⟨{p | -1 < height p ∧ height p < 0}, by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const height_continuous).inter
       (isOpen_lt height_continuous continuous_const)⟩
 
 def radialCircleToLoop (p : radialCircleDomain) : loopCircleDomain :=
