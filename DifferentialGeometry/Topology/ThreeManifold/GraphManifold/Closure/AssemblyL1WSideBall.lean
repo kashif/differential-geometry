@@ -209,6 +209,7 @@ theorem hasFDerivAt_capMap (b : Bool) {x : EuclideanSpace ℝ (Fin 3)} (hx : x �
 
 theorem southPole_mem_capSource : ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     EuclideanSpace ℝ (Fin 3)) ∈ capSource false := by
+  rw [capSource, Set.mem_setOf_eq]
   change 0 < ⟪_, ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     EuclideanSpace ℝ (Fin 3))⟫_ℝ
   rw [real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere]
@@ -216,6 +217,7 @@ theorem southPole_mem_capSource : ((southPole : sphere (0 : EuclideanSpace ℝ (
 
 theorem northPole_mem_capSource : ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     EuclideanSpace ℝ (Fin 3)) ∈ capSource true := by
+  rw [capSource, Set.mem_setOf_eq]
   change 0 < ⟪_, ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     EuclideanSpace ℝ (Fin 3))⟫_ℝ
   rw [real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere]
@@ -545,7 +547,7 @@ theorem radialCompress_mem_thickening_cap {ε l a r δ : ℝ} (hε' : ε ≤ 1 /
         (4 - r ^ 2) / (r ^ 2 + 4) ≤ ⟪(θ : EuclideanSpace ℝ (Fin 3)),
           ((capPole b : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ}) := by
   obtain ⟨θ, hxθ, hθin⟩ := exists_dir_of_mem_neckCapRegion hx
-  have hxn1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
+  have hxn1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.norm_le
   have hxn2 : 1 - 2 * ε < ‖(x : EuclideanSpace ℝ (Fin 3))‖ := hx.1
   have hs : ‖(capMap b (x : EuclideanSpace ℝ (Fin 3))).1‖ < 1 + 2 * ε := hx.2.2
   have hx0 : (x : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
@@ -702,7 +704,7 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
       linarith [mem_closedBall_zero_iff.mp hp1]
     obtain ⟨y, hy, -⟩ := hG2 b _ hq hq0
     rw [hFapp, hy]
-    exact mem_closedBall_zero_iff.mpr y.2
+    exact y.2
   have hcap : {θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 |
       a ≤ ⟪(θ : EuclideanSpace ℝ (Fin 3)),
         ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ} ⊆
@@ -891,7 +893,7 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     · rintro ⟨y, rfl⟩
       exact ⟨T.symm (D.symm y), by simp⟩
   · intro b x hx
-    have hxn1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
+    have hxn1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.norm_le
     have hxn2 : 1 - 2 * ε < ‖(x : EuclideanSpace ℝ (Fin 3))‖ := hx.1
     have hthk := radialCompress_mem_thickening_cap hε' hδc ha' hla
       (show 1 + 2 * ε ≤ r₀ by rw [hr₀def]; linarith) hδc hc2 hx
