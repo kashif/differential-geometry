@@ -52,7 +52,7 @@ theorem IsBridgeDisk.exists_local_equivalence_at_endpoints
     intro i
     fin_cases i <;> dsimp [P]
     · exact coneSet_mono x hDS
-    · exact coneSet_mono x (((image_mono (fun _ hz => hz.1)).trans hr.image_eq.subset).trans hDS)
+    · exact coneSet_mono x (((image_mono (fun _ hz => by exact hz.1)).trans hr.image_eq.subset).trans hDS)
     · exact coneSet_mono x (hJD.trans hDS)
     · exact segment_subset_coneSet_of_mem x (hDS (hJD (hη.bijOn.mapsTo (by norm_num))))
     · exact segment_subset_coneSet_of_mem x (hDS (hJD (hη.bijOn.mapsTo (by norm_num))))
@@ -118,7 +118,7 @@ theorem IsBridgeDisk.exists_local_equivalence_at_frontier
     intro i
     fin_cases i <;> dsimp [P]
     · exact coneSet_mono x hDS
-    · exact coneSet_mono x (((image_mono (fun _ hz => hz.1)).trans hr.image_eq.subset).trans hDS)
+    · exact coneSet_mono x (((image_mono (fun _ hz => by exact hz.1)).trans hr.image_eq.subset).trans hDS)
     · exact coneSet_mono x (hJD.trans hDS)
     · exact union_subset
         (segment_subset_coneSet_of_mem x (hDS (hJD (hη.bijOn.mapsTo (by norm_num)))))
