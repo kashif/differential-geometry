@@ -210,11 +210,11 @@ private theorem restrictionCollarInv_continuous :
     ContinuousOn (restrictionCollarInv F φ B' b hinj γ)
       ((F.fibrePullbackProjection B' b hinj) ⁻¹' γ.target) := by
   have hg := γ.symm.contMDiffOn.continuousOn.comp
-    (F.fibrePullbackProjection B' b hinj).continuous.continuousOn (fun x hx => hx)
+    (F.fibrePullbackProjection B' b hinj).continuous.continuousOn (Set.mapsTo_preimage _ _)
   have ht := φ.symm.contMDiffOn.continuousOn.comp
     (F.fibrePullbackInclusion B' b).continuous.continuousOn
-      (fun x hx => restrictionCollar_target_tube F β φ hβ hφ hsaturated
-        B' b hinj γ hγ hγradial hx)
+      (fun x (hx : x ∈ (F.fibrePullbackProjection B' b hinj) ⁻¹' γ.target) =>
+        restrictionCollar_target_tube F β φ hβ hφ hsaturated B' b hinj γ hγ hγradial hx)
   exact (hg.fst.prodMk ht.snd).prodMk hg.snd
 
 private def restrictionCollarHomeomorph :
@@ -247,11 +247,11 @@ private theorem restrictionCollarInv_smooth :
       ((F.fibrePullbackProjection B' b hinj) ⁻¹' γ.target) := by
   let := F.fibrePullbackChartedSpace B' b hinj hsm
   have hg := γ.symm.contMDiffOn.comp
-    (F.fibreRestrictionBaseProjection_smooth B' b hinj hsm hbij).contMDiffOn (fun x hx => hx)
+    (F.fibreRestrictionBaseProjection_smooth B' b hinj hsm hbij).contMDiffOn (Set.mapsTo_preimage _ _)
   have ht := φ.symm.contMDiffOn.comp
     (F.fibreRestrictionInclusion_smooth B' b hinj hsm hbij).contMDiffOn
-      (fun x hx => restrictionCollar_target_tube F β φ hβ hφ hsaturated
-        B' b hinj γ hγ hγradial hx)
+      (fun x (hx : x ∈ (F.fibrePullbackProjection B' b hinj) ⁻¹' γ.target) =>
+        restrictionCollar_target_tube F β φ hβ hφ hsaturated B' b hinj γ hγ hγradial hx)
   exact fun x hx => ((hg x hx).fst.prodMk (ht x hx).snd).prodMk (hg x hx).snd
 
 private def restrictionOldAmbientCoordinate (y : B'.Carrier) :
