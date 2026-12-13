@@ -488,8 +488,9 @@ theorem isOpen_pieceApexTwo : IsOpen (pieceApexTwo σ) := by
   exact ⟨a, b⟩
 
 omit h in
-theorem isOpen_pieceOuter : IsOpen (pieceOuter σ) :=
-  (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
+theorem isOpen_pieceOuter : IsOpen (pieceOuter σ) := by
+  simp only [pieceOuter, Set.ofPred_and]
+  exact (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
 
 theorem isOpen_pieceCornerOne : IsOpen (pieceCornerOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
