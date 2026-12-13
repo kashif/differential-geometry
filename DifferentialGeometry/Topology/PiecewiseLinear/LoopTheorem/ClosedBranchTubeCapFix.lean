@@ -105,6 +105,7 @@ theorem isOpen_tubeCellOpenSquare (P : ℝ → Prop) (hP : IsOpen {z : ℝ | P z
     IsOpen {q : (ℝ × ℝ) × ℝ | -1 < q.1.1 ∧ q.1.1 < 1 ∧ -1 < q.1.2 ∧ q.1.2 < 1 ∧ P q.2} := by
   have c1 : Continuous fun q : (ℝ × ℝ) × ℝ => q.1.1 := continuous_fst.comp continuous_fst
   have c2 : Continuous fun q : (ℝ × ℝ) × ℝ => q.1.2 := continuous_snd.comp continuous_fst
+  simp only [Set.setOf_and]
   exact (isOpen_lt continuous_const c1).inter ((isOpen_lt c1 continuous_const).inter
     ((isOpen_lt continuous_const c2).inter ((isOpen_lt c2 continuous_const).inter
       (hP.preimage continuous_snd))))
