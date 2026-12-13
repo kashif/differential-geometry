@@ -352,15 +352,18 @@ theorem injective_fundamentalGroup_map_of_homotopy {X Y : Type*} [TopologicalSpa
     (h : Function.Injective (FundamentalGroup.map F₁ x)) :
     Function.Injective (FundamentalGroup.map F₀ x) := by
   have key : ∀ a : FundamentalGroup X x,
-      (FundamentalGroupoid.map F₀).map a ≫ Path.Homotopic.Quotient.mk (H.evalAt x) =
-        Path.Homotopic.Quotient.mk (H.evalAt x) ≫ (FundamentalGroupoid.map F₁).map a := by
+      (FundamentalGroupoid.map F₀).map a.asHom ≫ Path.Homotopic.Quotient.mk (H.evalAt x) =
+        Path.Homotopic.Quotient.mk (H.evalAt x) ≫ (FundamentalGroupoid.map F₁).map a.asHom := by
     intro a
+    obtain ⟨a⟩ := a
     induction a using Path.Homotopic.Quotient.ind with
     | mk ℓ => exact Path.Homotopic.Quotient.eq.mpr (Path.Homotopic.map_trans_evalAt H ℓ)
   intro a b hab
   apply h
-  change (FundamentalGroupoid.map F₀).map a = (FundamentalGroupoid.map F₀).map b at hab
-  change (FundamentalGroupoid.map F₁).map a = (FundamentalGroupoid.map F₁).map b
+  replace hab := congrArg CategoryTheory.End.asHom hab
+  change (FundamentalGroupoid.map F₀).map a.asHom = (FundamentalGroupoid.map F₀).map b.asHom at hab
+  apply CategoryTheory.End.ext
+  change (FundamentalGroupoid.map F₁).map a.asHom = (FundamentalGroupoid.map F₁).map b.asHom
   have ha := key a
   rw [hab, key b] at ha
   exact ((cancel_epi (show FundamentalGroupoid.mk (F₀ x) ⟶ FundamentalGroupoid.mk (F₁ x) from
