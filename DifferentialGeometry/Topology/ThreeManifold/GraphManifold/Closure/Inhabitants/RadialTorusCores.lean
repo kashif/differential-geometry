@@ -55,8 +55,9 @@ theorem carrier_mvfderiv_height_regular (p : carrier.Carrier)
 def cuspDefiner (p : carrier.Carrier) : ℝ := -(1 / 4 : ℝ) - height p
 
 def cuspNear : TopologicalSpace.Opens carrier.Carrier :=
-  ⟨{p | -(3 / 8 : ℝ) < height p ∧ height p < -(1 / 8 : ℝ)},
-    (isOpen_lt continuous_const height_continuous).inter
+  ⟨{p | -(3 / 8 : ℝ) < height p ∧ height p < -(1 / 8 : ℝ)}, by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const height_continuous).inter
       (isOpen_lt height_continuous continuous_const)⟩
 
 theorem cuspDefiner_smooth : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ cuspDefiner :=
