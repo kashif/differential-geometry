@@ -146,13 +146,15 @@ theorem conjHom_apply {a b : C} (γ : a ⟶ b) (x : End b) :
 
 theorem conjHom_injective {a b : C} (γ : a ⟶ b) : Function.Injective (conjHom γ) := by
   intro x y h
-  have h' := congrArg (fun z : End a => Groupoid.inv γ ≫ z ≫ γ) h
+  apply CategoryTheory.End.ext
+  have h' := congrArg (fun z : End a => Groupoid.inv γ ≫ z.asHom ≫ γ) h
   simpa [conjHom_apply] using h'
 
 theorem conjHom_map_conj {D : Type*} [Groupoid D] (F : C ⥤ D) {a b c d : C} (δ : F.obj a ⟶ F.obj b)
     (f : b ⟶ c) (g : c ⟶ d) (h : b ⟶ d) :
-    conjHom δ (F.map (f ≫ g ≫ Groupoid.inv h)) =
-      (δ ≫ F.map f) ≫ F.map g ≫ Groupoid.inv (δ ≫ F.map h) := by
+    conjHom δ ⟨F.map (f ≫ g ≫ Groupoid.inv h)⟩ =
+      ⟨(δ ≫ F.map f) ≫ F.map g ≫ Groupoid.inv (δ ≫ F.map h)⟩ := by
+  apply CategoryTheory.End.ext
   simp [conjHom_apply]
 
 end GroupoidLemmas
@@ -382,24 +384,24 @@ def rightFunctor : FundamentalGroupoid V ⥤ ULift.{u} (SingleObj K.Extension) :
 theorem leftFunctor_map_inter {a b : ↑(U ∩ V)}
     (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
     @Eq K.Extension (K.leftFunctor.map ((FundamentalGroupoid.map (interToLeft U V)).map p))
-      (HNNExtension.of (K.interLeftAnchor a ≫ (FundamentalGroupoid.map (interToLeft U V)).map p ≫
-        Groupoid.inv (K.interLeftAnchor b))) := by
-  change (1 : K.Extension) * (HNNExtension.of (K.leftAnchor (interToLeft U V a) ≫
+      (HNNExtension.of ⟨K.interLeftAnchor a ≫ (FundamentalGroupoid.map (interToLeft U V)).map p ≫
+        Groupoid.inv (K.interLeftAnchor b)⟩) := by
+  change (1 : K.Extension) * (HNNExtension.of ⟨K.leftAnchor (interToLeft U V a) ≫
       (FundamentalGroupoid.map (interToLeft U V)).map p ≫
-      Groupoid.inv (K.leftAnchor (interToLeft U V b))) : K.Extension) * (1 : K.Extension)⁻¹ = _
+      Groupoid.inv (K.leftAnchor (interToLeft U V b))⟩ : K.Extension) * (1 : K.Extension)⁻¹ = _
   rw [K.leftAnchor_interToLeft, K.leftAnchor_interToLeft, one_mul, inv_one, mul_one]
   rfl
 
 theorem rightFunctor_map_inter {a b : ↑(U ∩ V)}
     (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
     @Eq K.Extension (K.rightFunctor.map ((FundamentalGroupoid.map (interToRight U V)).map p))
-      (K.interTwist HNNExtension.t b * (HNNExtension.of (K.transition (K.interRightAnchor a ≫
+      (K.interTwist HNNExtension.t b * (HNNExtension.of (K.transition ⟨K.interRightAnchor a ≫
         (FundamentalGroupoid.map (interToRight U V)).map p ≫
-        Groupoid.inv (K.interRightAnchor b))) : K.Extension) *
+        Groupoid.inv (K.interRightAnchor b)⟩) : K.Extension) *
         (K.interTwist HNNExtension.t a)⁻¹) := by
   change K.rightTwist HNNExtension.t (interToRight U V b) * (HNNExtension.of (K.transition
-      (K.rightAnchor (interToRight U V a) ≫ (FundamentalGroupoid.map (interToRight U V)).map p ≫
-      Groupoid.inv (K.rightAnchor (interToRight U V b)))) : K.Extension) *
+      ⟨K.rightAnchor (interToRight U V a) ≫ (FundamentalGroupoid.map (interToRight U V)).map p ≫
+      Groupoid.inv (K.rightAnchor (interToRight U V b))⟩) : K.Extension) *
       (K.rightTwist HNNExtension.t (interToRight U V a))⁻¹ = _
   rw [K.rightAnchor_interToRight, K.rightAnchor_interToRight, K.rightTwist_interToRight,
     K.rightTwist_interToRight]
@@ -419,11 +421,11 @@ theorem compat_map (a b : ↑(U ∩ V)) (p : FundamentalGroupoid.mk a ⟶ Fundam
       (joinedAnchor K.base a hj) p (joinedAnchor K.base b hjb)
     have e2 := map_conj_three (FundamentalGroupoid.map (interToRight U V))
       (joinedAnchor K.base a hj) p (joinedAnchor K.base b hjb)
-    have e3 := K.transition_map (joinedAnchor K.base a hj ≫ p ≫
-      Groupoid.inv (joinedAnchor K.base b hjb))
-    exact (congrArg (fun z => (HNNExtension.of z : K.Extension)) e1.symm).trans
+    have e3 := K.transition_map ⟨joinedAnchor K.base a hj ≫ p ≫
+      Groupoid.inv (joinedAnchor K.base b hjb)⟩
+    exact (congrArg (fun z => (HNNExtension.of ⟨z⟩ : K.Extension)) e1.symm).trans
       ((congrArg (fun z => (HNNExtension.of z : K.Extension)) e3.symm).trans
-        (congrArg (fun z => (HNNExtension.of (K.transition z) : K.Extension)) e2))
+        (congrArg (fun z => (HNNExtension.of (K.transition ⟨z⟩) : K.Extension)) e2))
   · have hjb : ¬ Joined K.base b := fun h => hj (h.trans hab.symm)
     rw [K.interLeftAnchor_of_not_joined hj, K.interLeftAnchor_of_not_joined hjb,
       K.interRightAnchor_of_not_joined hj, K.interRightAnchor_of_not_joined hjb,
@@ -469,9 +471,9 @@ theorem ambientFunctor_map_right {a b : FundamentalGroupoid V} (p : a ⟶ b) :
 
 def toExtension :
     FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)) →* K.Extension where
-  toFun g := (K.ambientFunctor.map g : K.Extension)
+  toFun g := (K.ambientFunctor.map g.asHom : K.Extension)
   map_one' := K.ambientFunctor.map_id _
-  map_mul' g h := K.ambientFunctor.map_comp h g
+  map_mul' g h := K.ambientFunctor.map_comp h.asHom g.asHom
 
 def rightConnectorAmbient : FundamentalGroupoid.mk K.base.1 ⟶ FundamentalGroupoid.mk K.far.1 :=
   (FundamentalGroupoid.map (subsetToAmbient V)).map K.rightConnector
@@ -480,7 +482,7 @@ def leftConnectorAmbient : FundamentalGroupoid.mk K.base.1 ⟶ FundamentalGroupo
   (FundamentalGroupoid.map (subsetToAmbient U)).map K.leftConnector
 
 def connectorPath : FundamentalGroup X K.base.1 :=
-  K.rightConnectorAmbient ≫ Groupoid.inv K.leftConnectorAmbient
+  ⟨K.rightConnectorAmbient ≫ Groupoid.inv K.leftConnectorAmbient⟩
 
 def connectorLoop : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)) :=
   K.connectorPath
@@ -490,7 +492,7 @@ theorem ambient_transition (z : FundamentalGroup V (interToRight U V K.base)) :
       FundamentalGroup.map (subsetToAmbient V) (interToRight U V K.base) z := by
   obtain ⟨y, rfl⟩ := K.right_bijective.2 z
   rw [K.transition_map]
-  exact (ambient_left_map y).trans (ambient_right_map y).symm
+  exact CategoryTheory.End.ext ((ambient_left_map y.asHom).trans (ambient_right_map y.asHom).symm)
 
 theorem connectorLoop_relation (a : K.rightEdge.range) :
     K.connectorLoop * FundamentalGroup.map (subsetToAmbient U) (interToLeft U V K.base) a =
@@ -500,33 +502,36 @@ theorem connectorLoop_relation (a : K.rightEdge.range) :
   rw [K.edgePairing_ofInjective, MonoidHom.ofInjective_apply, MonoidHom.ofInjective_apply]
   have hR : @Eq (FundamentalGroup X K.base.1)
       (FundamentalGroup.map (subsetToAmbient U) (interToLeft U V K.base) (K.rightEdge ℓ))
-      (K.rightConnectorAmbient ≫ FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ ≫
-        Groupoid.inv K.rightConnectorAmbient) := by
+      ⟨K.rightConnectorAmbient ≫ (FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ).asHom ≫
+        Groupoid.inv K.rightConnectorAmbient⟩ := by
     refine (K.ambient_transition _).trans ?_
+    apply CategoryTheory.End.ext
     change (FundamentalGroupoid.map (subsetToAmbient V)).map (K.rightConnector ≫
-      (FundamentalGroupoid.map (interToRight U V)).map ℓ ≫ Groupoid.inv K.rightConnector) = _
+      (FundamentalGroupoid.map (interToRight U V)).map ℓ.asHom ≫ Groupoid.inv K.rightConnector) = _
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, map_groupoidInv,
       ambient_right_map]
     rfl
   have hL : @Eq (FundamentalGroup X K.base.1)
       (FundamentalGroup.map (subsetToAmbient U) (interToLeft U V K.base) (K.leftEdge ℓ))
-      (K.leftConnectorAmbient ≫ FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ ≫
-        Groupoid.inv K.leftConnectorAmbient) := by
+      ⟨K.leftConnectorAmbient ≫ (FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ).asHom ≫
+        Groupoid.inv K.leftConnectorAmbient⟩ := by
+    apply CategoryTheory.End.ext
     change (FundamentalGroupoid.map (subsetToAmbient U)).map (K.leftConnector ≫
-      (FundamentalGroupoid.map (interToLeft U V)).map ℓ ≫ Groupoid.inv K.leftConnector) = _
+      (FundamentalGroupoid.map (interToLeft U V)).map ℓ.asHom ≫ Groupoid.inv K.leftConnector) = _
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, map_groupoidInv,
       ambient_left_map]
     rfl
   rw [hR, hL]
-  change (K.rightConnectorAmbient ≫ FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ ≫
+  apply CategoryTheory.End.ext
+  change (K.rightConnectorAmbient ≫ (FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ).asHom ≫
       Groupoid.inv K.rightConnectorAmbient) ≫
       (K.rightConnectorAmbient ≫ Groupoid.inv K.leftConnectorAmbient) =
     (K.rightConnectorAmbient ≫ Groupoid.inv K.leftConnectorAmbient) ≫
-      (K.leftConnectorAmbient ≫ FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ ≫
+      (K.leftConnectorAmbient ≫ (FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ).asHom ≫
       Groupoid.inv K.leftConnectorAmbient)
   simp only [Category.assoc]
   exact congrArg (fun z => K.rightConnectorAmbient ≫ z)
-    ((comp_groupoidInv_comp_cancel (FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ)
+    ((comp_groupoidInv_comp_cancel (FundamentalGroup.map (subsetToAmbient (U ∩ V)) K.far ℓ).asHom
       K.rightConnectorAmbient (Groupoid.inv K.leftConnectorAmbient)).trans
       (groupoidInv_comp_cancel K.leftConnectorAmbient _).symm)
 
@@ -536,37 +541,37 @@ def ofExtension :
     K.connectorLoop K.connectorLoop_relation
 
 theorem leftFunctor_map_base (g : FundamentalGroup U (interToLeft U V K.base)) :
-    @Eq K.Extension (K.leftFunctor.map g) (HNNExtension.of g) := by
-  change (1 : K.Extension) * (HNNExtension.of (K.leftAnchor (interToLeft U V K.base) ≫ g ≫
-      Groupoid.inv (K.leftAnchor (interToLeft U V K.base))) : K.Extension) *
+    @Eq K.Extension (K.leftFunctor.map g.asHom) (HNNExtension.of g) := by
+  change (1 : K.Extension) * (HNNExtension.of ⟨K.leftAnchor (interToLeft U V K.base) ≫ g.asHom ≫
+      Groupoid.inv (K.leftAnchor (interToLeft U V K.base))⟩ : K.Extension) *
       (1 : K.Extension)⁻¹ = _
   rw [K.leftAnchor_interToLeft, K.interLeftAnchor_base, one_mul, inv_one, mul_one]
-  exact congrArg (fun z => (HNNExtension.of z : K.Extension)) (id_conj g)
+  exact congrArg (fun z => (HNNExtension.of ⟨z⟩ : K.Extension)) (id_conj g.asHom)
 
 theorem ambientFunctor_leftConnectorAmbient :
     @Eq K.Extension (K.ambientFunctor.map K.leftConnectorAmbient) 1 := by
   refine (K.ambientFunctor_map_left K.leftConnector).trans ?_
-  change (1 : K.Extension) * (HNNExtension.of (K.leftAnchor (interToLeft U V K.base) ≫
-      K.leftConnector ≫ Groupoid.inv (K.leftAnchor (interToLeft U V K.far))) : K.Extension) *
+  change (1 : K.Extension) * (HNNExtension.of ⟨K.leftAnchor (interToLeft U V K.base) ≫
+      K.leftConnector ≫ Groupoid.inv (K.leftAnchor (interToLeft U V K.far))⟩ : K.Extension) *
       (1 : K.Extension)⁻¹ = 1
   rw [K.leftAnchor_interToLeft, K.leftAnchor_interToLeft, K.interLeftAnchor_base,
     K.interLeftAnchor_far, one_mul, inv_one, mul_one]
-  exact (congrArg (fun z => (HNNExtension.of z : K.Extension))
+  exact (congrArg (fun z => (HNNExtension.of ⟨z⟩ : K.Extension))
     (id_comp_comp_groupoidInv K.leftConnector)).trans (map_one _)
 
 theorem ambientFunctor_rightConnectorAmbient :
     @Eq K.Extension (K.ambientFunctor.map K.rightConnectorAmbient) HNNExtension.t := by
   refine (K.ambientFunctor_map_right K.rightConnector).trans ?_
   change K.rightTwist HNNExtension.t (interToRight U V K.far) * (HNNExtension.of (K.transition
-      (K.rightAnchor (interToRight U V K.base) ≫ K.rightConnector ≫
-      Groupoid.inv (K.rightAnchor (interToRight U V K.far)))) : K.Extension) *
+      ⟨K.rightAnchor (interToRight U V K.base) ≫ K.rightConnector ≫
+      Groupoid.inv (K.rightAnchor (interToRight U V K.far))⟩) : K.Extension) *
       (K.rightTwist HNNExtension.t (interToRight U V K.base))⁻¹ = _
   rw [K.rightAnchor_interToRight, K.rightAnchor_interToRight, K.interRightAnchor_base,
     K.interRightAnchor_far, K.rightTwist_interToRight, K.rightTwist_interToRight,
     K.interTwist_of_not_joined _ K.not_joined, K.interTwist_of_joined _ (Joined.refl _),
     inv_one, mul_one]
   calc _ = HNNExtension.t * (HNNExtension.of (K.transition 1) : K.Extension) :=
-        congrArg (fun z => HNNExtension.t * (HNNExtension.of (K.transition z) : K.Extension))
+        congrArg (fun z => HNNExtension.t * (HNNExtension.of (K.transition ⟨z⟩) : K.Extension))
           (id_comp_comp_groupoidInv K.rightConnector)
     _ = HNNExtension.t := by rw [map_one, map_one, mul_one]
 
@@ -583,7 +588,7 @@ theorem toExtension_comp_ofExtension : K.toExtension.comp K.ofExtension = Monoid
     rw [MonoidHom.comp_apply, MonoidHom.comp_apply, MonoidHom.comp_apply, MonoidHom.id_apply,
       ofExtension, HNNExtension.lift_of]
     change @Eq K.Extension
-      (K.ambientFunctor.map ((FundamentalGroupoid.map (subsetToAmbient U)).map g)) _
+      (K.ambientFunctor.map ((FundamentalGroupoid.map (subsetToAmbient U)).map g.asHom)) _
     rw [K.ambientFunctor_map_left, K.leftFunctor_map_base]
   · rw [MonoidHom.comp_apply, MonoidHom.id_apply, ofExtension, HNNExtension.lift_t]
     exact K.toExtension_connectorLoop
@@ -622,7 +627,7 @@ def rightAnchorAmbient (x : V) :
 def twistLoop (x : V) :
     FundamentalGroupoid.mk ((subsetToAmbient U) (interToLeft U V K.base)) ⟶
       FundamentalGroupoid.mk ((subsetToAmbient U) (interToLeft U V K.base)) :=
-  K.ofExtension (K.rightTwist HNNExtension.t x)
+  (K.ofExtension (K.rightTwist HNNExtension.t x)).asHom
 
 theorem ambientAnchor_right (x : V) :
     K.ambientAnchor x.1 = Groupoid.inv (K.twistLoop x) ≫ K.rightAnchorAmbient x := by
@@ -639,8 +644,8 @@ theorem ambientAnchor_right (x : V) :
         (K.rightAnchor (interToRight U V a)) = _
       rw [K.rightAnchor_interToRight]
       rfl
-    have hT : K.twistLoop x = K.ofExtension (K.interTwist HNNExtension.t a) := by
-      change K.ofExtension (K.rightTwist HNNExtension.t (interToRight U V a)) = _
+    have hT : K.twistLoop x = (K.ofExtension (K.interTwist HNNExtension.t a)).asHom := by
+      change (K.ofExtension (K.rightTwist HNNExtension.t (interToRight U V a))).asHom = _
       rw [K.rightTwist_interToRight]
     rw [hA, hR, hT]
     by_cases hj : Joined K.base a
@@ -660,9 +665,10 @@ theorem ambientAnchor_right (x : V) :
       exact (groupoidInv_comp_groupoidInv_cancel K.rightConnectorAmbient K.leftConnectorAmbient
         _).symm
   · have hA : K.ambientAnchor x.1 = K.rightAnchorAmbient x := dite_eq_right h
-    have hT : K.twistLoop x = 1 := by
-      change K.ofExtension (K.rightTwist HNNExtension.t x) = 1
+    have hT : K.twistLoop x = 𝟙 _ := by
+      change (K.ofExtension (K.rightTwist HNNExtension.t x)).asHom = 𝟙 _
       rw [show K.rightTwist HNNExtension.t x = 1 from dite_eq_right h, map_one]
+      rfl
     rw [hA, hT]
     exact (groupoidInv_id_comp _).symm
 
@@ -670,23 +676,24 @@ theorem agree_left {a b : FundamentalGroupoid U} (p : a ⟶ b) :
     K.ofExtension (K.leftFunctor.map p) =
       K.identityFunctor.map ((FundamentalGroupoid.map (subsetToAmbient U)).map p) := by
   have hl : K.ofExtension (K.leftFunctor.map p) =
-      (FundamentalGroupoid.map (subsetToAmbient U)).map
-        (K.leftAnchor a.as ≫ p ≫ Groupoid.inv (K.leftAnchor b.as)) := by
-    change K.ofExtension ((1 : K.Extension) * (HNNExtension.of (K.leftAnchor a.as ≫ p ≫
-      Groupoid.inv (K.leftAnchor b.as)) : K.Extension) * (1 : K.Extension)⁻¹) = _
+      CategoryTheory.End.of ((FundamentalGroupoid.map (subsetToAmbient U)).map
+        (K.leftAnchor a.as ≫ p ≫ Groupoid.inv (K.leftAnchor b.as))) := by
+    change K.ofExtension ((1 : K.Extension) * (HNNExtension.of ⟨K.leftAnchor a.as ≫ p ≫
+      Groupoid.inv (K.leftAnchor b.as)⟩ : K.Extension) * (1 : K.Extension)⁻¹) = _
     rw [one_mul, inv_one, mul_one, ofExtension, HNNExtension.lift_of]
     rfl
   have hr : K.identityFunctor.map ((FundamentalGroupoid.map (subsetToAmbient U)).map p) =
-      K.ambientAnchor a.as.1 ≫ (FundamentalGroupoid.map (subsetToAmbient U)).map p ≫
-        Groupoid.inv (K.ambientAnchor b.as.1) := by
+      CategoryTheory.End.of (K.ambientAnchor a.as.1 ≫
+        (FundamentalGroupoid.map (subsetToAmbient U)).map p ≫
+        Groupoid.inv (K.ambientAnchor b.as.1)) := by
     change (1 : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base))) *
       MonoidHom.id (FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)))
-        (K.ambientAnchor a.as.1 ≫ (FundamentalGroupoid.map (subsetToAmbient U)).map p ≫
-        Groupoid.inv (K.ambientAnchor b.as.1)) *
+        ⟨K.ambientAnchor a.as.1 ≫ (FundamentalGroupoid.map (subsetToAmbient U)).map p ≫
+        Groupoid.inv (K.ambientAnchor b.as.1)⟩ *
       (1 : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)))⁻¹ = _
     rw [one_mul, inv_one, mul_one, MonoidHom.id_apply]
   rw [hl, hr, K.ambientAnchor_left, K.ambientAnchor_left]
-  exact map_conj_three _ _ _ _
+  exact congrArg CategoryTheory.End.of (map_conj_three _ _ _ _)
 
 theorem agree_right {a b : FundamentalGroupoid V} (p : a ⟶ b) :
     K.ofExtension (K.rightFunctor.map p) =
@@ -696,26 +703,28 @@ theorem agree_right {a b : FundamentalGroupoid V} (p : a ⟶ b) :
         (FundamentalGroupoid.map (subsetToAmbient V)).map p ≫
         Groupoid.inv (K.rightAnchorAmbient b.as)) * (endOf (K.twistLoop a.as))⁻¹ := by
     change K.ofExtension (K.rightTwist HNNExtension.t b.as * (HNNExtension.of (K.transition
-      (K.rightAnchor a.as ≫ p ≫ Groupoid.inv (K.rightAnchor b.as))) : K.Extension) *
+      ⟨K.rightAnchor a.as ≫ p ≫ Groupoid.inv (K.rightAnchor b.as)⟩) : K.Extension) *
       (K.rightTwist HNNExtension.t a.as)⁻¹) = _
     rw [map_mul, map_mul, map_inv]
-    rw [show K.ofExtension (HNNExtension.of (K.transition (K.rightAnchor a.as ≫ p ≫
-        Groupoid.inv (K.rightAnchor b.as)))) =
+    rw [show K.ofExtension (HNNExtension.of (K.transition ⟨K.rightAnchor a.as ≫ p ≫
+        Groupoid.inv (K.rightAnchor b.as)⟩)) =
         FundamentalGroup.map (subsetToAmbient U) (interToLeft U V K.base) (K.transition
-          (K.rightAnchor a.as ≫ p ≫ Groupoid.inv (K.rightAnchor b.as))) from
+          ⟨K.rightAnchor a.as ≫ p ≫ Groupoid.inv (K.rightAnchor b.as)⟩) from
         HNNExtension.lift_of _ _ _ _, K.ambient_transition]
-    exact congrArg (fun w : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)) =>
-      K.ofExtension (K.rightTwist HNNExtension.t b.as) * w *
+    exact congrArg (fun w =>
+      K.ofExtension (K.rightTwist HNNExtension.t b.as) *
+        (CategoryTheory.End.of w : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base))) *
         (K.ofExtension (K.rightTwist HNNExtension.t a.as))⁻¹)
       (map_conj_three (FundamentalGroupoid.map (subsetToAmbient V)) (K.rightAnchor a.as) p
         (K.rightAnchor b.as))
   have hr : K.identityFunctor.map ((FundamentalGroupoid.map (subsetToAmbient V)).map p) =
-      K.ambientAnchor a.as.1 ≫ (FundamentalGroupoid.map (subsetToAmbient V)).map p ≫
-        Groupoid.inv (K.ambientAnchor b.as.1) := by
+      CategoryTheory.End.of (K.ambientAnchor a.as.1 ≫
+        (FundamentalGroupoid.map (subsetToAmbient V)).map p ≫
+        Groupoid.inv (K.ambientAnchor b.as.1)) := by
     change (1 : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base))) *
       MonoidHom.id (FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)))
-        (K.ambientAnchor a.as.1 ≫ (FundamentalGroupoid.map (subsetToAmbient V)).map p ≫
-        Groupoid.inv (K.ambientAnchor b.as.1)) *
+        ⟨K.ambientAnchor a.as.1 ≫ (FundamentalGroupoid.map (subsetToAmbient V)).map p ≫
+        Groupoid.inv (K.ambientAnchor b.as.1)⟩ *
       (1 : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)))⁻¹ = _
     rw [one_mul, inv_one, mul_one, MonoidHom.id_apply]
   rw [hl, hr, K.ambientAnchor_right, K.ambientAnchor_right]
@@ -731,16 +740,16 @@ theorem ambient_comp_eq : K.ambientFunctor ⋙ homFunctor K.ofExtension = K.iden
     exact (congrArg K.ofExtension (K.ambientFunctor_map_right p)).trans (K.agree_right p)
 
 theorem ofExtension_comp_toExtension : K.ofExtension.comp K.toExtension = MonoidHom.id _ := by
-  ext g
+  refine MonoidHom.ext fun g => ?_
   rw [MonoidHom.comp_apply, MonoidHom.id_apply]
-  refine (eq_of_heq (CategoryTheory.Functor.hcongr_hom K.ambient_comp_eq g)).trans ?_
+  refine (eq_of_heq (CategoryTheory.Functor.hcongr_hom K.ambient_comp_eq g.asHom)).trans ?_
   change (1 : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base))) *
     MonoidHom.id (FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)))
-      (K.ambientAnchor ((subsetToAmbient U) (interToLeft U V K.base)) ≫ g ≫
-        Groupoid.inv (K.ambientAnchor ((subsetToAmbient U) (interToLeft U V K.base)))) *
+      ⟨K.ambientAnchor ((subsetToAmbient U) (interToLeft U V K.base)) ≫ g.asHom ≫
+        Groupoid.inv (K.ambientAnchor ((subsetToAmbient U) (interToLeft U V K.base)))⟩ *
     (1 : FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)))⁻¹ = g
   rw [one_mul, inv_one, mul_one, MonoidHom.id_apply, K.ambientAnchor_base]
-  exact id_conj g
+  exact congrArg CategoryTheory.End.of (id_conj g.asHom)
 
 def equivExtension :
     FundamentalGroup X ((subsetToAmbient U) (interToLeft U V K.base)) ≃* K.Extension :=
@@ -773,6 +782,7 @@ theorem surjective_fundamentalGroup_map_of_clopen (i : C(Z, Y)) (r : C(Y, Z))
     Function.Surjective (FundamentalGroup.map i z) := by
   intro γ
   refine ⟨FundamentalGroup.mapOfEq r (hr z) γ, ?_⟩
+  obtain ⟨γ⟩ := γ
   induction γ using Path.Homotopic.Quotient.ind with
   | mk p =>
     have hpS : ∀ s, p s ∈ S := by
@@ -786,6 +796,7 @@ theorem surjective_fundamentalGroup_map_of_clopen (i : C(Z, Y)) (r : C(Y, Z))
       have hs : s ∈ p ⁻¹' S := huniv ▸ Set.mem_univ s
       exact hs
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     change Path.Homotopic.Quotient.mk
       (((p.map r.continuous).cast (hr z).symm (hr z).symm).map i.continuous) =
         Path.Homotopic.Quotient.mk p
