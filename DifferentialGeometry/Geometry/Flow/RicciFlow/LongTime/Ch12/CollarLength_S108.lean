@@ -148,9 +148,10 @@ theorem collar_length_le_S108 {M : Type*} [TopologicalSpace M] [ChartedSpace Thr
           (mfderiv NeckCylinderModel ThreeModel N.chart (γ t).1 V) =
           N.scale⁻¹ * N.normalizedMetric.inner (γ t).1 V V := by
         rw [hN]; field_simp
-      rw [h3, hone, mul_one] at *
-      rw [div_eq_inv_mul]
-      exact mul_le_mul_of_nonneg_left (by linarith) (inv_nonneg.mpr hq.le)
+      rw [hone, mul_one] at hb
+      have hb' : N.normalizedMetric.inner (γ t).1 V V ≤ 2 := by linarith
+      rw [h3, div_eq_inv_mul]
+      exact mul_le_mul_of_nonneg_left hb' (inv_nonneg.mpr hq.le)
     rw [hD, hV]
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_sqrt hin)
