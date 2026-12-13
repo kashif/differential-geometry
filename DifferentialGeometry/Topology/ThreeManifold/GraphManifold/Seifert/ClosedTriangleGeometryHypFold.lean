@@ -380,7 +380,7 @@ theorem norm_tubeThree_fst (K : HypDatum) {x : ModelCoordinates}
     (hd : hb x ∈ discThree K.D) : ‖(K.tubeThree x).1‖ < 1 := by
   change ‖(Circle.exp (Real.pi / K.σ.p₃) : ℂ) * hb x * _‖ < 1
   rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul, mul_one]
-  exact lt_of_lt_of_le hd (by linarith [radThree_le_half K.D])
+  exact lt_of_lt_of_le hd ((radThree_le_half K.D).trans (by norm_num))
 
 theorem norm_tubeOne_rotThreeInv_fst (K : HypDatum) {x : ModelCoordinates}
     (hd : conj (hb x) ∈ discOne K.D) : ‖(K.tubeOne (K.rotThreeInv x)).1‖ < 1 := by
