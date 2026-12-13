@@ -58,11 +58,12 @@ theorem ballBoundary_preconnected_STR : IsPreconnected ((𝓡∂ 3).boundary (Cl
       simpa using hx
     · intro hy
       have hy' : ‖y‖ = 1 := by simpa using hy
-      exact ⟨⟨y, hy'.le⟩, hy', rfl⟩
+      exact ⟨⟨y, by rw [dist_zero_right]; exact hy'.le⟩, hy', rfl⟩
   have hs := isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank
     (show 1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) by simp)) 0 1
   rw [← himg] at hs
-  exact (Topology.IsInducing.subtypeVal.isPreconnected_image).1 hs
+  exact ((⟨rfl⟩ : Topology.IsInducing (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3))
+    ).isPreconnected_image).1 hs
 
 /-- **The model boundary face of the ball**: the whole model boundary (one component). -/
 def ballFace_STR : ModelBoundaryFace capPiece_STI :=
