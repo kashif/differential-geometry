@@ -82,8 +82,10 @@ theorem cuspFnData_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
   have hfront : C.toChain.cuspFront_BIF i = {x | G x = 40} :=
     P.cuspFront_eq_BCG6K hεd (hBI i) (hBFM i)
   let U : TopologicalSpace.Opens W.Carrier :=
-    ⟨{x | 39 < G x ∧ G x < 41}, (isOpen_lt continuous_const hG.continuous).inter
-      (isOpen_lt hG.continuous continuous_const)⟩
+    ⟨{x | 39 < G x ∧ G x < 41}, by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const hG.continuous).inter
+        (isOpen_lt hG.continuous continuous_const)⟩
   refine ⟨U ⊓ W.interior, fun x => G x + (-40), fun x hx => hx.2, ?_, ?_, ?_, ?_⟩
   · exact (hG.add contMDiff_const).contMDiffOn
   · intro x hx hx0
@@ -96,8 +98,13 @@ theorem cuspFnData_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     ext x
     constructor
     · intro hx
-      have hx' : x ∈ C.toChain.cuspFront_BIF i := by rw [hfront]; exact hx
-      have hint := (P.mem_strip_of_mem_front_BCG6K hεd (hBI i) hx').2
+      have hx' : x ∈ P.cuspFront_BCG6K i (fun k p => (C.toChain.markerPair k p).1)
+          (fun k p => (C.toChain.markerPair k p).2) := by
+        change x ∈ C.toChain.cuspFront_BIF i
+        rw [hfront]; exact hx
+      have hint : W.model.IsInteriorPoint x :=
+        (P.mem_strip_of_mem_front_BCG6K (u := fun k p => (C.toChain.markerPair k p).1)
+          (v := fun k p => (C.toChain.markerPair k p).2) hεd (hBI i) hx').2
       have hmem := mem_pieceInterior_of_isInteriorPoint_BCG6K hint
       have hx40 : G x = 40 := hx
       exact ⟨⟨⟨by linarith, by linarith⟩, hmem.2⟩, by simp [hx40]⟩
