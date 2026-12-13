@@ -115,7 +115,7 @@ theorem continuousOn_circWideMap (b e : Bool) :
       (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1)) (univ ×ˢ rimBox (5 / 2)) :=
     ((sphereCircleEquiv.symm.continuous.comp_continuousOn
       ((contDiffOn_circPlaneMapW b (b ^^ e)).continuousOn.comp continuous_snd.continuousOn
-        fun p hp => hp.2)).prodMk continuous_fst.continuousOn)
+        fun p (hp : p ∈ univ ×ˢ rimBox (5 / 2)) => hp.2)).prodMk continuous_fst.continuousOn)
   refine sphereCircleChart.contMDiffOn.continuousOn.comp h1 fun p hp => ?_
   rw [sphereCircleChart_source]
   exact ⟨circPlaneMap_mem_baseW hp.2, mem_univ _⟩
@@ -381,6 +381,24 @@ def sphereAdaptedEdgeRimData : AdaptedEdgeRimData (spherePreparedW J) (sphereSaf
   rim_closure_in_safe h b := closure_circRim_target_subset h b
   rounding_in_safe := sphere_rounding_in_safe
 
+private theorem handleEndOwnerW_eq (h : Fin 2) (b : Bool) :
+    (sphereLabelledCompatibilityW J).handleEndOwner h b =
+      sphereSlimPieces.residualOwner (J.horizontal (sphereEdgeLink.endOfHandle h b)) := rfl
+
+private theorem handleEndOwner_eq (h : Fin 2) (b : Bool) :
+    (sphereLabelledCompatibility J).handleEndOwner h b =
+      sphereSlimPieces.residualOwner (J.horizontal (sphereEdgeLink.endOfHandle h b)) := rfl
+
+private theorem circRim_vertex_sideW (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)}
+    (hp : p ∈ (sphereRimLayer.rimChart h b).source) :
+    sphereRimLayer.rimChart h b p ∈
+        sphereSlimPieces.rowSet ((sphereLabelledCompatibilityW J).handleEndOwner h b) ↔
+      p.2.2 ≤ 0 := by
+  have hv := circRim_vertex_side J h b hp
+  rw [handleEndOwner_eq] at hv
+  rw [handleEndOwnerW_eq]
+  exact hv
+
 /-- **Regression test C on the wide S³ rows** (the rows of the certificate). -/
 theorem sphereRegressionCW (h : Fin 2) (b : Bool) :
     DryCircleLink sphereEdgeBundle sphereCircleBundle sphereCircleRegion ∧
@@ -393,7 +411,7 @@ theorem sphereRegressionCW (h : Fin 2) (b : Bool) :
       IsEmpty (LabelledCornerCompatibility (spherePreparedW J) sphereEdgeLayer
         (swapAxesRegion sphereCircleRegion) sphereRimLayer.swap) :=
   regressionC_projected sphereRimLayer (sphereLabelledCompatibilityW J) h b _ 1
-    (circRim_vertex_side J h b)
+    (circRim_vertex_sideW J h b)
 
 /-! ## At the actual S³ junctions `sphereJunctions` (FC39-JOINT) -/
 
