@@ -77,7 +77,7 @@ theorem southCapCond_of_mem_capRegion {ε : ℝ} {b : Bool} {x : ClosedCell 3}
     SouthCapCond ε (if b then reflectThree (x : EuclideanSpace ℝ (Fin 3))
       else (x : EuclideanSpace ℝ (Fin 3))) := by
   obtain ⟨h1, h2, h3⟩ := hx
-  have hn : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
+  have hn : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.norm_le
   cases b
   · exact ⟨h1, hn, h2, h3⟩
   · change SouthCapCond ε (reflectThree (x : EuclideanSpace ℝ (Fin 3)))
@@ -235,7 +235,7 @@ theorem capMap_injOn {ε : ℝ} {b : Bool} {x x' : ClosedCell 3} (hx : x ∈ nec
 theorem handleEnd_mem_neckDomain {ε : ℝ} (b : Bool)
     {q : ClosedCell 2 × Icc (0 : ℝ) 1} (hq : |(q.2 : ℝ) - (iccEnd b : ℝ)| < 2 * ε) :
     handleEnd b q ∈ neckDomain ε ∧ 0 ≤ (handleEnd b q).2 ∧ ‖(handleEnd b q).1‖ ≤ 1 := by
-  have h1 : ‖((q.1 : ClosedCell 2) : EuclideanSpace ℝ (Fin 2))‖ ≤ 1 := q.1.2
+  have h1 : ‖((q.1 : ClosedCell 2) : EuclideanSpace ℝ (Fin 2))‖ ≤ 1 := q.1.norm_le
   have ht := q.2.2
   have hε0 : 0 < ε := by
     have := abs_nonneg ((q.2 : ℝ) - (iccEnd b : ℝ))
