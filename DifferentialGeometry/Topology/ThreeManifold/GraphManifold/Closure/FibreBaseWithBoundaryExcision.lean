@@ -326,7 +326,8 @@ private theorem puncturePatch_compatible (a b : Bool) :
       ((puncturePatch B β hβ a).trans (puncturePatch B β hβ b).symm)
       ((puncturePatch B β hβ a).trans (puncturePatch B β hβ b).symm).source := by
   cases b
-  · apply ((punctureNative_smooth B β hβ a).mono (fun z hz => hz.1)).congr
+  · apply ((punctureNative_smooth B β hβ a).mono (fun z (hz : z ∈ ((puncturePatch B β hβ a).trans
+        (puncturePatch B β hβ false).symm).source) => hz.1)).congr
     intro z hz
     exact puncturePatch_apply B β hβ a z hz.1
   · apply ((planarAtlas 2).contMDiffOn_iff_subtype_val _ _).mpr
