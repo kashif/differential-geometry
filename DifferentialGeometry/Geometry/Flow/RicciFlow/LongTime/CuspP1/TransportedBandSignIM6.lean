@@ -47,7 +47,8 @@ theorem transported_not_mem_band_nonneg_IM6 (M : PrescribedCuspMeridianTop_CPQ c
     M.transported s hs θ ∉ closure {p | p ∈ N b ∧ |Z b p| < 20} :=
   not_mem_closure_of_open_neg_nonneg_IM6 (metricScalarAt (postMetric F.observation s))
     (isOpen_collar_IM6 M.model (M.exterior.after_cores.trans hs)) hneg
-    (fun p hp => hR b p hp.1 hp.2) (transported_mem_collar_IM6 M hs θ)
+    (fun p (hp : p ∈ {p | p ∈ N b ∧ |Z b p| < 20}) => hR b p hp.1 hp.2)
+    (transported_mem_collar_IM6 M hs θ)
 
 /-- consumer：G5 的 `1/2 ≤ R` 版是符号版的特例。 -/
 example (M : PrescribedCuspMeridianTop_CPQ cores) {s : ℝ} (hs : M.exterior.start ≤ s)
