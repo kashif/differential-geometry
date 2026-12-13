@@ -78,8 +78,14 @@ theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       C.toChain.cuspCore_BIF i ∩ near = {x | x ∈ near ∧ chainBoundaryU_BCG6K C.toChain.E i x -
         40 * chainBoundaryV_BCG6K C.toChain.E i x ≤ 0} := by
   have hεd := epsBoundary_lt_BGR hrd hrdc
-  have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3
-  have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3
+  have hBI : ∀ i x, |chainBoundaryU_BCG6K C.toChain.E i x -
+        (S.packet.toBoundaryCollarPacket.block i x).1| < 20 * c 2 * rd ∧
+      |chainBoundaryV_BCG6K C.toChain.E i x -
+        (S.packet.toBoundaryCollarPacket.block i x).2| < 20 * c 2 * rd :=
+    (C.bcg04_row_BGR hrd hprem).2.1 3
+  have hBFM : ∀ i, ∀ x ∈ S.packet.toBoundaryCollarPacket.safeBand_BAUGA i,
+      chainBoundaryV_BCG6K C.toChain.E i x = 1 :=
+    (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3
   have hspec := C.bcg06_coreSpec_on_chain_BGR hrd hrd4 hrdc hprem hθ
   let P := S.packet.toBoundaryCollarPacket
   let u := chainBoundaryU_BCG6K C.toChain.E
@@ -92,7 +98,8 @@ theorem cuspFnLink_OBD {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
   let N : Set W.Carrier := (W.interior : Set W.Carrier) ∩ (P.coreStrip_BCG6K i ∩
     ({x | 79 / 2 < P.height i x} ∩ {x | P.height i x < 81 / 2})) ∩ interior {x | v i x = 1}
   have hNo : IsOpen N := (W.interior.isOpen.inter ((P.isOpen_coreStrip_BCG6K i).inter
-    ((isOpen_lt continuous_const hη).inter (isOpen_lt hη continuous_const)))).inter isOpen_interior
+    ((isOpen_lt (f := fun _ => (79 / 2 : ℝ)) continuous_const hη).inter
+      (isOpen_lt (g := fun _ => (81 / 2 : ℝ)) hη continuous_const)))).inter isOpen_interior
   have hNv : ∀ x ∈ N, v i x = 1 := fun x hx => by
     have h : x ∈ {x | v i x = 1} := interior_subset hx.2
     exact h
