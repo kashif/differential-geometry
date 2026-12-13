@@ -998,6 +998,8 @@ theorem wallSide_two_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1) (hY : 0 < (pChart
     rw [CompactShape.eps_hyp h]
     apply normSq_pos.2
     simpa using one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz
+  generalize (mob (-(tauTwo σ : ℂ)) (pChart σ z)).im = A at him ⊢
+  generalize normSq (1 - σ.eps * conj σ.vertexTwo * z) = B at hN2 ⊢
   exact mul_pos him hN2
 
 omit h in
@@ -1117,6 +1119,7 @@ theorem core_separation {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter
   have hT := (mem_openTriangle_of_core h hz (by linarith)).1
   set X := (pChart σ z).re with hXdef
   set Y := (pChart σ z).im with hYdef
+  clear_value X Y
   have hr : hypCoreRadius σ = 6 * coreUnit σ := rfl
   rw [hr] at hb
   have hX : |X| < 7 * coreUnit σ := by
@@ -1133,7 +1136,7 @@ theorem core_separation {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter
     mul_le_of_le_one_right (tauOne_pos h).le (by nlinarith [tauOne_pos h])
   have hx2 : tauTwo σ * (1 - tauTwo σ ^ 2) ≤ tauTwo σ :=
     mul_le_of_le_one_right (tauTwo_pos h).le (by nlinarith [tauTwo_pos h])
-  have hns : normSq (pChart σ z) = X ^ 2 + Y ^ 2 := by rw [normSq_apply]; ring
+  have hns : normSq (pChart σ z) = X ^ 2 + Y ^ 2 := by rw [normSq_apply, ← hXdef, ← hYdef]; ring
   have hnZ : X ^ 2 + Y ^ 2 < 410 * coreUnit σ ^ 2 := by
     have : X ^ 2 < 49 * coreUnit σ ^ 2 := by
       have := sq_lt_sq' hX'.1 hX'.2; linarith
@@ -1142,16 +1145,17 @@ theorem core_separation {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter
     linarith
   have hsmall : 410 * coreUnit σ ^ 2 ≤ 1 / 1000 := by nlinarith
   have hlens : lensCoord σ z = 2 * Y / (1 - (X ^ 2 + Y ^ 2)) := by
-    rw [lensCoord_eq_pChart h hz, hns]
+    rw [lensCoord_eq_pChart h hz, hns, ← hYdef]
   have hden : 0 < 1 - (X ^ 2 + Y ^ 2) := by linarith
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [hd_zero_eq_pChart h hz]
-    have := third_lt_norm_mob (tauOne_pos h) tauOne_lt_one hu (by linarith) hX hY
+    have := third_lt_norm_mob (Z := pChart σ z) (tauOne_pos h) tauOne_lt_one hu (by linarith)
+      (hXdef ▸ hX) (hYdef ▸ hY)
     simp only [hypLayout]
     linarith [tauMin_le_one (σ := σ)]
   · rw [hd_one_eq_pChart h hz, ← norm_mob_ofReal_neg_conj]
     have := third_lt_norm_mob (Z := -conj (pChart σ z)) (tauTwo_pos h) tauTwo_lt_one hu
-      (by linarith) (by simpa using hX) (by simpa using hY)
+      (by linarith) (by simpa [← hXdef] using hX) (by simpa [← hYdef] using hY)
     simp only [hypLayout]
     linarith [tauMin_le_two (σ := σ)]
   · rw [hlens, hypLayout_β, lt_div_iff₀ hden]
@@ -1161,11 +1165,11 @@ theorem core_separation {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖mob (hypCoreCenter
   · have hng := norm_ge_of_pChart h hT
     have hZn : ‖pChart σ z‖ < 21 * coreUnit σ := by
       have h0 : ‖pChart σ z‖ ^ 2 < (21 * coreUnit σ) ^ 2 := by
-        rw [Complex.sq_norm, hns]; nlinarith
+        rw [Complex.sq_norm, hns]; nlinarith only [hnZ, hu]
       exact lt_of_pow_lt_pow_left₀ 2 (by positivity) h0
     have h3 := coreUnit_le_three (σ := σ)
     have : (hypLayout σ).b₃ ≤ tauThree σ / 2 := min_le_left _ _
-    linarith
+    linarith only [hng, hZn, h3, this, hu]
 
 theorem norm_gt_of_lensRegion {z : ℂ} (hz : z ∈ σ.triangle)
     (h0 : -(hypLayout σ).e ≤ canon σ 0 z) (h1 : -(hypLayout σ).e ≤ canon σ 1 z)
