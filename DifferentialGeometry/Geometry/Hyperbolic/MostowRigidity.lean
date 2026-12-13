@@ -450,6 +450,7 @@ theorem mostow_prasad_rigidity
   intro b hb
   let aa : M ≃ N := a.toEquiv
   let bb : M ≃ N := b.toEquiv
+  have hb' : ContinuousMap.Homotopic u.toFun (⟨bb, b.continuous⟩ : C(M, N)) := hb
   have haa (x y : M) : riemannianEDistOf h (aa x) (aa y) = riemannianEDistOf g x y :=
     a.edist_eq x y
   have hbb (x y : M) : riemannianEDistOf h (bb x) (bb y) = riemannianEDistOf g x y :=
@@ -482,7 +483,7 @@ theorem mostow_prasad_rigidity
         u.toFun x₀ eM.toHomeomorph eN.toHomeomorph
         (fun x r _ => by simpa only [projM, hgball, IsometryEquiv.coe_toHomeomorph] using hpball x r)
         (fun x r _ => by simpa only [projN, hhball, IsometryEquiv.coe_toHomeomorph] using hqball x r)
-        ρ heM hthick hno bNorm aNorm hb hu
+        ρ heM hthick hno bNorm aNorm hb' hu
     exact funext fun x => congrArg (fun f : M ≃ᵢ N => f x) hba
   apply IsometryEquiv.ext
   exact congrFun hfun
