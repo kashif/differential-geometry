@@ -1111,7 +1111,8 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube_
   have hx : x ∈ G.terminalRegularRegion := by
     apply G.mem_terminalRegularRegion_of_frequently_scalar_le_tube_C11SP hq₀ (hW last) hfinal
       (htube last hle le_rfl x Atrace
-        ⟨inc z, (show ‖z.val‖ < R + 1 from z.property.trans (by linarith only [hDR])),
+        ⟨inc z, (show ‖z.val‖ < R + 1 from (show ‖z.val‖ < D + 1 from z.property).trans
+          (by linarith only [hDR] : D + 1 < R + 1)),
           hanchor.symm⟩)
     exact (Filter.Eventually.mono (Ioo_mem_nhdsLT G.lt) (fun τ hτ => hscalar τ hτ)).frequently
   refine ⟨hx,?_⟩
