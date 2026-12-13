@@ -44,8 +44,8 @@ theorem ClosedChainEZRowsSource_RGC.zeroUV74_eq_R74 {K : ℕ}
     (k : S.ZeroIdx74) (z : M.X) : S.zeroUV74 k z =
       ((S.chain.toGaf02ChainE.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (S.chain.toGaf02ChainE.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 := by
-  unfold ClosedChainEZRowsSource_RGC.zeroUV74 Gaf02ChainE.E
-  rfl
+  unfold ClosedChainEZRowsSource_RGC.zeroUV74
+  rw [show S.chain.toGaf02ChainE.E = S.chain.toChain.E from rfl]
 
 /-- **The zero table from the exits** (abstract kernel): `Zr` with its pieces, boundaries, buffer
 and ratio read back from Z0's definers `F` and buffers `N` is `ZeroLink_LND74`. -/
