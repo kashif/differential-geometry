@@ -87,7 +87,7 @@ theorem rho2_cellPt_STR (w : ClosedCell 2) (t : ℝ) :
 
 theorem rho2_cellPt_le_STR (w : ClosedCell 2) (t : ℝ) : rho2_STR (cellPt_STR w t) ≤ 1 := by
   rw [rho2_cellPt_STR]
-  have := w.2
+  have := w.norm_le
   nlinarith [norm_nonneg w.val]
 
 theorem rho2_cellPt_lt_STR (w : ClosedCell 2) (t : ℝ) : rho2_STR (cellPt_STR w t) < 4 :=
@@ -146,7 +146,8 @@ theorem exists_cell_STR {y : Wc.Carrier} (hy : y ∈ edgeParent_STR)
     rw [rho2_edgeInv_STR]
     linarith
   set x := edgeInv_STR y.val with hx
-  have hn : ‖pair_STR (x 0) (x 1)‖ ≤ 1 := by
+  have hn : dist (pair_STR (x 0) (x 1)) 0 ≤ 1 := by
+    rw [dist_zero_right]
     have h : ‖pair_STR (x 0) (x 1)‖ ^ 2 ≤ 1 := by
       rw [norm_sq_fin_two_STR]
       simpa [rho2_STR] using hρ
@@ -175,7 +176,7 @@ theorem range_edgeSlice_STR (τ : ℝ) :
     · rw [tOf_edgeToW_STR (rho2_cellPt_lt_STR w τ)]
       simp [cellPt_STR]
     · rw [sphereFirst_sq_edgeToW_STR (rho2_cellPt_lt_STR w τ), rho2_cellPt_STR]
-      have := w.2
+      have := w.norm_le
       nlinarith [norm_nonneg w.val]
   · rintro ⟨hy, ht, h1⟩
     obtain ⟨w, hw⟩ := exists_cell_STR hy h1
@@ -285,7 +286,7 @@ theorem range_handleMap_STR : range handleMap_STR = handleSet_STR := by
       exact p.2.2
     · change ‖sphereFirst (edgeToW_STR (handleEuclid_STR p)).val‖ ^ 2 ≤ 1 / 16
       rw [hs, handleEuclid_apply_STR, rho2_cellPt_STR]
-      have := p.1.2
+      have := p.1.norm_le
       nlinarith [norm_nonneg p.1.val]
   · rintro ⟨hy, ht, h1⟩
     obtain ⟨w, hw⟩ := exists_cell_STR hy h1
@@ -324,7 +325,7 @@ theorem slice_rim_STR (τ : ℝ) :
     have h2 := sphereFirst_sq_edgeToW_STR (rho2_cellPt_lt_STR w τ)
     rw [hw, h1, rho2_cellPt_STR] at h2
     have h3 : ‖w.val‖ ^ 2 = 1 := by linarith
-    nlinarith [norm_nonneg w.val, w.2]
+    nlinarith [norm_nonneg w.val, w.norm_le]
 
 theorem edgeProj_eq_single_STR {y : Wc.Carrier} (hy : y ∈ edgeParent_STR) :
     edgeProj_STR ⟨y, hy⟩ = EuclideanSpace.single (0 : Fin 1) (tOf_STR (sphereSecond y.val)) := by
@@ -373,7 +374,7 @@ theorem edgeProper_STR (K : Set (EuclideanSpace ℝ (Fin 1))) (hK : IsCompact K)
       simp [cellPt_STR]
     · change ‖sphereFirst (edgeToW_STR (cellPt_STR w (v 0))).val‖ ^ 2 ≤ 1 / 16
       rw [sphereFirst_sq_edgeToW_STR hp, rho2_cellPt_STR]
-      have := w.2
+      have := w.norm_le
       nlinarith [norm_nonneg w.val]
 
 end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
