@@ -86,7 +86,9 @@ theorem abs_deriv_lc87EdgeTransition_le_cgp (y : ℝ) :
     rw [hval]
     exact hχd.hasDerivAt
   have hcomp : HasDerivAt (cfsRamp lc87EdgeTransition (1 / 2) 1)
-      (deriv lc87EdgeTransition y * (1 / (1 - 1 / 2))) ((y + 1) / 2) := h1.comp ((y + 1) / 2) hinner
+      (deriv lc87EdgeTransition y * (1 / (1 - 1 / 2))) ((y + 1) / 2) :=
+    HasDerivAt.comp (h₂ := lc87EdgeTransition) (h := fun s : ℝ => (s - 1 / 2) / (1 - 1 / 2))
+      ((y + 1) / 2) h1 hinner
   have h := hP ((y + 1) / 2)
   rw [hcomp.deriv, abs_mul] at h
   have h2 : |(1 : ℝ) / (1 - 1 / 2)| = 2 := by norm_num
