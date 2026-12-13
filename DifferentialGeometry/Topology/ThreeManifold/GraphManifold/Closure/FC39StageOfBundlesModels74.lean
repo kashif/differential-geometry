@@ -108,6 +108,7 @@ theorem baseComponentEquiv74_val {B : Type u} [TopologicalSpace B] (S : Set B)
     (C : ActualComponent S) : (baseComponentEquiv74 S C).1 = Subtype.val ⁻¹' C.1 := by
   change Subtype.val ⁻¹' (actualComponentEquivOfEq_OCL _ C).1 = _
   rw [actualComponentEquivOfEq_OCL_val]
+  rfl
 
 /-- The frontier points of `val⁻¹ S` over `⊤` are the frontier points of `S`. -/
 def frontierTopEquiv74 {B : Type u} [TopologicalSpace B] (S : Set B) :
