@@ -79,7 +79,8 @@ theorem htrans_bad_C11G7B (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u
     (p6FineEta_pos_C11GT6 Γ.epsilon_pos) (thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
     (fineEta_le_bJS_C11CL3 Γ.epsilon) (one_le_p6BadC_C11G7B.{u} Γ) (one_le_p6BadC_C11G7B.{u} Γ)
     le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) (hdomL_bad_C11G7B.{u} Γ).1
-    (by linarith [(hdomL_bad_C11G7B.{u} Γ).2]) htube
+    ((show (1000 : ℝ) * (1200 * p6BadC_C11G2.{u} Γ) = 1200000 * p6BadC_C11G2.{u} Γ by
+      ring).le.trans (hdomL_bad_C11G7B.{u} Γ).2) htube
 
 end GC.LongTime.Ch11
 
