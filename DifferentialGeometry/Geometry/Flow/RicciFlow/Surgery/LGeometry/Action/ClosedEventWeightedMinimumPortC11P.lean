@@ -73,11 +73,12 @@ private theorem eventually_regularizedCost_le_at_closed_larger_clock
   let V : ℝ × (H.stage first).Carrier → ℝ := fun z =>
     2 * z.1 ^ 2 * metricScalarAt (H.stageMetric first (T - z.1 ^ 2)) z.2
   have hV : ContinuousOn V (Icc a k ×ˢ univ) := by
-    have hh := G.equation.scalarCont.comp
+    have hh : ContinuousOn (fun z : ℝ × (H.stage first).Carrier =>
+        G.flow.scalar (T - z.1 ^ 2) z.2) (Icc a k ×ˢ univ) := G.equation.scalarCont.comp
       (f := fun z : ℝ × (H.stage first).Carrier => (T - z.1 ^ 2, z.2))
       ((continuous_const.sub (continuous_fst.pow 2)).prodMk continuous_snd).continuousOn
       (fun z (hz : z ∈ Icc a k ×ˢ (univ : Set (H.stage first).Carrier)) =>
-        ⟨hclock z.1 hz.1, mem_univ _⟩)
+        ⟨hclock z.1 (Set.mem_prod.mp hz).1, mem_univ _⟩)
     have he : (fun z : ℝ × (H.stage first).Carrier =>
         G.flow.scalar (T - z.1 ^ 2) z.2) =
         fun z => metricScalarAt (H.stageMetric first (T - z.1 ^ 2)) z.2 := by
@@ -343,13 +344,16 @@ private theorem physicalWeightedCost_closed_stage_lsc_and_attainment
       have hZ := hshifted z L hL.symm
       have hargθ : arg z < θ := by
         by_contra hnot
-        have hp := DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hθ harg
-          (le_of_not_gt hnot)
-        have hp0 := DifferentialGeometry.Analysis.SingularBarrier.pos harg
-        have hlow := mul_le_mul_of_nonneg_left hZ hp0.le
-        have hmul := mul_le_mul_of_nonneg_right hp hρ.le
-        have hstrict := (div_lt_iff₀ hρ).mp hphiθ
-        nlinarith
+        have hp : phi θ ≤ phi (arg z) :=
+          DifferentialGeometry.Analysis.SingularBarrier.monotoneOn hθ harg (le_of_not_gt hnot)
+        have hp0 : 0 < phi (arg z) := DifferentialGeometry.Analysis.SingularBarrier.pos harg
+        have hlow : phi (arg z) * (2 * a * κ) ≤
+            phi (arg z) * (2 * z.1.val * L + 2 * r * z.1.val) :=
+          mul_le_mul_of_nonneg_left hZ hp0.le
+        have hmul : phi θ * (2 * a * κ) ≤ phi (arg z) * (2 * a * κ) :=
+          mul_le_mul_of_nonneg_right hp hρ.le
+        have hstrict : bound < phi θ * (2 * a * κ) := (div_lt_iff₀ hρ).mp hphiθ
+        linarith
       have hrealDist : (dist z).toReal < Rθ z := by
         have hh := (div_lt_iff₀ hr).mp ((sub_lt_iff_lt_add).mp hargθ)
         dsimp only [arg, Rθ] at hh ⊢
