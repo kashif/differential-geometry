@@ -180,10 +180,11 @@ theorem exists_capUnion_ballPiece
     constructor
     · rintro ⟨x, hx, rfl⟩
       have hxn : ‖x‖ = 1 := by simpa using hx
+      have hxd : dist x 0 ≤ 1 := by rw [dist_zero_right]; exact hxn.le
       let w : ClosureSphere.{u} := ULift.up ⟨x, by simpa using hxn⟩
-      have hw : closureSphereToBall w = ⟨x, hxn.le⟩ := rfl
+      have hw : closureSphereToBall w = ⟨x, hxd⟩ := rfl
       refine ⟨X.capping.attaching J w, ?_⟩
-      change X.capping.core (X.cutSphere j _) = (G (⟨x, hxn.le⟩ : ClosedCell 3).val : X.Q.Carrier)
+      change X.capping.core (X.cutSphere j _) = (G (⟨x, hxd⟩ : ClosedCell 3).val : X.Q.Carrier)
       rw [hGval, ← hw, X.capping.boundary_eq]
       rfl
     · rintro ⟨z, hz⟩
@@ -225,7 +226,7 @@ theorem exists_capUnion_ballPiece
   have hval : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) :=
     (isSmoothEmbedding_closedCell_inclusion 2).contMDiff
   have hAs : ∀ x : ClosedCell 3, x.val ∈ A.source := fun x =>
-    hAsrc (mem_closedBall_zero_iff.mpr x.2)
+    hAsrc (x.2)
   have hAv : ContMDiff (𝓡∂ 3) (𝓡 3) ∞
       (A ∘ (Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3))) :=
     A.contMDiffOn.comp_contMDiff hval hAs
@@ -263,7 +264,7 @@ theorem exists_capUnion_ballPiece
     · rintro ⟨x, hx, rfl⟩
       exact ⟨A x.val, ⟨x.val, hx, rfl⟩, rfl⟩
     · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-      exact ⟨⟨x, mem_closedBall_zero_iff.mp (hs hx)⟩, hx, rfl⟩
+      exact ⟨⟨x, hs hx⟩, hx, rfl⟩
   -- the piece, on the lifted cell
   let e' : ULift.{u} (ClosedCell 3) ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 :=
     (DifferentialGeometry.Topology.uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm
@@ -300,7 +301,7 @@ theorem exists_capUnion_ballPiece
       congr 1
       ext x
       simp only [mem_univ, true_iff]
-      exact mem_closedBall_zero_iff.mpr x.2
+      exact x.2
     rw [hrangeP, hr, hfimg _ subset_rfl, hAcl, image_union]
     congr 1
     · ext y
@@ -313,9 +314,9 @@ theorem exists_capUnion_ballPiece
     · ext y
       constructor
       · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-        exact ⟨⟨x, mem_closedBall_zero_iff.mp hx⟩, (hGval ⟨x, _⟩).symm⟩
+        exact ⟨⟨x, hx⟩, (hGval ⟨x, _⟩).symm⟩
       · rintro ⟨x, rfl⟩
-        exact ⟨G x.val, ⟨x.val, mem_closedBall_zero_iff.mpr x.2, rfl⟩, hGval x⟩
+        exact ⟨G x.val, ⟨x.val, x.2, rfl⟩, hGval x⟩
   · have hb : (𝓡∂ 3).boundary (ClosedCell 3) =
         {x : ClosedCell 3 | x.val ∈ Metric.sphere 0 1} := by
       rw [closedCell_boundary_eq_sphere 2]
