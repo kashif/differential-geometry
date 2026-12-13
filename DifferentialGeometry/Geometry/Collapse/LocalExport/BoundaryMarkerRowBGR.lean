@@ -70,8 +70,9 @@ theorem BoundaryGaf02Chain.bcg05_row_BGR
   refine ⟨h, fun k i p hp h1 h2 => ?_⟩
   have hO : IsOpen (S.packet.toBoundaryCollarPacket.collarBand_BAUGA i ∩
       {y | 32 < S.packet.toBoundaryCollarPacket.height i y ∧
-        S.packet.toBoundaryCollarPacket.height i y < 78}) :=
-    (S.packet.toBoundaryCollarPacket.isOpen_collarBand_BAUGA i).inter
+        S.packet.toBoundaryCollarPacket.height i y < 78}) := by
+    rw [Set.ofPred_and]
+    exact (S.packet.toBoundaryCollarPacket.isOpen_collarBand_BAUGA i).inter
       ((isOpen_lt continuous_const
         (S.packet.toBoundaryCollarPacket.contMDiff_height i).continuous).inter
       (isOpen_lt (S.packet.toBoundaryCollarPacket.contMDiff_height i).continuous continuous_const))
