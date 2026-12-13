@@ -30,7 +30,7 @@ theorem derivWithin_Icc_eq_derivWithin_Iic {G : Type*} [NormedAddCommGroup G]
   · have hlt : -d < s := lt_of_le_of_ne hs.1 (Ne.symm hne)
     refine derivWithin_congr_set ?_
     filter_upwards [eventually_gt_nhds hlt] with x hx
-    exact propext ⟨fun h => h.2, fun h => ⟨le_of_lt hx, h⟩⟩
+    exact ⟨fun h => h.2, fun h => ⟨le_of_lt hx, h⟩⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
