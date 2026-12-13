@@ -75,11 +75,7 @@ theorem circle_range_eq_boundary_EFE {Y : Type*} [TopologicalSpace Y] {f : Circl
       norm_num
     have h : IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
       isConnected_sphere hrank 0 zero_le_one
-    have h' : IsConnected {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ = 1} := by
-      convert h using 1
-      ext x
-      simp
-    exact isConnected_iff_connectedSpace.mp h'
+    exact isConnected_iff_connectedSpace.mp h
   exact EdgeDisk.range_eq_of_range_subset_of_isEmbedding (F := EuclideanSpace ℝ (Fin 1))
     (P := Circle) (Q := CellBoundary 2) hf.continuous hf.injective hd hsub
 
