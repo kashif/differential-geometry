@@ -293,7 +293,7 @@ theorem bijective_mfderiv_handleVal (q : ClosedCell 2 × Icc (0 : ℝ) 1) :
 
 theorem handleVal_mem (q : ClosedCell 2 × Icc (0 : ℝ) 1) :
     handleVal q ∈ closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ×ˢ Icc (0 : ℝ) 1 :=
-  ⟨mem_closedBall_zero_iff.mpr q.1.2, q.2.2⟩
+  ⟨q.1.2, q.2.2⟩
 
 theorem injective_handleVal : Injective handleVal := by
   rintro ⟨z, t⟩ ⟨z', t'⟩ h
@@ -304,7 +304,7 @@ theorem injective_handleVal : Injective handleVal := by
 def handleLift (F : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2) × ℝ)
     (hF : MapsTo F (closedBall 0 1 ×ˢ Icc 0 1) (closedBall 0 1 ×ˢ Icc 0 1))
     (q : ClosedCell 2 × Icc (0 : ℝ) 1) : ClosedCell 2 × Icc (0 : ℝ) 1 :=
-  (⟨(F (handleVal q)).1, mem_closedBall_zero_iff.mp (hF (handleVal_mem q)).1⟩,
+  (⟨(F (handleVal q)).1, (hF (handleVal_mem q)).1⟩,
     ⟨(F (handleVal q)).2, (hF (handleVal_mem q)).2⟩)
 
 section Lift
@@ -361,7 +361,7 @@ theorem surjective_handleLift (hsurj : SurjOn F (closedBall 0 1 ×ˢ Icc 0 1)
     (closedBall 0 1 ×ˢ Icc 0 1)) : Surjective (handleLift F hF) := by
   intro q
   obtain ⟨p, hp, hpq⟩ := hsurj (handleVal_mem q)
-  refine ⟨(⟨p.1, mem_closedBall_zero_iff.mp hp.1⟩, ⟨p.2, hp.2⟩), injective_handleVal ?_⟩
+  refine ⟨(⟨p.1, hp.1⟩, ⟨p.2, hp.2⟩), injective_handleVal ?_⟩
   rw [handleVal_handleLift]
   exact hpq
 
