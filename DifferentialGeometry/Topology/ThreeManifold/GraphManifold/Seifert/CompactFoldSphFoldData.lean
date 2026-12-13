@@ -43,9 +43,12 @@ include hs
 omit hs in
 theorem sphMoebInv_near {a : ℂ} {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ z : ℂ, 1 + conj a * z ≠ 0 → ‖sphMoeb a z‖ < δ → ‖z - a‖ < ε := by
-  have hc : ContinuousAt (sphMoebInv a) 0 :=
-    (continuousAt_id.add continuousAt_const).div
-      (continuousAt_const.sub (continuousAt_const.mul continuousAt_id)) (by simp)
+  have hc : ContinuousAt (sphMoebInv a) 0 := by
+    have h1 : ContinuousAt (fun w : ℂ => w + a) 0 := continuousAt_id.add continuousAt_const
+    have h2 : ContinuousAt (fun w : ℂ => 1 - conj a * w) 0 :=
+      continuousAt_const.sub (continuousAt_const.mul continuousAt_id)
+    have h3 : (fun w : ℂ => 1 - conj a * w) 0 ≠ 0 := by simp
+    exact h1.div h2 h3
   obtain ⟨δ, hδ, hδε⟩ := Metric.continuousAt_iff.1 hc ε hε
   refine ⟨δ, hδ, fun z hz hq => ?_⟩
   have h := hδε (x := sphMoeb a z) (by rwa [dist_zero_right])
@@ -185,7 +188,9 @@ theorem nonempty_foldData_of_sphCore {F : ℂ → ℂ} {U : Set ℂ} (hUo : IsOp
       have h0' : z ≠ 0 := h0
       have hfar := sphCore_add_le_of_wall hs hT hw
       exact wall_mem_sphPreFoldNbhd hs i hT h0' hw
-        ⟨wall_mem_sphGoodSet hs i hT h0' hw, by change r < _; linarith⟩
+        ⟨wall_mem_sphGoodSet hs i hT h0' hw, by
+          show σ.sphCoreRadius < ‖σ.rotTwo z - σ.sphCoreCenter‖
+          linarith⟩
     refl_mapsTo_V := fun i => refl_mapsTo_sphWallNbhd hs G' σ.sphPreFoldParams i
     f_refl := fun i z hz => by
       rw [(hgood i _ (refl_mapsTo_sphWallNbhd hs G' σ.sphPreFoldParams i hz)).2,
