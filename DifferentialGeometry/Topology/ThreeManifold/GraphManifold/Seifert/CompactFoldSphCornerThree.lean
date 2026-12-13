@@ -102,7 +102,9 @@ theorem exists_hasDerivAt_sphNuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
       (w * (2 * 1 / σ.θ₃) + w / δ * (σ.sphTTwoThree * σ.wallSide 0 z * K₂ +
         σ.sphTOneThree * σ.wallSide 1 z * K₁)) 0 :=
     ((((hψd.const_mul 2).div_const σ.θ₃).sub_const 1).const_mul w).add (hc.const_mul (w / δ))
-  have hN := (hasDerivAt_coneStep (-w) w (σ.sphBlendThree w δ (sphCirc 0 z 0))).comp (0 : ℝ) hB
+  have hN := HasDerivAt.comp (h₂ := coneStep (-w) w)
+    (h := fun t => σ.sphBlendThree w δ (sphCirc 0 z t)) (0 : ℝ)
+    (hasDerivAt_coneStep (-w) w (σ.sphBlendThree w δ (sphCirc 0 z 0))) hB
   rw [sphCirc_zero (by simp)] at hN
   refine ⟨_, ?_, hN⟩
   have hwlt : -w < w := by linarith
