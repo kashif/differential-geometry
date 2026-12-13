@@ -239,7 +239,8 @@ theorem edge_cbase_compact_at_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT 
       exact (S.goodCut_OCL B hT hεr).edgeBaseOpen_sub hw
     obtain ⟨b, hb, rfl⟩ := hw'
     exact ⟨⟨b, hb⟩, rfl⟩
-  exact (hι.isInducing.isCompact_preimage_iff hsub).2 (S.goodCut_C₂_compact_OCL B hT hεr Htail)
+  have h := (hι.isInducing.isCompact_preimage_iff hsub).2 (S.goodCut_C₂_compact_OCL B hT hεr Htail)
+  exact h
 
 /-- **The edge facts at `D_R`** from the two remaining fields (EDP05's rim rank two and FDC02's
 frontier data on the good base); `proper`, `fibre_disk` and `cbase_compact` are produced. -/
