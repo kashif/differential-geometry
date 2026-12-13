@@ -41,7 +41,8 @@ theorem not_antipodal_product_localDiffeomorphAt_zero
   let B : (t : ℝ) → Basis (Fin 3) ℝ (TangentSpace ThreeModel (γ t)) := fun t =>
     (cylinderHalfTurnBasis t).map
       ((hq (sphereEquator t)).mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
-  have hB (t : ℝ) (i : Fin 3) : B t i =
+  let B' : ℝ → Basis (Fin 3) ℝ ThreeSpace := fun t => B t
+  have hB (t : ℝ) (i : Fin 3) : B' t i =
       mfderiv CI ThreeModel q (sphereEquator t, 0) (cylinderHalfTurnBasis t i) := rfl
   have hγ : Continuous γ := by
     apply continuous_iff_continuousAt.mpr
@@ -64,7 +65,7 @@ theorem not_antipodal_product_localDiffeomorphAt_zero
     change q (sphereEquator 0, 0) = q (sphereEquator Real.pi, 0)
     rw [sphereEquator_pi]
     exact (hantipodal (sphereEquator 0, 0)).symm
-  have horientation :=
+  have horientation : (B' 0).orientation = (B' Real.pi).orientation :=
     three_orientation_frame_orientation_eq_of_loop o γ hγ B hcontinuous 0 Real.pi hloop
   have hcomp : q ∘ cylinderAntipodalProductDiffeomorph = q := by
     funext p
@@ -78,22 +79,22 @@ theorem not_antipodal_product_localDiffeomorphAt_zero
       (cylinderAntipodalProductDiffeomorph.contMDiff.mdifferentiableAt (by simp)) v
     rw [hcomp] at hc
     exact hc.symm
-  have hfirst : B Real.pi 0 = B 0 0 := by
+  have hfirst : B' Real.pi 0 = B' 0 0 := by
     rw [hB, cylinderHalfTurnBasis_pi_zero, sphereEquator_pi]
     exact (hd (sphereEquator 0) (cylinderHalfTurnBasis 0 0)).trans (hB 0 0).symm
-  have hsecond : B Real.pi 1 = -(B 0 1) := by
+  have hsecond : B' Real.pi 1 = -(B' 0 1) := by
     rw [hB, cylinderHalfTurnBasis_pi_one, sphereEquator_pi]
     let v : TangentSpace CI (-sphereEquator 0, (0 : ℝ)) :=
       mfderiv CI CI cylinderAntipodalProductDiffeomorph (sphereEquator 0, (0 : ℝ))
         (cylinderHalfTurnBasis 0 1)
-    change mfderiv CI ThreeModel q (-sphereEquator 0, (0 : ℝ)) (-v) = -(B 0 1)
+    change mfderiv CI ThreeModel q (-sphereEquator 0, (0 : ℝ)) (-v) = -(B' 0 1)
     rw [map_neg]
     apply congrArg (fun z : ThreeSpace => -z)
     exact (hd (sphereEquator 0) (cylinderHalfTurnBasis 0 1)).trans (hB 0 1).symm
-  have hthird : B Real.pi 2 = B 0 2 := by
+  have hthird : B' Real.pi 2 = B' 0 2 := by
     rw [hB, cylinderHalfTurnBasis_pi_two, sphereEquator_pi]
     exact (hd (sphereEquator 0) (cylinderHalfTurnBasis 0 2)).trans (hB 0 2).symm
-  exact three_orientation_ne_of_middle_vector_neg (B 0) (B Real.pi)
+  exact three_orientation_ne_of_middle_vector_neg (B' 0) (B' Real.pi)
     hfirst hsecond hthird horientation
 
 theorem not_antipodal_product_localDiffeomorph
