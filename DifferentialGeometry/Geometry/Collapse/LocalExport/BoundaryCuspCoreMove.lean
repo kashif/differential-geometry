@@ -173,8 +173,12 @@ theorem mfderiv_coreLevelT_ne_zero_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier 
       mdifferentiableAt_const
     have hκdiff : DifferentiableAt ℝ coreCutoff_BCG6K (P.height b x) :=
       (contDiff_coreCutoff_BCG6K.differentiable (by simp)) _
-    change mvfderiv W.model (P.height b + (fun _ => τ) * ((fun y => coreCutoff_BCG6K (P.height b y)) *
-      (fun y => u y - P.height b y))) x w ≠ 0
+    have hfun : (fun y => P.height b y + τ * (coreCutoff_BCG6K (P.height b y) *
+        (u y - P.height b y))) = P.height b + (fun _ => τ) *
+          ((fun y => coreCutoff_BCG6K (P.height b y)) * (fun y => u y - P.height b y)) := by
+      funext y
+      simp only [Pi.add_apply, Pi.mul_apply]
+    rw [hfun]
     rw [mvfderiv_add hηd (hτd.mul (hκd.mul hhd)), add_apply, mvfderiv_mul hτd (hκd.mul hhd),
       mvfderiv_const, add_apply, smul_apply, smul_apply, zero_apply, smul_zero, add_zero,
       smul_eq_mul, mvfderiv_mul hκd hhd, add_apply, smul_apply, smul_apply, smul_eq_mul,
@@ -375,7 +379,7 @@ theorem exists_level_isotopy_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → �
     P.collarBand_BAUGA b ∩ {y | 38 < P.height b y ∧ P.height b y < 42} with hN0
   have hN : IsOpen ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' N0) :=
     continuous_subtype_val.isOpen_preimage _ ((P.isOpen_collarBand_BAUGA b).inter
-      ((isOpen_lt continuous_const (P.contMDiff_height b).continuous).inter
+      (Set.ofPred_and ▸ (isOpen_lt continuous_const (P.contMDiff_height b).continuous).inter
         (isOpen_lt (P.contMDiff_height b).continuous continuous_const)))
   have hSN : (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' S0 ⊆
       (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' N0 := by
