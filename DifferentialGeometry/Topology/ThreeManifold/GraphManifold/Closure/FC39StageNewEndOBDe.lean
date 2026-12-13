@@ -208,7 +208,7 @@ theorem frontier_M₂_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
         exact hF e he
       have hxM : x ∈ D.M₂ := ⟨hxM1, fun hr => hxS (relInt_subset_JN74 hr)⟩
       refine ⟨subset_closure hxM, fun hint => ?_⟩
-      exact hxb.2 (interior_mono (fun y hy => hy.1) hint)
+      exact hxb.2 (interior_mono (fun y (hy : y ∈ D.M₂) => hy.1) hint)
     · have hxM : x ∈ D.M₂ :=
         newEnd_subset_M₂_OBDe R cov e (hfree e) hxFl
       have hlevel : R.slimPieces.endSet e.1 =
