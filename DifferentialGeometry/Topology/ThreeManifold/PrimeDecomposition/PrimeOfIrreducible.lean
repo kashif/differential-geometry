@@ -136,7 +136,8 @@ private theorem isPreconnected_outerSet [T2Space X] [PreconnectedSpace X] :
       h'.choose_spec.2⟩⟩, rfl⟩
   have himg : Subtype.val '' outerSet c = (c.chart '' closedBall (0 : E³) 1)ᶜ :=
     image_preimage_eq_of_subset hsub
-  exact (Topology.IsInducing.subtypeVal.isPreconnected_image).mp (himg ▸ h)
+  exact (Topology.IsInducing.isPreconnected_image (f := (Subtype.val : c.Punctured → X))
+    ⟨rfl⟩).mp (himg ▸ h)
 
 private theorem exists_boundaryMap_of_not_mem_outerSet (p : c.Punctured)
     (hp : p ∉ outerSet c) : ∃ z, c.boundaryMap z = p := by
@@ -153,7 +154,7 @@ private theorem boundaryMap_not_mem_outerSet (z : S²) : c.boundaryMap z ∉ out
 private def chartCell : ClosedCell 3 → X := fun y => c.chart y.1
 
 private theorem mem_closedBall_two (y : ClosedCell 3) : (y : E³) ∈ closedBall (0 : E³) 2 :=
-  closedBall_subset_closedBall (by norm_num) (mem_closedBall_zero_iff.mpr y.2)
+  closedBall_subset_closedBall (by norm_num) y.2
 
 private theorem chartCell_injective : Injective (chartCell c) := fun y y' h =>
   Subtype.ext (chart_injOn c (mem_closedBall_two y) (mem_closedBall_two y') h)
@@ -169,7 +170,7 @@ private theorem embeddedCellInteriorImage_chartCell :
   · rintro ⟨y, ⟨w, rfl⟩, rfl⟩
     exact ⟨w.1, mem_ball_zero_iff.mpr w.2, rfl⟩
   · rintro ⟨y, hy, rfl⟩
-    exact ⟨⟨y, (mem_ball_zero_iff.mp hy).le⟩, ⟨⟨y, mem_ball_zero_iff.mp hy⟩, rfl⟩,
+    exact ⟨⟨y, le_of_lt hy⟩, ⟨⟨y, mem_ball_zero_iff.mp hy⟩, rfl⟩,
       rfl⟩
 
 end Punctured
