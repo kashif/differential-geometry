@@ -67,6 +67,10 @@ theorem descended_mfderiv_ne_zero_JN74 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   rw [hFcomp, h0, ContinuousLinearMap.zero_comp]
   rfl
 
+private theorem zeroBaseComp_eq_edgeBlockProj_JN74 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
+    (k : L.zero.finite_centres.toFinset) (y : X) :
+    Ĉ.zeroBaseComp_JN74 k y = zspBaseFun_ZSP35 L k (Ĉ.edgeBlockProj_EFE y) := rfl
+
 end Gaf02ChainE
 
 namespace Gaf02ChainEJA
@@ -141,10 +145,10 @@ theorem edge_zero_endpoint_data_JN74
       have h2 : 0 ≤ zspBaseFun_ZSP35 P.toLocalChartPacketsC14D.toLocalChartPacketsC14 k
           (C.edgeBlockProj_EFE w'.1) := h1 ▸ h0
       exact ⟨w', ⟨(hdef w'.1 hx).2 h2, hw'T⟩, hw'c⟩
-  · have hwN : C.edgeBlockProj_EFE w.1 ∈ N := hvx ▸ hcN
+  · have hwN : C.edgeBlockProj_EFE w.1 ∈ N := by rw [← hvx]; exact hcN
     rw [← hwc]
     exact C.toGaf02ChainE.descended_mfderiv_ne_zero_JN74 A hNo hhN
-      (F := C.toGaf02ChainE.zeroBaseComp_JN74 k) (fun _ => rfl) w hwN hdFne
+      (C.toGaf02ChainE.zeroBaseComp_eq_edgeBlockProj_JN74 k) w hwN hdFne
 
 end ZeroEndpoint
 
