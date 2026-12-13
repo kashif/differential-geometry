@@ -330,9 +330,9 @@ theorem edge_chart_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
       obtain ⟨w', hw'⟩ := hmemb
       have hww : cellBoundaryInclusion 2 w' = w := hφ.isEmbedding.injective hw'
       rw [← hww]
-      exact w'.2
+      exact w'.norm_eq
     · intro hw
-      have hmemb : φ w ∈ range (φ ∘ cellBoundaryInclusion 2) := ⟨⟨w.1, hw⟩, rfl⟩
+      have hmemb : φ w ∈ range (φ ∘ cellBoundaryInclusion 2) := ⟨⟨w.1, by rw [dist_zero_right]; exact hw⟩, rfl⟩
       rw [hrim] at hmemb
       have h := hmemb.2.2
       rwa [sub_zero] at h
