@@ -202,7 +202,7 @@ theorem exists_section34FaceBallNeighborhoods (hU : IsOpen U)
   have hObc : ∀ s : Section34SimplexIndex 𝒦 3, IsClosed (⋃ w ∈ {w : Section34VertexIndex 𝒦 𝒦' |
       ¬ Section34Incident w.1 s.1 ∧ (section34VertexBallImage src f₁ w ∩ H (ts s).1).Nonempty},
       section34VertexBallImage src f₁ w) :=
-    fun s => ((hVnear s).subset fun w hw => hw.2).isClosed_biUnion fun w _ =>
+    fun s => ((hVnear s).subset fun w (hw : w ∈ {w : Section34VertexIndex 𝒦 𝒦' | _ ∧ _}) => hw.2).isClosed_biUnion fun w _ =>
       ((hcell (.vertexBall w)).isCompact.image_of_continuousOn
         (hf₁.continuousOn.mono (hNV w))).isClosed
   have hOopen : ∀ s : Section34SimplexIndex 𝒦 3,
