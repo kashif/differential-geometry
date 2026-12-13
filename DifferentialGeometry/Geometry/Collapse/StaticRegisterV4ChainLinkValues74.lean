@@ -137,9 +137,15 @@ theorem ClosedCutChoice74.edgeSet_W_R74 {K : ℕ} {T : ClosedThresholdsV4 (early
   rw [hX, image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
     image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
     ← preimage_symm_R74 M.ψ (S.chain.toGaf02ChainE.cutQ_R74 1)]
-  congr 2
-  exact preimage_symm_R74 M.ψ S.toE_RGC.toRowsSource_RGC.height (Iic (4 * R.later.excl.Δ))
-    |>.symm
+  refine congrArg (M.ψ '' D.M₂ ∩ ·) (congrArg₂ (fun A B : Set W.Carrier => A ∩ B) rfl ?_)
+  ext x
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    rw [mem_ofPred_eq, ClosedChainEZRowsSource_RGC.edgeHeightW_eq_R74, M.ψ.symm_apply_apply]
+    exact hp
+  · intro hx
+    rw [mem_ofPred_eq, ClosedChainEZRowsSource_RGC.edgeHeightW_eq_R74] at hx
+    exact ⟨M.ψ.symm x, hx, M.ψ.apply_symm_apply x⟩
 
 /-- **Consumer: the D74-5 value rows on `W`** for a cut choice of the closed source built from
 ZSP04's actual `K₃` (numeric premises at the register's values explicit): the edge row, the
