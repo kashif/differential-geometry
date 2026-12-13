@@ -289,11 +289,13 @@ theorem circle_exp_arg_zpow {w : ℂ} (hw : w ≠ 0) (n : ℤ) :
 
 theorem norm_rotOne_pow_le {z : ℂ} (hd : z ∈ discOne K.D) : ‖K.σ.rotOne z‖ ^ K.σ.p₁ ≤ 1 := by
   rw [norm_rotOne]
-  exact pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans (by linarith [radOne_le_half K.D]))
+  exact pow_le_one₀ (norm_nonneg _)
+    ((le_of_lt hd).trans ((radOne_le_half K.D).trans (by norm_num)))
 
 theorem norm_rotTwo_pow_le {z : ℂ} (hd : z ∈ discTwo K.D) : ‖K.σ.rotTwo z‖ ^ K.σ.p₂ ≤ 1 := by
   rw [norm_rotTwo]
-  exact pow_le_one₀ (norm_nonneg _) ((le_of_lt hd).trans (by linarith [radTwo_le_half K.D]))
+  exact pow_le_one₀ (norm_nonneg _)
+    ((le_of_lt hd).trans ((radTwo_le_half K.D).trans (by norm_num)))
 
 theorem mul_arg_bounds {θ : ℝ} {p : ℕ} (hθ : θ * p = Real.pi) {w : ℂ}
     (h1 : -(θ / 2) < arg w) (h2 : arg w < 3 * θ / 2) :
@@ -328,13 +330,13 @@ theorem liftP_eq_seamFwd_tubeOne {x : ModelCoordinates} (hd : planeOf x ∈ disc
   rw [hap]
   unfold liftP
   rw [← hz]
-  congr 1
+  refine congrArg₂ Prod.mk ?_ ?_
   · rw [hfz]
     push_cast
     ring
   have hapex : K.σ.apexOne z = 3 / 2 + η ^ K.σ.p₁ / 2 := rfl
   rw [psiC, hθ, hfz, circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
-  congr 1
+  refine congrArg Circle.exp ?_
   have hk := K.k₁_mul
   have hℓ := K.ℓ_ne
   simp only [sOne, betaOne, ← hz, hapex, phase_k₁, phase_k₂, phase_ℓ, phase_v₁]
@@ -364,13 +366,13 @@ theorem liftP_eq_seamFwd_tubeTwo {x : ModelCoordinates} (hd : planeOf x ∈ disc
   rw [hap]
   unfold liftP
   rw [← hz]
-  congr 1
+  refine congrArg₂ Prod.mk ?_ ?_
   · rw [hfz]
     push_cast
     ring
   have hapex : K.σ.apexTwo z = -(3 / 2) + η ^ K.σ.p₂ / 2 := rfl
   rw [psiC, hθ, hfz, circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add]
-  congr 1
+  refine congrArg Circle.exp ?_
   have hk := K.k₂_mul
   have hℓ := K.ℓ_ne
   simp only [sTwo, betaTwo, ← hz, hapex, phase_k₁, phase_k₂, phase_ℓ, phase_v₂]
@@ -398,7 +400,7 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates} (hd : planeOf x ∈ d
   have hθ := K.phase.theta_outer (z := z) hn9
   have hzp : ‖z‖ ^ K.σ.p₃ < 7 := by
     have : ‖z‖ ^ K.σ.p₃ ≤ 1 := pow_le_one₀ (norm_nonneg _)
-      ((le_of_lt hd).trans (by linarith [radThree_le_half K.D]))
+      ((le_of_lt hd).trans ((radThree_le_half K.D).trans (by norm_num)))
     linarith
   have hφ := phaseArg_compactOuterGerm hne hzp b1.le b2
   unfold tubeThree
@@ -409,10 +411,10 @@ theorem liftP_eq_outerFwd_tubeThree {x : ModelCoordinates} (hd : planeOf x ∈ d
   rw [hap]
   unfold liftP
   rw [← hz]
-  congr 1
+  refine congrArg₂ Prod.mk hfz ?_
   rw [psiC, hθ, hfz, hφ, circle_exp_arg_zpow hne, eC, ← Circle.exp_add, ← Circle.exp_add,
     ← Circle.exp_add]
-  congr 1
+  refine congrArg Circle.exp ?_
   have hk := K.k₃_mul
   have hℓ := K.ℓ_ne
   have hp3 : (K.σ.p₃ : ℝ) ≠ 0 := by exact_mod_cast K.p₃_pos.ne'
