@@ -93,13 +93,13 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
   have hh : ContMDiffOn (𝓘(ℝ, E3).prod 𝓘(ℝ)) 𝓘(ℝ) ∞
       (fun q : X × ℝ => (1 - q.2) * L.edge.coord j q.1 + q.2 * gq q.1) ((O : Set X) ×ˢ univ) :=
     ((contMDiff_const.sub hsnd).contMDiffOn.mul
-      (hηs.comp hfst.contMDiffOn (fun q hq => hq.1))).add
+      (hηs.comp hfst.contMDiffOn (fun q (hq : q ∈ (O : Set X) ×ˢ univ) => hq.1))).add
       (hsnd.contMDiffOn.mul (hgq.comp hfst).contMDiffOn)
   have hT' : ContMDiffOn (𝓘(ℝ, E3).prod 𝓘(ℝ)) 𝓘(ℝ) ∞
       (fun q : X × ℝ => (1 - q.2) * edgeRowHeight Δ L.edge.smoothing ρ q.1 + q.2 * Tq q.1)
       ((O : Set X) ×ˢ univ) :=
     ((contMDiff_const.sub hsnd).contMDiffOn.mul
-      (hHs.comp hfst.contMDiffOn (fun q hq => hq.1))).add
+      (hHs.comp hfst.contMDiffOn (fun q (hq : q ∈ (O : Set X) ×ˢ univ) => hq.1))).add
       (hsnd.contMDiffOn.mul (hTq.comp hfst).contMDiffOn)
   have hηY : ∀ y ∈ Y, ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ) ∞ (L.edge.coord j) y := fun y hy =>
     hηs.contMDiffAt (hYo.mem_nhds hy)
