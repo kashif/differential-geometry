@@ -107,7 +107,8 @@ theorem cfs24_stage_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3)
   fin_cases st
   · exact h _ z hz hTz
   · exact h _ z hz hTz
-  · exact h _ z hz hTz
+  · show blockRestrict Tg (C.Ψ₃ z) = 0
+    exact h _ z hz hTz
 
 end Gaf02Chain
 
