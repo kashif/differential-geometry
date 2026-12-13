@@ -795,7 +795,7 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
           (mul_nonneg (by norm_num) (sub_nonneg.mpr hc1))
   · have hrg : 1 / 2 < r := not_le.mp hrh
     have hE : seamCut =ᶠ[𝓝 r] fun x => (1 : ℝ) := by
-      filter_upwards [(isOpen_lt continuous_const continuous_id).mem_nhds hrg] with x hx
+      filter_upwards [Ioi_mem_nhds hrg] with x hx
       exact seamCut_of_ge hx.le
     have hdz : deriv seamCut r = 0 := by rw [hE.deriv_eq, deriv_const]
     rw [hdz, seamCut_of_ge hrg.le]
@@ -1069,8 +1069,9 @@ theorem normalOuterRadialMap_injective :
 
 theorem normalPlanarOpen_nonempty (k : ℕ) : Nonempty (planarOpen k) := by
   let U : Set ℂ := {z | ‖z‖ < 3 ∧ 1 / 2 < |z.im|}
-  have hU : IsOpen U :=
-    (isOpen_lt continuous_norm continuous_const).inter
+  have hU : IsOpen U := by
+    simp only [U, Set.ofPred_and]
+    exact (isOpen_lt continuous_norm continuous_const).inter
       (isOpen_lt continuous_const (Complex.continuous_im.abs))
   have hsub : U ⊆ planarModel k := by
     intro z hz
@@ -2617,7 +2618,7 @@ theorem normalOuterRadialNormalize_open_cap_image :
   constructor
   · rintro ⟨z, hz, rfl⟩
     change ‖normalOuterRadialNormalize z‖ < 1 / 3
-    have hz2 : ‖z‖ < 5 / 4 := lt_trans hz (by norm_num)
+    have hz2 : ‖z‖ < 5 / 4 := lt_trans (show ‖z‖ < 1 from hz) (by norm_num : (1 : ℝ) < 5 / 4)
     rw [normalOuterRadialNormalize_norm hz2]
     exact (normalOuterTubeRadius_lt_one_iff (norm_nonneg z) hz2).mpr hz
   · intro hw
