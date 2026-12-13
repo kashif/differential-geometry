@@ -96,7 +96,7 @@ theorem loopCapGhost_ballRange (b : Bool) {q : ModelSpace} (hs : ‖q.1‖ ≤ 1
     (ht : -3 / 16 < q.2 ∧ q.2 < 0) : loopActualHandleChart (neckFlip b q) ∈
     Set.range (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
   let x : ClosedCell 3 := ⟨capInv b q, by
-    rw [loopCapInverse_norm b q (by linarith [ht.1])]
+    rw [dist_zero_right, loopCapInverse_norm b q (by linarith [ht.1])]
     linarith [ht.2]⟩
   refine ⟨x, ?_⟩
   rw [← loopActualBallChart_ball x]
