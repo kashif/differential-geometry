@@ -207,7 +207,7 @@ theorem BallHandleCycle.rimHeight_lt {W : CompactCarrier.{u}} (C : BallHandleCyc
   let θ₀ : Circle := 1
   have hw₀ : ‖A₀ (planeOfCircle θ₀)‖ = 1 := by
     rw [LinearIsometryEquiv.norm_map, norm_planeOfCircle_eq_one]
-  let w : ClosedCell 2 := ⟨A₀ (planeOfCircle θ₀), hw₀.le⟩
+  let w : ClosedCell 2 := ⟨A₀ (planeOfCircle θ₀), by rw [dist_zero_right]; exact hw₀.le⟩
   let t : Icc (0 : ℝ) 1 := ⟨σ₀ u, hu0, by linarith⟩
   obtain ⟨θ₁, hθ₁⟩ := exists_planeOfCircle_eq (v := A₁.symm (A₀ (planeOfCircle θ₀)))
     (by rw [LinearIsometryEquiv.norm_map, hw₀])
