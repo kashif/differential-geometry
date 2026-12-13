@@ -288,9 +288,9 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
           (Gm : ℝ → SmoothRiemannianMetric ThreeModel
             ((H am).backwardSurvivorIncomingFootprint (first am) (last am) (hle am) (J am) Km)),
           ((H an).backwardSurvivorIncomingFootprintMap (first an) (last an) (hle an) (J an) Kn ∘ Fn =
-            ((O an).monoDelta hpn (hδ1 n)).chart) →
+            ⇑((O an).monoDelta hpn (hδ1 n)).chart) →
           ((H am).backwardSurvivorIncomingFootprintMap (first am) (last am) (hle am) (J am) Km ∘ Fm =
-            ((O am).monoDelta hpm (hδ1 m)).chart) →
+            ⇑((O am).monoDelta hpm (hδ1 m)).chart) →
           (∀ (r : Fin (H an).eventCount) (hf : first an ≤ r.castSucc)
             (hl : r.succ ≤ (last an)), ∀ u ∈ Icc ((H an).time r.castSucc) ((H an).time r.succ),
               Gn u = (((H an).backwardSurvivorSlabMetric (first an) (last an)
