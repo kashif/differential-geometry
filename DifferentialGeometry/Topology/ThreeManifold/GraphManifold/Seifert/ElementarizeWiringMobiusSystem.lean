@@ -134,8 +134,9 @@ theorem exists_syncedSeam_of_injOn {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : 
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩
   obtain ⟨S, hSs, hSt, hSf⟩ :=
     hsweep.exists_partialDiffeomorph_of_injOn isOpen_signedCollarSource' hne hinj
-  have hV : IsOpen {y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1} :=
-    (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
+  have hV : IsOpen {y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1} := by
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
   have hVne : ({y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1}).Nonempty :=
     ⟨((1 : Torus), 1 / 2), by norm_num, by norm_num⟩
   obtain ⟨PR, hPRs, hPRt, hPRf⟩ :=
