@@ -72,6 +72,13 @@ def rowsStageMap_RGC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (j : Fin 3) :
     X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
   fun p => (gafStageQ P.toLocalChartFamily P.zero j).starProjection (C.E p)
 
+/-- Smoothness of `A`, `s`, `T = A/s` for a chain (split out to keep `smooth_RGC` cheap). -/
+theorem rowsSmooth_RGC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsAxis_RGC ∧ ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.scale ∧
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsHeight_RGC := by
+  obtain ⟨hA, hs, -, hT, -⟩ := C.final_smooth_EDPE
+  exact ⟨hA, hs, hT⟩
+
 end Gaf02Chain
 
 /-- **The ONE source of the closed rows at a register** (D66-8): the instance of the final family
@@ -135,9 +142,8 @@ theorem stageMap_eq_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (j : Fi
 /-- Smoothness of the rows' chain quantities: `A`, `s`, `T = A/s` are smooth on the member. -/
 theorem smooth_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.axis ∧ ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.scale ∧
-      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.height := by
-  obtain ⟨hA, hs, -, hT, -⟩ := S.chain.final_smooth_EDPE
-  exact ⟨hA, hs, hT⟩
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.height :=
+  S.chain.rowsSmooth_RGC
 
 /-- (AE) for the rows' axis: `|A − z₀P| < c₃ρ` with `c₃ = c_3` of the register's stage. -/
 theorem axis_value_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (p : M.X) :
