@@ -233,8 +233,8 @@ theorem boundedPlugCapBallDiffeomorph_apply (x : ClosedCell 3) :
 
 theorem boundedPlugCapBallDiffeomorph_boundary
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-    boundedPlugCapBallDiffeomorph ⟨z.val, (norm_eq_of_mem_sphere z).le⟩ =
-      ⟨z.val, (norm_eq_of_mem_sphere z).le⟩ := by
+    boundedPlugCapBallDiffeomorph ⟨z.val, z.2.le⟩ =
+      ⟨z.val, z.2.le⟩ := by
   apply Subtype.ext
   rw [boundedPlugCapBallDiffeomorph_apply]
   simpa only [boundedPlugCapRadius_one, one_smul] using
@@ -243,7 +243,7 @@ theorem boundedPlugCapBallDiffeomorph_boundary
 def boundedPlugCapRadialPoint (z : ClosureSphere.{u}) (r : ℝ) (hr : 0 ≤ r)
     (hr1 : r ≤ 1) : ClosedCell 3 :=
   ⟨r • z.down.val, by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr, norm_eq_of_mem_sphere, mul_one]
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr, norm_eq_of_mem_sphere, mul_one]
     exact hr1⟩
 
 theorem boundedPlugCapBallDiffeomorph_ray (z : ClosureSphere.{u})
