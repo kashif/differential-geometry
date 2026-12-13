@@ -61,9 +61,9 @@ theorem boundedPlugCapProfile_deriv_pos (r : ℝ) :
       mul_nonneg (by linarith) hd0
     linarith
   · have he : seamCut =ᶠ[𝓝 (r - 1)] fun x => (1 : ℝ) := by
-      filter_upwards [(isOpen_lt continuous_const continuous_id).mem_nhds
-        (show 1 / 2 < r - 1 by linarith [not_le.mp hr])] with x hx
-      exact seamCut_of_ge hx.le
+      filter_upwards [Ioi_mem_nhds
+        (show (1 : ℝ) / 2 < r - 1 by linarith [not_le.mp hr])] with x hx
+      exact seamCut_of_ge (le_of_lt hx)
     have hd : deriv seamCut (r - 1) = 0 := by rw [he.deriv_eq, deriv_const]
     rw [hd]
     linarith
