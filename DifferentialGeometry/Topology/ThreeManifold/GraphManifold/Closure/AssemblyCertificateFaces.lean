@@ -52,11 +52,11 @@ theorem diskRim_eq : diskRim = {x : ClosedCell 2 | ‖x.val‖ = 1} :=
 /-- The adapter between the two closed unit disks of the tree (`Disk 2` of FC40, `ClosedCell 2` of
 the handles). -/
 def diskToCell (x : Disk 2) : ClosedCell 2 :=
-  ⟨x.1, mem_closedBall_zero_iff.1 x.2⟩
+  ⟨x.1, x.2⟩
 
 /-- The inverse adapter. -/
 def cellToDisk (x : ClosedCell 2) : Disk 2 :=
-  ⟨x.1, mem_closedBall_zero_iff.2 x.2⟩
+  ⟨x.1, x.2⟩
 
 @[simp]
 theorem diskToCell_cellToDisk (x : ClosedCell 2) : diskToCell (cellToDisk x) = x :=
