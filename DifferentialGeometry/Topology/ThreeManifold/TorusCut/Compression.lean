@@ -40,16 +40,17 @@ theorem not_injective_fundamentalGroup_map_of_freeLoop (τ : C(S, X)) (γ : free
   let p : Path (γ 0) (γ 0) := circleToPath ⟨γ, rfl⟩
   have hp : pathToCircle p = γ :=
     congrArg Subtype.val ((basedPathCircleHomeomorph (γ 0)).apply_symm_apply ⟨γ, rfl⟩)
-  have h1 : FundamentalGroup.map τ (γ 0) (Path.Homotopic.Quotient.mk p) = 1 := by
+  have h1 : FundamentalGroup.map τ (γ 0) (.of (Path.Homotopic.Quotient.mk p)) = 1 := by
+    apply CategoryTheory.End.ext
     apply Path.Homotopic.Quotient.eq.mpr
     apply (pathToCircle_nullhomotopic_iff (p.map τ.continuous)).mp
     rw [pathToCircle_natural, hp]
     exact hτγ
-  have h2 : (show FundamentalGroup S (γ 0) from Path.Homotopic.Quotient.mk p) = 1 :=
+  have h2 : (show FundamentalGroup S (γ 0) from .of (Path.Homotopic.Quotient.mk p)) = 1 :=
     hinj (h1.trans (map_one _).symm)
   apply hγ
   rw [← hp]
-  exact (pathToCircle_nullhomotopic_iff p).mpr (Path.Homotopic.Quotient.eq.mp h2)
+  exact (pathToCircle_nullhomotopic_iff p).mpr (Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom h2))
 
 theorem IsCompressingDisk.not_injective {τ : C(S, X)} {d : C(closedDisk, X)}
     (h : IsCompressingDisk τ d) : ∃ x, ¬ Function.Injective (FundamentalGroup.map τ x) := by
@@ -94,10 +95,12 @@ theorem isTwoSided_range_of_openPartialHomeomorph {T : Type w} [TopologicalSpace
   let Up := c '' {p : T × ℝ | 0 < p.2 ∧ p.2 < 1}
   let Um := c '' {p : T × ℝ | -1 < p.2 ∧ p.2 < 0}
   have hUp : IsOpen Up := c.isOpen_image_of_subset_source
-    ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
+    (by rw [Set.setOf_and]; exact
+      (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
     fun p hp => hsrc p.1 p.2 (by linarith [hp.1]) hp.2
   have hUm : IsOpen Um := c.isOpen_image_of_subset_source
-    ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
+    (by rw [Set.setOf_and]; exact
+      (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
     fun p hp => hsrc p.1 p.2 hp.1 (by linarith [hp.2])
   have hcover : W \ (range fun t => c (t, 0)) ⊆ Up ∪ Um := by
     rintro y ⟨hyW, hyS⟩
