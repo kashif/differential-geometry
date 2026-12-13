@@ -397,10 +397,10 @@ theorem isPreconnected_innerBall_boundary :
     (isConnected_iff_connectedSpace.mp (isConnected_sphere (by
       rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)).toPreconnectedSpace
   have hR : IsPreconnected (range fun v : Metric.sphere (0 : E3) 1 =>
-      (⟨v.val, (norm_eq_of_mem_sphere v).le⟩ : ClosedCell 3)) :=
+      (⟨v.val, v.2.le⟩ : ClosedCell 3)) :=
     isPreconnected_range (continuous_subtype_val.subtype_mk _)
   have heq : (range fun v : Metric.sphere (0 : E3) 1 =>
-      (⟨v.val, (norm_eq_of_mem_sphere v).le⟩ : ClosedCell 3)) =
+      (⟨v.val, v.2.le⟩ : ClosedCell 3)) =
       (𝓡∂ 3).boundary sphereInnerBall.Piece := by
     ext x
     constructor
