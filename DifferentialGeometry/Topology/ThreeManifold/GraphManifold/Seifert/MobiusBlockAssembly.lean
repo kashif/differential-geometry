@@ -425,6 +425,8 @@ theorem solidSection_solidChart {y : mobiusLens.{u}.Carrier}
     rfl
   have hq : coneSumP (conePair (solidChart y)) = holeSum (lensPair x) := by
     rw [hY]
+    show (54 : ℂ) + (holeChartPoint (lensPair x)).1 ^ 2 *
+      (((unitOf (holeChartPoint (lensPair x)).2)⁻¹ : Circle) : ℂ) = _
     exact holeChartPoint_coneSum h2 hab hS
   have hg : coneGood (solidChart y) := by
     change coneSumP (conePair (solidChart y)) ≠ 0
@@ -445,7 +447,7 @@ theorem solidSection_solidChart {y : mobiusLens.{u}.Carrier}
     rw [lensPair_solidSectionLift, holeSum_solidPair hg (solidChart y).2
       (circleRootOf 4 (solidRootTarget (solidChart y))) rfl (circleRootOf_pow 4 _), hq]
   refine exists_lensUnit_of_holeChartPoint (norm_sq_lensPair_sphere _) (norm_sq_lensPair_sphere x)
-    hP2 h2 (hPS ▸ hS) hPS ?_ ?_
+    hP2 h2 (by rw [hPS]; exact hS) hPS ?_ ?_
   · rw [hP, hY]
   · rw [hP, unitOf_ofReal_mul (coneScaleRatio_pos _ hg), hY]
 
@@ -480,7 +482,8 @@ theorem solidNegSection_solidNegChart {y : mobiusLens.{u}.Carrier}
     ring
   have hq : coneSumP (conePairNeg (solidNegChart y)) = holeSum (lensPair x).swap := by
     rw [hY]
-    change 54 + _ ^ 2 * -(_ : ℂ) = _
+    show (54 : ℂ) + (holeChartPoint (lensPair x).swap).1 ^ 2 *
+      -(((unitOf (-(holeChartPoint (lensPair x).swap).2))⁻¹ : Circle) : ℂ) = _
     rw [hinv]
     exact holeChartPoint_coneSum h1 hab' hS
   have hg : coneNegGood (solidNegChart y) := by
@@ -508,7 +511,9 @@ theorem solidNegSection_solidNegChart {y : mobiusLens.{u}.Carrier}
       ‖(lensPair z).swap.1‖ ^ 2 + ‖(lensPair z).swap.2‖ ^ 2 = 1 := fun z => by
     rw [Prod.fst_swap, Prod.snd_swap, add_comm]
     exact norm_sq_lensPair_sphere z
-  obtain ⟨ε, hε, h⟩ := exists_lensUnit_of_holeChartPoint (hn _) (hn x) hP2 h1 (hPS ▸ hS) hPS
+  have hS' : holeSum (lensPair (sphereDownPoint (solidNegSectionLift (solidNegChart y)) :
+      EuclideanSpace ℝ (Fin 4))).swap ≠ 0 := by rw [hPS]; exact hS
+  obtain ⟨ε, hε, h⟩ := exists_lensUnit_of_holeChartPoint (hn _) (hn x) hP2 h1 hS' hPS
     (by rw [hP, hY]) (by
       rw [hP, unitOf_ofReal_mul (coneScaleRatio_pos _ hg), hY]
       dsimp only
@@ -934,6 +939,7 @@ def mobiusSeam (j : Fin 3) (hj : j.val ≠ 0) :
         4 * ‖mobiusBundleBase y - planarCenter 3 j‖ - 2 :=
       (continuous_const.mul (continuous_norm.comp
         (contMDiff_mobiusBundleBase.continuous.sub continuous_const))).sub continuous_const
+    rw [mobiusSeamTarget, Set.ofPred_and]
     exact (isOpen_lt continuous_const hn).inter (isOpen_lt hn continuous_const)
   contMDiffOn_toFun := by
     refine (mobiusBundleAtlas.contMDiffOn_iff_subtype_val _ _).mpr fun y hy => ?_
@@ -2042,8 +2048,9 @@ theorem contMDiff_mobiusInteriorBackward_val :
       rw [mobiusInteriorBackward, dite_eq_right hz1, dite_eq_left hz']
     · obtain ⟨g1, g2⟩ := far_of_interiorImage y h1 h2
       have hU : IsOpen {z : mobiusBundleSet.{u} | 1 / 2 < ‖mobiusBundleBase z - 3 / 2‖ ∧
-          1 / 2 < ‖mobiusBundleBase z + 3 / 2‖} :=
-        (isOpen_lt continuous_const (continuous_baseNorm _)).inter
+          1 / 2 < ‖mobiusBundleBase z + 3 / 2‖} := by
+        rw [Set.ofPred_and]
+        exact (isOpen_lt continuous_const (continuous_baseNorm _)).inter
           (isOpen_lt continuous_const (continuous_baseNormAdd _))
       have hs : ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞
           (fun z : mobiusInteriorImage.{u} => (Sum.inl (pantsOf z.val) : MobiusCut.{u})) y :=
