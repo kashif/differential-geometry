@@ -168,8 +168,10 @@ theorem rimChart_mem_face (h : Fin D.handleCount) (b : Bool) {p : Circle × (ℝ
       have hδ0 : (0 : ℝ) < δ := hδ
       have hHint := D.rimChart_mem_interior (T := range (D.handle h).map)
         (O := {v | 0 < v.2 ∧ v.1 < 0})
-        ((isOpen_lt continuous_const continuous_snd).inter
-          (isOpen_lt continuous_fst continuous_const))
+        (by
+          simp only [Set.ofPred_and]
+          exact (isOpen_lt continuous_const continuous_snd).inter
+            (isOpen_lt continuous_fst continuous_const))
         (fun q' hq' hqO => (D.rim_handle h b hq').mpr ⟨hqO.1.le, hqO.2.le⟩) hδU.1
         ⟨hδ0, by simp only; linarith⟩
       have hd := D.vertex_handle_disjoint (D.handleEnd h b) h
@@ -380,8 +382,10 @@ theorem mem_nhds_of_rim_vertical (h : Fin D.handleCount) (b : Bool) {x₀ : Clos
       rcases hy0.lt_or_eq with hyp | hyz
       · have hint := D.rimChart_mem_interior (T := range (D.handle h).map)
           (O := {v | 0 < v.2 ∧ v.1 < 0})
-          ((isOpen_lt continuous_const continuous_snd).inter
-            (isOpen_lt continuous_fst continuous_const))
+          (by
+            simp only [Set.ofPred_and]
+            exact (isOpen_lt continuous_const continuous_snd).inter
+              (isOpen_lt continuous_fst continuous_const))
           (fun q hq hqO => (D.rim_handle h b hq).mpr ⟨hqO.1.le, hqO.2.le⟩) hp ⟨hyp, hxn⟩
         rw [hpz] at hint
         have hb : ((𝓡∂ 2).prod (𝓡∂ 1)).IsBoundaryPoint (x₀, t') :=
@@ -432,8 +436,8 @@ theorem handle_vertical_subset_region (h : Fin D.handleCount) :
         rw [Filter.not_eventually.symm]
         exact hn
       have hev : ∀ᶠ t' : Icc (0 : ℝ) 1 in 𝓝 t, 0 < (t' : ℝ) ∧ (t' : ℝ) < 1 :=
-        ((isOpen_lt continuous_const continuous_subtype_val).inter
-          (isOpen_lt continuous_subtype_val continuous_const)).mem_nhds ⟨hmid.1, hmid.2⟩
+        (continuousAt_const.eventually_lt continuous_subtype_val.continuousAt hmid.1).and
+          (continuous_subtype_val.continuousAt.eventually_lt continuousAt_const hmid.2)
       have hfr' : ∃ᶠ t' in 𝓝 t, γ t' ∈ D.otherPieces h :=
         (hfr.and_eventually hev).mono fun t' ht' => D.vertical_mem_otherPieces h hx₀ t' ht'.1
       have hC : γ t ∈ D.otherPieces h :=
