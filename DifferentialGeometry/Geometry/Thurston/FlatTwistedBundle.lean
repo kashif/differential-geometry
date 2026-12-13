@@ -788,7 +788,7 @@ theorem fundamentalGroupToMulOpposite_map (hr : IsQuotientCoveringMap r H)
   rw [IsQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_Iff, MulOpposite.unop_op,
     ← hLφ, IsQuotientCoveringMap.unop_fundamentalGroupToMulOpposite_smul]
   exact (congrArg Subtype.val
-    (monodromy_naturality hr.isCoveringMap hp.isCoveringMap f L hL γ z)).symm
+    (monodromy_naturality hr.isCoveringMap hp.isCoveringMap f L hL γ.asHom z)).symm
 
 end Naturality
 
@@ -1255,7 +1255,10 @@ theorem contDiffAt_kleinChartAt (x₀ : E3) {v : ℝ} (hv : v ^ 2 < 1) :
           1 := by
       rw [hval]
       exact hv
-    exact (contDiffAt_kleinStretch hv').comp (lensPair (kleinPoint (x₀ 0) (x₀ 1) v : E4)) hV
+    have hK := ContDiffAt.comp (g := kleinStretch) (f := fun q => Real.sinh
+      (Real.log ‖modelAnnulusPoint q‖) / kleinWidth (liftAngle (x₀ 1) (modelAnnulusPoint q)))
+      (lensPair (kleinPoint (x₀ 0) (x₀ 1) v : E4)) (contDiffAt_kleinStretch hv') hV
+    exact hK
 
 
 def kleinSpherePoint (x : E3) : Metric.sphere (0 : E4) 1 :=
@@ -1358,7 +1361,7 @@ theorem range_kleinQuotient :
   constructor
   · rintro ⟨q, rfl⟩
     obtain ⟨x, rfl⟩ := Quotient.mk''_surjective q
-    exact mobiusBundleFunction_kleinOpen x
+    exact mobiusBundleFunction_kleinOpen.{u} x
   · intro hy
     obtain ⟨x, hx⟩ := exists_kleinOpen_eq y hy
     exact ⟨Quotient.mk'' x, hx⟩
