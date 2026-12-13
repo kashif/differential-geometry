@@ -51,8 +51,9 @@ theorem exists_bounded_polyhedral_bicollar_LTP2 :
   let e : OpenPartialHomeomorph (Torus × ℝ) (Torus × ℝ) :=
     (Homeomorph.prodCongr (Homeomorph.refl Torus) (Homeomorph.mulLeft₀ δ hδ0.ne')).toOpenPartialHomeomorph
   let S : Set (Torus × ℝ) := {p | -1 < p.2 ∧ p.2 < 1}
-  have hS : IsOpen S := (isOpen_lt continuous_const continuous_snd).inter
-    (isOpen_lt continuous_snd continuous_const)
+  have hS : IsOpen S := by
+    simp only [S, Set.setOf_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
   let Φ : OpenPartialHomeomorph (Torus × ℝ) ℝ³ := (e.trans Φ0).restrOpen S hS
   have hΦ : ∀ p, Φ p = Φ0 (p.1, δ * p.2) := fun p => rfl
   have hsrc : Φ.source = S := by
@@ -100,8 +101,9 @@ theorem exists_polyhedral_bicollar_model_family_LTP2 :
         rw [abs_of_nonneg (by linarith)]; linarith
     nlinarith
   let S : Set ((ι × Torus) × ℝ) := {p | -1 < p.2 ∧ p.2 < 1}
-  have hS : IsOpen S := (isOpen_lt continuous_const continuous_snd).inter
-    (isOpen_lt continuous_snd continuous_const)
+  have hS : IsOpen S := by
+    simp only [S, Set.setOf_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
   let F : (ι × Torus) × ℝ → ℝ³ := fun p => o p.1.1 + Φ1 (p.1.2, p.2)
   have hFc : ContinuousOn F S := by
     have hm : Continuous fun p : (ι × Torus) × ℝ => (p.1.2, p.2) := by fun_prop
