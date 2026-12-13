@@ -218,9 +218,10 @@ theorem hasFDerivAt_pantsHeight (z : ℂ) : HasFDerivAt pantsHeight
   have him : HasFDerivAt (fun w : ℂ => w.im) Complex.imCLM z := Complex.imCLM.hasFDerivAt
   have hL := (((hre.pow 2).add (him.pow 2)).add_const 2).pow 2 |>.sub ((hre.pow 2).const_mul 9)
   have hU := ((hre.pow 2).const_sub 9).sub (him.pow 2)
-  have hD := hL.add hU
+  have hD : HasFDerivAt (fun w => pantsLower w + pantsUpper w) _ z := hL.add hU
   have hpos := pantsLower_add_pantsUpper_pos z
-  have hinv := (hasDerivAt_inv hpos.ne').comp_hasFDerivAt z hD
+  have hinv := HasDerivAt.comp_hasFDerivAt (f := fun w => pantsLower w + pantsUpper w) z
+    (hasDerivAt_inv hpos.ne') hD
   have hH := hL.mul hinv
   convert hH using 1
   · funext w
