@@ -1832,8 +1832,10 @@ def coreCut (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hlam : 0 < lam) (hlam
       change c ((c.symm y.val).1, lam * ((c.symm y.val).2 / lam)) = y.val
       rw [mul_div_cancel₀ _ hlam.ne']
       exact hr
-    open_source := (isOpen_lt continuous_const continuous_snd).inter
-      (isOpen_lt continuous_snd continuous_const)
+    open_source := by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const continuous_snd).inter
+        (isOpen_lt continuous_snd continuous_const)
     open_target := by
       have ho : IsOpen {q : Circle × ℝ | |q.2| < lam} :=
         isOpen_lt (continuous_abs.comp continuous_snd) continuous_const
@@ -2559,8 +2561,10 @@ def shrinkBicollar (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hlam : 0 < lam
       change c ((c.symm y).1, lam * ((c.symm y).2 / lam)) = y
       rw [mul_div_cancel₀ _ hlam.ne']
       exact hr
-    open_source := (isOpen_lt continuous_const continuous_snd).inter
-      (isOpen_lt continuous_snd continuous_const)
+    open_source := by
+      rw [Set.ofPred_and]
+      exact (isOpen_lt continuous_const continuous_snd).inter
+        (isOpen_lt continuous_snd continuous_const)
     open_target := by
       have ho : IsOpen {q : Circle × ℝ | |q.2| < lam} :=
         isOpen_lt (continuous_abs.comp continuous_snd) continuous_const
