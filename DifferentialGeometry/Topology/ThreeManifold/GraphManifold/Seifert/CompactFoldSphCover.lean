@@ -250,7 +250,7 @@ theorem mem_sphGoodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   have hw : σ.sphSwitchTop < σ.sphSideTwo z := by
     by_contra hle
     have := sphInCore_of_band hs hz l (not_lt.1 hle) c2
-      (by rwa [← norm_rotOne_eq_sphMoeb_rotTwo hs hv1 hv2'])
+      (by rw [← norm_rotOne_eq_sphMoeb_rotTwo hs hv1 hv2']; exact c1)
     exact absurd this (not_lt.2 hc)
   by_cases j1 : ‖σ.rotOne z‖ = σ.sphCornerRad 0
   · obtain ⟨q2, q3⟩ := sphDist_gt_of_cornerOne hs hz j1.le
