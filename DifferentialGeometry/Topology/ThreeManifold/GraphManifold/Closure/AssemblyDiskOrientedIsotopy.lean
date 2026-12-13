@@ -110,7 +110,7 @@ theorem norm_le_one_iff_of_image_closedBall {Ψ : ℂ → ℂ} (hΨ : Injective 
 
 /-- The point of the rim with complex coordinate `z`. -/
 def circleRimPoint (z : Circle) : ClosedCell 2 :=
-  ⟨𝔸 (z : ℂ), by rw [LinearIsometryEquiv.norm_map, Circle.norm_coe]⟩
+  ⟨𝔸 (z : ℂ), by rw [dist_zero_right, LinearIsometryEquiv.norm_map, Circle.norm_coe]⟩
 
 theorem circleRimPoint_val (z : Circle) : (circleRimPoint z).val = 𝔸 (z : ℂ) :=
   rfl
