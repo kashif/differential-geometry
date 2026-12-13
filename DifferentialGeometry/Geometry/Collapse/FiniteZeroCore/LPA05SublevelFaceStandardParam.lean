@@ -256,7 +256,7 @@ theorem PointSoulCoreSublevel.frontier_standard_param_ZSP35 (hA : IsClosed A)
     rw [hΨA]
     exact frontier_discCore_eq D.toHomeomorph hu hT₀
   let s : Metric.sphere (0 : E3) 1 → ClosedCell 3 := fun x =>
-    ⟨x.val, le_of_eq (mem_sphere_zero_iff_norm.mp x.2)⟩
+    ⟨x.val, le_of_eq x.2⟩
   have hemb := DifferentialGeometry.Topology.Handle.closedCellInclusion_isSmoothEmbedding 2
   have hvs : (Subtype.val : ClosedCell 3 → E3) ∘ s = ((↑) : Metric.sphere (0 : E3) 1 → E3) := rfl
   have hs : ContMDiff (𝓡 2) (𝓡∂ 3) ∞ s := by
