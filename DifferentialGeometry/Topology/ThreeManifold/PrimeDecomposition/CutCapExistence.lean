@@ -139,8 +139,12 @@ private theorem stretch_mem {t : ℝ} (h₁ : -2 < t) (h₂ : t < 2) :
 private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private def tubeStrip : TopologicalSpace.Opens (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
-  ⟨{q | -2 < q.2 ∧ q.2 < 2},
-    (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
+  ⟨{q | -2 < q.2 ∧ q.2 < 2}, by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
+
+private theorem mem_tubeStrip {q : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ} :
+    q ∈ tubeStrip ↔ -2 < q.2 ∧ q.2 < 2 := Iff.rfl
 
 private theorem mem_bufferedCylinder_half (q : bufferedCylinder (1 / 2)) :
     -3 < q.1.2 ∧ q.1.2 < 3 := by
@@ -152,9 +156,10 @@ private def squeezeDiffeomorph :
     bufferedCylinder (1 / 2) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), (𝓡 2).prod 𝓘(ℝ)⟯
       tubeStrip where
   toFun q := ⟨(q.1.1, squeeze q.1.2),
-    squeeze_mem (mem_bufferedCylinder_half q).1 (mem_bufferedCylinder_half q).2⟩
+    mem_tubeStrip.mpr
+      (squeeze_mem (mem_bufferedCylinder_half q).1 (mem_bufferedCylinder_half q).2)⟩
   invFun y := ⟨(y.1.1, stretch y.1.2), by
-    have h := stretch_mem y.2.1 y.2.2
+    have h := stretch_mem (mem_tubeStrip.mp y.2).1 (mem_tubeStrip.mp y.2).2
     change -(1 / 2 : ℝ)⁻¹ - 1 < stretch y.1.2 ∧ stretch y.1.2 < (1 / 2 : ℝ)⁻¹ + 1
     norm_num
     exact h⟩
@@ -418,8 +423,9 @@ private theorem exists_transition_ofSmoothOrientation {X : Type u} [TopologicalS
     cases side <;> norm_num [SphericalTubeSystem.boundaryLevel]
   have hbs : E'.tubes.boundarySphere = T.boundarySphere := funext fun b =>
     ContinuousMap.ext fun z => htube b.1 _ (hlevel b.2).1 (hlevel b.2).2
-  have hW : IsOpen {p : S² × Icc (-2 : ℝ) 2 | -(5 / 4) < p.2.1 ∧ p.2.1 < 5 / 4} :=
-    (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
+  have hW : IsOpen {p : S² × Icc (-2 : ℝ) 2 | -(5 / 4) < p.2.1 ∧ p.2.1 < 5 / 4} := by
+    rw [Set.setOf_and]
+    exact (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
       (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)
   have hov : (fun b z => (E'.tubes.outwardVector b z : EuclideanSpace ℝ (Fin 3))) =
       fun b z => (T.outwardVector b z : EuclideanSpace ℝ (Fin 3)) := by
