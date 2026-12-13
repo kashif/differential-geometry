@@ -98,8 +98,9 @@ theorem exists_hasDerivAt_sphAngleCornerTwo_circ {a b β β' : ℝ} (hβ : β < 
   have hY := hasDerivAt_sphSideTwo_sphCirc hs hv2
   have hsw : HasDerivAt (fun t => σ.sphLensSwitch β β' (sphCirc σ.vertexTwo z t))
       (deriv (coneStep β β') (σ.sphSideTwo z) * (σ.rotTwo z).re) 0 := by
-    have h := (hasDerivAt_coneStep β β' (σ.sphSideTwo (sphCirc σ.vertexTwo z 0))).comp
-      (0 : ℝ) hY
+    have h := HasDerivAt.comp (h₂ := coneStep β β')
+      (h := fun t => σ.sphSideTwo (sphCirc σ.vertexTwo z t)) (0 : ℝ)
+      (hasDerivAt_coneStep β β' (σ.sphSideTwo (sphCirc σ.vertexTwo z 0))) hY
     rw [sphCirc_zero hv2'] at h
     exact h
   have hsw' : 0 ≤ deriv (coneStep β β') (σ.sphSideTwo z) * (σ.rotTwo z).re :=
