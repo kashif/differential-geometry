@@ -126,16 +126,17 @@ theorem edge_corner_rank_raw_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
       mvfderiv 𝓘(ℝ, E3) Ĉ.edgeHeightGlobal_EFE x.1 w := fun w => by
     have h1 : mvfderiv 𝓘(ℝ, E3) Ĉ.edgeHeight_EFE x =
         mvfderiv 𝓘(ℝ, E3) Ĉ.edgeHeightGlobal_EFE x.1 :=
-      mvfderiv_comp_subtype_val_EFE Ĉ.edgeSource_EFE (fun _ => rfl) x
-        (hTg.contMDiffAt.mdifferentiableAt (by simp))
+      mvfderiv_comp_subtype_val_EFE (f := Ĉ.edgeHeightGlobal_EFE) (g := Ĉ.edgeHeight_EFE)
+        Ĉ.edgeSource_EFE (fun _ => rfl) x (hTg.contMDiffAt.mdifferentiableAt (by simp))
     rw [h1]
     rfl
   have hF' : ∀ w, mvfderiv 𝓘(ℝ, E3) ((fun cc => hh (Ĉ.edgeValB_EFE cc)) ∘ Ĉ.edgeProj_EFE) x w =
       mvfderiv 𝓘(ℝ, E3) (fun y => hh (Ĉ.edgeBlockProj_EFE y)) x.1 w := fun w => by
     have h1 : mvfderiv 𝓘(ℝ, E3) (fun z : Ĉ.edgeSource_EFE => hh (Ĉ.edgeBlockProj_EFE z.1)) x =
         mvfderiv 𝓘(ℝ, E3) (fun y => hh (Ĉ.edgeBlockProj_EFE y)) x.1 :=
-      mvfderiv_comp_subtype_val_EFE Ĉ.edgeSource_EFE (fun _ => rfl) x
-        (hF.mdifferentiableAt (by simp))
+      mvfderiv_comp_subtype_val_EFE (f := fun y => hh (Ĉ.edgeBlockProj_EFE y))
+        (g := fun z : Ĉ.edgeSource_EFE => hh (Ĉ.edgeBlockProj_EFE z.1))
+        Ĉ.edgeSource_EFE (fun _ => rfl) x (hF.mdifferentiableAt (by simp))
     rw [← h1]
     rfl
   refine surjective_mfderiv_pair_EFE (hTg.contMDiffAt.sub contMDiffAt_const) hF (fun y => ?_)
@@ -267,7 +268,7 @@ theorem circle_descent_EFE
   · refine ((hTsm.sub contDiffOn_const).contMDiffOn.comp hval.contMDiffOn ?_)
     intro cc hcc
     exact (hUV hcc).1
-  · refine ((hhN.comp Q2.contDiff.contDiffOn (fun w hw => hw)).contMDiffOn.comp
+  · refine ((hhN.comp Q2.contDiff.contDiffOn (Set.mapsTo_preimage _ _)).contMDiffOn.comp
       hval.contMDiffOn ?_)
     intro cc hcc
     exact (hUV hcc).2
