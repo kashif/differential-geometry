@@ -1143,7 +1143,11 @@ theorem exists_portCollarWidth (hsrc : e.source = halfCollarSource)
   obtain ⟨a₀, ha₀, ha₀1, hP⟩ := exists_collarWidth e hsrc
     (P := fun q => 0 < heightRate F D (e q) (collarNormalField e (e q)) ∧
       portHeight F D (e q) < ℓ / 4)
-    (hcont.isOpen_inter_preimage e.open_source (isOpen_Ioi.prod isOpen_Iio))
+    (by
+      convert hcont.isOpen_inter_preimage e.open_source
+        ((isOpen_Ioi (a := (0 : ℝ))).prod (isOpen_Iio (a := ℓ / 4))) using 1
+      ext q
+      exact Iff.rfl)
     (fun t => ⟨portRate_pos_zero e F D hsrc hb t, by
       rw [portHeight_collar_zero e F D hb t]
       positivity⟩)
