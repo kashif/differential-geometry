@@ -225,10 +225,13 @@ theorem injective_fderiv_coreFold {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U
   obtain ⟨S, hSinj, hS⟩ := exists_hasFDerivAt_foldSign w
   have hcore : HasFDerivAt F (fderiv ℝ F (ζ : ℂ)) (ζ : ℂ) :=
     ((hF.contDiffAt (hU.mem_nhds (hΔU ζ hζ))).differentiableAt (by decide)).hasFDerivAt
-  have hsm : HasFDerivAt (fun v : ℂ => ((w • ofComplex v : ℍ) : ℂ)) (smulFDeriv w z₀) u :=
-    (hasStrictFDerivAt_smul w z₀).hasFDerivAt
-  have h1 := hcore.comp u hsm
-  have hcomp := (hS (F (ζ : ℂ))).comp u h1
+  have hsm : HasFDerivAt (fun v : ℂ => ((w • ofComplex v : ℍ) : ℂ)) (smulFDeriv w z₀) u := by
+    have h := (hasStrictFDerivAt_smul w z₀).hasFDerivAt
+    exact h
+  have h1 := HasFDerivAt.comp (g := F) (f := fun v : ℂ => ((w • ofComplex v : ℍ) : ℂ)) u
+    hcore hsm
+  have hcomp := HasFDerivAt.comp (g := foldSign w)
+    (f := F ∘ fun v : ℂ => ((w • ofComplex v : ℍ) : ℂ)) u (hS (F (ζ : ℂ))) h1
   rw [(hcomp.congr_of_eventuallyEq (coreFold_ofComplex_eventuallyEq hwall hu)).fderiv]
   exact hSinj.comp ((injective_of_det_ne_zero (hdet _ hζ)).comp (injective_smulFDeriv w z₀))
 
@@ -243,7 +246,8 @@ theorem core_exists_mem_wall_of_im_eq_zero {F : ℂ → ℂ} {U : Set ℂ} (hU :
     (mem_idealTriangleInterior_iff z).2 fun i => pos_wallSide_of_mem_idealTriangle hz (hcon i)
   have hopen : IsOpen (UpperHalfPlane.coe '' idealTriangleInterior) :=
     isOpenEmbedding_coe.isOpenMap _ (interior_idealTriangle ▸ isOpen_interior)
-  have hstrict := (hF.contDiffAt (hU.mem_nhds (hΔU z hz))).hasStrictFDerivAt (by decide)
+  have hcd := hF.contDiffAt (hU.mem_nhds (hΔU z hz))
+  have hstrict := hcd.hasStrictFDerivAt (hcd.differentiableAt (by decide)).hasFDerivAt (by simp)
   have hrange : LinearMap.range (fderiv ℝ F (z : ℂ) : ℂ →ₗ[ℝ] ℂ) = ⊤ := by
     have hu : IsUnit ((fderiv ℝ F (z : ℂ)) : ℂ →ₗ[ℝ] ℂ) :=
       (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (hdet z hz))
