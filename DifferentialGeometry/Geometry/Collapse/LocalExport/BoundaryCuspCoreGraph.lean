@@ -198,7 +198,7 @@ def coreStrip_BCG6K : Set W.Carrier :=
   (P.cusp.collar b).toFun '' {p : CuspHalfSpace | 2 < p.2.val 0 ∧ p.2.val 0 < 95}
 
 theorem isOpen_coreStrip_BCG6K : IsOpen (P.coreStrip_BCG6K b) :=
-  (P.cusp.collar b).isOpen_image ((isOpen_lt continuous_const continuous_cusp_height).inter
+  (P.cusp.collar b).isOpen_image (Set.ofPred_and ▸ (isOpen_lt continuous_const continuous_cusp_height).inter
     (isOpen_lt continuous_cusp_height continuous_const))
     fun p hp => cusp_mem_cuspDomain_of_le (b := 95) (by norm_num [cuspDepth]) hp.2.le
 
