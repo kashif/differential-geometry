@@ -245,7 +245,8 @@ theorem neckRadius_lt_of_lt (ε : ℝ) {s s' τ τ' : ℝ} (hs : s < s') (hτ : 
 theorem contDiff_neckRadius (ε : ℝ) :
     ContDiff ℝ ∞ (fun p : ℝ × ℝ => neckRadius ε p.1 p.2) := by
   unfold neckRadius
-  exact (contDiff_roundedMin (ε / 4)).comp (contDiff_fst.prodMk (contDiff_const.add contDiff_snd))
+  exact (contDiff_roundedMin (ε / 4)).comp (g := fun p : ℝ × ℝ => roundedMin (ε / 4) p.1 p.2)
+    (f := fun p : ℝ × ℝ => (p.1, 1 + p.2)) (contDiff_fst.prodMk (contDiff_const.add contDiff_snd))
 
 theorem continuous_neckRadius (ε : ℝ) : Continuous (fun p : ℝ × ℝ => neckRadius ε p.1 p.2) :=
   (contDiff_neckRadius ε).continuous
@@ -345,7 +346,8 @@ theorem contDiffAt_neckRatioSq (hε : 0 < ε) {σ τ : ℝ} (hτ : ε / 4 < 1 + 
       (Real.contDiffAt_sqrt hpos.ne').comp _ contDiffAt_fst
     have hsq0 : Real.sqrt σ ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
     have hrad : ContDiffAt ℝ ∞ (fun p : ℝ × ℝ => neckRadius ε (Real.sqrt p.1) p.2) (σ, τ) :=
-      (contDiff_neckRadius ε).contDiffAt.comp _ (hsq.prodMk contDiffAt_snd)
+      (contDiff_neckRadius ε).contDiffAt.comp (g := fun q : ℝ × ℝ => neckRadius ε q.1 q.2)
+        (f := fun p : ℝ × ℝ => (Real.sqrt p.1, p.2)) _ (hsq.prodMk contDiffAt_snd)
     unfold neckRatioSq neckRatio
     exact contDiffAt_const.add ((hrad.sub hsq).div hsq hsq0)
 
