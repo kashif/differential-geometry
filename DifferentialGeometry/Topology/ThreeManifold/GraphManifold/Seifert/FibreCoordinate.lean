@@ -645,7 +645,7 @@ theorem contMDiffOn_inverse_param {k : SurfaceModel} {X : Type*} [TopologicalSpa
   have hψ : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun q : EuclideanSpace ℝ (Fin 2) × ℝ => (φ.symm q.1, q.2)) (φ.target ×ˢ univ) :=
     ((contMDiffOn_extChartAt_symm b₀).comp contDiff_fst.contMDiff.contMDiffOn
-      fun q hq => hq.1).prodMk contDiff_snd.contMDiff.contMDiffOn
+      fun q (hq : q ∈ φ.target ×ˢ univ) => hq.1).prodMk contDiff_snd.contMDiff.contMDiffOn
   have hfsm : ContDiffOn ℝ ∞ f ((φ.target ∩ φ.symm ⁻¹' W) ×ˢ univ) := by
     refine contMDiffOn_iff_contDiffOn.mp ?_
     exact hG.comp (hψ.mono fun q hq => ⟨hq.1.1, hq.2⟩) fun q hq => ⟨hq.1.2, mem_univ _⟩
