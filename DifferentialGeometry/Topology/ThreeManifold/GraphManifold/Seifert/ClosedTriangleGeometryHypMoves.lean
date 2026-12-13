@@ -74,7 +74,7 @@ theorem liftP_deck (n : ℤ) (x : ModelCoordinates) : K.liftP (K.deck n x) = K.l
 
 theorem liftM_deck (n : ℤ) (x : ModelCoordinates) : K.liftM (K.deck n x) = K.liftM x := by
   unfold liftM
-  congr 1
+  refine congrArg conjPair ?_
   apply K.liftP_shift (-n)
   · rw [hb_reflectMap, hb_reflectMap, hb_deck]
   · rw [reflectMap_two, reflectMap_two, sub_div, sub_div, K.div_deck]
@@ -241,7 +241,7 @@ theorem rotTwo_conj_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     HypFold.rotTwo_refl_zero K.hσ _
   rw [h0, HypFold.rotTwo_refl_two K.hσ hz, Complex.conj_conj, Circle.coe_exp,
     FlatDatum.p_inv_eq K.p₂_pos (HypFold.θ₂_mul K.σ)]
-  congr 2
+  refine congrArg (fun w => Complex.exp w * K.σ.rotTwo z) ?_
   push_cast
   ring
 
