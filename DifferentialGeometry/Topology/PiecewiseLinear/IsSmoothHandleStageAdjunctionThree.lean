@@ -45,27 +45,29 @@ theorem exists_closedCell_homeomorph_of_range_eq {M : Type} [TopologicalSpace M]
       ((Homeomorph.setCongr hrange.symm) (hψ.toHomeomorph z))
     exact congrArg Subtype.val h
   let c₀B : {z : Convexity.StdSimplex.coordinateSet ℝ (Fin 4) | z.val ∈ stdSimplexBoundary 3} ≃ₜ CellBoundary 3 :=
-    { toFun := fun z => ⟨(c₀ z.val : EuclideanSpace ℝ (Fin 3)), (hcb _).mpr z.2⟩
+    { toFun := fun z => ⟨(c₀ z.val : EuclideanSpace ℝ (Fin 3)), by
+        rw [dist_zero_right]; exact (hcb _).mpr z.2⟩
       invFun := fun u => ⟨c₀.symm (cellBoundaryInclusion 3 u), (hcb _).mp (by
         rw [Homeomorph.apply_symm_apply]
-        exact u.2)⟩
+        exact u.norm_eq)⟩
       left_inv := fun z => by
         apply Subtype.ext
-        have h : cellBoundaryInclusion 3 ⟨(c₀ z.val : EuclideanSpace ℝ (Fin 3)),
-            (hcb _).mpr z.2⟩ = c₀ z.val := Subtype.ext rfl
-        change c₀.symm (cellBoundaryInclusion 3 ⟨(c₀ z.val : EuclideanSpace ℝ (Fin 3)),
-          (hcb _).mpr z.2⟩) = z.val
+        have h : cellBoundaryInclusion 3 ⟨(c₀ z.val : EuclideanSpace ℝ (Fin 3)), by
+            rw [dist_zero_right]; exact (hcb _).mpr z.2⟩ = c₀ z.val := Subtype.ext rfl
+        change c₀.symm (cellBoundaryInclusion 3 ⟨(c₀ z.val : EuclideanSpace ℝ (Fin 3)), by
+          rw [dist_zero_right]; exact (hcb _).mpr z.2⟩) = z.val
         rw [h, Homeomorph.symm_apply_apply]
       right_inv := fun u => by
         apply Subtype.ext
         exact congrArg (fun w : ClosedCell 3 => (w : EuclideanSpace ℝ (Fin 3)))
           (c₀.apply_symm_apply (cellBoundaryInclusion 3 u))
       continuous_toFun :=
-        (continuous_subtype_val.comp (c₀.continuous.comp continuous_subtype_val)).subtype_mk _
+        (continuous_subtype_val.comp (c₀.continuous.comp continuous_subtype_val)).subtype_mk
+          fun z => by rw [dist_zero_right]; exact (hcb _).mpr z.2
       continuous_invFun :=
         (c₀.symm.continuous.comp (continuous_cellBoundaryInclusion 3)).subtype_mk _ }
   let sCB : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₜ CellBoundary 3 :=
-    Homeomorph.setCongr (by ext x; exact mem_sphere_zero_iff_norm)
+    Homeomorph.refl _
   let β : CellBoundary 3 ≃ₜ CellBoundary 3 := c₀B.symm.trans (a₀.trans sCB)
   refine ⟨c₀.trans (closedCellHomeomorphExtension β), fun z => ?_, fun z u hu => ?_⟩
   · change ‖(closedCellHomeomorphExtension β (c₀ z) : EuclideanSpace ℝ (Fin 3))‖ = 1 ↔ _
