@@ -738,11 +738,13 @@ theorem keeps_orthogonal_coordinates (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (z : 
     (gafStageTwoCutoff P.toLocalChartFamily P.zero) z
   have h3 := adjustmentMap_sub_mem_GAF8 (gafStageQ P.toLocalChartFamily P.zero 2) (C.slot 2).map
     (gafStageThreeCutoff P.toLocalChartFamily P.zero) z
-  refine ⟨h1, h2, h3, ?_, ?_, fun t ht => ?_, fun t ht => ?_⟩
+  have h2' : C.Ψ₂ z - z ∈ gafStageQ P.toLocalChartFamily P.zero 1 := h2
+  have h3' : C.Ψ₃ z - z ∈ gafStageQ P.toLocalChartFamily P.zero 2 := h3
+  refine ⟨h1, h2', h3', ?_, ?_, fun t ht => ?_, fun t ht => ?_⟩
   · rw [← sub_eq_zero, ← map_sub, Submodule.starProjection_apply_eq_zero_iff]
-    exact Submodule.le_orthogonal_orthogonal _ h2
+    exact Submodule.le_orthogonal_orthogonal (gafStageQ P.toLocalChartFamily P.zero 1) h2'
   · rw [← sub_eq_zero, ← map_sub, Submodule.starProjection_apply_eq_zero_iff]
-    exact Submodule.le_orthogonal_orthogonal _ h3
+    exact Submodule.le_orthogonal_orthogonal (gafStageQ P.toLocalChartFamily P.zero 2) h3'
   · rw [C.Ψ_eq.2.1]
     exact gafStage_adjust_kept_GAF8 P.toLocalChartFamily P.zero 1 (C.slot 1).map
       (gafStageTwoCutoff P.toLocalChartFamily P.zero) z ht
