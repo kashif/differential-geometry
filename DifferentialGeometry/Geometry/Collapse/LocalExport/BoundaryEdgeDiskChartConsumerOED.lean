@@ -84,9 +84,9 @@ theorem modelCylinder_smoothDiskChartAt_OED :
   · ext z
     constructor
     · rintro ⟨w, rfl⟩
-      exact ⟨⟨mem_univ _, (hnorm _).mpr w.2⟩, rfl⟩
+      exact ⟨⟨mem_univ _, (hnorm _).mpr w.norm_le⟩, rfl⟩
     · rintro ⟨⟨-, h2⟩, h3⟩
-      exact ⟨⟨z.1, (hnorm _).mp h2⟩, Prod.ext rfl h3.symm⟩
+      exact ⟨⟨z.1, by rw [dist_zero_right]; exact (hnorm _).mp h2⟩, Prod.ext rfl h3.symm⟩
   · intro w
     exact pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero
 
