@@ -838,14 +838,18 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
   let U : Set (slabSet mobiusHeight 0 2) := {y | 0 < mobiusHeight y.val ∧ mobiusHeight y.val < 2}
   have hcontH : Continuous fun y : slabSet mobiusHeight 0 2 => mobiusHeight y.val :=
     contMDiff_mobiusHeight.continuous.comp continuous_subtype_val
-  have hUo : IsOpen U :=
-    (isOpen_lt continuous_const hcontH).inter (isOpen_lt hcontH continuous_const)
+  have hUo : IsOpen U := by
+    simp only [U]
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const hcontH).inter (isOpen_lt hcontH continuous_const)
   let intS : Set (compSet D i x₀) := {w | D.level i.castSucc < pieceFun D.f _ w.val ∧
     pieceFun D.f _ w.val < D.level i.succ}
   have hcontF : Continuous fun w : compSet D i x₀ => pieceFun D.f (slabOpens D i x₀) w.val :=
     (contMDiff_pieceFun D.smooth _).continuous.comp continuous_subtype_val
-  have hintS : IsOpen intS := (isOpen_lt continuous_const hcontF).inter
-    (isOpen_lt hcontF continuous_const)
+  have hintS : IsOpen intS := by
+    simp only [intS]
+    rw [Set.ofPred_and]
+    exact (isOpen_lt continuous_const hcontF).inter (isOpen_lt hcontF continuous_const)
   let V : Set D.core.Carrier := coreLocalSet D hab hreg x₀ ∩
     {z | coreToPiece D hab hreg x₀ z₀ z ∈ intS}
   have hVo : IsOpen V :=
