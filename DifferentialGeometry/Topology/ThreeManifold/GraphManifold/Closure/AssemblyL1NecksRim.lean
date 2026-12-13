@@ -90,7 +90,7 @@ theorem BallHandleCycle.norm_eq_one_of_mem_endDisk {W : CompactCarrier.{u}}
   rw [image_boundary_eq_range_of_ball _ (C.ballModel _)] at hb
   obtain ⟨z, hz⟩ := hb
   have hz1 : ‖(z : EuclideanSpace ℝ (Fin 3))‖ = 1 := mem_sphere_zero_iff_norm.mp z.2
-  have hz' : Bh (z : EuclideanSpace ℝ (Fin 3)) = Bh y := (hBhball ⟨z.1, hz1.le⟩).trans hz
+  have hz' : Bh (z : EuclideanSpace ℝ (Fin 3)) = Bh y := (hBhball ⟨z.1, by rw [dist_zero_right]; exact hz1.le⟩).trans hz
   have h := Bh.toPartialEquiv.injOn (hBhsrc (mem_closedBall_zero_iff.mpr hz1.le)) hy hz'
   rw [← h]
   exact hz1
@@ -105,7 +105,7 @@ theorem BallHandleCycle.endDisk_subset_ballChart_image {W : CompactCarrier.{u}}
   intro z hz
   obtain ⟨p, rfl⟩ := C.endDisk_subset_range_rimBall_master k b hz
   refine ⟨((C.ballModel _) p : EuclideanSpace ℝ (Fin 3)),
-    mem_closedBall_zero_iff.mpr ((C.ballModel _) p).2, ?_⟩
+    ((C.ballModel _) p).2, ?_⟩
   rw [hBhball, Diffeomorph.symm_apply_apply]
 
 /-- A handle point in the closed unit ball of a ball chart is at an end of the handle. -/
@@ -382,7 +382,8 @@ theorem BallHandleCycle.exists_rimNeck {W : CompactCarrier.{u}} (C : BallHandleC
       have h2 := hgd (8 * s)
       positivity
     · intro z τ w t hτ0 hτ1 hw ht
-      have hz1 : ‖(z : EuclideanSpace ℝ (Fin 2))‖ ≤ 1 := z.2
+      have hz1 : ‖(z : EuclideanSpace ℝ (Fin 2))‖ ≤ 1 := by
+        rw [← dist_zero_right]; exact z.2
       have hzτ : ((z : EuclideanSpace ℝ (Fin 2)), τ) ∈ neckDomain (9 / 64) := by
         refine ⟨?_, ?_⟩
         · change ‖(z : EuclideanSpace ℝ (Fin 2))‖ < 1 + 2 * (9 / 64)
