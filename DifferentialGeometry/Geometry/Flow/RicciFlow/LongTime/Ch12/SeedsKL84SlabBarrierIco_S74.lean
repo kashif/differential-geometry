@@ -74,7 +74,8 @@ theorem incoming_scalar_backward_barrier_Ico_S74 {P : OrientedThreeStage.{u}} {a
     have hψ : Tendsto (fun v => (β - 2 * C * (σ0 + (s - v)))⁻¹) (𝓝[>] c)
         (𝓝 ((β - 2 * C * (σ0 + (s - c)))⁻¹)) := by
       have : ContinuousAt (fun v : ℝ => (β - 2 * C * (σ0 + (s - v)))⁻¹) c :=
-        ContinuousAt.inv₀ (by fun_prop) hden.ne'
+        ContinuousAt.inv₀ (continuous_const.sub (continuous_const.mul
+          (continuous_const.add (continuous_const.sub continuous_id)))).continuousAt hden.ne'
       exact this.tendsto.mono_left nhdsWithin_le_nhds
     refine le_of_tendsto_of_tendsto hT hψ ?_
     filter_upwards [Ioo_mem_nhdsGT hcs] with v hv
