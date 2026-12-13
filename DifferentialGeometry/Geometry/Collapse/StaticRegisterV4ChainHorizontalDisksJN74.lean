@@ -203,9 +203,11 @@ theorem horizontalDisks_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothEx
       (congrArg (fun v : S.chain.toGaf02ChainE.edgeBaseOpens_EFE =>
         ((v : S.chain.toChain.finalBase_BAS 1) : S.blockSpace_R74)) hcj).symm
     refine ⟨⟨c, hcF, hq1⟩, ?_⟩
-    · rw [S.height_eq_OCL, (S.closedStagesAt_OCL B hT hεr A zero).edge_level,
-        ClosedRegisterV4.edgeLevel_R74]
-      exact hxT
+    · have h1 : S.toE_RGC.toRowsSource_RGC.height x.1 ≤ R.edgeLevel_R74 := by
+        rw [S.height_eq_OCL, ClosedRegisterV4.edgeLevel_R74]
+        exact hxT
+      rw [← (S.closedStagesAt_OCL B hT hεr A zero).edge_level] at h1
+      exact h1
 
 /-- **FDC03's `region_boundary` at `D_R`** (field g5 of `JunctionFaceFacts74`), given the field g4
 `frontier P.cut.M₂ = Bd` for the boundary set `Bd = boundaryM2`:
