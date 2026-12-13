@@ -185,8 +185,9 @@ def shellDir (t : Bool) (x : E3) : S2 × ℝ := (Manifold.sphereDirection poleS2
 
 def shellSet : Set E3 := {x | 3 / 4 < ‖x‖ ∧ ‖x‖ < 6 / 5}
 
-theorem isOpen_shellSet : IsOpen shellSet :=
-  (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
+theorem isOpen_shellSet : IsOpen shellSet := by
+  simp only [shellSet, Set.setOf_and]
+  exact (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
 
 theorem sphere_subset_shellSet : sphere (0 : E3) 1 ⊆ shellSet := fun x hx => by
   have : ‖x‖ = 1 := by simpa using hx
