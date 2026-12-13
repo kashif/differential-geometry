@@ -20,7 +20,7 @@ private theorem endDiskCap_target (w : ClosedCell 2) : (w.val,(0 : ℝ)) ∈ cap
   constructor
   · norm_num
   · change ‖w.val‖ < 2
-    linarith [w.property]
+    linarith [w.norm_le]
 
 private theorem endDiskCap_model (b : Bool) (w : ClosedCell 2) :
     loopActualBallChart (capInv b (w.val,0)) =
@@ -29,7 +29,7 @@ private theorem endDiskCap_model (b : Bool) (w : ClosedCell 2) :
   have ht := endDiskCap_target w
   have hn : ‖capInv b (w.val,0)‖ = 1 := by
     simpa using loopCapInverse_norm b (w.val,0) (by norm_num)
-  let x : ClosedCell 3 := ⟨capInv b (w.val,0), hn.le⟩
+  let x : ClosedCell 3 := ⟨capInv b (w.val,0), by rw [dist_zero_right]; exact hn.le⟩
   have hx : x ∈ neckCapRegion (1/16) b := by
     refine ⟨?_,capInv_mem_capSource ht,?_⟩
     · change 1-2*(1/16 : ℝ) < ‖capInv b (w.val,0)‖
@@ -38,7 +38,7 @@ private theorem endDiskCap_model (b : Bool) (w : ClosedCell 2) :
     · change ‖(capMap b (capInv b (w.val,0))).1‖ < 1+2*(1/16 : ℝ)
       rw [capMap_capInv ht]
       change ‖w.val‖ < 1+2*(1/16 : ℝ)
-      linarith [w.property]
+      linarith [w.norm_le]
   have hcap := modelBall_cap (by norm_num : 0 < (1 : ℕ))
     (by norm_num : (0 : ℝ) < 1/16) (by norm_num : (1/16 : ℝ) ≤ 1/8) (0 : Fin 1) b x hx
   have hk : rimBall 1 (0 : Fin 1) b = 0 := Subsingleton.elim _ _
