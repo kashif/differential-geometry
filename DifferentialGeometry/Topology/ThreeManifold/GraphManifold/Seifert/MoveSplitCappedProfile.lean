@@ -458,8 +458,9 @@ theorem hostChart_collar (l : Fin 3) (t : Circle) {r : ℝ} (hr : -2 < r) :
 def pantsInterior : Set ℂ :=
   {z | ‖z‖ < 3 ∧ 1 / 2 < ‖z - ((3 / 2 : ℝ) : ℂ)‖ ∧ 1 / 2 < ‖z + ((3 / 2 : ℝ) : ℂ)‖}
 
-theorem isOpen_pantsInterior : IsOpen pantsInterior :=
-  (isOpen_lt continuous_norm continuous_const).inter
+theorem isOpen_pantsInterior : IsOpen pantsInterior := by
+  simp only [pantsInterior, Set.setOf_and]
+  exact (isOpen_lt continuous_norm continuous_const).inter
     ((isOpen_lt continuous_const (continuous_norm.comp (continuous_id.sub continuous_const))).inter
       (isOpen_lt continuous_const (continuous_norm.comp (continuous_id.add continuous_const))))
 
