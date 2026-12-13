@@ -37,7 +37,7 @@ theorem exists_positive_chart_C2a {N : Type*} [TopologicalSpace N] [ChartedSpace
     hW.inter (φ0.toOpenPartialHomeomorph.isOpen_inter_preimage Metric.isOpen_ball)
   refine ⟨φ0.restrict U hU, ⟨hx0, ⟨hx, hx0, ?_⟩⟩, ?_, ?_⟩
   · change φ0 x ∈ Metric.ball _ _
-    rw [hφ0x]; exact Metric.mem_ball_self (by norm_num)
+    rw [hφ0x]; exact Metric.mem_ball_self (by norm_num : (0:ℝ) < 1/2)
   · intro y hy; exact hy.2.1
   · intro y hy
     have h := hy.2.2.2
