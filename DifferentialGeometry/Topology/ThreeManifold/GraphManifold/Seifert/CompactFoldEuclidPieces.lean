@@ -623,8 +623,9 @@ theorem isOpen_pieceApexOne : IsOpen σ.pieceApexOne :=
 theorem isOpen_pieceApexTwo : IsOpen σ.pieceApexTwo :=
   isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const
 
-theorem isOpen_pieceOuter : IsOpen σ.pieceOuter :=
-  (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
+theorem isOpen_pieceOuter : IsOpen σ.pieceOuter := by
+  simp only [pieceOuter, Set.setOf_and]
+  exact (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)
 
 theorem isOpen_pieceCornerOne : IsOpen σ.pieceCornerOne := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
@@ -809,13 +810,13 @@ theorem contDiffAt_preFold {z : ℂ} (hz : z ∈ σ.goodSet) : ContDiffAt ℝ �
   by_cases h1 : z = σ.vertexOne
   · subst h1
     exact σ.contDiffAt_preFold_of_vertexOne (by
-      change ‖_ - _‖ < _
+      show ‖σ.vertexOne - σ.vertexOne‖ < σ.germRadius
       rw [sub_self, norm_zero]
       exact σ.params.2.2.2.2.2.2.2.2.2.2.2.2.1)
   by_cases h2 : z = σ.vertexTwo
   · subst h2
     exact σ.contDiffAt_preFold_of_vertexTwo (by
-      change ‖_ - _‖ < _
+      show ‖σ.vertexTwo - σ.vertexTwo‖ < σ.germRadius
       rw [sub_self, norm_zero]
       exact σ.params.2.2.2.2.2.2.2.2.2.2.2.2.1)
   exact (σ.good_preFold hz h1 h2).1
