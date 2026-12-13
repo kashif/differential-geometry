@@ -254,8 +254,10 @@ theorem isLocalDiffeomorphAt_tubeMap {q : S2 × ℝ} (hh : |q.2| < 3) :
     set s := side q with hsdef
     have hs : 0 < sgnR s * heightOf q.1 := sgnR_side_pos hx0
     let U : Set (S2 × ℝ) := {q' | seamHeight (heightOf q'.1) < 0 ∧ 0 < sgnR s * heightOf q'.1}
-    have hU : IsOpen U := (isOpen_lt hcont continuous_const).inter
-      (isOpen_lt continuous_const (continuous_const.mul hcx))
+    have hU : IsOpen U := by
+      simp only [U, Set.setOf_and]
+      exact (isOpen_lt hcont continuous_const).inter
+        (isOpen_lt continuous_const (continuous_const.mul hcx))
     have heq : C.tubeMap =ᶠ[𝓝 q] C.solid ∘ capModel C.e₀ s := by
       refine Filter.eventuallyEq_of_mem (hU.mem_nhds ⟨hneg, hs⟩) fun q' hq' => ?_
       have hside := side_eq_of_sgnR hq'.2
@@ -273,9 +275,11 @@ theorem isLocalDiffeomorphAt_tubeMap {q : S2 × ℝ} (hh : |q.2| < 3) :
     have hs : 0 < sgnR s * heightOf q.1 := sgnR_side_pos hx0
     let U : Set (S2 × ℝ) := {q' | |seamHeight (heightOf q'.1)| < C.δ ∧
       0 < sgnR s * heightOf q'.1 ∧ |q'.2| < 3}
-    have hU : IsOpen U := (isOpen_lt (continuous_abs.comp hcont) continuous_const).inter
-      ((isOpen_lt continuous_const (continuous_const.mul hcx)).inter
-        (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const))
+    have hU : IsOpen U := by
+      simp only [U, Set.setOf_and]
+      exact (isOpen_lt (continuous_abs.comp hcont) continuous_const).inter
+        ((isOpen_lt continuous_const (continuous_const.mul hcx)).inter
+          (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const))
     have hqU : q ∈ U := ⟨by rw [hzero, abs_zero]; exact C.hδ, hs, hh⟩
     have heq : C.tubeMap =ᶠ[𝓝 q] C.seam ∘ seamModel C.e₀ s := by
       refine Filter.eventuallyEq_of_mem (hU.mem_nhds hqU) fun q' hq' => ?_
