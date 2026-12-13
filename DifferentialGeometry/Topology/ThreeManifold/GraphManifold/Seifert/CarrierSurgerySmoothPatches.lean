@@ -250,7 +250,7 @@ theorem contMDiffOn_surgerySeam_trans_interior_symm (P : TorusPairing C)
     apply (hf.congr_of_eventuallyEq ?_).contMDiffWithinAt
     filter_upwards [((P.surgerySignedSeam hd j).trans
       (P.surgeryInteriorPatch D hb).symm).open_source.mem_nhds hp,
-      (isOpen_lt continuous_const continuous_snd).mem_nhds hspos] with q hq hqs
+      (isOpen_lt (continuous_const (y := (0 : ℝ))) continuous_snd).mem_nhds hspos] with q hq hqs
     exact P.surgerySeamInteriorTransition_positive D hb hd j hq hqs
 
 end GC.GraphManifold.TorusPairing
