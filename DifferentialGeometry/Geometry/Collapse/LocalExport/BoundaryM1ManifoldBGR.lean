@@ -238,8 +238,14 @@ theorem cuspLevel_data_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     {x | S.packet.toBoundaryCollarPacket.coreLevel_BCG6K i
         (chainBoundaryU_BCG6K C.toChain.E i) x - 40 = 0} = C.toChain.cuspFront_BIF i := by
   have hεd := epsBoundary_lt_BGR hrd hrdc
-  have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3 i
-  have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i
+  have hBI : ∀ x, |chainBoundaryU_BCG6K C.toChain.E i x -
+        (S.packet.toBoundaryCollarPacket.block i x).1| < 20 * c 2 * rd ∧
+      |chainBoundaryV_BCG6K C.toChain.E i x -
+        (S.packet.toBoundaryCollarPacket.block i x).2| < 20 * c 2 * rd :=
+    (C.bcg04_row_BGR hrd hprem).2.1 3 i
+  have hBFM : ∀ x ∈ S.packet.toBoundaryCollarPacket.safeBand_BAUGA i,
+      chainBoundaryV_BCG6K C.toChain.E i x = 1 :=
+    (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i
   have hc₃ := C.validity.c_two_lt_E4
   have hR := BoundaryCollarPacket.register_R_BCG6K hεd hc₃
   have hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU_BCG6K C.toChain.E i) :=
