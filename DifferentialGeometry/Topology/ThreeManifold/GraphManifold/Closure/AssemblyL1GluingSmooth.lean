@@ -238,12 +238,15 @@ def gluedMap (N : CycleNormalForm I X len ε U) (N₀ : ModelCycleNormalForm.{u}
 /-- The local inverse of the model ball `k` (any value off the ball). -/
 def ModelCycleNormalForm.ballInv {len : ℕ} {ε : ℝ} (N₀ : ModelCycleNormalForm.{u} len ε)
     (k : Fin len) (p : solidTorusSet.{u}) : ClosedCell 3 :=
-  if h : ‖(N₀.ballChart k).symm p.1‖ ≤ 1 then ⟨(N₀.ballChart k).symm p.1, h⟩ else ⟨0, by simp⟩
+  if h : ‖(N₀.ballChart k).symm p.1‖ ≤ 1 then
+    ⟨(N₀.ballChart k).symm p.1, by rw [dist_zero_right]; exact h⟩
+  else ⟨0, by simp⟩
 
 /-- The local inverse of the model handle `k` (any value off the handle). -/
 def ModelCycleNormalForm.handleInv {len : ℕ} {ε : ℝ} (N₀ : ModelCycleNormalForm.{u} len ε)
     (k : Fin len) (p : solidTorusSet.{u}) : ClosedCell 2 × Icc (0 : ℝ) 1 :=
-  (if h : ‖((N₀.handleChart k).symm p.1).1‖ ≤ 1 then ⟨((N₀.handleChart k).symm p.1).1, h⟩
+  (if h : ‖((N₀.handleChart k).symm p.1).1‖ ≤ 1 then
+      ⟨((N₀.handleChart k).symm p.1).1, by rw [dist_zero_right]; exact h⟩
     else ⟨0, by simp⟩, projIcc 0 1 zero_le_one ((N₀.handleChart k).symm p.1).2)
 
 variable (N : CycleNormalForm I X len ε U) (N₀ : ModelCycleNormalForm.{u} len ε)
@@ -251,19 +254,19 @@ variable (N : CycleNormalForm I X len ε U) (N₀ : ModelCycleNormalForm.{u} len
 theorem ModelCycleNormalForm.ballChart_symm_ball (k : Fin len) (x : ClosedCell 3) :
     (N₀.ballChart k).symm (N₀.ball k x) = x.1 := by
   rw [N₀.ballChart_eq]
-  exact (N₀.ballChart k).left_inv (N₀.ballChart_source k (mem_closedBall_zero_iff.mpr x.2))
+  exact (N₀.ballChart k).left_inv (N₀.ballChart_source k x.2)
 
 theorem ModelCycleNormalForm.handleChart_symm_handle (k : Fin len)
     (q : ClosedCell 2 × Icc (0 : ℝ) 1) :
     (N₀.handleChart k).symm (N₀.handle k q) =
       ((q.1 : EuclideanSpace ℝ (Fin 2)), (q.2 : ℝ)) := by
   rw [N₀.handleChart_eq]
-  exact (N₀.handleChart k).left_inv (N₀.handleChart_source k ⟨q.1.2, q.2.2⟩)
+  exact (N₀.handleChart k).left_inv (N₀.handleChart_source k ⟨q.1.norm_le, q.2.2⟩)
 
 theorem ModelCycleNormalForm.ballInv_eq {k : Fin len} {x : ClosedCell 3}
     {p : solidTorusSet.{u}} (h : N₀.ball k x = p.1) : N₀.ballInv k p = x := by
   have hs : (N₀.ballChart k).symm p.1 = x.1 := by rw [← h, N₀.ballChart_symm_ball]
-  have hx : ‖(N₀.ballChart k).symm p.1‖ ≤ 1 := by rw [hs]; exact x.2
+  have hx : ‖(N₀.ballChart k).symm p.1‖ ≤ 1 := by rw [hs]; exact x.norm_le
   rw [ModelCycleNormalForm.ballInv, dite_eq_left hx]
   exact Subtype.ext hs
 
@@ -271,7 +274,7 @@ theorem ModelCycleNormalForm.handleInv_eq {k : Fin len} {q : ClosedCell 2 × Icc
     {p : solidTorusSet.{u}} (h : N₀.handle k q = p.1) : N₀.handleInv k p = q := by
   have hs : (N₀.handleChart k).symm p.1 = ((q.1 : EuclideanSpace ℝ (Fin 2)), (q.2 : ℝ)) := by
     rw [← h, N₀.handleChart_symm_handle]
-  have hx : ‖((N₀.handleChart k).symm p.1).1‖ ≤ 1 := by rw [hs]; exact q.1.2
+  have hx : ‖((N₀.handleChart k).symm p.1).1‖ ≤ 1 := by rw [hs]; exact q.1.norm_le
   rw [ModelCycleNormalForm.handleInv, dite_eq_left hx]
   refine Prod.ext (Subtype.ext ?_) ?_
   · change ((N₀.handleChart k).symm p.1).1 = (q.1 : EuclideanSpace ℝ (Fin 2))
@@ -336,7 +339,7 @@ theorem ModelCycleNormalForm.contMDiffAt_ballInv {k : Fin len} {p : solidTorusSe
   obtain ⟨x₀, hx₀⟩ := hp.self_of_nhds
   have htgt : p.1 ∈ (N₀.ballChart k).target := by
     rw [← hx₀, N₀.ballChart_eq]
-    exact (N₀.ballChart k).map_source (N₀.ballChart_source k (mem_closedBall_zero_iff.mpr x₀.2))
+    exact (N₀.ballChart k).map_source (N₀.ballChart_source k x₀.2)
   have hsm : ContMDiffAt (𝓡∂ 3) (𝓡 3) ∞
       ((N₀.ballChart k).symm ∘ (Subtype.val : solidTorusSet.{u} → SphereCarrier.{u})) p :=
     ((N₀.ballChart k).symm.contMDiffOn.contMDiffAt
@@ -344,7 +347,8 @@ theorem ModelCycleNormalForm.contMDiffAt_ballInv {k : Fin len} {p : solidTorusSe
   have himm := (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion
     2).isImmersion.isImmersionAt (N₀.ballInv k p)
   refine (ContMDiffAt.iff_comp_isImmersionAt himm).mpr ⟨?_, hsm.congr_of_eventuallyEq hev⟩
-  exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (hsm.continuousAt.congr hev.symm)
+  exact (⟨rfl⟩ : Topology.IsInducing (Subtype.val : ClosedCell 3 → _)).continuousAt_iff.mpr
+    (hsm.continuousAt.congr hev.symm)
 
 /-- Case C: the local inverse of a model handle is smooth where the solid torus lies in the
 handle. -/
@@ -359,7 +363,7 @@ theorem ModelCycleNormalForm.contMDiffAt_handleInv {k : Fin len} {p : solidTorus
   obtain ⟨q₀, hq₀⟩ := hp.self_of_nhds
   have htgt : p.1 ∈ (N₀.handleChart k).target := by
     rw [← hq₀, N₀.handleChart_eq]
-    exact (N₀.handleChart k).map_source (N₀.handleChart_source k ⟨q₀.1.2, q₀.2.2⟩)
+    exact (N₀.handleChart k).map_source (N₀.handleChart_source k ⟨q₀.1.norm_le, q₀.2.2⟩)
   have hsm : ContMDiffAt (𝓡∂ 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
       ((N₀.handleChart k).symm ∘ (Subtype.val : solidTorusSet.{u} → SphereCarrier.{u})) p :=
     ((N₀.handleChart k).symm.contMDiffOn.contMDiffAt
@@ -380,7 +384,8 @@ theorem ModelCycleNormalForm.contMDiffAt_handleInv {k : Fin len} {p : solidTorus
       1).isImmersion.isImmersionAt (N₀.handleInv k p).1
     refine (ContMDiffAt.iff_comp_isImmersionAt (f := fun p' => (N₀.handleInv k p').1) (x := p)
       himm).mpr ⟨?_, h1.congr_of_eventuallyEq hev⟩
-    exact Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (h1.continuousAt.congr hev.symm)
+    exact (⟨rfl⟩ : Topology.IsInducing (Subtype.val : ClosedCell 2 → _)).continuousAt_iff.mpr
+      (h1.continuousAt.congr hev.symm)
   · have hev : (Subtype.val ∘ fun p' => (N₀.handleInv k p').2) =ᶠ[𝓝 p]
         fun p' : solidTorusSet.{u} => ((N₀.handleChart k).symm p'.1).2 := by
       filter_upwards [hsymm] with p' hp'
