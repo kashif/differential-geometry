@@ -84,7 +84,9 @@ def ClosedStageGeometryU74.toKernel_LND {D : ClosedCutChoice74 S B} {zero : ZSP0
   cut := P.cut
   cut_K₃ := P.cut_K₃
   cut_D₃ := P.cut_D₃
-  cut_C₂ := P.cut_C₂
+  cut_C₂ := by
+    dsimp only [ClosedCutChoice74.stageIdentData_LND]
+    exact P.cut_C₂
   cut_C₁ := P.cut_C₁
   cut_edgeOpen := P.cut_edgeOpen
   cut_circleOpen := P.cut_circleOpen
@@ -117,8 +119,16 @@ theorem ClosedExitsOverU74.rows_tables_LND {D : ClosedCutChoice74 S B}
         (gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 1)
         D.edgeSet ∧
       CircleLink_LND74 M.ψ.toEquiv Rw.circle (S.chain.toGaf02ChainE.cutQ_R74 0)
-        D.circleBaseOpen D.C₁ (S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' D.circleBaseOpen) D.M₃ :=
-  O.toKernel_LND.rows_tables hCV hM3
+        D.circleBaseOpen D.C₁ (S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' D.circleBaseOpen) D.M₃ := by
+  have hCV' : D.stageIdentData_LND.C₂ ⊆ D.stageIdentData_LND.eO := by
+    dsimp only [ClosedCutChoice74.stageIdentData_LND]
+    exact hCV
+  have hM3' : D.M₃ = D.stageIdentData_LND.q0 ⁻¹' D.stageIdentData_LND.C₁ := by
+    dsimp only [ClosedCutChoice74.stageIdentData_LND]
+    exact hM3
+  have h := O.toKernel_LND.rows_tables hCV' hM3'
+  dsimp only [ClosedCutChoice74.stageIdentData_LND] at h
+  exact h
 
 end Bridge
 
